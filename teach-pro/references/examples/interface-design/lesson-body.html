@@ -1,0 +1,63 @@
+<section id="one-click"><h2>点了一次关闭，用户到底想做什么？</h2>
+<p>你正在用文件助手传输一份作业，进度到40%。想腾出桌面，于是点了窗口右上角的关闭按钮。接下来可能出现三种体验：窗口缩到任务栏；窗口消失，但文件仍在后台传输；应用完全退出，任务也停下来。它们的外观起点相同，后果却不同。这就是交互设计要处理的问题：<strong>把人的意图、可见操作与系统结果连接起来。</strong></p>
+<p>用户此刻可能想“暂时别挡着我”，也可能想“现在停止使用它”。设计者需要结合任务、产品定位和平台习惯，为这些意图安排合适路径。一个好看的关闭图标只是入口；点击以后如何处理任务、怎样提示、从哪里恢复，才构成完整交互。</p>
+<p>今天学会一套可迁移的读法：先看用户要做什么，再拆出状态变化，检查反馈和恢复路径。课程用教学编写的文件助手作原型；它的关闭策略与任务暂停规则由本课明确设定。你会在后续的弹窗、表单、删除、导航与异步任务中反复用到这套方法。</p>
+</section>
+<section id="concepts"><h2>先把四个概念连起来</h2>
+<div class="prose-grid"><div><h3>界面呈现与交互行为</h3><p><span class="inline-concept">UI · User Interface</span>是用户接触到的界面：文字、按钮、布局、颜色、图标与输入区域。<span class="inline-concept">交互设计 · Interaction Design</span>关注人在情境中怎样操作、系统怎样响应，以及整个任务怎样走通。设计“关闭时怎样处理任务”，属于交互行为；安排选择面板的视觉层次，也涉及UI设计。</p><p><span class="inline-concept">用户体验 · User Experience</span>包含用户完成任务前后的感受与实际体验。例如是否放心任务仍在运行、是否容易找回窗口、是否反复被询问。一次交互会影响体验，体验也受速度、可靠性、内容和使用环境共同影响。</p></div>
+<div><h3>意图、动作、状态、反馈</h3><p><strong>意图</strong>是人想达到的结果，例如“让窗口不挡住我”。<strong>动作</strong>是他实际做的事，例如点关闭。<strong>状态</strong>是系统当前的条件，例如窗口隐藏、进程运行、任务传输中。<strong>反馈</strong>是系统把结果传达给人的方式，例如“已转入后台，传输继续”，并给出打开入口。</p><p>同一动作可能来自不同意图，因此要用清晰命名、合理默认和必要选择帮助人表达目标。状态通常有多个维度：窗口消失是看得见的变化，任务继续则需要另外的状态线索。把两者讲清楚，用户才能预测接下来会发生什么。</p></div></div>
+</section>
+<section id="three-results" class="lesson-wide"><h2>图解：三个相似操作，改变了不同对象</h2>
+<figure class="ui-state-map">
+<div><svg viewBox="0 0 240 100" role="img" aria-label="窗口由前台缩到任务栏，应用进程与任务继续"><rect x="12" y="10" width="95" height="60" rx="5"/><path d="M18 25h83M120 50h45m-8-7 8 7-8 7"/><rect x="178" y="68" width="45" height="13" rx="3"/></svg><strong>最小化 · Minimize</strong><p>窗口离开前台，任务栏保留入口。</p><p>本例：进程运行，任务继续。</p></div>
+<div><svg viewBox="0 0 240 100" role="img" aria-label="窗口隐藏，通知区域保留图标，应用进程与任务继续"><rect x="12" y="10" width="95" height="60" rx="5"/><path d="M18 25h83M120 50h45m-8-7 8 7-8 7"/><rect x="175" y="63" width="52" height="22" rx="3"/><circle cx="200" cy="74" r="5"/></svg><strong>收起到通知区域 · Hide to tray</strong><p>窗口隐藏，通过通知区域重新打开。</p><p>本例：进程运行，任务继续。</p></div>
+<div><svg viewBox="0 0 240 100" role="img" aria-label="应用由运行转为退出，本课未完成任务暂停并保留进度"><rect x="12" y="10" width="95" height="60" rx="5"/><path d="M18 25h83M120 50h45m-8-7 8 7-8 7"/><circle cx="199" cy="49" r="23"/><path d="M191 39v20m16-20v20"/></svg><strong>退出应用 · Quit / Exit</strong><p>应用进程结束，需要再次启动。</p><p>本例：任务暂停，40%进度保留。</p></div>
+<figcaption>先看被改变的对象：窗口在哪里、进程是否运行、任务是否继续。“系统托盘”是Windows通知区域的常见叫法；收起到通知区域的具体行为由应用实现。</figcaption></figure>
+<p>用<span class="inline-concept">状态模型 · State Model</span>把这些条件显式写出来，有助于发现界面遗漏。这里用三个维度描述同一时刻：<span class="inline-formula">状态 = 窗口位置 + 进程状态 + 任务状态</span>。加号表示一起描述，不是数学相加。例如“通知区域＋运行中＋传输中”是一种组合；“无窗口＋已退出＋已暂停”是另一种组合。</p>
+<p>任务与进程怎样关联，要看实际架构：本例任务由应用本身执行，退出就暂停；若任务交给远程服务器或独立服务，退出客户端后也可能继续。设计界面前先核对这个关系，再写反馈文字。这样“后台继续”才与实际执行一致。</p>
+</section>
+<section id="prototype" class="learning-lab lesson-wide" data-interactive="window-behavior">
+<h2>亲手体验：同一个关闭入口，三条结果路径</h2>
+<p>先点原型标题栏的关闭按钮，再分别试“后台继续”“暂停并退出”“取消”。对照右侧状态；用“推进任务一段”观察任务在不同窗口位置是否变化。所有操作只影响本课文件助手原型。</p>
+<div class="lab-workbench"><div class="ui-prototype" data-ui-scene aria-label="文件助手教学原型">
+<div class="ui-prototype-window" data-ui-window><div class="ui-prototype-title"><strong>文件助手 · 教学原型</strong><button disabled data-interactive-action type="button" data-ui-action="minimize" aria-label="最小化原型窗口" title="最小化"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14h12"/></svg></button><button disabled data-interactive-action type="button" data-ui-action="close" aria-label="关闭原型窗口" title="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<div class="ui-prototype-body"><p><strong data-output="job-label">课程作业.pdf · 传输中</strong></p><progress data-ui-progress value="40" max="100" aria-label="原型传输进度"></progress><p data-output="progress">40%</p><p data-output="window-note">窗口已打开；任务传输中，由本原型应用执行。</p></div>
+<div class="ui-choice" data-ui-choice hidden role="group" aria-label="关闭原型时的行为选择"><h3>窗口收起后，传输怎样处理？</h3><p>后台继续会保留通知区域入口；暂停并退出会保存当前进度。</p><label><input type="checkbox" data-ui-remember>下次关闭采用这次选择</label><div class="lab-actions"><button disabled data-interactive-action type="button" data-ui-action="background">后台继续</button><button disabled data-interactive-action type="button" data-ui-action="quit">暂停并退出</button><button disabled data-interactive-action type="button" data-ui-action="cancel">取消</button></div></div></div>
+<div class="ui-prototype-dock"><button hidden disabled data-interactive-action data-ui-restore type="button" data-ui-action="restore">通知区域：打开文件助手</button><button hidden disabled data-interactive-action data-ui-launch type="button" data-ui-action="launch">重新启动文件助手</button></div>
+<p class="ui-feedback" data-output="feedback" aria-live="polite">窗口在前台，后台传输进行到40%。</p>
+</div><div class="lab-controls"><h3>观察四项状态</h3><dl class="ui-model-state"><div><dt>窗口位置</dt><dd data-output="surface">前台窗口</dd></div><div><dt>应用进程</dt><dd data-output="process">运行中</dd></div><div><dt>后台任务</dt><dd data-output="task">传输中</dd></div><div><dt>关闭偏好</dt><dd data-output="preference">每次询问</dd></div></dl>
+<div class="lab-actions"><button disabled data-interactive-action type="button" data-ui-action="tick">推进任务一段</button><button disabled data-interactive-action type="button" data-ui-action="resume">继续暂停的任务</button><button disabled data-interactive-action type="button" data-ui-action="clear-preference">恢复每次询问</button><button disabled data-interactive-action type="button" data-ui-reset>重置原型</button></div>
+<div class="ui-demo-controls"><h3>也可以看一次动态演示</h3><div class="lab-actions"><button disabled data-interactive-action type="button" data-ui-play>播放状态演示</button><button disabled data-interactive-action type="button" data-ui-pause>暂停演示</button><button disabled data-interactive-action type="button" data-ui-back>回退一步演示</button></div><p data-output="frame">演示0 / 4：关闭 → 后台 → 任务推进 → 恢复窗口</p></div>
+<ol class="ui-log" data-ui-log aria-label="最近的状态变化"></ol><button disabled data-interactive-action data-action="record" type="button">记录当前观察</button></div></div>
+<p data-interactive-error role="status" hidden></p>
+<label for="ui-observation">已记录的原型观察</label><textarea readonly rows="2" id="ui-observation" data-experiment-record data-save-key="lesson-0001-ui-observation" placeholder="操作原型后，可按需记录当前状态。"></textarea>
+<noscript><p>静态演示：40%传输中 → 点关闭并选择后台继续 → 窗口收起到通知区域、进程运行 → 推进后60% → 从通知区域恢复窗口。另一条路径：点关闭并选择暂停并退出 → 无窗口、进程退出、任务暂停40% → 重新启动并继续任务。</p></noscript>
+<p>本课将“记住选择”限制在原型这一轮探索中；重置即恢复初始状态。真实软件会把这类偏好保存到设备或账户，并在设置中提供修改入口。动画由你启动，暂停后停在当前状态，逐次手动操作同样能看见全部变化。</p>
+</section>
+<section id="mental-models"><h2>用户怎样知道：操作结果符合自己的预期？</h2>
+<div class="prose-grid"><div><h3>心智模型 · Mental Model</h3><p>心智模型是用户对系统怎样工作的理解。有人把关闭理解成“关掉整个程序”，有人习惯聊天工具关闭后仍能接收消息。两人的预期来自不同使用经历。设计者要通过控件命名、首次反馈、设置选项和稳定行为，帮助他们形成适合当前产品的理解。</p><p>观察原型：窗口消失时，用户首先失去的是可见界面。若只隐藏窗口，任务还在进行，系统就要留下可发现的入口，并解释任务状态。用户能把结果与原意对上，才容易判断自己是否完成了动作。</p></div>
+<div><h3>系统状态可见性 · Visibility of System Status</h3><p>状态可见性关注用户能否及时知道系统正在做什么。反馈可以是进度、文字、控件变化、任务列表或通知区域状态。这里“已转入后台，传输继续”解释了结果；“从通知区域打开”给出恢复办法。两个信息共同回答“发生了什么”和“我接下来能做什么”。</p><p><strong>反馈应对应可验证的状态变化。</strong>完成时显示完成，暂停时显示暂停，后台运行时说明任务继续。若通知会频繁打断，可把持续状态放到任务列表，关键变化再提供短反馈；后续课会系统比较反馈形式。</p></div></div>
+</section>
+<section id="choice-flow" class="walkthrough lesson-wide" data-interactive="walkthrough"><h2>教师带你写出一条完整的关闭流程</h2>
+<p>以“传输中但想腾出桌面”为目标，把选择、后果和恢复一起写清楚。点步骤阅读，再与原型对照。</p>
+<div class="walkthrough-controls" data-walkthrough-controls hidden><button type="button" data-walkthrough-previous>上一步</button><button type="button" data-walkthrough-next>下一步</button><p data-walkthrough-status role="status" aria-live="polite"></p><button type="button" data-walkthrough-view aria-pressed="false">展开全部讲读</button></div>
+<div class="walkthrough-layout"><div class="table-wrap"><table><caption>操作、状态、反馈与恢复的对应</caption><thead><tr><th>步骤</th><th>要确定的事</th><th>本例设计</th></tr></thead><tbody><tr data-walkthrough-node="ui-choice"><td><button disabled type="button" data-walkthrough-go="ui-choice">作选择</button></td><td>窗口收起后，任务怎样处理？</td><td>后台继续 / 暂停并退出 / 取消</td></tr><tr data-walkthrough-node="ui-feedback"><td><button disabled type="button" data-walkthrough-go="ui-feedback">看结果</button></td><td>系统进入什么状态？</td><td>任务继续，窗口在通知区域</td></tr><tr data-walkthrough-node="ui-return"><td><button disabled type="button" data-walkthrough-go="ui-return">能恢复</button></td><td>用户怎样回来或改变决定？</td><td>重新打开，设置中修改关闭偏好</td></tr></tbody></table></div>
+<div class="walkthrough-panels"><section id="ui-choice" data-walkthrough-step><h3>按钮说明将发生的事</h3><p>选择面板的标题问“窗口收起后，传输怎样处理”，正好对应当前任务。按钮用“后台继续”“暂停并退出”表达具体后果，取消则回到操作前。这比“是/否”更容易与目标对应，因为用户直接识别行动，无需再在脑中转换问句。</p><p>真实模态对话框会要求用户先处理选择，再回到父窗口；它适合确实需要当前决定的情境。课程中的选择面板是原型内部的状态展示，周围的教学工具仍可使用。</p></section>
+<section id="ui-feedback" data-walkthrough-step><h3>结果需要一个明确的落点</h3><p>用户选择后台后，保存任务状态、隐藏窗口、建立通知区域入口，并给出简短反馈。本例进程仍运行，任务还能从40%推进到60%。反馈描述这一结果，重新打开时显示当前进度，而不是旧截图。</p><p>把状态与界面对应起来，便能检查遗漏：任务确实继续吗、入口可发现吗、退出后按钮是否还在、恢复后数据是否一致。设计图由此成为可验收的行为说明。</p></section>
+<section id="ui-return" data-walkthrough-step><h3>记住偏好，也保留修改机会</h3><p><span class="inline-concept">偏好持久化 · Preference Persistence</span>把重复选择保存起来，减少后续操作。“记住选择”应说明记住的是哪项行为；设置中提供“每次询问 / 后台继续 / 退出”等适合产品的选项。</p><p>取消描述本次未提交的决定；恢复窗口描述找回界面；修改偏好影响后续行为。它们解决不同层次的控制需求。用户能找到这些路径，就更敢尝试，也更容易纠正误操作。</p></section></div></div>
+</section>
+<section id="design-tradeoffs"><h2>什么时候询问，什么时候直接执行？</h2>
+<p>询问会带来一次中断，也能帮助用户理解重要后果。评估时先列目标和影响：有没有正在执行的任务、内容是否已保存、结果能否恢复、操作多频繁，以及当前平台和产品的习惯。<strong>把确认放在确实需要做决定的位置，把高频的确定动作做得顺畅。</strong></p>
+<div class="table-wrap"><table><caption>同一套读法用于三种情境</caption><thead><tr><th>情境</th><th>重点</th><th>可考虑的设计</th></tr></thead><tbody><tr><td>传输工具，任务进行中</td><td>窗口和任务的关系</td><td>明确后台继续与暂停退出，提供恢复入口</td></tr><tr><td>编辑器，内容未保存</td><td>数据如何保留</td><td>保存后关闭、放弃本次修改、取消；自动保存时说明保存状态</td></tr><tr><td>已完成任务的临时查看窗口</td><td>快速离开</td><td>直接关闭窗口，按产品结构保留应用或返回上一层</td></tr></tbody></table></div>
+<p>例如编辑器的“放弃修改”涉及数据后果，传输工具的“暂停并退出”涉及任务连续性。两者都发生在离开时，但询问的对象不同。先命名对象，选项和文案就更容易写准。你起初说的“用户退出行为选择”可以作为需求概括，实际讨论时还可以分别检索窗口关闭策略、应用生命周期、关闭确认与偏好设置。</p>
+<p>平台习惯也会影响理解。Microsoft文档将最小化、窗口和通知区域分别描述；macOS的窗口与应用退出有自己的组织方式。本课原型是一种明确约定的桌面应用方案。比较真实产品时，先注明平台与版本，再沿目标、状态、反馈和恢复解释取舍。</p>
+</section>
+<section id="design-task" data-exercise="open" data-homework-title="为一个新场景设计离开行为"><h2>把这套方法用于新的场景</h2>
+<p data-homework-question>你要设计一款录音工具：正在录音时，用户点了窗口关闭按钮。请说明你认为的主要用户意图；设计两个具体行为选项及取消路径；写出每个选项后的窗口、录音任务与数据状态，并给出一句反馈和恢复入口。若允许“记住选择”，说明记住什么、在哪里修改。可以画流程，也可以分点描述。</p>
+<div data-homework-response><label for="ui-design-answer">你的设计与依据</label><textarea rows="2" id="ui-design-answer" data-save-key="lesson-0001-ui-design-answer" placeholder="从意图、动作、状态、反馈与恢复逐项说明。"></textarea><details class="answer"><summary>用这份标准自查</summary><p>方案是否讲清录音继续还是停止、文件怎样保留、界面从哪里找回；按钮是否直接表达结果；取消是否保留操作前状态；偏好是否可修改。可以有多种合理方案，关键是行为一致、后果清楚，并与录音任务的目标相符。</p></details></div>
+</section>
+<section id="resources"><h2>本课一手阅读与视频</h2>
+<article class="resource-card"><h3><a href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs">主读：Microsoft · Dialog controls</a></h3><p>英文，重点读General guidelines中的标题、内容与具体按钮命名。自选约5—8分钟，对照原型改写一组按钮文案，并说明用户怎样预测后果。原文可使用浏览器翻译。</p></article>
+<article class="resource-card"><h3><a href="https://www.youtube.com/watch?v=MXuk-fdbr0A">短视频：NNgroup · User Control &amp; Freedom</a></h3><p>英文，约2分钟，主题为用户控制、取消与恢复。看完为本课录音工具指出一个让用户改变主意的入口。也可阅读<a href="https://www.nngroup.com/articles/user-control-and-freedom/">配套文章</a>。</p></article>
+<details><summary>进一步核对窗口、状态与平台</summary><p><a href="https://learn.microsoft.com/en-us/windows/win32/shell/notification-area">Microsoft：Notifications and the Notification Area</a>用于核对通知区域的对象与入口；文档包含不同Windows年代的内容，阅读时关注概念定义。<a href="https://www.nngroup.com/articles/visibility-system-status/">NN/G：Visibility of System Status</a>用于理解任务进度和动作结果的反馈。<a href="https://developer.apple.com/design/human-interface-guidelines/windows">Apple：Windows</a>用于对照窗口组织方式。选一个自用软件，记录平台、操作和实际结果，再用本课的状态模型描述。</p></details>
+</section>

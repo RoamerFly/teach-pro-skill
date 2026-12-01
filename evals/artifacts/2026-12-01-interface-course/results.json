@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 1920,
+      "theme": "light",
+      "noOverflow": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "noOverflow": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "noOverflow": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "noOverflow": true
+    }
+  ],
+  "animationPauseResume": true,
+  "statePaths": 7,
+  "assessmentFile": true,
+  "observationAndDesignFile": true,
+  "refreshRestore": true,
+  "immediateTutor": true,
+  "offline": true,
+  "noJavaScript": true,
+  "largeText": true,
+  "print": true,
+  "errors": [],
+  "remote": [],
+  "failed": []
+}

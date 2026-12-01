@@ -1,0 +1,31 @@
+/* A readable, lesson-local desktop prototype; all controls affect only the model. */
+.ui-prototype { padding: 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface-2); }
+.ui-prototype [hidden] { display: none !important; }
+.ui-prototype-window { background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; overflow: hidden; }
+.ui-prototype-title { display: flex; align-items: center; gap: .5rem; padding: .5rem .65rem; border-bottom: 1px solid var(--border); background: var(--accent-soft); }
+.ui-prototype-title strong { flex: 1; }
+.ui-prototype-title button { min-width: 2.6rem; padding: .4rem; }
+.ui-prototype-title svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; vertical-align: middle; }
+.ui-prototype-body { padding: 1rem; }
+.ui-prototype progress { width: 100%; height: .8rem; accent-color: var(--accent); }
+.ui-choice { padding: 1rem; border-top: 1px solid var(--border); background: var(--surface-2); }
+.ui-choice h3 { margin-top: 0; }
+.ui-choice label { display: flex; align-items: center; gap: .5rem; font-size: .85rem; }
+.ui-choice input { accent-color: var(--accent); }
+.ui-prototype-dock { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; min-height: 2.7rem; }
+.ui-prototype-dock:not(:has(> button:not([hidden]))) { display: none; }
+.ui-feedback { padding-block: .75rem; min-height: 4rem; font-weight: 600; }
+.ui-model-state { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .7rem 0; }
+.ui-model-state > div { border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+.ui-model-state dt { font-size: .8rem; color: var(--muted); }
+.ui-model-state dd { margin: .15rem 0 0; font-weight: 700; }
+.ui-state-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.ui-state-map > div { min-width: 0; padding: .8rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+.ui-state-map strong { display: block; margin-bottom: .3rem; }
+.ui-state-map p { margin: .25rem 0; }
+.ui-state-map svg { width: 100%; height: 6rem; stroke: var(--accent); fill: none; stroke-width: 2; }
+.ui-state-map figcaption { grid-column: 1 / -1; }
+.ui-log { font-size: .84rem; color: var(--muted); padding-left: 1.4rem; }
+@container lesson-reading (max-width: 43rem) { .ui-state-map { grid-template-columns: minmax(0, 1fr); gap: .65rem; } .ui-state-map svg { height: 4rem; } }
+@media (prefers-reduced-motion: reduce) { .ui-prototype { transition: none !important; } }
+@media print { .ui-prototype { min-height: 0; } .ui-prototype button, .ui-choice, .ui-demo-controls { display: none; } .ui-state-map { display: block; } .ui-state-map > div { break-inside: avoid; margin-block: .5rem; } }
