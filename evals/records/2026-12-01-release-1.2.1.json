@@ -2,7 +2,7 @@
   "version": "1.2.1",
   "date": "2026-12-01",
   "authorization": "用户明确要求发布1.2.1并在更新描述说明此次内容",
-  "stage": "local-preflight",
+  "stage": "published-and-download-verified",
   "checks": {
     "python": {
       "total": 185,
@@ -30,5 +30,77 @@
     "matrix": "Windows/Linux/macOS，Python 3.10/3.12全部保留",
     "tag_policy": "v1.2.1保持指向8958f05；仅在main更新执行工作流，以tag检出技能源码构建和发布",
     "official_runner_reference": "https://github.com/actions/runner-images"
+  },
+  "source_revision": "8958f05844d62d0f2482b45dec190bb95d36a21d",
+  "actions": {
+    "id": 46657681642,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/46657681642",
+    "head_sha": "23813c5b83994d6c84483d99969513d83088f2b0"
+  },
+  "release": {
+    "url": "https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.1",
+    "id": 464824357,
+    "latest": true,
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "id": 817574155,
+        "name": "release-manifest.json",
+        "size": 644,
+        "digest": "sha256:3647edd8042acb624d1e7fcdffd997701565aadf45cf320a35bf654d99ffa032",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.1/release-manifest.json"
+      },
+      {
+        "id": 817574153,
+        "name": "SHA256SUMS",
+        "size": 272,
+        "digest": "sha256:b579c0c294ec7f0cdf77538b753784ef571fea9f4c9915f853db44cb0dcbf468",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.1/SHA256SUMS"
+      },
+      {
+        "id": 817574160,
+        "name": "teach-pro-1.2.1-competition.zip",
+        "size": 332971,
+        "digest": "sha256:88de4381605bbbe4318d44f3ed99f5479a98e2d1ecdfeb62b357d677032b61a9",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.1/teach-pro-1.2.1-competition.zip"
+      },
+      {
+        "id": 817574151,
+        "name": "teach-pro-1.2.1.zip",
+        "size": 331889,
+        "digest": "sha256:79cb0a0e51e7dfd3ab6233418c4dd4974ef88d0a49cf11b40d17b2957b5d8b06",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.1/teach-pro-1.2.1.zip"
+      }
+    ]
+  },
+  "verification": {
+    "official_assets_downloaded": true,
+    "api_digest_and_sha256sums_verified": true,
+    "local_build_payload_equivalent_after_lf_normalization": true,
+    "line_ending_differences_before_official_sync": {
+      "normal_use": [
+        "teach-pro/UPSTREAM-LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE-MPL",
+        "teach-pro/assets/vendor/marked.LICENSE",
+        "teach-pro/references/examples/statistics-adaptive/cases.json",
+        "teach-pro/references/examples/statistics-adaptive/resources.json"
+      ],
+      "competition_submit": [
+        "teach-pro/UPSTREAM-LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE-MPL",
+        "teach-pro/assets/vendor/marked.LICENSE",
+        "teach-pro/references/examples/statistics-adaptive/cases.json",
+        "teach-pro/references/examples/statistics-adaptive/resources.json"
+      ]
+    },
+    "local_profiles_and_extracted_files_synced_to_official_bytes": true,
+    "unix_launchers_mode": "755",
+    "installed_example_builds": "normal and competition profiles each build 4 pages with no warnings",
+    "release_notes_content_verified": true
   }
 }
