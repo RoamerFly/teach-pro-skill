@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "modelCalls": 0,
+  "checks": [
+    "homework-dialog-original-keys",
+    "footer-only-questions",
+    "portal-three-snapshots",
+    "wrong-answer-feedback",
+    "edited-answer-feedback-reset",
+    "first-answer-file-save",
+    "supplement-independent-save",
+    "new-formal-independent-save",
+    "fixture-not-overwritten",
+    "restart-fresh-browser-restore-three-pages",
+    "branch-isolation",
+    "no-provider-configuration"
+  ],
+  "layoutChecks": 30,
+  "pageErrors": [],
+  "externalRequests": 0
+}

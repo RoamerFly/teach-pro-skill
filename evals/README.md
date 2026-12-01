@@ -22,4 +22,6 @@ node --test tests/course-demo-integrity.test.cjs
 
 以上运行记录保留产生时的版本与测试条件。模拟学员的运行验证与真实学员的长期学习效果分别记录。
 
+[交互教学升级阶段验收](./records/2026-12-01-stage-acceptance.md)汇总当前实现、浏览器、双包与跨平台CI证据；[新版宿主复测输入](./fixtures/interactive-host-retest.json)用于恢复TeleAgent操作后的串行验证，当前状态为待执行。
+
 浏览器脚本位于 `tests/*.browser.cjs`，按需使用已有 Playwright 与浏览器；通过 `TEACH_PRO_PYTHON` 和 `TEACH_PRO_BROWSER` 指定本地运行环境。测试使用独立临时副本，原始学习记录留在课程工作区。

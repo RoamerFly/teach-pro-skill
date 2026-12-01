@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "source_revision": "29dd1c21ad100a507e9dfdb5e518c53e948ee311",
+  "publication": "unreleased-development",
+  "profiles": [
+    {
+      "profile": "normal_use",
+      "files": 79,
+      "archive": "teach-pro-development.zip",
+      "sha256": "9241d8eaf75c46044144bb821b68dab40b27392fa7892ef892db40e846bf6e82",
+      "directory_matches_commit": true,
+      "archive_matches_commit": true,
+      "runtime_byte_parity": true,
+      "executable_scripts": [
+        "teach-pro/assets/start-course.command",
+        "teach-pro/assets/start-course.sh"
+      ],
+      "credential_and_learner_paths_excluded": true
+    },
+    {
+      "profile": "competition_submit",
+      "files": 79,
+      "archive": "teach-pro-development-competition.zip",
+      "sha256": "964780372b9e81556712da8e13fbbcada7cb1d3cd512709147cb82bdef2054cb",
+      "directory_matches_commit": true,
+      "archive_matches_commit": true,
+      "runtime_byte_parity": true,
+      "executable_scripts": [
+        "teach-pro/assets/start-course.command",
+        "teach-pro/assets/start-course.sh"
+      ],
+      "credential_and_learner_paths_excluded": true
+    }
+  ]
+}
