@@ -62,6 +62,9 @@
       <!-- 按 INTERACTIVE-TEACHING-SPEC 选择知识表示和局部版式；交互、公式、示范与解释共同服务本课目标。
            按 DAILY-LESSON-FORMAT 的容量与深度规划连贯知识单元：讲透关键概念，完整示范，再改变条件对照。
            LESSON_CONTENT_HTML 可组合实验台、过程步进、对照与阅读，不固定章节数量。
+           宽屏按语义分组：.prose-grid 内放两个有各自H3的对照讲解，.code-explainer 内放 pre 与紧邻的讲读；
+           连续推导保持居中阅读列，网格按正文实际宽度回落单列。重点用 strong，术语用 code 或 .inline-concept，
+           短公式用 .inline-formula 配合 sub/sup；符号逐项解释，复杂公式沿用数学规范。版式实例见 HTML-OUTPUT-SPEC。
            正式预测、解释和实验记录字段预先声明，使用稳定 data-save-key；探索状态单独管理。 -->
       <article class="lesson-body">
         {{LESSON_CONTENT_HTML}}

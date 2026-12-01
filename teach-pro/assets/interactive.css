@@ -45,7 +45,7 @@
 .reading-workshop [data-annotation] { display: inline; min-height: auto; border: 0; border-radius: 2px; border-bottom: 2px dotted var(--accent); padding: .1rem .2rem; font: inherit; }
 .reading-workshop [data-annotation][aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
 .lesson-body > section { margin-block: 1.5rem 2rem; }
-.lesson-body > section > p { max-width: 75ch; }
+/* Prose measure and responsive arrangements are owned by style.css. */
 .lesson-page [data-exercise=open] { padding-block: .8rem; }
 .lesson-page [data-exercise=open] > label { display: block; font-size: .86rem; color: var(--muted); margin-block: .45rem .25rem; }
 .learning-lab [data-experiment-record] { background: var(--surface-2); font-size: .86rem; }

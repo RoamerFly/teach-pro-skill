@@ -1,7 +1,7 @@
 <section id="gradient-problem">
   <h2>怎样把“误差更小”变成计算步骤？</h2>
-  <p>假设一个模型只用参数x预测某个目标，而目标值是0。预测为3时偏差是3，预测为−3时偏差是−3；两者距离目标一样远。把偏差平方，得到损失L(x)=x²，两个位置的损失都为9，x=0时损失为0。损失把当前预测与目标的差距变成一个可比较的数字，优化就是寻找损失更低的参数。</p>
-  <p>本课用这一维函数建立更新模型：x表示参数，L表示损失，η表示学习率。换到实际机器学习，参数可以是很多个权重，损失也可能由许多样本共同计算；但先在一条曲线上看懂“在哪里、往哪走、走多远”，会让后面的向量公式有清楚的几何含义。本课的收敛阈值由特定函数推导，换函数时需要重新分析。</p>
+  <div class="prose-grid"><div><h3>把误差写成可比较的损失</h3><p>假设一个模型只用参数x预测某个目标，而目标值是0。预测为3时偏差是3，预测为−3时偏差是−3；两者距离目标一样远。把偏差平方，得到损失<span class="inline-formula">L(x) = x<sup>2</sup></span>，两个位置的损失都为9，x=0时损失为0。损失把当前预测与目标的差距变成一个可比较的数字，<strong>优化就是寻找损失更低的参数</strong>。</p></div>
+  <div><h3>用三个量描述更新</h3><p>本课用这一维函数建立更新模型：<span class="inline-concept">x：参数</span>、<span class="inline-concept">L：损失</span>、<span class="inline-concept">η：学习率</span>。换到实际机器学习，参数可以是很多个权重，损失也可能由许多样本共同计算；但先在一条曲线上看懂“在哪里、往哪走、走多远”，会让后面的向量公式有清楚的几何含义。本课的收敛阈值由特定函数推导，换函数时需要重新分析。</p></div></div>
 </section>
 <section id="gradient-slope">
   <h2>梯度告诉我们当前位置的变化方向</h2>
@@ -11,7 +11,7 @@
 </section>
 <section id="gradient-update">
   <h2>从下降方向得到更新公式</h2>
-  <p>为了让损失在当前位置下降，我们沿梯度的反方向移动：新参数=旧参数−学习率×梯度。学习率η控制移动的尺度，梯度负责方向和局部陡峭程度。对当前函数，把梯度2x代入，得到x_next=x−η·2x=(1−2η)x。这个等式可以预测一次变化，也可以反复使用来追踪整个过程。</p>
+  <p>为了让损失在当前位置下降，我们沿<strong>梯度的反方向</strong>移动：新参数=旧参数−学习率×梯度。学习率η控制移动的尺度，梯度负责方向和局部陡峭程度。对当前函数，把梯度2x代入，得到<span class="inline-formula">x<sub>next</sub> = x − η·2x = (1−2η)x</span>。这个等式可以预测一次变化，也可以反复使用来追踪整个过程。</p>
   <div class="table-wrap"><table><caption>起点3、学习率0.2，连续走三步</caption><thead><tr><th>本步起点</th><th>起点梯度2x</th><th>位移−0.2×梯度</th><th>更新后位置</th><th>更新后损失</th></tr></thead><tbody><tr><td>3</td><td>6</td><td>−1.2</td><td>1.8</td><td>3.24</td></tr><tr><td>1.8</td><td>3.6</td><td>−0.72</td><td>1.08</td><td>1.1664</td></tr><tr><td>1.08</td><td>2.16</td><td>−0.432</td><td>0.648</td><td>0.419904</td></tr></tbody></table></div>
   <p>逐行读表：每一行都从当前起点重新计算梯度，再得到这一步的位移。第二步使用1.8对应的梯度3.6；如果一直使用最初的梯度6，执行的就成了另一种过程。对照每一行的损失，可以验证参数确实越来越接近谷底。接下来在实验台按同一顺序操作，看数字与曲线上的圆点怎样对应。</p>
 </section>
@@ -44,20 +44,20 @@
 </section>
 <section id="gradient-convergence">
   <h2>为什么跨过谷底也可能收敛？</h2>
-  <p>把更新系数记作q=1−2ηa，则每步满足x_next=q·x。连续更新k步后，位置为x_k=q^k·x_0。绝对值小于1的数不断相乘会趋近0，因此只要|q|&lt;1，位置就越来越靠近0。把−1&lt;1−2ηa&lt;1解开，在a&gt;0时得到0&lt;η&lt;1/a。</p>
+  <p>把更新系数记作<span class="inline-formula">q = 1−2ηa</span>，则每步满足x_next=q·x。连续更新k步后，位置为<span class="inline-formula">x<sub>k</sub> = q<sup>k</sup>·x<sub>0</sub></span>。绝对值小于1的数不断相乘会趋近0，因此只要<strong>|q|&lt;1</strong>，位置就越来越靠近0。把−1&lt;1−2ηa&lt;1解开，在a&gt;0时得到<span class="inline-formula">0 &lt; η &lt; 1/a</span>。</p>
   <p>q的符号决定是否换边，大小决定离谷底的距离怎样变化。a=1、η=0.75时q=−0.5，起点3依次变为−1.5、0.75、−0.375：每次跨到另一侧，距离却减半，损失也持续下降。η=1时q=−1，位置在3与−3间来回，损失始终9；η=1.2时q=−1.4，距离逐步放大。用这些对照，可以把“左右震荡”和“最终发散”分开理解。</p>
   <p>η=0.5、a=1时q=0，恰好一步到谷底，这是当前二次函数的特殊结构。将a改成2，坡度变为4x，适合一步到0的学习率变成0.25。相同学习率作用于不同陡峭程度时，会产生不同的更新幅度；实际调参时，要结合损失变化、参数尺度与目标函数判断。</p>
 </section>
 <section id="gradient-code-reading">
   <h2>用一小段代码复现表中的过程</h2>
-  <pre><code class="language-python">x, learning_rate, curvature = 3.0, 0.2, 1.0
+  <div class="code-explainer"><pre><code class="language-python">x, learning_rate, curvature = 3.0, 0.2, 1.0
 for step in range(3):
     gradient = 2 * curvature * x
     next_x = x - learning_rate * gradient
     loss = curvature * next_x ** 2
     print(step + 1, next_x, loss)
     x = next_x</code></pre>
-  <p>gradient在每次循环中重算，next_x保存本次更新结果，loss使用更新后的参数计算，最后把新位置交给下一步。这段程序只涉及Python四则运算和循环，可在自己的环境运行。浮点数输出可能出现末尾小误差，解释时按计算精度报告；实验台同样保留真实计算值，再以便于阅读的精度显示。</p>
+  <div><h3>同一更新，连接四种表示</h3><p><code>gradient</code>在每次循环中重算，<code>next_x</code>保存本次更新结果，<code>loss</code>使用更新后的参数计算，最后<strong>把新位置交给下一步</strong>。这段程序只涉及Python四则运算和循环，可在自己的环境运行。</p><p>浮点数输出可能出现末尾小误差，解释时按计算精度报告；实验台同样保留真实计算值，再以便于阅读的精度显示。</p></div></div>
   <p>看完后回到实验台，先用0.2走三步对照表格，再比较0.75、1、1.2。每次都把位置、损失和更新系数连接起来，最后用另一曲率解释变化。这样同一个模型经过图像、表格、代数和代码四种表示，学习的是它们共同描述的更新过程。</p>
 </section>
 <section id="gradient-transfer" data-exercise="open"><h2>换一个谷底陡峭程度</h2><p>现在 L(x)=2x²、起点4。分别用η=0.25和η=0.5做预测，写出第一步的位置，并解释两种轨迹的差别。先写，再操作验证。</p><label for="gradient-short">η=0.25时第一步的位置</label><input type="number" step="any" id="gradient-short" data-save-key="lesson-0002-first-step" placeholder="输入一个数字"><label for="gradient-explain">你的计算与解释</label><textarea id="gradient-explain" rows="2" data-save-key="lesson-0002-transfer"></textarea><details class="answer"><summary>核对推理</summary><p>梯度为4x。η=0.25时更新系数0，一步到0；η=0.5时更新系数−1，4与−4之间震荡，损失保持32。曲率改变，学习率阈值随之改变。</p></details></section>
