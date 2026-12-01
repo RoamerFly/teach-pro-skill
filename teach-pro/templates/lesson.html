@@ -66,7 +66,8 @@
         {{LESSON_CONTENT_HTML}}
       </article>
 
-      <!-- 开放练习在每道题后直接放带 label、稳定 id / data-save-key 的回答框，置于提示与解析前；选择题原位作答。 -->
+      <!-- 题目在课堂可见；将输入与解析放 data-homework-response 中，course.js 自动增强为“开始作答”按钮与大弹窗。
+           字段仍预声明带 label、稳定 id/data-save-key；不重复在课末收答案。无JS保留静态作答。 -->
       {{EXERCISES_HTML}}
 
       <!-- 先检索或复用并评估视频候选；选入视频默认用具体链接与任务，不嵌入播放器。
@@ -87,7 +88,7 @@
 
       <section id="learning-input" class="content-section callout note">
         <h2>本课疑难记录</h2>
-        <p>记录还想讨论的问题；各题答案已在题后自动保存。</p>
+
         <label for="lesson-questions">疑难与希望继续讨论的问题</label>
         <textarea id="lesson-questions" rows="2" data-save-key="lesson-{{LESSON_NUMBER}}-questions" placeholder="还有哪里没想明白？"></textarea>
         <div class="learning-input-actions">
@@ -97,15 +98,14 @@
         </div>
       </section>
 
-      <aside class="callout note" aria-label="向教师追问">
-        <strong>有不清楚的地方？</strong> 你可以随时向教师追问本课任意内容，也可以要求换一种解释、补一个例子、拆解某一步，或继续深入这个主题。
-      </aside>
+
 
       <nav class="lesson-pager" aria-label="课程翻页">
         {{PREVIOUS_LESSON_LINK}}
         <a class="pager-home" href="../index.html">返回课程首页</a>
         {{NEXT_LESSON_LINK_IF_GENERATED}}
       </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
     </main>
   </div>
 

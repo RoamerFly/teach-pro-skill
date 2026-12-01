@@ -60,7 +60,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
     output.mkdir(parents=True)
     assets = output / 'assets'
     assets.mkdir()
-    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
+    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
         shutil.copy2(SKILL / 'assets' / name, assets / name)
     shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):

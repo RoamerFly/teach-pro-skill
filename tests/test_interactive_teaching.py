@@ -25,6 +25,10 @@ class InteractiveTeachingTests(unittest.TestCase):
             result = check_course(course)
             self.assertTrue(result['structurally_valid'], result['issues'])
             self.assertEqual(result['pages_checked'], 7)
+            self.assertEqual(result['teaching_warnings'], [])
+            self.assertEqual(len(result['content_balance']), 4)
+            for balance in result['content_balance']:
+                self.assertGreaterEqual(balance['teaching_characters'], balance['exercise_characters'])
             for name in ('interactive.js', 'interactive.css'):
                 self.assertEqual((course / 'assets' / name).read_bytes(), (SKILL / 'assets' / name).read_bytes())
             page = course / 'lessons/0001-mean-and-median.html'

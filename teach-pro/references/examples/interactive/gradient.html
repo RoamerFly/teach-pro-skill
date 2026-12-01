@@ -1,7 +1,7 @@
 <section id="gradient-lab" class="learning-lab" data-interactive="gradient">
   <h2>沿着损失曲线走一步</h2>
   <p>目标：看懂学习率怎样改变更新路径。标记的位置是参数 x，曲线高度是损失 L(x)=a·x²，谷底 x=0 是精确最优点。</p>
-  <label for="gradient-prediction">先预测：a=1、起点3、学习率1，走三步后损失会下降吗？</label><textarea rows="2" id="gradient-prediction" data-save-key="lesson-0002-gradient-prediction" placeholder="写下预测，再把学习率调到1验证。"></textarea>
+  <div data-homework data-homework-optional><label for="gradient-prediction">探索前预测（选填）：a=1、起点3、学习率1，走三步后损失会下降吗？</label><textarea rows="2" id="gradient-prediction" data-save-key="lesson-0002-gradient-prediction" placeholder="写下预测，再把学习率调到1验证。"></textarea></div>
   <div class="lab-workbench">
     <div class="lab-scene">
       <svg viewBox="0 0 640 270" data-chart role="img" aria-label="二次损失函数曲线与梯度下降轨迹"><text x="30" y="70">L(x)=x²，x=3 时损失9；学习率0.2时下一步x=1.8。</text></svg>
@@ -20,6 +20,7 @@
   <p data-interactive-error hidden role="status"></p>
   <p class="lab-rule" data-output="rule">x_next = x − η·2ax = (1−2ηa)x</p>
   <p>完整一步：a=1、x=3、η=0.2，梯度2x=6，位移−0.2×6=−1.2，所以新位置1.8，损失1.8²=3.24。当前位置梯度供下一步使用，本步位移来自刚执行的更新。</p>
+  <div class="content-pair"><div><h3>方向来自梯度，距离来自学习率</h3><p>x为正时梯度为正，减去正数会向左走；x为负时梯度为负，减去负数会向右走。两边都先朝谷底走。学习率决定这一步走多远：同一个位置，较大的η产生更大的位移。</p></div><div><h3>越过谷底后，看振幅是否缩小</h3><p>每步的位置都是上一步乘上系数1−2ηa。系数为负时会换到谷底另一侧；绝对值小于1时距离逐步缩小，等于1时距离不变，大于1时距离增大。观察轨迹的左右交替，再对照损失的变化，就能区分震荡收敛与发散。</p></div></div>
   <p>对 L(x)=a·x²：0&lt;η&lt;1/a 时收敛；η=1/(2a) 一步到0；η=1/a 在非零起点等幅震荡；η&gt;1/a 从非零起点发散；η=0 保持原位。先比较0.05、0.5、1、1.2，再将 a 改为2检验阈值。</p>
   <label for="gradient-record">已提交的实验数据</label><textarea readonly rows="2" id="gradient-record" data-experiment-record data-save-key="lesson-0002-gradient-record" placeholder="记录一条轨迹，作为解释的依据。"></textarea>
   <noscript><p>纸笔替代：a=1、x=3、η=1 的三个更新是−3、3、−3，损失始终9。改为a=2时，η=0.25一步到0。</p></noscript>

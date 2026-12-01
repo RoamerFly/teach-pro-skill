@@ -3,13 +3,17 @@ name: Release Skill
 on:
   push:
     branches: [main]
-    tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing stable version tag, for example v1.3.0'
-        required: true
-        default: 'v1.3.0'
+        description: 'Existing stable tag; required only for an explicitly authorized release'
+        required: false
+        default: ''
+      publish:
+        description: 'Publish only after the project owner explicitly requests a release'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -70,7 +74,7 @@ jobs:
 
   publish:
     name: Publish stable GitHub Release
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && startsWith(inputs.tag, 'v')
     needs: build
     runs-on: ubuntu-latest
     permissions:

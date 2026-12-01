@@ -9,7 +9,7 @@ import shutil
 from uuid import uuid4
 
 SKILL = Path(__file__).resolve().parents[1]
-NAMES = ('style.css', 'course.js', 'sync.js', 'interactive.js', 'interactive.css')
+NAMES = ('style.css', 'course.js', 'sync.js', 'interactive.js', 'interactive.css', 'homework.js', 'homework.css')
 
 
 def digest(data):

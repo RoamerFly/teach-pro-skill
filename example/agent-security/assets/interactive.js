@@ -62,7 +62,7 @@
     };
     const on = (selector, event, action) => root.querySelectorAll(selector).forEach(el => el.addEventListener(event, safely(action)));
     const report = text => {
-      const field = find('[data-experiment-record][data-save-key]');
+      const field = find('[data-experiment-record][data-save-key]') || doc.getElementById(root.dataset.experimentRecordId || '');
       if (!field) throw new Error('本实验尚未提供记录字段。');
       field.value = text;
       field.dispatchEvent(new Event('input', { bubbles: true }));

@@ -71,6 +71,49 @@ class Page(HTMLParser):
                 return
 
 
+class TeachingBalance(HTMLParser):
+    """Text-volume hint, separate from structural validity and pedagogical judgment."""
+    def __init__(self, text):
+        super().__init__()
+        self.stack = []
+        self.teaching = self.exercises = 0
+        self.has_body = False
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        main, body, exercise, skip = self.stack[-1][1:] if self.stack else (False, False, False, False)
+        main = main or tag == 'main'
+        body = body or 'lesson-body' in attrs.get('class', '').split()
+        exercise = exercise or 'data-homework' in attrs or 'data-quiz' in attrs or attrs.get('data-exercise') == 'open'
+        skip = skip or tag in {'script', 'style', 'textarea', 'input', 'select', 'button', 'noscript'}
+        self.has_body = self.has_body or body
+        if tag not in VOID:
+            self.stack.append((tag, main, body, exercise, skip))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if not self.stack:
+            return
+        _, main, body, exercise, skip = self.stack[-1]
+        if main and not skip:
+            count = len(re.sub(r'\s+', '', data))
+            if exercise:
+                self.exercises += count
+            elif body:
+                self.teaching += count
+
+
 def inspect_html(text):
     page = Page(text)
     ids, keys = set(), set()
@@ -144,6 +187,7 @@ def check_course(root):
     if not root.is_dir():
         raise ValueError('课程目录不存在')
     issues, pages, texts, warnings = [], {}, {}, []
+    balances, teaching_warnings = [], []
 
     def issue(file, line, code, message):
         issues.append({'file': file, 'line': line, 'code': code, 'message': message})
@@ -155,6 +199,11 @@ def check_course(root):
         file = root / relative
         if not inside(file) or not file.is_file():
             issue(relative, 1, 'MISSING_COMPONENT', '默认课程组件不存在或位于课程目录之外')
+    course_script = root / 'assets/course.js'
+    if course_script.is_file() and 'homework.js' in course_script.read_text(encoding='utf-8-sig'):
+        for relative in ('assets/homework.js', 'assets/homework.css'):
+            if not (root / relative).is_file():
+                issue(relative, 1, 'MISSING_COMPONENT', '作业弹窗组件未部署')
     candidates = [root / 'index.html', root / 'settings.html']
     for folder in ('lessons', 'practice', 'reference'):
         directory = root / folder
@@ -191,6 +240,13 @@ def check_course(root):
         elif not any(child.tag == 'a' and (file.parent / unquote(urlsplit(child.attrs.get('href') or '').path)).resolve() == root / 'settings.html' for child in nav.descendants()):
             issue(relative, nav.line, 'SETTINGS_NAV', '设置入口未指向当前课程 settings.html')
         if relative.startswith('lessons/'):
+            balance = TeachingBalance(text)
+            if balance.has_body:
+                balances.append({'file': relative, 'teaching_characters': balance.teaching,
+                                 'exercise_characters': balance.exercises})
+                if balance.exercises > balance.teaching:
+                    teaching_warnings.append({'file': relative, 'line': 1, 'code': 'EXERCISE_DENSITY',
+                                              'message': '题干与解析文字量超过课堂讲解；复核并精简重复题目，补足必要示范与解释。交互教学价值需人工判断。'})
             for exercise in (n for n in page.nodes if n.attrs.get('data-exercise') == 'open'):
                 children = list(exercise.descendants())
                 fields = [n for n in children if n.attrs.get('data-save-key') and
@@ -267,6 +323,7 @@ def check_course(root):
                     issue(relative, 1, 'ASSESSMENT_COUNT', '题型数量描述与评估页输入结构不一致')
     return {'structurally_valid': not issues, 'pages_checked': len(pages),
             'assessment_counts': counts, 'issues': issues, 'visual_warnings': warnings,
+            'content_balance': balances, 'teaching_warnings': teaching_warnings,
             'semantic_review': 'not_performed',
             'limits': '不检查学员能力、概念正确性、外链可用性、播放器或真实模型连接；不读取答案、聊天或密钥配置。'}
 
@@ -288,6 +345,8 @@ def main():
         for issue in report['issues']:
             print(f"{issue['file']}:{issue['line']} [{issue['code']}] {issue['message']}")
         for warning in report['visual_warnings']:
+            print(f"{warning['file']}:{warning['line']} [复核 {warning['code']}] {warning['message']}")
+        for warning in report['teaching_warnings']:
             print(f"{warning['file']}:{warning['line']} [复核 {warning['code']}] {warning['message']}")
         print(report['limits'])
     return 0 if report['structurally_valid'] else 1

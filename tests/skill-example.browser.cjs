@@ -1,3 +1,4 @@
+const {openHomework,closeHomework,recordTools}=require('./helpers/homework.cjs');
 /* Real fixture interactions in a new workspace; no external models or keys. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -35,23 +36,25 @@ const qa=path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/skill-e
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   // Direct HTML still supports browser-local answers without Python or AI setup.
   await page.goto(pathToFileURL(path.join(course,'practice/entry-assessment.html')).href);
+  await openHomework(page,'input[value="mean-20"]');
   await page.locator('input[value="mean-20"]').check();await page.locator('[data-quiz-submit]').click();
   assert.match(await page.locator('[data-quiz-feedback]').innerText(),/还需要调整/);
   await page.locator('input[value="mean-30"]').check();
   assert.equal(await page.locator('[data-quiz-feedback]').innerText(),'');
   await page.locator('[data-quiz-submit]').click();assert.match(await page.locator('[data-quiz-feedback]').innerText(),/回答正确/);
-  await page.locator('#entry-explanation').fill('合成：150÷5=30，还不会中位数。');
+  await openHomework(page,'#entry-explanation');await page.locator('#entry-explanation').fill('合成：150÷5=30，还不会中位数。');
   await page.reload();assert.equal(await page.locator('#entry-explanation').inputValue(),'合成：150÷5=30，还不会中位数。');
   assert(await page.locator('input[value="mean-30"]').isChecked());
   assert(!fs.existsSync(path.join(course,'learner-submissions')));
   let base=await start();await page.goto(base+'/practice/entry-assessment.html');
-  await page.locator('input[value="mean-30"]').check();
-  await page.locator('#entry-explanation').fill('合成文件测试：总额 150 元，共五天，均值 30 元。');
+  await openHomework(page,'input[value="mean-30"]');await page.locator('input[value="mean-30"]').check();
+  await openHomework(page,'#entry-explanation');await page.locator('#entry-explanation').fill('合成文件测试：总额 150 元，共五天，均值 30 元。');
+  await closeHomework(page);
   const record=path.join(course,'learner-submissions/entry-assessment.json');
   await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
   const original=fs.readFileSync(record);
   const fields=JSON.parse(original).fields;assert.equal(fields['entry-mean'],'mean-30');
-  page.once('dialog',d=>d.dismiss());await page.locator('[data-save-clear]').click();
+  page.once('dialog',d=>d.dismiss());await recordTools(page);await page.locator('[data-save-clear]').click();
   assert.deepEqual(fs.readFileSync(record),original);
   await stop();base=await start();
   const fresh=await browser.newContext();await fresh.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
@@ -66,9 +69,9 @@ const qa=path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/skill-e
    assert(await restored.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow ${width}/${theme}`);
   }
   await restored.setViewportSize({width:1440,height:900});await restored.screenshot({path:path.join(qa,'lesson-dark.png'),fullPage:true});
-  await restored.locator('#lesson-evidence').fill('合成：均值 40，中位数 25；替换最大值后均值 265、中位数仍为 25。');
-  await restored.locator('#lesson-questions').fill('新增观测时，中间位置怎样判断？');
-  await restored.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
+  await openHomework(restored,'#lesson-evidence');await restored.locator('#lesson-evidence').fill('合成：均值 40，中位数 25；替换最大值后均值 265、中位数仍为 25。');
+  await closeHomework(restored);await openHomework(restored,'#lesson-questions');await restored.locator('#lesson-questions').fill('新增观测时，中间位置怎样判断？');
+  await closeHomework(restored);await restored.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
   assert(fs.existsSync(path.join(course,'learner-submissions/0001-mean-and-median.json')));
   await restored.goto(base+'/settings.html');assert.equal(await restored.locator('[name="api_key"]').getAttribute('type'),'password');
   assert(!fs.existsSync(path.join(course,'.tutor-settings.json')));assert(!fs.existsSync(path.join(course,'learner-chats')));

@@ -1,3 +1,4 @@
+const {openHomework,closeHomework,recordTools}=require('./helpers/homework.cjs');
 /* Actual browser and loopback service; synthetic data/model only, no paid APIs. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const os=require('node:os');const http=require('node:http');
@@ -13,7 +14,7 @@ async function start(){
  return new Promise((resolve,reject)=>{let text='';const timer=setTimeout(()=>reject(new Error('service startup timeout')),10000);runtime.once('error',reject);runtime.stdout.on('data',d=>{text+=d;const m=text.match(/Course ready: (http:\/\/127\.0\.0\.1:\d+)\//);if(m){clearTimeout(timer);resolve(m[1]);}});});
 }
 async function set(page,selector,value){await page.locator(selector).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);}
-async function exportFields(page){const wait=page.waitForEvent('download');await page.locator('[data-save-export]').click();const download=await wait;return JSON.parse(fs.readFileSync(await download.path(),'utf8')).fields;}
+async function exportFields(page){const wait=page.waitForEvent('download');await recordTools(page);await page.locator('[data-save-export]').click();const download=await wait;return JSON.parse(fs.readFileSync(await download.path(),'utf8')).fields;}
 (async()=>{
  try{
   fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_interactive_example.py',course],{cwd:repo,windowsHide:true});
@@ -24,15 +25,15 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});
   await page.goto(base+'/lessons/'+slug+'.html');
   await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='ready');
-  assert((await page.locator('#lesson-evidence').boundingBox()).height<=75);
+  assert.equal(await page.locator('textarea:visible').count(),0);await openHomework(page,'#lesson-evidence');
   const long=Array.from({length:24},(_,i)=>`这是第${i+1}行真实作答，用来验证自动长高。`).join('\n');
   await page.locator('#lesson-evidence').fill(long);assert((await page.locator('#lesson-evidence').boundingBox()).height>=200);
   await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');await page.reload();
   await page.waitForFunction(()=>document.querySelector('#lesson-evidence').value.includes('第24行'));
-  assert((await page.locator('#lesson-evidence').boundingBox()).height>=200);
+  await openHomework(page,'#lesson-evidence');assert((await page.locator('#lesson-evidence').boundingBox()).height>=200);
   await page.locator('#lesson-evidence').fill('均值是总额分摊，中位数是排序的中间位置。');
-  await page.locator('#stats-prediction').fill('均值变大；人数和居中值不变时，中位数保持20。');
-  await set(page,'#stats-tail','700');assert.equal(await page.locator('[data-output=mean]').innerText(),'156');
+  await openHomework(page,'#stats-prediction');await page.locator('#stats-prediction').fill('均值变大；人数和居中值不变时，中位数保持20。');
+  await closeHomework(page);await set(page,'#stats-tail','700');assert.equal(await page.locator('[data-output=mean]').innerText(),'156');
   assert.equal(await page.locator('[data-output=median]').innerText(),'20');
   await page.locator('[data-action=record]').click();assert((await page.locator('#stats-record').inputValue()).includes('156'));
   await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
@@ -54,8 +55,8 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
   assert(calls.at(-1).messages.at(-1).content.includes('实验记录'));assert(calls.at(-1).messages[0].content.includes('x_next'));
   await page.locator('[data-tutor-close]').click();
   // Cancelling clear changes nothing; confirming clears formal records, not exploration.
-  page.once('dialog',d=>d.dismiss());await page.locator('[data-save-clear]').click();assert((await page.locator('#stats-record').inputValue()).includes('156'));
-  page.once('dialog',d=>d.accept());await page.locator('[data-save-clear]').click();assert.equal(await page.locator('#stats-record').inputValue(),'');assert.equal(await page.locator('#stats-tail').inputValue(),'700');
+  page.once('dialog',d=>d.dismiss());await recordTools(page);await page.locator('[data-save-clear]').click();assert((await page.locator('#stats-record').inputValue()).includes('156'));
+  page.once('dialog',d=>d.accept());await recordTools(page);await page.locator('[data-save-clear]').click();assert.equal(await page.locator('#stats-record').inputValue(),'');assert.equal(await page.locator('#stats-tail').inputValue(),'700');
   await page.locator('.tutor-open').click();await ask('查看当前空答案。');
   const record=JSON.parse(fs.readFileSync(path.join(course,'learner-chats',slug+'.json'),'utf8'));
   const users=record.messages.filter(m=>m.role==='user');assert(users.at(-1).learner_answers.items.every(v=>!v.answer));
@@ -74,7 +75,7 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
   await page.locator('#gradient-curvature').selectOption('2');await set(page,'#gradient-rate','.25');await page.locator('[data-action=step]').click();assert.equal(await page.locator('[data-output=x]').innerText(),'0');
   await set(page,'#gradient-rate','1.5');for(let i=0;i<20;i++){if(await page.locator('[data-action=step]').isDisabled())break;await page.locator('[data-action=step]').click();}assert(!(await page.locator('svg circle.lab-current').getAttribute('cx')).includes('NaN'));
   await page.locator('[data-action=reset]').click();assert.equal(await page.locator('[data-output=iteration]').innerText(),'0');
-  await page.locator('#gradient-short').fill('0');await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
+  await openHomework(page,'#gradient-short');await page.locator('#gradient-short').fill('0');await closeHomework(page);await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
   assert.equal(JSON.parse(fs.readFileSync(path.join(course,'learner-submissions/0002-gradient-descent.json'),'utf8')).fields['lesson-0002-first-step'],'0');
   await page.goto(base+'/lessons/0003-binary-search.html');await page.locator('[data-action=step]').click();assert((await page.locator('[data-output=state]').innerText()).includes('low = 4'));
   await page.locator('[data-action=back]').click();assert((await page.locator('[data-output=state]').innerText()).includes('low = 0'));
@@ -87,9 +88,9 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
    for(const width of [1440,1024,390])for(const theme of ['light','dark']){
     await page.setViewportSize({width,height:1000});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label} ${width} ${theme} overflows`);
-    const height=(await page.locator('textarea[data-save-key]').first().boundingBox()).height;assert(height<=75);
+    await page.locator('[data-homework-open]').first().waitFor();const height=(await page.locator('[data-homework-open]').first().boundingBox()).height;assert(height<=55);
     await page.locator('.learning-lab').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(qa,`${label}-${width}-${theme}.png`),animations:'disabled'});
-    layout.push({label,width,theme,emptyAnswerHeight:height});
+    layout.push({label,width,theme,answerButtonHeight:height});
    }
   }
   await page.emulateMedia({reducedMotion:'reduce'});await page.locator('[data-annotation]').first().click();assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),1);

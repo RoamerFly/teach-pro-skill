@@ -408,4 +408,10 @@
   document.addEventListener('toggle', fitAnswers, true);
   if (answerAreas.length) window.addEventListener('resize', fitAnswers);
   fitAnswers();
+  // Classic local script works in both file and loopback modes; old pages need no HTML rewrite.
+  if (document.currentScript?.src && document.querySelector('main')) {
+    const homework = document.createElement('script');
+    homework.src = new URL('homework.js', document.currentScript.src).href;
+    document.head.appendChild(homework);
+  }
 })();

@@ -115,7 +115,11 @@
       say('课程目录不可用；答案仅保存在浏览器，可下载备份', 'offline'); retry();
     } finally { restoring = false; }
   }
-  function edited(field, delay) { mark(field); retries = 0; stopRetry(); schedule(delay); }
+  function edited(field, delay) {
+    mark(field); retries = 0; stopRetry();
+    if (ready) say('正在写入课程目录…', 'pending');
+    schedule(delay);
+  }
   fields.forEach((field) => {
     field.addEventListener('input', () => edited(field, 350));
     field.addEventListener('change', () => edited(field, 0));

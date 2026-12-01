@@ -4,11 +4,11 @@
 
 学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。
 
-我们进一步实现了可复用的主题化课程模板、题后原位作答、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查与跨平台自动发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
+我们进一步实现了可复用的主题化课程模板、题旁打开作业弹窗、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查与跨平台检查与授权发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 [v1.2.0](https://github.com/RoamerFly/teach-pro-skill/tree/v1.2.0/teach-pro)，对该版本 20 份教学规则文档逐段进行语义对照，按正文字符量加权估算：**约 68% 新增、25% 实质重写、7% 语义保留**，翻译和同义改写计入保留。该版本运行层另新增 **9 份源码、4,184 行**，单独核算。统计口径、对应条目与复算方法见[内容对照记录](./evals/records/2026-11-29-upstream-content-comparison.md)。
 
-当前版本：**1.3.0**。按知识选择参数实验、过程步进、对照或阅读，在观察与操作中建立理解；正式课逐节推进，独立补充课巩固难点。
+最新正式版：**1.2.0**。main 分支包含尚未发布的交互教学与作业弹窗优化。按知识选择参数实验、过程步进、对照或阅读，在观察与操作中建立理解；正式课逐节推进，独立补充课巩固难点。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
@@ -39,7 +39,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 - **自适应教学**：建立学员画像与学习路线，依据学习证据选择下一课。
 - **主线与补充**：每次推进一节正式课，按需同时提供补充课，分别展示与保存。
 - **图解教学**：通过流程图、架构图与代码建立理解，配合一手阅读和视频导学。
-- **交互式理解**：预测、操作、观察、解释与迁移相连；题后紧凑作答，输入随内容长高。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
+- **交互式理解**：预测、操作、观察、解释与迁移相连；题目旁一键打开作业弹窗，作答状态自动更新。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
 - **主题化页面**：按学习主题选择课程级视觉风格与灵活版式，侧栏可折叠。
 - **资源导学**：精选一手阅读与视频，标明学习位置、用途和任务。
 - **本地学习记录**：自动保存作答、疑难与聊天，供课程生成 AI 参考。
@@ -154,7 +154,7 @@ example/       智鉴 Agent、高等数学课程与在线展示
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查
-.github/       跨平台检查与自动发布流程
+.github/       跨平台检查与授权发布流程
 ```
 
 ## 构建与发布
@@ -162,19 +162,14 @@ tests/         运行、页面与发布回归检查
 从当前 Git 提交构建日常版与赛事版 Skill 包：
 
 ```sh
-python scripts/build_release.py dist --ref HEAD --tag v1.2.0
+python scripts/build_release.py dist --ref v1.2.0 --tag v1.2.0
 ```
 
 输出两个 Skill ZIP、`SHA256SUMS` 与来源清单；两个包共享教学与运行代码，赛事版调整中文元数据及目录布局。打包会检查引用、运行代码一致性和启动器权限。
 
-[Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建安装包。推送稳定版本标签后自动发布 GitHub Release：
+[Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建检查产物。普通更新只提交代码，不创建新版本。
 
-```sh
-git tag v1.2.0
-git push origin v1.2.0
-```
-
-后续发布时更新 `teach-pro/VERSION.md`、更新记录及对应的 `docs/releases/<版本>.md`，再推送标签。已有标签也可在 Actions 中手动运行发布。
+版本发布由项目负责人明确通知后执行：更新版本、更新记录与发布说明，完成验证，再手动运行工作流并显式启用 publish。推送代码或标签不会自动发布 GitHub Release。
 
 ## 文档与反馈
 

@@ -15,7 +15,8 @@
   "demo": {
     "synthetic_scenario": true,
     "content_manually_reviewed": true,
-    "skill_version": "1.3.0",
-    "teleagent_new_run": false
+    "skill_version": "1.2.0",
+    "teleagent_new_run": false,
+    "runtime_channel": "unreleased-development"
   }
 }

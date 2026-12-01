@@ -1,0 +1,46 @@
+.homework-entry { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block: .55rem 1rem; }
+.homework-entry > span { font-size: .9rem; color: var(--muted); }
+.homework-entry > .homework-open { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .45rem .85rem; border: 1px solid var(--danger); border-radius: .55rem; color: var(--danger); background: var(--danger-soft); font: inherit; font-weight: 650; cursor: pointer; }
+.homework-entry > .homework-open.is-answered { color: var(--success); background: var(--success-soft); border-color: var(--success); }
+.homework-entry > .homework-open.is-note:not(.is-answered) { color: var(--accent); border-color: var(--border); background: var(--surface); }
+.homework-open:focus-visible, .homework-dialog :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.homework-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, 1480px); height: min(92dvh, 1040px); max-height: 96dvh; max-width: none; padding: 0; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.homework-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.homework-dialog::backdrop { background: rgb(10 20 35 / .55); }
+.homework-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.2rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.homework-header h2 { margin: .1rem 0 0; font-size: 1.2rem; border: 0; padding: 0; }
+.homework-course { margin: 0; color: var(--muted); font-size: .82rem; }
+.homework-dialog button { font: inherit; cursor: pointer; }
+.homework-close { flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem; padding: .6rem; border: 0; border-radius: .5rem; color: var(--muted); background: transparent; }
+.homework-close svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.homework-workspace { display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; min-height: 0; }
+.homework-list { display: flex; flex-direction: column; gap: .4rem; overflow: auto; padding: .8rem; border-right: 1px solid var(--border); background: var(--surface-2); }
+.homework-list button { display: grid; gap: .25rem; padding: .65rem .7rem; border: 1px solid transparent; border-radius: .5rem; color: var(--text); background: transparent; text-align: left; line-height: 1.45; }
+.homework-list button small { font-size: .75rem; color: var(--danger); }
+.homework-list button.is-answered small { color: var(--success); }
+.homework-list button.is-note:not(.is-answered) small { color: var(--muted); }
+.homework-list button[aria-current=step] { background: var(--surface); border-color: var(--accent); }
+.homework-panels { overflow: auto; padding: clamp(1rem, 2.5vw, 2.5rem); scroll-behavior: auto; }
+.homework-panel { display: none; max-width: 90ch; margin-inline: auto; }
+.homework-panel.is-current { display: block; }
+.homework-panel > h3 { margin: 0 0 .8rem; font-size: 1.2rem; }
+.homework-question { margin-bottom: 1rem; }
+.homework-question h2, .homework-question h3, .homework-question h4 { display: none; }
+.homework-response > label, .homework-response [data-homework-response] > label { display: block; margin: .65rem 0 .3rem; font-weight: 600; }
+.homework-response textarea[data-save-key] { min-height: 10rem; max-height: 52dvh; }
+.homework-response [data-quiz] { margin: 0; }
+.homework-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1.2rem; border-top: 1px solid var(--border); background: var(--surface-2); }
+.homework-footer button { min-height: 2.6rem; padding: .45rem .85rem; border: 1px solid var(--border); border-radius: .5rem; color: var(--text); background: var(--surface); }
+.homework-footer button:disabled { opacity: .4; cursor: default; }
+.homework-footer .homework-finish { margin-left: auto; color: var(--on-accent, #fff); background: var(--accent); border-color: var(--accent); font-weight: 650; }
+[data-homework-error] { color: var(--danger); margin: 0; font-size: .85rem; }
+.lesson-page .learning-record-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; padding: .7rem 0; margin: 1.2rem 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+.lesson-page .learning-record-bar > h2 { font-size: .95rem; margin: 0; padding: 0; border: 0; }
+.learning-record-bar > p, .learning-record-bar .homework-entry > span { display: none; }
+.learning-record-bar .homework-entry { margin: 0; }
+.learning-record-bar .record-tools { position: relative; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; }
+.learning-record-bar .record-tools > summary { padding: .45rem .65rem; margin: 0; font-size: .85rem; color: var(--muted); background: transparent; border-radius: .45rem; }
+.record-tools .learning-input-actions { position: absolute; z-index: 5; right: 0; bottom: calc(100% + .5rem); width: min(84vw, 360px); margin: 0; padding: .75rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); box-shadow: var(--shadow); }
+.lesson-page[data-homework-ready] > aside[aria-label="向教师追问"] { display: none; }
+@media (max-width: 650px) { .homework-dialog { width: 100vw; height: 96dvh; border-radius: .75rem .75rem 0 0; margin-bottom: 0; } .homework-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .homework-list { flex-direction: row; padding: .55rem; border-right: 0; border-bottom: 1px solid var(--border); max-height: 6rem; } .homework-list button { flex: 0 0 150px; font-size: .8rem; } .homework-header, .homework-footer { padding: .65rem .8rem; } .homework-course { max-width: 75vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } }
+@media print { .homework-entry { display: none; } .homework-dialog, .homework-dialog:not([open]) { position: static; display: block; width: auto; height: auto; max-height: none; border: 0; box-shadow: none; margin-top: 2rem; } .homework-header, .homework-list, .homework-footer { display: none; } .homework-workspace { display: block; overflow: visible; } .homework-panels { overflow: visible; padding: 0; } .homework-panel { display: block; margin-bottom: 1.5rem; } }

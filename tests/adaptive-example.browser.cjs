@@ -1,3 +1,4 @@
+const {openHomework,closeHomework,recordTools}=require('./helpers/homework.cjs');
 /* Synthetic learner interactions, not a model-generation or learning-outcome eval. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -66,7 +67,7 @@ const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread
     const fixture = JSON.parse(originalFixture);
     let base = await start();
     await page.goto(base + '/lessons/' + names[0] + '.html');
-    await page.locator('input[value="median-25"]').check();
+    await openHomework(page,'input[value="median-25"]');await page.locator('input[value="median-25"]').check();
     await page.locator('[data-quiz-submit]').click();
     assert.match(await page.locator('[data-quiz-feedback]').innerText(), /还需要调整/);
     await page.locator('input[value="median-30"]').check();
@@ -75,22 +76,23 @@ const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread
     assert.match(await page.locator('[data-quiz-feedback]').innerText(), /回答正确/);
     // Replay B's original misconception, not the corrected choice above.
     await page.locator('input[value="median-25"]').check();
-    await page.locator('#lesson-evidence').fill(fixture.fields['lesson-0001-evidence']);
-    assert.equal(await page.locator('#learning-input textarea').count(), 1);
-    assert.equal(await page.locator('#transfer #lesson-evidence').count(), 1);
-    await page.locator('#transfer').screenshot({path: path.join(qa, 'inline-answer.png')});
-    await page.locator('#lesson-questions').fill(fixture.fields['lesson-0001-questions']);
-    await page.waitForFunction(() => document.querySelector('.sync-status')?.dataset.state === 'saved');
+    await openHomework(page,'#lesson-evidence');await page.locator('#lesson-evidence').fill(fixture.fields['lesson-0001-evidence']);
+    assert.equal(await page.locator('#learning-input textarea').count(), 0);
+    assert.equal(await page.locator('.homework-dialog #lesson-evidence').count(), 1);
+    await page.locator('.homework-dialog').screenshot({path: path.join(qa, 'homework-answer.png')});
+    await closeHomework(page);await openHomework(page,'#lesson-questions');await page.locator('#lesson-questions').fill(fixture.fields['lesson-0001-questions']);
+    await closeHomework(page);await page.waitForFunction(() => document.querySelector('.sync-status')?.dataset.state === 'saved');
     await layout('first-lesson');
     const answers = [fixture.fields['lesson-0001-evidence'], '合成复核：替换52为520，中位数13；新增520，人数6，中位数17。', '合成新课作答：12、16、20、24、28的均值20元，MAD4.8元。'];
     for (let index = 1; index < names.length; index++) {
       await page.goto(base + '/lessons/' + names[index] + '.html');
+      await page.locator('[data-homework-open]').first().waitFor();
       const expectedKey = index === 1 ? 'lesson-0001-s01-evidence' : 'lesson-0002-evidence';
       assert.equal(await page.locator('#lesson-evidence').getAttribute('data-save-key'), expectedKey);
-      assert.equal(await page.locator('#learning-input textarea').count(), 1);
-      assert.equal(await page.locator('[data-exercise="open"] #lesson-evidence').count(), 1);
+      assert.equal(await page.locator('#learning-input textarea').count(), 0);
+      assert.equal(await page.locator('.homework-dialog #lesson-evidence').count(), 1);
       assert.equal(await page.locator('#lesson-evidence').inputValue(), '');
-      await page.locator('#lesson-evidence').fill(answers[index]);
+      await openHomework(page,'#lesson-evidence');await page.locator('#lesson-evidence').fill(answers[index]);
       await page.waitForFunction(() => document.querySelector('.sync-status')?.dataset.state === 'saved');
       await layout(index === 1 ? 'supplement' : 'formal-second');
     }
@@ -112,7 +114,7 @@ const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread
     await page.goto(base + '/reference/decision-trace.html'); await layout('decision-trace');
     assert.deepEqual(errors, []); assert.deepEqual(remote, []);
     assert(!fs.existsSync(path.join(output, 'case-b/.tutor-settings.json')));
-    const report = {synthetic: true, modelCalls: 0, checks: ['inline-answer-placement', 'footer-only-questions', 'portal-three-snapshots', 'wrong-answer-feedback', 'edited-answer-feedback-reset', 'first-answer-file-save', 'supplement-independent-save', 'new-formal-independent-save', 'fixture-not-overwritten', 'restart-fresh-browser-restore-three-pages', 'branch-isolation', 'no-provider-configuration'], layoutChecks, pageErrors: errors, externalRequests: remote.length};
+    const report = {synthetic: true, modelCalls: 0, checks: ['homework-dialog-original-keys', 'footer-only-questions', 'portal-three-snapshots', 'wrong-answer-feedback', 'edited-answer-feedback-reset', 'first-answer-file-save', 'supplement-independent-save', 'new-formal-independent-save', 'fixture-not-overwritten', 'restart-fresh-browser-restore-three-pages', 'branch-isolation', 'no-provider-configuration'], layoutChecks, pageErrors: errors, externalRequests: remote.length};
     fs.writeFileSync(path.join(qa, 'audit.json'), JSON.stringify(report, null, 2));
     console.log('PASS: ' + JSON.stringify(report));
   } finally {

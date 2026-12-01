@@ -1,0 +1,144 @@
+/* Move the actual answer controls into a lesson-local dialog; never clone saved fields. */
+(() => {
+  'use strict';
+  const doc = document, main = doc.querySelector('main');
+  if (!main || !window.HTMLDialogElement || main.dataset.homeworkReady) return;
+  main.dataset.homeworkReady = 'true';
+  const css = doc.createElement('link'); css.rel = 'stylesheet';
+  css.href = new URL('homework.css', doc.currentScript.src).href; doc.head.append(css);
+  const candidates = [...main.querySelectorAll('[data-save-key]')].filter(field =>
+    !field.closest('.tutor-dialog, [data-tutor], [data-homework-dialog]') &&
+    (field.matches('[data-quiz], textarea, select') || field.matches('input:not([type="hidden"]):not([type="password"]):not([type="file"]):not([type="radio"]):not([type="checkbox"])')));
+  if (!candidates.length) return;
+
+  const dialog = main.querySelector('[data-homework-dialog]') || doc.createElement('dialog');
+  dialog.className = 'homework-dialog'; dialog.dataset.homeworkDialog = '';
+  dialog.setAttribute('aria-labelledby', 'homework-title');
+  dialog.innerHTML = `<header class="homework-header"><div><p class="homework-course"></p><h2 id="homework-title">本课作业</h2></div><button type="button" class="homework-close" aria-label="关闭作业"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="homework-workspace"><nav class="homework-list" aria-label="作业题目"></nav><div class="homework-panels"></div></div><footer class="homework-footer"><div><button type="button" data-homework-previous>上一题</button><button type="button" data-homework-next>下一题</button></div><p data-homework-error role="status" hidden></p><button type="button" class="homework-finish">完成并返回课堂</button></footer>`;
+  if (!dialog.isConnected) main.append(dialog);
+  dialog.querySelector('.homework-course').textContent = main.querySelector('h1')?.textContent || doc.title;
+  const list = dialog.querySelector('.homework-list'), panels = dialog.querySelector('.homework-panels');
+  const tasks = [], assigned = new Set(); let current = 0, opener = null;
+  const value = field => field.matches('[data-quiz]') ? field.querySelector('input:checked')?.value || '' : field.value || '';
+  const complete = task => task.fields.length > 0 && task.fields.every(field => value(field).trim().length > 0);
+  const show = index => {
+    current = index;
+    tasks.forEach((task, i) => { task.panel.classList.toggle('is-current', i === index); task.tab.setAttribute('aria-current', i === index ? 'step' : 'false'); });
+    dialog.querySelector('[data-homework-previous]').disabled = index === 0;
+    dialog.querySelector('[data-homework-next]').disabled = index === tasks.length - 1;
+    dialog.querySelector('[data-homework-error]').hidden = true;
+    dialog.querySelector('.homework-finish').textContent = tasks[index].record || tasks[index].note ? '返回课堂' : '完成并返回课堂';
+    dialog.querySelector('.homework-panels').scrollTop = 0;
+  };
+  const refresh = () => tasks.forEach(task => {
+    const done = complete(task);
+    task.button.textContent = task.note ? (done ? '已记录疑难' : '记录疑难') : task.record ? (done ? '已记录' : '查看实验记录') : done ? '已作答' : '开始作答';
+    for (const el of [task.button, task.tab]) { el.classList.toggle('is-answered', done); el.dataset.answered = String(done); }
+    task.button.setAttribute('aria-label', task.title + '：' + task.button.textContent);
+    task.tab.querySelector('small').textContent = task.note ? (done ? '已记录' : '按需填写') : task.record ? (done ? '已记录' : '实验记录') : done ? '已作答' : '待作答';
+  });
+  const preview = owner => {
+    const copy = owner.cloneNode(true);
+    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, .quiz-options, [data-homework-response]').forEach(n => n.remove());
+    for (const node of [copy, ...copy.querySelectorAll('*')]) {
+      for (const attr of ['id', 'data-save-key', 'data-quiz', 'data-interactive', 'data-homework', 'data-exercise']) node.removeAttribute(attr);
+    }
+    copy.className = 'homework-question'; return copy;
+  };
+  function add(owner, fields, standalone = false) {
+    fields.forEach(field => assigned.add(field));
+    const first = fields[0], label = first.id ? main.querySelector(`label[for="${CSS.escape(first.id)}"]`) : null;
+    const footer = first.closest('#learning-input');
+    const note = Boolean(footer) && (/questions?$/.test(first.dataset.saveKey) || /疑难|追问|讨论/.test(label?.textContent || '') || footer.querySelectorAll('[data-save-key]').length === 1);
+    const title = note ? '本课疑难记录' : (owner.querySelector('h2,h3,h4,legend')?.textContent || (owner.matches('[data-quiz]') ? owner.querySelector('p')?.textContent : '') || label?.textContent || owner.previousElementSibling?.textContent || '学习检查').trim().slice(0, 100);
+    const task = { title, fields, note, record: fields.every(f => f.hasAttribute('data-experiment-record')) };
+    const entry = doc.createElement('div'); entry.className = 'homework-entry';
+    if (standalone) {
+      const text = doc.createElement('span'); text.textContent = title; entry.append(text);
+      (label || first).before(entry);
+    } else if (owner.matches('[data-quiz]')) {
+      const question = owner.querySelector('p,legend');
+      if (question) { const text = doc.createElement('span'); text.textContent = question.textContent; entry.append(text); }
+      owner.before(entry);
+    }
+    else {
+      if (!owner.querySelector('h2,h3,h4,p,legend')) { const text = doc.createElement('span'); text.textContent = title; entry.append(text); }
+      owner.append(entry);
+    }
+    const button = doc.createElement('button'); button.type = 'button'; button.className = 'homework-open'; button.dataset.homeworkOpen = '';
+    button.dataset.homeworkKey = first.dataset.saveKey; button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', 'course-homework'); entry.append(button);
+    if (note || task.record) button.classList.add('is-note');
+    const panel = doc.createElement('section'); panel.className = 'homework-panel'; panel.dataset.homeworkPanel = ''; panel.dataset.homeworkKey = first.dataset.saveKey;
+    const heading = doc.createElement('h3'); heading.textContent = title; panel.append(heading);
+    if (!standalone && !owner.matches('[data-quiz]')) panel.append(preview(owner));
+    else if (standalone) {
+      let previous = (label || first).previousElementSibling;
+      if (previous === entry) previous = entry.previousElementSibling;
+      if (previous?.matches('p')) panel.append(preview(previous));
+    }
+    const response = doc.createElement('div'); response.className = 'homework-response'; panel.append(response);
+    // Keep live fields below main so the Tutor's immediate snapshot still sees every answer.
+    if (standalone) {
+      const lab = first.closest('[data-interactive]');
+      if (first.hasAttribute('data-experiment-record') && lab) lab.dataset.experimentRecordId = first.id;
+      if (label && !label.contains(first)) response.append(label);
+      response.append(first);
+      while (entry.nextElementSibling?.matches('details')) response.append(entry.nextElementSibling);
+    } else if (owner.matches('[data-quiz]')) response.append(owner);
+    else {
+      const explicit = owner.querySelector('[data-homework-response]');
+      if (explicit) response.append(explicit);
+      else {
+        const children = [...owner.children];
+        const start = children.findIndex(child => child !== entry && (fields.some(f => child === f || child.contains(f)) || child === label));
+        if (start >= 0) children.slice(start).filter(child => child !== entry).forEach(child => response.append(child));
+      }
+    }
+    const tab = doc.createElement('button'); tab.type = 'button';
+    if (note || task.record) tab.classList.add('is-note');
+    const tabTitle = doc.createElement('span'); tabTitle.textContent = title;
+    tab.append(tabTitle, doc.createElement('small')); list.append(tab); panels.append(panel);
+    task.panel = panel; task.tab = tab; task.button = button; const index = tasks.length; tasks.push(task);
+    button.addEventListener('click', () => {
+      opener = button; show(index); dialog.showModal();
+      doc.dispatchEvent(new CustomEvent('teach:answers-restored'));
+      const field = task.fields.find(f => !f.readOnly) || task.fields[0];
+      (field.matches('[data-quiz]') ? field.querySelector('input') : field)?.focus({ preventScroll: true });
+    });
+    tab.addEventListener('click', () => { show(index); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
+  }
+  // New markup may group several fields; old workspaces are enhanced without changing keys or HTML.
+  for (const owner of [...main.querySelectorAll('[data-homework], [data-exercise="open"], [data-quiz]')]) {
+    if (owner.closest('[data-homework-dialog]')) continue;
+    const fields = candidates.filter(f => !assigned.has(f) && (owner === f || owner.contains(f)));
+    if (fields.length) add(owner, fields);
+  }
+  for (const field of candidates) if (!assigned.has(field)) add(field, [field], true);
+  const records = main.querySelector('#learning-input');
+  if (records) {
+    records.classList.add('learning-record-bar');
+    const actions = records.querySelector('.learning-input-actions');
+    if (actions) {
+      const tools = doc.createElement('details'); tools.className = 'record-tools';
+      const summary = doc.createElement('summary'); summary.textContent = '记录工具';
+      actions.before(tools); tools.append(summary, actions);
+      tools.addEventListener('click', event => { if (event.target.closest('button')) tools.open = false; });
+      doc.addEventListener('click', event => { if (!tools.contains(event.target)) tools.open = false; });
+      tools.addEventListener('keydown', event => { if (event.key === 'Escape' && tools.open) { event.preventDefault(); event.stopPropagation(); tools.open = false; summary.focus(); } });
+    }
+  }
+  dialog.id = 'course-homework'; show(0); refresh();
+  dialog.querySelector('.homework-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-homework-previous]').addEventListener('click', () => { show(current - 1); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
+  dialog.querySelector('[data-homework-next]').addEventListener('click', () => { show(current + 1); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
+  dialog.querySelector('.homework-finish').addEventListener('click', () => {
+    const task = tasks[current];
+    if (!task.record && !task.note && !complete(task)) {
+      const error = dialog.querySelector('[data-homework-error]'); error.textContent = '请先完成这道题，或点右上角关闭后稍后继续。'; error.hidden = false;
+      task.fields.find(f => !value(f).trim())?.focus(); return;
+    }
+    dialog.close();
+  });
+  dialog.addEventListener('close', () => { refresh(); opener?.focus({ preventScroll: true }); });
+  for (const event of ['input', 'change', 'teach:answers-restored', 'teach:answers-cleared']) doc.addEventListener(event, refresh);
+})();
