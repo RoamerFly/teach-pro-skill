@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "predictions": [
+    {
+      "filename": "0001-mean-and-median.html",
+      "completeQuestion": true,
+      "uniqueTitle": true,
+      "answerRestored": true
+    },
+    {
+      "filename": "0002-gradient-descent.html",
+      "completeQuestion": true,
+      "uniqueTitle": true,
+      "answerRestored": true
+    },
+    {
+      "filename": "0003-binary-search.html",
+      "completeQuestion": true,
+      "uniqueTitle": true,
+      "answerRestored": true
+    }
+  ],
+  "legacySibling": true,
+  "legacyLabel": true,
+  "deepScenarios": 4,
+  "deepLayouts": 6,
+  "errors": [],
+  "failed": [],
+  "remote": []
+}

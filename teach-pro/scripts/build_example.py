@@ -45,7 +45,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
         'LESSON_LABEL': '第 1 课', 'LESSON_TITLE': '均值与中位数',
         'LESSON_DESCRIPTION': '理解两个典型数字，并解释极端值在什么条件下影响它们。',
         'LESSON_NUMBER': '0001', 'LESSON_KIND': 'formal', 'LESSON_KIND_LABEL': '正式课',
-        'COURSE_PHASE': '描述数据', 'ESTIMATED_TIME': '约 20 分钟',
+        'COURSE_PHASE': '描述数据', 'ESTIMATED_TIME': '短篇统计示例，按需探索',
         'ORIENTATION_AND_OBJECTIVES_HTML': '<p>今天只解决一个问题：同一组数据，均值与中位数为什么可能不同？学完能算出它们，并解释一次高值变化的影响。</p>',
         'LESSON_CONTENT_HTML': with_statistics_lab((EXAMPLE / 'lesson-body.html').read_text(encoding='utf-8')),
         'MENTAL_MODEL_HTML': '<p>均值把总额平均分摊，中位数找排序后的中间位置。判断极端值影响前，先看人数与中间位置是否改变。</p>',

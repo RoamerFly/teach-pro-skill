@@ -24,6 +24,12 @@ async function start(){runtime=spawn(python,['-X','utf8','-B','-u','serve_course
  assert.equal(await page.locator('main [data-save-key]').count(),4);
  assert.equal(await button('lesson-0001-evidence').innerText(),'开始作答');
  const pendingColor=await button('lesson-0001-evidence').evaluate(b=>getComputedStyle(b).backgroundColor);
+ await open('lesson-0001-outlier-prediction');
+ const prediction=await page.locator('.homework-panel.is-current').innerText();
+ assert(prediction.includes('10、20、20、30、70'));assert(prediction.includes('700元'));assert(prediction.includes('均值与中位数分别怎样变化'));
+ assert.equal(prediction.split('探索前预测（选填）').length-1,1);
+ await page.screenshot({path:path.join(qa,'prediction-complete-desktop.png'),animations:'disabled'});
+ await page.locator('.homework-finish').click();assert.equal(await page.locator('.homework-dialog').evaluate(d=>d.open),false);
  await open('lesson-0001-evidence');assert((await page.locator('.homework-dialog').boundingBox()).width>1300);
  assert((await page.locator('.homework-panel.is-current').innerText()).includes('四位同学'));
  await page.locator('#lesson-evidence').fill('   ');assert.equal(await button('lesson-0001-evidence').innerText(),'开始作答');

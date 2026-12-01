@@ -8,7 +8,7 @@
 - Internal state: Markdown
 - Learning model: Knowledge → Skills → Wisdom
 - Retention model: Fluency Strength ≠ Storage Strength
-- Lesson granularity: one tightly-scoped mission-linked objective → one tangible win
+- Lesson granularity: one mission-linked core ability → connected concepts, mechanism and application
 - Asset policy: reuse-first
 - Layout density: compact default; restrained hero, headings, cards, spacing and sidebar width
 - Resource policy: verified, lesson-specific, high-signal

@@ -114,6 +114,17 @@ def build(output, ref='HEAD'):
                 public['interactive/' + rel] = data
         public['interactive/assets/preview.css'] = public['assets/preview.css']
         public['interactive/assets/preview.js'] = public['assets/preview.js']
+        subprocess.run([__import__('sys').executable, '-B', str(temp / 'teach-pro/scripts/build_deep_example.py'), str(temp / 'deep')], check=True, capture_output=True)
+        for path in (temp / 'deep').rglob('*'):
+            if path.is_file() and path.suffix in {'.html', '.css', '.js'}:
+                rel = path.relative_to(temp / 'deep').as_posix()
+                data = path.read_bytes()
+                if rel.endswith('.html'):
+                    prefix = posixpath.relpath('assets', posixpath.dirname(rel) or '.')
+                    data = data.decode('utf-8').replace('</head>', f'<link rel="stylesheet" href="{prefix}/preview.css"></head>').replace('</body>', f'<script src="{prefix}/preview.js"></script></body>').encode('utf-8')
+                public['deep/' + rel] = data
+        public['deep/assets/preview.css'] = public['assets/preview.css']
+        public['deep/assets/preview.js'] = public['assets/preview.js']
     public['.nojekyll'] = b''
     validate(public)
     report = {'source_revision': revision, 'status': 'pass', 'local_links': 'pass',

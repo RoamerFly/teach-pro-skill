@@ -45,13 +45,38 @@
     }
     copy.className = 'homework-question'; return copy;
   };
+  const questionFor = (owner, first, label, title) => {
+    // Capture before moving controls. A question may live outside a legacy field wrapper.
+    const refs = [owner.getAttribute('aria-describedby'), first.getAttribute('aria-describedby')]
+      .filter(Boolean).flatMap(value => value.split(/\s+/));
+    const referenced = refs.map(id => doc.getElementById(id)).filter(node => node && main.contains(node));
+    const explicit = owner.querySelector('[data-homework-question]');
+    const box = doc.createElement('div'); box.className = 'homework-question';
+    if (explicit || referenced.length) {
+      for (const source of explicit ? [explicit] : referenced) box.append(preview(source));
+      return box;
+    }
+    if (!owner.matches('textarea,input,select,[data-quiz]')) {
+      const content = preview(owner);
+      if (content.textContent.trim() && content.textContent.trim() !== title) return content;
+    }
+    // Preserve full question labels used by old lessons; a generic label is not a question.
+    if (label && /[？?：:]|怎样|为什么|如何|预测.*[，,]/.test(label.textContent) && label.textContent.trim() !== title) {
+      const text = doc.createElement('p'); text.textContent = label.textContent; box.append(text); return box;
+    }
+    let previous = (owner.matches('textarea,input,select') ? label || first : owner).previousElementSibling;
+    if (previous?.matches('p')) box.append(preview(previous));
+    return box;
+  };
   function add(owner, fields, standalone = false) {
     fields.forEach(field => assigned.add(field));
     const first = fields[0], label = first.id ? main.querySelector(`label[for="${CSS.escape(first.id)}"]`) : null;
     const footer = first.closest('#learning-input');
     const note = Boolean(footer) && (/questions?$/.test(first.dataset.saveKey) || /疑难|追问|讨论/.test(label?.textContent || '') || footer.querySelectorAll('[data-save-key]').length === 1);
-    const title = note ? '本课疑难记录' : (owner.querySelector('h2,h3,h4,legend')?.textContent || (owner.matches('[data-quiz]') ? owner.querySelector('p')?.textContent : '') || label?.textContent || owner.previousElementSibling?.textContent || '学习检查').trim().slice(0, 100);
-    const task = { title, fields, note, record: fields.every(f => f.hasAttribute('data-experiment-record')) };
+    const rawTitle = owner.dataset.homeworkTitle || owner.querySelector('h2,h3,h4,legend')?.textContent || (owner.matches('[data-quiz]') ? owner.querySelector('p')?.textContent : '') || label?.textContent || '学习检查';
+    const title = note ? '本课疑难记录' : owner.hasAttribute('data-homework-optional') && !owner.dataset.homeworkTitle ? '探索前预测（选填）' : rawTitle.trim().slice(0, 100);
+    const question = questionFor(owner, first, label, title);
+    const task = { title, fields, note, optional: owner.hasAttribute('data-homework-optional'), record: fields.every(f => f.hasAttribute('data-experiment-record')) };
     const entry = doc.createElement('div'); entry.className = 'homework-entry';
     if (standalone) {
       const text = doc.createElement('span'); text.textContent = title; entry.append(text);
@@ -62,7 +87,7 @@
       owner.before(entry);
     }
     else {
-      if (!owner.querySelector('h2,h3,h4,p,legend')) { const text = doc.createElement('span'); text.textContent = title; entry.append(text); }
+      if (!owner.querySelector('h2,h3,h4,p,legend') && !owner.getAttribute('aria-describedby')) { const text = doc.createElement('span'); text.textContent = title; entry.append(text); }
       owner.append(entry);
     }
     const button = doc.createElement('button'); button.type = 'button'; button.className = 'homework-open'; button.dataset.homeworkOpen = '';
@@ -70,12 +95,7 @@
     if (note || task.record) button.classList.add('is-note');
     const panel = doc.createElement('section'); panel.className = 'homework-panel'; panel.dataset.homeworkPanel = ''; panel.dataset.homeworkKey = first.dataset.saveKey;
     const heading = doc.createElement('h3'); heading.textContent = title; panel.append(heading);
-    if (!standalone && !owner.matches('[data-quiz]')) panel.append(preview(owner));
-    else if (standalone) {
-      let previous = (label || first).previousElementSibling;
-      if (previous === entry) previous = entry.previousElementSibling;
-      if (previous?.matches('p')) panel.append(preview(previous));
-    }
+    if (!owner.matches('[data-quiz]') && question.textContent.trim()) panel.append(question);
     const response = doc.createElement('div'); response.className = 'homework-response'; panel.append(response);
     // Keep live fields below main so the Tutor's immediate snapshot still sees every answer.
     if (standalone) {
@@ -133,7 +153,7 @@
   dialog.querySelector('[data-homework-next]').addEventListener('click', () => { show(current + 1); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
   dialog.querySelector('.homework-finish').addEventListener('click', () => {
     const task = tasks[current];
-    if (!task.record && !task.note && !complete(task)) {
+    if (!task.record && !task.note && !task.optional && !complete(task)) {
       const error = dialog.querySelector('[data-homework-error]'); error.textContent = '请先完成这道题，或点右上角关闭后稍后继续。'; error.hidden = false;
       task.fields.find(f => !value(f).trim())?.focus(); return;
     }

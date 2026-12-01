@@ -92,9 +92,9 @@ class ReleaseProfileTests(unittest.TestCase):
                 for name, (info, data) in actual.items():
                     module.write_member(archive, name, data, info)
             module.extract_archive(zip_path, root)
-            for stage, pages in (('assessment', 3), ('lesson', 4), ('interactive', 7)):
+            for stage, pages in (('assessment', 3), ('lesson', 4), ('interactive', 7), ('deep', 4)):
                 course = root / stage
-                command = ([str(root / 'teach-pro/scripts/build_interactive_example.py'), str(course)] if stage == 'interactive' else
+                command = ([str(root / ('teach-pro/scripts/build_' + ('interactive' if stage == 'interactive' else 'deep') + '_example.py')), str(course)] if stage in ('interactive', 'deep') else
                            [str(root / 'teach-pro/scripts/build_example.py'), str(course), '--stage', stage])
                 result = subprocess.run([sys.executable, '-X', 'utf8', '-B',
                                          *command],
