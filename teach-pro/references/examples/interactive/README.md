@@ -2,6 +2,8 @@
 
 四种知识采用不同表达：[统计参数实验](./statistics.html)、[梯度下降](./gradient.html)、[二分步进](./binary.html)、[阅读与证据](./reading.html)。片段通过同一课程模板生成；保留预测、示范、公式、条件、正式作答与疑难。
 
+阅读例包含完整原文点读、句旁讲解、证据整理、教师带读、条件对照与一项综合解释。课堂摘要为教学编写，真实论文和视频用于迁移阅读；点读原句、讲解与最新作答均可供Tutor参考。梯度例与阅读例展示连贯课节深度，短篇组件按各自用途组织。
+
 ```sh
 python teach-pro/scripts/build_interactive_example.py <新的课程目录>
 python teach-pro/scripts/check_course.py <新的课程目录> --json

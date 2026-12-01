@@ -23,6 +23,8 @@
 
 ### 阅读节奏与分步讲读
 
+文本点读优先把`button[data-annotation]`放回原句，使用`data-annotation-ref="讲解id"`关联同一区域内的`data-annotation-note`。输出区保留`data-output="annotation"`，默认提示标`data-annotation-default`。原句、讲解均写入初始HTML，JS每次只联动一个短语与一段讲解；清除后回到默认提示，打印与无JS保留全部讲解。旧版data-annotation直接存文字仍兼容。Tutor与作业题干提取保留点读文字，原句与句旁讲解分别可追溯。
+
 让每段内容有明确的阅读动作：先看具体问题和预期收获，再对照图表、跟随示范、改变一个条件观察结果，最后用少量解释或迁移收束。段落承担原理，图表承载结构和数据，操作展示变化；同一段推理保持连贯，局部版式随这些职责变化。
 
 多步示范可用共享`walkthrough`组件：根元素声明`data-interactive="walkthrough"`；完整过程表或图中的按钮使用`data-walkthrough-go="步骤id"`，对应解释节声明唯一id与`data-walkthrough-step`，相应行或节点标`data-walkthrough-node="步骤id"`。主体用`.walkthrough-layout`、`.walkthrough-panels`；控件区用`.walkthrough-controls[data-walkthrough-controls]`并在初始HTML隐藏，提供previous/next/view/status四个`data-walkthrough-*`标记。入口按钮初始disabled，静态解释全部可见。示例见完整Agent课的worked-trace与梯度例的gradient-update。

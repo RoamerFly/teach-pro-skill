@@ -41,6 +41,9 @@
   const hasQuestion = node => Boolean(node.textContent.trim() || node.matches('img,svg,math,picture') || node.querySelector('img,svg,math,picture'));
   const preview = owner => {
     const copy = owner.cloneNode(true);
+    copy.querySelectorAll('button[data-annotation]').forEach(button => {
+      const text = doc.createElement('span'); text.append(...button.childNodes); button.replaceWith(text);
+    });
     copy.querySelectorAll('script, style, label, textarea, input, select, button, details, .quiz-options, .quiz-feedback, [data-quiz-feedback], [data-homework-response]').forEach(n => n.remove());
     const nodes = [copy, ...copy.querySelectorAll('*')], ids = new Map(), prefix = `homework-question-${++questionSequence}-`;
     // SVG definitions and accessible MathML descriptions must resolve inside this

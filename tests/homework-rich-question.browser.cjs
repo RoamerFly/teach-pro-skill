@@ -17,7 +17,7 @@ const fixtures=`
   <label for="rich-extra">另一种表达（兼容未包裹字段）</label><input id="rich-extra" data-save-key="rich-extra">
  </div></section>
 <section id="rich-formula"><h2>条件与公式共同构成题干</h2><div data-homework data-homework-title="解释更新结果">
- <p data-homework-question>已知a=1、起点x=3、η=0.2，解释下面的更新式并计算下一位置。</p>
+ <p data-homework-question>已知a=1、起点x=3、η=0.2，解释下面的更新式并计算下一位置。<button data-annotation="符号含义">学习率η</button>控制步长。</p>
  <p data-homework-question><span id="rich-math-guide">下标next代表更新后的位置。</span><math aria-describedby="rich-math-guide"><mrow><msub><mi>x</mi><mi>next</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mi>a</mi><mo>)</mo><mi>x</mi></mrow></math></p>
  <div data-homework-response><label for="rich-math-answer">计算解释</label><textarea id="rich-math-answer" data-save-key="rich-math-answer"></textarea></div>
 </div></section>
@@ -51,6 +51,7 @@ const fixtures=`
  await page.locator('#rich-reason').fill('总量40，一半是20。');await page.locator('.homework-finish').click();
  assert(await page.locator('.homework-dialog').evaluate(e=>e.open));await page.locator('#rich-extra').fill('40×1/2=20');await page.locator('.homework-finish').click();
  await open('rich-math-answer');assert((await page.locator('.homework-panel.is-current').innerText()).includes('起点x=3'));assert.equal(await page.locator('.homework-panel.is-current math').count(),1);
+ assert((await page.locator('.homework-panel.is-current').innerText()).includes('学习率η'));assert.equal(await page.locator('.homework-panel.is-current .homework-question button').count(),0);
  assert(await page.locator('.homework-panel.is-current math').evaluate(e=>e.closest('.homework-question').contains(document.getElementById(e.getAttribute('aria-describedby')))));
  await page.screenshot({path:path.join(qa,'formula-question-desktop.png'),animations:'disabled'});
  await page.locator('#rich-math-answer').fill('更新系数0.6，下一位置1.8。');await page.locator('.homework-finish').click();

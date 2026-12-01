@@ -129,7 +129,8 @@ class LessonText(HTMLParser):
                      or tag == 'input' and attrs.get('type', 'text') in {'text', 'number', 'search', 'email', 'url', 'tel'})):
             self.fields[key] = {'heading': ' → '.join(self.headings.values()),
                                 'prompt': self.blocks[-1]['text'] if self.blocks else ''}
-        skip = (parent_skip or tag in self.OMIT
+        teaching_button = tag == 'button' and 'data-annotation' in attrs
+        skip = (parent_skip or (tag in self.OMIT and not teaching_button)
                 or (not self.answers and ('answer' in attrs.get('class', '').split() or 'data-answer' in attrs))
                 or (not self.resources and attrs.get('id') == 'resources'))
         if tag == 'main':
@@ -145,7 +146,8 @@ class LessonText(HTMLParser):
         if tag not in self.VOID:
             section = attrs.get('id') or (self.stack[-1]['section'] if self.stack else '')
             self.stack.append({'tag': tag, 'main': in_main, 'skip': skip, 'section': section, 'hidden': 'hidden' in attrs,
-                               'start': len(self.text), 'href': attrs.get('href', '') if tag == 'a' else ''})
+                               'start': len(self.text), 'href': attrs.get('href', '') if tag == 'a' else '',
+                               'annotation': attrs.get('data-annotation', '') if teaching_button and not attrs.get('data-annotation-ref') else ''})
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -175,6 +177,8 @@ class LessonText(HTMLParser):
                                 break
                     if node['href'] and not node['href'].startswith(('#', 'javascript:', 'data:')):
                         self.text.append(' [' + node['href'] + ']')
+                    if node.get('annotation'):
+                        self.text.append(' [句旁讲解：' + node['annotation'] + ']')
                     if tag in self.BLOCK:
                         self.text.append('\n')
                 del self.stack[i:]

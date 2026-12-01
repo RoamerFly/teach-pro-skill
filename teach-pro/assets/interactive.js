@@ -252,11 +252,21 @@
 
   // A text-first primitive: discover evidence in the original sentence, then explain it independently.
   register('annotation', (root, c) => {
+    const buttons = [...root.querySelectorAll('[data-annotation]')], notes = [...root.querySelectorAll('[data-annotation-note]')];
+    const fallback = c.find('[data-annotation-default]'), initial = fallback?.textContent || c.find('[data-output="annotation"]')?.textContent || '选择句中的证据，比较它支持的结论范围。';
+    if (buttons.some(button => button.dataset.annotationRef && !notes.some(note => note.id === button.dataset.annotationRef)))
+      throw new Error('点读短语需对应本区域内的句旁讲解。');
+    const select = active => {
+      buttons.forEach(button => { button.setAttribute('aria-pressed', String(button === active)); if (button.dataset.annotationRef) button.setAttribute('aria-controls', button.dataset.annotationRef); });
+      notes.forEach(note => { note.hidden = note.id !== active?.dataset.annotationRef; });
+      if (fallback) { fallback.hidden = Boolean(active?.dataset.annotationRef); fallback.textContent = active ? active.dataset.annotation : initial; }
+      else c.output('annotation', active ? active.dataset.annotation : initial);
+    };
     c.on('[data-annotation]', 'click', event => {
       const button = event.currentTarget, active = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(active));
-      c.output('annotation', active ? button.dataset.annotation : '选择句中的证据，比较它支持的结论范围。');
+      select(active ? button : null);
     });
-    c.on('[data-action="reset"]', 'click', () => { root.querySelectorAll('[data-annotation]').forEach(b => b.setAttribute('aria-pressed', 'false')); c.output('annotation', '选择句中的证据，比较它支持的结论范围。'); });
+    c.on('[data-action="reset"]', 'click', () => select(null));
+    select(null);
   });
 })(typeof window === 'object' ? window : globalThis);

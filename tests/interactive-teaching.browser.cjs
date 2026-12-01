@@ -82,6 +82,20 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
   await page.locator('#binary-target').fill('8');for(let i=0;i<3;i++)await page.locator('[data-action=step]').click();assert((await page.locator('[data-output=explanation]').innerText()).includes('区间为空'));assert(await page.locator('[data-action=step]').isDisabled());
   await page.locator('#binary-values').fill('9,1');assert(await page.locator('[data-interactive-error]').isVisible());await page.locator('#binary-values').fill('1,3,5,7,9');assert(!(await page.locator('[data-action=step]').isDisabled()));
   await page.goto(base+'/lessons/0004-reading-evidence.html');await page.getByRole('button',{name:'一周后的同一测验',exact:true}).click();assert((await page.locator('[data-output=annotation]').innerText()).includes('长期保持'));await page.locator('[data-action=reset]').click();assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),0);
+  await page.getByRole('button',{name:'40名自愿参加的学生',exact:true}).click();
+  await page.getByRole('button',{name:'随机分为两组',exact:true}).focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),1);assert(await page.locator('#reading-note-comparison').isVisible());assert(!(await page.locator('#reading-note-sample').isVisible()));
+  await page.keyboard.press('Enter');assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),0);assert(await page.locator('[data-annotation-default]').isVisible());
+  await openHomework(page,'#reading-answer');await page.locator('#reading-answer').fill('本课程参与学生中，提取练习组在一周后测验的平均分更高。我想继续观察一个月后的保持。');await closeHomework(page);
+  await page.waitForFunction(()=>document.querySelector('.sync-status').dataset.state==='saved');
+  assert(JSON.parse(fs.readFileSync(path.join(course,'learner-submissions/0004-reading-evidence.json'),'utf8')).fields['lesson-0004-reading-evidence'].includes('一个月后'));
+  await page.reload();await openHomework(page,'#reading-answer');assert((await page.locator('#reading-answer').inputValue()).includes('一个月后'));await closeHomework(page);
+  await page.locator('.tutor-open').click();await ask('原文的随机分组是什么意思？结合我刚写的概括解释。');
+  const readingRequest=calls.at(-1).messages.map(m=>m.content).join('\n');
+  for(const part of ['40名自愿参加的学生','随机分为两组','一周后的同一测验','随机分组描述参与者进入研究后的分配方式','我想继续观察一个月后'])assert(readingRequest.includes(part),part);
+  await page.locator('[data-tutor-close]').click();
+  await page.evaluate(()=>{const legacy=document.createElement('section');legacy.id='legacy-annotation';legacy.dataset.interactive='annotation';legacy.innerHTML='<button data-annotation="第一段旧讲解" aria-pressed="false">旧短语一</button><button data-annotation="第二段旧讲解" aria-pressed="false">旧短语二</button><p data-output="annotation">旧版初始提示</p>';document.querySelector('.lesson-body').append(legacy);TeachInteractive.mount(legacy);});
+  const legacy=page.locator('#legacy-annotation');await legacy.getByRole('button',{name:'旧短语一'}).click();await legacy.getByRole('button',{name:'旧短语二'}).click();assert.equal(await legacy.locator('[aria-pressed=true]').count(),1);assert.equal(await legacy.locator('[data-output=annotation]').innerText(),'第二段旧讲解');
   const layout=[];
   for(const [filename,label] of [[slug+'.html','statistics'],['0002-gradient-descent.html','gradient'],['0003-binary-search.html','binary'],['0004-reading-evidence.html','reading']]){
    await page.goto(base+'/lessons/'+filename);
@@ -89,15 +103,16 @@ async function exportFields(page){const wait=page.waitForEvent('download');await
     await page.setViewportSize({width,height:1000});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label} ${width} ${theme} overflows`);
     await page.locator('[data-homework-open]').first().waitFor();const height=(await page.locator('[data-homework-open]').first().boundingBox()).height;assert(height<=55);
-    await page.locator('.learning-lab').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(qa,`${label}-${width}-${theme}.png`),animations:'disabled'});
+    if(label==='reading'&&await page.locator('[data-annotation]').first().getAttribute('aria-pressed')!=='true')await page.locator('[data-annotation]').first().click();
+    await page.locator('.learning-lab, .reading-workshop').first().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(qa,`${label}-${width}-${theme}.png`),animations:'disabled'});
     layout.push({label,width,theme,answerButtonHeight:height});
    }
   }
-  await page.emulateMedia({reducedMotion:'reduce'});await page.locator('[data-annotation]').first().click();assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),1);
-  await page.emulateMedia({media:'print'});await page.pdf({path:path.join(qa,'reading-print.pdf')});assert(await page.locator('blockquote').isVisible());
+  await page.emulateMedia({reducedMotion:'reduce'});await page.locator('[data-action=reset]').click();await page.locator('[data-annotation]').first().click();assert.equal(await page.locator('[aria-pressed=true][data-annotation]').count(),1);
+  await page.emulateMedia({media:'print'});await page.pdf({path:path.join(qa,'reading-print.pdf')});assert(await page.locator('blockquote').isVisible());assert.equal(await page.locator('[data-annotation-note]:visible').count(),3);
   // Direct file mode: local interactions still operate, no fetches to the mock.
   const offline=await context.newPage();await offline.goto(pathToFileURL(path.join(course,'lessons','0002-gradient-descent.html')).href);await offline.locator('[data-action=step]').click();assert.equal(await offline.locator('[data-output=x]').innerText(),'1.8');await offline.close();
-  const nojs=await browser.newContext({javaScriptEnabled:false});const plain=await nojs.newPage();await plain.goto(pathToFileURL(path.join(course,'lessons','0002-gradient-descent.html')).href);assert(await plain.locator('noscript').isVisible());assert(await plain.locator('[data-action=step]').isDisabled());assert((await plain.locator('body').innerText()).includes('梯度2x=6'));await nojs.close();
+  const nojs=await browser.newContext({javaScriptEnabled:false});const plain=await nojs.newPage();await plain.goto(pathToFileURL(path.join(course,'lessons','0002-gradient-descent.html')).href);assert(await plain.locator('noscript').isVisible());assert(await plain.locator('[data-action=step]').isDisabled());assert((await plain.locator('body').innerText()).includes('梯度2x=6'));await plain.goto(pathToFileURL(path.join(course,'lessons','0004-reading-evidence.html')).href);assert.equal(await plain.locator('[data-annotation-note]:visible').count(),3);assert((await plain.locator('blockquote').innerText()).includes('40名自愿参加的学生'));await nojs.close();
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.deepEqual(external,[]);
   fs.writeFileSync(path.join(qa,'browser-results.json'),JSON.stringify({passed:true,mockCalls:calls.length,errors,failed,external,layout,course},null,2));console.log(JSON.stringify({passed:true,mockCalls:calls.length,viewports:layout.length,qa},null,2));
  }finally{await browser?.close();runtime?.kill();await new Promise(resolve=>mock.close(resolve));}

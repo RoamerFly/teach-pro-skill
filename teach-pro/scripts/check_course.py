@@ -86,7 +86,8 @@ class TeachingBalance(HTMLParser):
         main = main or tag == 'main'
         body = body or 'lesson-body' in attrs.get('class', '').split()
         exercise = exercise or 'data-homework' in attrs or 'data-quiz' in attrs or attrs.get('data-exercise') == 'open'
-        skip = skip or tag in {'script', 'style', 'textarea', 'input', 'select', 'button', 'noscript'}
+        skip = skip or (tag in {'script', 'style', 'textarea', 'input', 'select', 'button', 'noscript'}
+                        and not (tag == 'button' and 'data-annotation' in attrs))
         self.has_body = self.has_body or body
         if tag not in VOID:
             self.stack.append((tag, main, body, exercise, skip))
@@ -230,6 +231,16 @@ def check_course(root):
             for lab in interactive:
                 if not lab.attrs.get('id'):
                     issue(relative, lab.line, 'INTERACTIVE_ID', '交互实例需有稳定唯一id')
+                if lab.attrs.get('data-interactive') == 'annotation':
+                    children = list(lab.descendants())
+                    notes = [n for n in children if 'data-annotation-note' in n.attrs]
+                    note_ids = {n.attrs.get('id') for n in notes if n.attrs.get('id')}
+                    for button in (n for n in children if n.attrs.get('data-annotation-ref')):
+                        if (button.attrs['data-annotation-ref'] not in note_ids or button.tag != 'button'
+                                or 'data-annotation' not in button.attrs):
+                            issue(relative, button.line, 'ANNOTATION_TARGET', '点读按钮需对应本区域内的句旁讲解id')
+                    if any('hidden' in n.attrs for n in notes):
+                        issue(relative, lab.line, 'ANNOTATION_STATIC', '句旁讲解在初始HTML可见，交互脚本挂载后再组织显示')
                 if lab.attrs.get('data-interactive') == 'walkthrough':
                     children = list(lab.descendants())
                     steps = [n for n in children if 'data-walkthrough-step' in n.attrs]
