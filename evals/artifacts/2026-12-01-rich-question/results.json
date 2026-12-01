@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "imageOnly": true,
+  "svgReferences": true,
+  "multipleQuestionBlocks": true,
+  "multipleResponseRegions": true,
+  "externalQuizQuestion": true,
+  "classroomQuizImage": true,
+  "uniqueIDs": true,
+  "fileRestore": true,
+  "immediateTutor": true,
+  "layouts": 4,
+  "errors": [],
+  "failed": [],
+  "remote": []
+}

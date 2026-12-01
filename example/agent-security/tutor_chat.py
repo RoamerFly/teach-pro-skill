@@ -139,6 +139,9 @@ class LessonText(HTMLParser):
             self.text.append('\n')
         if in_main and not skip and tag == 'img' and attrs.get('alt'):
             self.text.append('\n[图解] ' + attrs['alt'])
+        if (in_main and not skip and tag == 'svg' and attrs.get('aria-label')
+                and attrs.get('aria-hidden') != 'true'):
+            self.text.append('\n[图解] ' + attrs['aria-label'])
         if tag not in self.VOID:
             section = attrs.get('id') or (self.stack[-1]['section'] if self.stack else '')
             self.stack.append({'tag': tag, 'main': in_main, 'skip': skip, 'section': section, 'hidden': 'hidden' in attrs,

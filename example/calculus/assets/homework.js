@@ -37,28 +37,48 @@
     task.button.setAttribute('aria-label', task.title + '：' + task.button.textContent);
     task.tab.querySelector('small').textContent = task.note ? (done ? '已记录' : '按需填写') : task.record ? (done ? '已记录' : '实验记录') : done ? '已作答' : '待作答';
   });
+  let questionSequence = 0;
+  const hasQuestion = node => Boolean(node.textContent.trim() || node.matches('img,svg,math,picture') || node.querySelector('img,svg,math,picture'));
   const preview = owner => {
     const copy = owner.cloneNode(true);
-    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, .quiz-options, [data-homework-response]').forEach(n => n.remove());
-    for (const node of [copy, ...copy.querySelectorAll('*')]) {
-      for (const attr of ['id', 'data-save-key', 'data-quiz', 'data-interactive', 'data-homework', 'data-exercise']) node.removeAttribute(attr);
+    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, .quiz-options, .quiz-feedback, [data-quiz-feedback], [data-homework-response]').forEach(n => n.remove());
+    const nodes = [copy, ...copy.querySelectorAll('*')], ids = new Map(), prefix = `homework-question-${++questionSequence}-`;
+    // SVG definitions and accessible MathML descriptions must resolve inside this
+    // copy, without duplicating or depending on the classroom's original IDs.
+    for (const node of nodes) if (node.id) { const fresh = prefix + ids.size; ids.set(node.id, fresh); node.id = fresh; }
+    for (const node of nodes) {
+      for (const attr of ['data-save-key', 'data-quiz', 'data-interactive', 'data-homework', 'data-exercise']) node.removeAttribute(attr);
+      for (const attr of [...node.attributes]) {
+        let next = attr.value;
+        if (['href', 'xlink:href'].includes(attr.name) && next.startsWith('#') && ids.has(next.slice(1))) next = '#' + ids.get(next.slice(1));
+        if (['aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-details', 'aria-activedescendant', 'aria-errormessage', 'headers', 'for'].includes(attr.name))
+          next = next.split(/\s+/).map(id => ids.get(id) || id).join(' ');
+        next = next.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, (whole, quote, id) => ids.has(id) ? `url(${quote}#${ids.get(id)}${quote})` : whole);
+        if (next !== attr.value) node.setAttributeNS(attr.namespaceURI, attr.name, next);
+      }
     }
-    copy.className = 'homework-question'; return copy;
+    if (owner.hasAttribute('data-homework-question') || owner.matches('img,svg,math,picture,figure')) copy.classList.add('homework-question');
+    else copy.setAttribute('class', 'homework-question');
+    return copy;
   };
   const questionFor = (owner, first, label, title) => {
     // Capture before moving controls. A question may live outside a legacy field wrapper.
     const refs = [owner.getAttribute('aria-describedby'), first.getAttribute('aria-describedby')]
       .filter(Boolean).flatMap(value => value.split(/\s+/));
     const referenced = refs.map(id => doc.getElementById(id)).filter(node => node && main.contains(node));
-    const explicit = owner.querySelector('[data-homework-question]');
+    const explicit = [...owner.querySelectorAll('[data-homework-question]')].filter(node => !node.parentElement.closest('[data-homework-question]'));
     const box = doc.createElement('div'); box.className = 'homework-question';
-    if (explicit || referenced.length) {
-      for (const source of explicit ? [explicit] : referenced) box.append(preview(source));
+    // Quiz-owned prompts move with the live quiz. Only its external prompt needs
+    // a separate copy; other tasks can mark several text/figure/formula blocks.
+    const sources = owner.matches('[data-quiz]') ? referenced.filter(node => !owner.contains(node)) : explicit.length ? explicit : referenced;
+    if (sources.length) {
+      for (const source of [...new Set(sources)]) box.append(preview(source));
       return box;
     }
+    if (owner.matches('[data-quiz]')) return box;
     if (!owner.matches('textarea,input,select,[data-quiz]')) {
       const content = preview(owner);
-      if (content.textContent.trim() && content.textContent.trim() !== title) return content;
+      if (hasQuestion(content) && (content.textContent.trim() !== title || content.querySelector('img,svg,math,picture'))) return content;
     }
     // Preserve full question labels used by old lessons; a generic label is not a question.
     if (label && /[？?：:]|怎样|为什么|如何|预测.*[，,]/.test(label.textContent) && label.textContent.trim() !== title) {
@@ -82,8 +102,8 @@
       const text = doc.createElement('span'); text.textContent = title; entry.append(text);
       (label || first).before(entry);
     } else if (owner.matches('[data-quiz]')) {
-      const question = owner.querySelector('p,legend');
-      if (question) { const text = doc.createElement('span'); text.textContent = question.textContent; entry.append(text); }
+      const classroomQuestion = preview(owner);
+      if (hasQuestion(classroomQuestion)) entry.append(classroomQuestion);
       owner.before(entry);
     }
     else {
@@ -95,7 +115,7 @@
     if (note || task.record) button.classList.add('is-note');
     const panel = doc.createElement('section'); panel.className = 'homework-panel'; panel.dataset.homeworkPanel = ''; panel.dataset.homeworkKey = first.dataset.saveKey;
     const heading = doc.createElement('h3'); heading.textContent = title; panel.append(heading);
-    if (!owner.matches('[data-quiz]') && question.textContent.trim()) panel.append(question);
+    if (hasQuestion(question)) panel.append(question);
     const response = doc.createElement('div'); response.className = 'homework-response'; panel.append(response);
     // Keep live fields below main so the Tutor's immediate snapshot still sees every answer.
     if (standalone) {
@@ -106,8 +126,19 @@
       while (entry.nextElementSibling?.matches('details')) response.append(entry.nextElementSibling);
     } else if (owner.matches('[data-quiz]')) response.append(owner);
     else {
-      const explicit = owner.querySelector('[data-homework-response]');
-      if (explicit) response.append(explicit);
+      const explicit = [...owner.querySelectorAll('[data-homework-response]')];
+      if (explicit.length) {
+        const roots = new Set(explicit);
+        for (const field of fields) if (!explicit.some(node => node.contains(field))) {
+          let block = field;
+          while (block.parentElement !== owner) block = block.parentElement;
+          roots.add(block);
+          if (field.id) { const fieldLabel = owner.querySelector(`label[for="${CSS.escape(field.id)}"]`); if (fieldLabel) roots.add(fieldLabel); }
+        }
+        const ordered = [...roots].filter(node => ![...roots].some(other => other !== node && other.contains(node)))
+          .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+        for (const node of ordered) response.append(node);
+      }
       else {
         const children = [...owner.children];
         const start = children.findIndex(child => child !== entry && (fields.some(f => child === f || child.contains(f)) || child === label));

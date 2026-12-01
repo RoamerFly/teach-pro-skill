@@ -19,6 +19,18 @@ spec.loader.exec_module(tutor)
 
 
 class InteractiveTeachingTests(unittest.TestCase):
+    def test_tutor_reads_inline_diagram_description_with_question(self):
+        parser = tutor.LessonText()
+        parser.feed('<main><p>求蓝色部分代表的值。</p>'
+                    '<svg role="img" aria-label="总量40，蓝色部分占一半"><rect width="20"/></svg>'
+                    '<svg aria-hidden="true" aria-label="装饰性边框"></svg>'
+                    '<textarea data-save-key="blue-value">已保存的私有原文</textarea></main>')
+        text = ''.join(parser.text)
+        self.assertIn('[图解] 总量40，蓝色部分占一半', text)
+        self.assertNotIn('装饰性边框', text)
+        self.assertNotIn('已保存的私有原文', text)
+        self.assertIn('blue-value', parser.fields)
+
     def test_fixture_links_assets_and_original_save_keys_are_valid(self):
         with tempfile.TemporaryDirectory() as temp:
             course = build(Path(temp) / 'course')
