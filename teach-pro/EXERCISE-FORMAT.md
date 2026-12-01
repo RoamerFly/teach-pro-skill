@@ -20,12 +20,11 @@
 ```html
 <section class="exercise-card" data-difficulty="medium" data-exercise="open">
   <header>
-    <span class="eyebrow">练习 2 · 迁移</span>
-    <h3>题目标题</h3>
+    <h3>练习 2 · 迁移任务</h3>
   </header>
   <p>题目正文……</p>
   <label for="lesson-0001-exercise-02">你的回答</label>
-  <textarea id="lesson-0001-exercise-02" data-save-key="lesson-0001-exercise-02" rows="3" placeholder="写下推理、计算过程或作品说明。"></textarea>
+  <textarea id="lesson-0001-exercise-02" data-save-key="lesson-0001-exercise-02" rows="2" placeholder="写下推理、计算过程或作品说明。"></textarea>
   <details>
     <summary>查看提示</summary>
     <p>指出下一步可观察、可计算或可尝试的线索。</p>
@@ -41,6 +40,7 @@
 
 ## 设计要求
 
+- 回答形式贴合产出：一个数字或短词用带标签的单行输入，简短解释用两行自动长高文本框；长推导通过 `data-answer-rows` 明确起始行数。题目紧跟作答区，留白随实际答案变化。交互实验的预测、数据记录与独立解释按 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md) 分开保存。
 - 每题明确要检测的能力。
 - 每道开放题、即时练习或需提交的资源任务，在题干后直接提供带标签的回答框，位于提示和折叠解析之前；选择题在题下直接选择。多题分别保存，不要求回到页尾汇总或重复填写。开放练习容器标记 `data-exercise="open"`；示例中的编号按课程与题号替换为唯一值。
 - 课末 `#learning-input` 只保留“本课疑难记录”和本页保存工具。所有题后字段继续使用 `data-save-key` 自动保存与同步；调整旧页面时只移动字段，保留原 `id` 和保存键，不丢弃已有答案或更改其题目含义。

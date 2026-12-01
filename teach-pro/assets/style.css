@@ -78,7 +78,9 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 img, svg, video { max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; }
-textarea[data-save-key] { width: 100%; min-height: 8rem; resize: vertical; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); color: var(--text); }
+textarea[data-save-key] { width: 100%; min-height: 4rem; resize: vertical; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); color: var(--text); }
+textarea[data-save-key]::placeholder { color: var(--muted); opacity: 1; }
+input[data-save-key]:is([type="text"], [type="number"]) { max-width: 100%; min-height: 2.65rem; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); color: var(--text); }
 .learning-input-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .65rem; }
 .learning-input-actions button { border: 1px solid var(--border); border-radius: .55rem; padding: .48rem .7rem; background: var(--surface-2); color: var(--text); cursor: pointer; }
 .learning-input-actions button[data-save-export] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1340,7 +1342,7 @@ body:has(.tutor-dialog[open]) { overflow: hidden; }
 .table-wrap table { border: 1px solid var(--border); }
 th { background: var(--surface-2); }
 tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 90%, var(--accent-soft)); }
-textarea[data-save-key] { min-height: 7rem; border-color: var(--border); background: var(--surface); }
+textarea[data-save-key] { min-height: 4rem; border-color: var(--border); background: var(--surface); }
 textarea[data-save-key]:focus, .quiz-option:focus-within, [data-quiz] label:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -1511,4 +1513,11 @@ html[data-theme="dark"] th { background: var(--surface-2); }
   .lesson-toolbar-actions { display: none; }
   .lesson-toolbar :is(h1, .lesson-toolbar-title) { font-size: 1.5rem; white-space: normal; overflow: visible; }
   .lesson-toolbar .lead { white-space: normal; overflow: visible; }
+}
+
+/* Static reading keeps navigation reachable when scripts are disabled. */
+@media screen and (max-width: 900px) {
+  html:not(.has-course-js) .sidebar { position: static; transform: none; width: 100%; height: auto; max-height: none; }
+  html:not(.has-course-js) .page-shell { display: block; }
+  html:not(.has-course-js) .nav-toggle { display: none; }
 }

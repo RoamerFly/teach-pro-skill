@@ -4,3 +4,5 @@ learner-chats/
 .teach-runtime/
 __pycache__/
 *.pyc
+
+.teach-asset-backups/

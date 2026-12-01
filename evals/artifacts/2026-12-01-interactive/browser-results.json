@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "mockCalls": 2,
+  "errors": [],
+  "failed": [],
+  "external": [],
+  "layout": [
+    {
+      "label": "statistics",
+      "width": 1440,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "statistics",
+      "width": 1440,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "statistics",
+      "width": 1024,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "statistics",
+      "width": 1024,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "statistics",
+      "width": 390,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "statistics",
+      "width": 390,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 1440,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 1440,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 1024,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 1024,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 390,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "gradient",
+      "width": 390,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 1440,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 1440,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 1024,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 1024,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 390,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "binary",
+      "width": 390,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 1440,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 1440,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 1024,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 1024,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 390,
+      "theme": "light",
+      "emptyAnswerHeight": 71
+    },
+    {
+      "label": "reading",
+      "width": 390,
+      "theme": "dark",
+      "emptyAnswerHeight": 71
+    }
+  ]
+}

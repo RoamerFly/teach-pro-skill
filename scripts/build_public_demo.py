@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'example/showcase'
 DEMO = 'example/agent-security/'
 SHOWCASE = 'example/showcase/'
-FORBIDDEN = {'learner-submissions', 'learner-chats', '.teach-runtime', '.git', '__pycache__', '.tutor-settings.json', '.env'}
+FORBIDDEN = {'learner-submissions', 'learner-chats', '.teach-runtime', '.teach-asset-backups', '.git', '__pycache__', '.tutor-settings.json', '.env'}
 SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
 
 def snapshot(ref):
@@ -103,6 +103,17 @@ def build(output, ref='HEAD'):
         for path in (temp / 'adaptive').rglob('*'):
             if path.is_file() and path.suffix in {'.html', '.css', '.js'}:
                 public['adaptive/' + path.relative_to(temp / 'adaptive').as_posix()] = path.read_bytes()
+        subprocess.run([__import__('sys').executable, '-B', str(temp / 'teach-pro/scripts/build_interactive_example.py'), str(temp / 'interactive')], check=True, capture_output=True)
+        for path in (temp / 'interactive').rglob('*'):
+            if path.is_file() and path.suffix in {'.html', '.css', '.js'}:
+                rel = path.relative_to(temp / 'interactive').as_posix()
+                data = path.read_bytes()
+                if rel.endswith('.html'):
+                    prefix = posixpath.relpath('assets', posixpath.dirname(rel) or '.')
+                    data = data.decode('utf-8').replace('</head>', f'<link rel="stylesheet" href="{prefix}/preview.css"></head>').replace('</body>', f'<script src="{prefix}/preview.js"></script></body>').encode('utf-8')
+                public['interactive/' + rel] = data
+        public['interactive/assets/preview.css'] = public['assets/preview.css']
+        public['interactive/assets/preview.js'] = public['assets/preview.js']
     public['.nojekyll'] = b''
     validate(public)
     report = {'source_revision': revision, 'status': 'pass', 'local_links': 'pass',

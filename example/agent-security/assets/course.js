@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  root.classList?.add('has-course-js');
   const sidebar = document.getElementById('course-sidebar');
   const navToggle = document.querySelector('.nav-toggle');
 
@@ -389,4 +390,22 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status('备份已下载；课程目录同步成功时无需上传');
   }));
+  // Compact at rest, grow with the actual answer, including restored and cleared values.
+  const answerAreas = [...document.querySelectorAll('textarea[data-save-key]')];
+  const fitAnswer = (area) => {
+    if (!area.getClientRects().length) return;
+    area.classList.add('answer-autogrow');
+    area.rows = Number(area.dataset.answerRows) || 2;
+    area.style.height = 'auto';
+    const height = Math.max(64, Math.min(360, area.scrollHeight + 2));
+    area.style.height = `${height}px`;
+    area.style.overflowY = area.scrollHeight + 2 > 360 ? 'auto' : 'hidden';
+  };
+  const fitAnswers = () => answerAreas.forEach(fitAnswer);
+  answerAreas.forEach(area => area.addEventListener('input', () => fitAnswer(area)));
+  document.addEventListener('teach:answers-restored', fitAnswers);
+  document.addEventListener('teach:answers-cleared', fitAnswers);
+  document.addEventListener('toggle', fitAnswers, true);
+  if (answerAreas.length) window.addEventListener('resize', fitAnswers);
+  fitAnswers();
 })();

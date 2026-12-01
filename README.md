@@ -6,9 +6,9 @@
 
 我们进一步实现了可复用的主题化课程模板、题后原位作答、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查与跨平台自动发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
 
-对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 [v1.2.0](https://github.com/RoamerFly/teach-pro-skill/tree/v1.2.0/teach-pro)，对现版 20 份教学规则文档逐段进行语义对照，按正文字符量加权估算：**约 68% 新增、25% 实质重写、7% 语义保留**，翻译和同义改写计入保留。运行层另新增 **9 份源码、4,184 行**，单独核算。统计口径、对应条目与复算方法见[内容对照记录](./evals/records/2026-11-29-upstream-content-comparison.md)。
+对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 [v1.2.0](https://github.com/RoamerFly/teach-pro-skill/tree/v1.2.0/teach-pro)，对该版本 20 份教学规则文档逐段进行语义对照，按正文字符量加权估算：**约 68% 新增、25% 实质重写、7% 语义保留**，翻译和同义改写计入保留。该版本运行层另新增 **9 份源码、4,184 行**，单独核算。统计口径、对应条目与复算方法见[内容对照记录](./evals/records/2026-11-29-upstream-content-comparison.md)。
 
-当前版本：**1.2.0**。正式课逐节推进，独立补充课巩固难点，课内答疑辅助理解。
+当前版本：**1.3.0**。按知识选择参数实验、过程步进、对照或阅读，在观察与操作中建立理解；正式课逐节推进，独立补充课巩固难点。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
@@ -39,6 +39,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 - **自适应教学**：建立学员画像与学习路线，依据学习证据选择下一课。
 - **主线与补充**：每次推进一节正式课，按需同时提供补充课，分别展示与保存。
 - **图解教学**：通过流程图、架构图与代码建立理解，配合一手阅读和视频导学。
+- **交互式理解**：预测、操作、观察、解释与迁移相连；题后紧凑作答，输入随内容长高。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
 - **主题化页面**：按学习主题选择课程级视觉风格与灵活版式，侧栏可折叠。
 - **资源导学**：精选一手阅读与视频，标明学习位置、用途和任务。
 - **本地学习记录**：自动保存作答、疑难与聊天，供课程生成 AI 参考。
@@ -48,7 +49,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [1.2.0 稳定版](https://github.com/RoamerFly/teach-pro-skill/releases/latest)，或下载本仓库，将完整的 `teach-pro/` 目录导入 TeleAgent 等支持 Skill 的 Agent 环境，或放入该环境的技能目录。安装后启用“学途智伴”。
+下载 [最新稳定版](https://github.com/RoamerFly/teach-pro-skill/releases/latest)，或下载本仓库，将完整的 `teach-pro/` 目录导入 TeleAgent 等支持 Skill 的 Agent 环境，或放入该环境的技能目录。安装后启用“学途智伴”。
 
 **快速安装**
 

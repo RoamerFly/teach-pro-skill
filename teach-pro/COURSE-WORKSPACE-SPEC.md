@@ -40,6 +40,8 @@
    ├─ style.css
    ├─ course.js
    ├─ sync.js
+   ├─ interactive.js         # 交互注册器、参考模型与实例行为
+   ├─ interactive.css        # 实验台、过程与阅读局部布局
    ├─ tutor.js                # 默认提供：课内答疑组件，未配置不发请求
    ├─ tutor-settings.js       # 默认提供：独立设置页的模型配置组件
    ├─ tutor-markdown.js       # 默认提供：回答排版模块

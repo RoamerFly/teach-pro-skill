@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import shutil
 
-from build_example import SKILL, build as build_minimal, render
+from build_example import SKILL, build as build_minimal, render, with_statistics_lab
 
 SOURCE = SKILL / 'references/examples/statistics-adaptive'
 FIRST = '0001-mean-and-median.html'
@@ -106,7 +106,7 @@ def branch(course, case, source):
     values['GENERATED_LESSON_CARDS'] = cards
     (course / 'index.html').write_text(render('course-index.html', values), encoding='utf-8')
     write_lesson(course, values, FIRST, '0001', '均值与中位数', '算出两个中心，解释替换和新增何时改变结果。',
-                 (SOURCE / 'first-lesson.html').read_text(encoding='utf-8'),
+                 with_statistics_lab((SOURCE / 'first-lesson.html').read_text(encoding='utf-8')),
                  '均值问总额如何分摊；中位数问排序中间在哪里。判断变化先检查人数和居中值。',
                  '明天不看正文，换一组数据解释替换与新增；三天后再复述两种中心的用途。', '约 30 分钟，资源选学另计', has_second, has_supplement)
     if has_second:

@@ -172,6 +172,18 @@ def check_course(root):
             warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in page.issues:
             issue(relative, line, code, message)
+        interactive = [n for n in page.nodes if n.attrs.get('data-interactive')]
+        if interactive:
+            scripts = {n.attrs.get('src', '').split('/')[-1] for n in page.nodes if n.tag == 'script'}
+            styles = {n.attrs.get('href', '').split('/')[-1] for n in page.nodes if n.tag == 'link'}
+            if 'interactive.js' not in scripts or 'interactive.css' not in styles:
+                issue(relative, 1, 'INTERACTIVE_ASSETS', '交互页需加载共享interactive.js与interactive.css')
+            for lab in interactive:
+                if not lab.attrs.get('id'):
+                    issue(relative, lab.line, 'INTERACTIVE_ID', '交互实例需有稳定唯一id')
+                for field in lab.descendants():
+                    if 'data-experiment-record' in field.attrs and (field.tag != 'textarea' or not field.attrs.get('data-save-key') or 'hidden' in field.attrs):
+                        issue(relative, field.line, 'INTERACTIVE_RECORD', '正式实验记录使用预声明的可见textarea与保存键')
         sidebar = next((node for node in page.nodes if 'sidebar' in (node.attrs.get('class') or '').split()), None)
         nav = next((node for node in sidebar.descendants() if node.tag == 'nav'), None) if sidebar else None
         if not nav or 'course-settings-nav' not in (nav.attrs.get('class') or '').split():
@@ -181,9 +193,10 @@ def check_course(root):
         if relative.startswith('lessons/'):
             for exercise in (n for n in page.nodes if n.attrs.get('data-exercise') == 'open'):
                 children = list(exercise.descendants())
-                fields = [n for n in children if n.tag == 'textarea' and n.attrs.get('data-save-key')]
+                fields = [n for n in children if n.attrs.get('data-save-key') and
+                          (n.tag in {'textarea', 'select'} or n.tag == 'input' and n.attrs.get('type', 'text') in {'text', 'number', 'search', 'email', 'url', 'tel'})]
                 if not fields:
-                    issue(relative, exercise.line, 'EXERCISE_INPUT', '开放练习需在题后提供自动保存回答框')
+                    issue(relative, exercise.line, 'EXERCISE_INPUT', '开放练习需在题后提供自动保存输入字段')
                 else:
                     first_hint = next((i for i, n in enumerate(children) if n.tag == 'details'), len(children))
                     if children.index(fields[0]) > first_hint:

@@ -91,6 +91,7 @@ test('choice answer from course directory restores and syncs after change', asyn
     return { ok: true, json: async () => ({ ok: true }) };
   };
   vm.runInNewContext(asset('sync.js'), {
+    CustomEvent,
     document: page.document,
     window: { localStorage: page.storage, addEventListener() {} },
     location: { pathname: '/practice/entry-assessment.html', protocol: 'http:', hostname: '127.0.0.1' },
@@ -135,6 +136,7 @@ function syncHarness(fetch, initial = new Map()) {
   page.document.querySelectorAll = (selector) => selector === '[data-save-key]' ? fields : query(selector);
   page.saveStatus.parentNode.appendChild = (node) => { page.syncStatus = node; };
   vm.runInNewContext(asset('sync.js'), {
+    CustomEvent,
     document: page.document, window: { localStorage: page.storage, addEventListener: (event, callback) => events.set(event, callback) },
     location: { pathname: '/lessons/0001-intro.html', protocol: 'http:', hostname: '127.0.0.1' }, fetch, AbortController,
     setTimeout: (callback, delay) => { const key = ++id; timers.set(key, { callback, delay }); return key; },

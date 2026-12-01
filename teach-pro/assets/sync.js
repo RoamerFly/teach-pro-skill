@@ -104,6 +104,7 @@
         window.localStorage.setItem(timesKey, JSON.stringify(times));
         if (!dirty.size && saved.saved_at) window.localStorage.setItem(updatedKey, saved.saved_at);
       } catch {}
+      document.dispatchEvent(new CustomEvent('teach:answers-restored'));
       ready = true; stopRetry();
       if (dirty.size) schedule(0);
       else {

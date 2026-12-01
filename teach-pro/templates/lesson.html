@@ -6,6 +6,7 @@
   <title>{{LESSON_LABEL}} · {{LESSON_TITLE}} | {{COURSE_TITLE}}</title>
   <meta name="description" content="{{LESSON_DESCRIPTION}}">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
 </head>
 <body data-course-key="{{COURSE_SLUG}}">
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -58,7 +59,9 @@
 
       {{PREREQUISITE_HTML}}
 
-      <!-- 教学文字按 WRITING-POLICY：标题命名对象或任务，正文讲机制、例子和成立条件；条件紧挨相应结论，反馈给出具体下一步。 -->
+      <!-- 按 INTERACTIVE-TEACHING-SPEC 选择知识表示和局部版式；交互、公式、示范与解释共同服务本课目标。
+           LESSON_CONTENT_HTML 可组合实验台、过程步进、对照与阅读，不固定章节数量。
+           正式预测、解释和实验记录字段预先声明，使用稳定 data-save-key；探索状态单独管理。 -->
       <article class="lesson-body">
         {{LESSON_CONTENT_HTML}}
       </article>
@@ -86,7 +89,7 @@
         <h2>本课疑难记录</h2>
         <p>记录还想讨论的问题；各题答案已在题后自动保存。</p>
         <label for="lesson-questions">疑难与希望继续讨论的问题</label>
-        <textarea id="lesson-questions" data-save-key="lesson-{{LESSON_NUMBER}}-questions" placeholder="记录没理解的地方、错误原因和下节课希望回答的问题。"></textarea>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-{{LESSON_NUMBER}}-questions" placeholder="还有哪里没想明白？"></textarea>
         <div class="learning-input-actions">
           <button type="button" data-save-export>下载备份（可选）</button>
           <button type="button" data-save-clear>清空本课记录</button>
@@ -108,6 +111,7 @@
 
   <script src="../assets/course.js"></script>
   <script src="../assets/sync.js"></script>
+  <script src="../assets/interactive.js"></script>
   <script src="../assets/tutor.js"></script>
 </body>
 </html>

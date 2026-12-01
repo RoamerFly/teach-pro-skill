@@ -1,0 +1,81 @@
+"""Integration checks of the teaching fixture, context and non-destructive upgrades."""
+import importlib.util
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / 'teach-pro'
+sys.path.insert(0, str(SKILL / 'scripts'))
+from build_interactive_example import build
+from check_course import check_course
+from upgrade_assets import upgrade, rollback
+
+spec = importlib.util.spec_from_file_location('interactive_tutor', SKILL / 'assets/tutor_chat.py')
+tutor = importlib.util.module_from_spec(spec)
+sys.path.insert(0, str(SKILL / 'assets'))
+spec.loader.exec_module(tutor)
+
+
+class InteractiveTeachingTests(unittest.TestCase):
+    def test_fixture_links_assets_and_original_save_keys_are_valid(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = build(Path(temp) / 'course')
+            result = check_course(course)
+            self.assertTrue(result['structurally_valid'], result['issues'])
+            self.assertEqual(result['pages_checked'], 7)
+            for name in ('interactive.js', 'interactive.css'):
+                self.assertEqual((course / 'assets' / name).read_bytes(), (SKILL / 'assets' / name).read_bytes())
+            page = course / 'lessons/0001-mean-and-median.html'
+            self.assertIn('data-save-key="lesson-0001-evidence"', page.read_text(encoding='utf-8'))
+            for slug in ('0001-mean-and-median', '0002-gradient-descent', '0003-binary-search', '0004-reading-evidence'):
+                data = tutor.lesson_context(course, slug)
+                self.assertTrue(data['text'])
+                parser = tutor.LessonText()
+                parser.feed((course / 'lessons' / (slug + '.html')).read_text(encoding='utf-8'))
+                self.assertTrue(parser.fields)
+                self.assertNotIn('undefined', data['text'])
+            context = tutor.lesson_context(course, '0002-gradient-descent')
+            self.assertIn('x_next', context['text'])
+            self.assertIn('0<η<1/a', context['text'])
+            self.assertNotIn('TeachInteractive.register', context['text'])
+
+    def test_checker_catches_incomplete_interactive_deployment(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = build(Path(temp) / 'course')
+            page = course / 'lessons/0002-gradient-descent.html'
+            page.write_text(page.read_text(encoding='utf-8').replace('<script src="../assets/interactive.js"></script>', ''), encoding='utf-8')
+            self.assertIn('INTERACTIVE_ASSETS', {i['code'] for i in check_course(course)['issues']})
+
+    def test_upgrade_preview_apply_and_rollback_preserve_all_learner_state(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = build(Path(temp) / 'course')
+            style = course / 'assets/style.css'
+            style.write_text('old-custom-style', encoding='utf-8')
+            keep = {}
+            for name in ('lessons/0001-mean-and-median.html', 'COURSE.md', 'settings.html', 'learner-submissions/a.json', 'learner-chats/a.json', '.tutor-settings.json'):
+                p = course / name
+                if not p.exists():
+                    p.parent.mkdir(exist_ok=True); p.write_text('synthetic-local-state', encoding='utf-8')
+                keep[name] = p.read_bytes()
+            self.assertEqual(upgrade(course)['files'], ['style.css'])
+            self.assertEqual(style.read_text(encoding='utf-8'), 'old-custom-style')
+            result = upgrade(course, True)
+            self.assertEqual(style.read_bytes(), (SKILL / 'assets/style.css').read_bytes())
+            rollback(course, result['backup'])
+            self.assertEqual(style.read_text(encoding='utf-8'), 'old-custom-style')
+            self.assertEqual({name: (course / name).read_bytes() for name in keep}, keep)
+
+    def test_rollback_checks_current_content_and_identifier(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = build(Path(temp) / 'course')
+            style = course / 'assets/style.css'; style.write_text('old', encoding='utf-8')
+            result = upgrade(course, True); style.write_text('later-edit', encoding='utf-8')
+            with self.assertRaises(ValueError): rollback(course, result['backup'])
+            with self.assertRaises(ValueError): rollback(course, '../escape')
+            self.assertEqual(style.read_text(encoding='utf-8'), 'later-edit')
+
+
+if __name__ == '__main__':
+    unittest.main()

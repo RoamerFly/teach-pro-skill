@@ -17,7 +17,7 @@ profile_files = profiles.profile_files
 validate_profile = profiles.validate_profile
 PROFILES = profiles.PROFILES
 FORBIDDEN = {'learner-submissions', 'learner-chats', 'learner-attachments', '.teach-runtime',
-             '.teach-portable', '.tutor-settings.json', '__pycache__', '.git', 'node_modules'}
+             '.teach-portable', '.teach-asset-backups', '.tutor-settings.json', '__pycache__', '.git', 'node_modules'}
 SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
 
 

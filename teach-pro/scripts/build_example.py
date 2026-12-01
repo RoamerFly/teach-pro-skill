@@ -16,6 +16,13 @@ def render(template: str, values: dict[str, str]) -> str:
     return re.sub(r'\{\{([A-Z_]+)\}\}', lambda match: values.get(match[1], ''), text)
 
 
+def with_statistics_lab(body: str) -> str:
+    """Add the same genuine experiment to minimal and adaptive teaching fixtures."""
+    lab = (SKILL / 'references/examples/interactive/statistics.html').read_text(encoding='utf-8')
+    marker = '<section id="boundary">'
+    return body.replace(marker, lab + '\n' + marker, 1) if marker in body else lab + body
+
+
 def build(output: Path, stage: str = 'assessment') -> Path:
     if stage not in ('assessment', 'lesson'):
         raise ValueError('Unknown example stage')
@@ -40,7 +47,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
         'LESSON_NUMBER': '0001', 'LESSON_KIND': 'formal', 'LESSON_KIND_LABEL': '正式课',
         'COURSE_PHASE': '描述数据', 'ESTIMATED_TIME': '约 20 分钟',
         'ORIENTATION_AND_OBJECTIVES_HTML': '<p>今天只解决一个问题：同一组数据，均值与中位数为什么可能不同？学完能算出它们，并解释一次高值变化的影响。</p>',
-        'LESSON_CONTENT_HTML': (EXAMPLE / 'lesson-body.html').read_text(encoding='utf-8'),
+        'LESSON_CONTENT_HTML': with_statistics_lab((EXAMPLE / 'lesson-body.html').read_text(encoding='utf-8')),
         'MENTAL_MODEL_HTML': '<p>均值把总额平均分摊，中位数找排序后的中间位置。判断极端值影响前，先看人数与中间位置是否改变。</p>',
         'REVIEW_PLAN_HTML': '<p>明天不看正文，用自己的话解释两种统计量；再自拟一组数据，分别改变最大值与样本数，核查结果。</p>',
     }
@@ -53,7 +60,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
     output.mkdir(parents=True)
     assets = output / 'assets'
     assets.mkdir()
-    for name in ('style.css', 'course.js', 'sync.js', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
+    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
         shutil.copy2(SKILL / 'assets' / name, assets / name)
     shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
