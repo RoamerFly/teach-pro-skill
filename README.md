@@ -4,11 +4,11 @@
 
 学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。
 
-我们进一步实现了可复用的主题化课程模板、题旁打开作业弹窗、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查与跨平台检查与授权发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
+我们进一步实现了可复用的主题化课程模板、题旁打开作业弹窗、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查、跨平台验证与授权发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 [v1.2.0](https://github.com/RoamerFly/teach-pro-skill/tree/v1.2.0/teach-pro)，对该版本 20 份教学规则文档逐段进行语义对照，按正文字符量加权估算：**约 68% 新增、25% 实质重写、7% 语义保留**，翻译和同义改写计入保留。该版本运行层另新增 **9 份源码、4,184 行**，单独核算。统计口径、对应条目与复算方法见[内容对照记录](./evals/records/2026-11-29-upstream-content-comparison.md)。
 
-最新正式版：**1.2.0**。main 分支包含尚未发布的交互教学与作业弹窗优化。按知识选择参数实验、过程步进、对照或阅读，在观察与操作中建立理解；正式课逐节推进，独立补充课巩固难点。
+最新正式版：[**1.2.1**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.1)。本次更新强化交互式理解、完整课节与响应式阅读；作业和疑难集中在弹窗中，课堂保留题目与作答入口。详见 [1.2.1 更新说明](./docs/releases/1.2.1.md)。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
@@ -40,8 +40,8 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 - **主线与补充**：每次推进一节正式课，按需同时提供补充课，分别展示与保存。
 - **完整课节**：以一项核心能力串起机制、推导、完整示范、交互和应用。[安全Agent循环示范](./teach-pro/references/examples/agent-loop/README.md)。
 - **图解教学**：通过流程图、架构图与代码建立理解，配合一手阅读和视频导学。
-- **交互式理解**：预测、操作、观察、解释与迁移相连；题目旁一键打开作业弹窗，作答状态自动更新。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
-- **主题化页面**：按学习主题选择课程级视觉风格与灵活版式，侧栏可折叠。
+- **交互式理解**：参数实验、逐步演示、对照与原文标注服务不同知识；支持回退、复位和静态讲解。题目旁一键打开作业弹窗，作答状态自动更新。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
+- **舒适阅读**：正文、图解与代码按内容组合排版，窄屏保持可读；按学习主题选择视觉风格，侧栏可折叠。
 - **资源导学**：精选一手阅读与视频，标明学习位置、用途和任务。
 - **本地学习记录**：自动保存作答、疑难与聊天，供课程生成 AI 参考。
 - **课内 AI 答疑**：冻结标题栏一键打开大弹窗，紧凑输入、真实流式回复、多轮交流与 Markdown 排版。
@@ -57,7 +57,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的 Agent 环境中，安装 Node.js 22.20+ 后运行：
 
 ```sh
-npx skills add RoamerFly/teach-pro-skill --skill teach-pro
+npx skills add RoamerFly/teach-pro-skill@v1.2.1 --skill teach-pro
 ```
 
 按提示选择目标 Agent，默认安装到当前项目。
@@ -67,7 +67,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 也可以向具备文件操作与命令执行能力的 AI 发送：
 
 ```text
-帮我安装“学途智伴”Skill，仓库地址是 https://github.com/RoamerFly/teach-pro-skill，技能目录是 teach-pro/。请安装到当前 Agent 的技能目录，并确认可以识别和调用 teach-pro。
+帮我安装“学途智伴”Skill 的 1.2.1 正式版，仓库地址是 https://github.com/RoamerFly/teach-pro-skill，版本标签是 v1.2.1，技能目录是 teach-pro/。请安装到当前 Agent 的技能目录，并确认可以识别和调用 teach-pro。
 ```
 
 ### 创建课程
@@ -109,6 +109,8 @@ cd teach-pro-skill/example/agent-security
 
 [高等数学课程示例](./example/calculus/README.md) 来自 TeleAgent 的真实运行，展示零基础访谈、网页学习、作答与正式课、补充课接续。
 
+[交互设计课程示例](./teach-pro/references/examples/interface-design/README.md)围绕目标、操作、状态、反馈与恢复建立分析框架，配有本地搜索原型、表单保存带读与跨场景比较。学习路线覆盖交互原理、常见模式、任务组织与案例分析。
+
 ## 界面预览
 
 ### 图解与练习
@@ -147,6 +149,19 @@ cd teach-pro-skill/example/agent-security
 
 启动器自动检查密钥存储依赖，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
 
+## 已有课程升级
+
+安装新版 Skill 后，新生成课程使用新版模板。已有课程可用包内工具预览并更新七个共享界面资产；工具保留原课文、作答、聊天与设置，并生成可回滚备份。
+
+在 Skill 根目录运行：
+
+```sh
+python scripts/upgrade_assets.py <课程目录>
+python scripts/upgrade_assets.py <课程目录> --apply
+```
+
+更新后重启课程服务并刷新页面。课程专属原型与讲解由教学 Agent 结合当前课程补充。
+
 ## 项目结构
 
 ```text
@@ -163,7 +178,7 @@ tests/         运行、页面与发布回归检查
 从当前 Git 提交构建日常版与赛事版 Skill 包：
 
 ```sh
-python scripts/build_release.py dist --ref v1.2.0 --tag v1.2.0
+python scripts/build_release.py dist --ref v1.2.1 --tag v1.2.1
 ```
 
 输出两个 Skill ZIP、`SHA256SUMS` 与来源清单；两个包共享教学与运行代码，赛事版调整中文元数据及目录布局。打包会检查引用、运行代码一致性和启动器权限。
@@ -175,7 +190,7 @@ python scripts/build_release.py dist --ref v1.2.0 --tag v1.2.0
 ## 文档与反馈
 
 - [Skill 使用说明](./teach-pro/README.md)
-- [1.2.0 发布说明](./docs/releases/1.2.0.md)
+- [1.2.1 发布说明](./docs/releases/1.2.1.md)
 - [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
 - [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
 - [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)

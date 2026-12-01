@@ -1,0 +1,27 @@
+{
+  "version": "1.2.1",
+  "date": "2026-12-01",
+  "authorization": "用户明确要求发布1.2.1并在更新描述说明此次内容",
+  "stage": "local-preflight",
+  "checks": {
+    "python": {
+      "total": 185,
+      "passed": 176,
+      "skipped": 9
+    },
+    "node": {
+      "total": 44,
+      "passed": 44
+    },
+    "streaming_response": {
+      "total": 40,
+      "passed": 40
+    },
+    "skill_metadata": "passed",
+    "diff_whitespace": "passed"
+  },
+  "browser_evidence": "evals/records/2026-12-01-interface-foundations.md",
+  "release_notes": "docs/releases/1.2.1.md",
+  "historical_comparison": "README中的68/25/7比例仍明确对应v1.2.0固定快照",
+  "publication": "通过release.yml显式publish=true执行；远程结果以Actions和Release回执为准"
+}
