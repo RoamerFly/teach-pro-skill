@@ -24,7 +24,17 @@ class InterfaceCourseTests(unittest.TestCase):
             self.assertIn('data-interactive="window-behavior"', text)
             self.assertIn('data-save-key="lesson-0001-ui-design-answer"', text)
             self.assertIn('data-save-key="lesson-0001-ui-observation"', text)
-            self.assertEqual(text.count('<svg'), 5)
+            self.assertIn('data-interactive="search-flow"', text)
+            self.assertIn('id="window-example"', text)
+            self.assertIn('id="save-recover"', text)
+            self.assertIn('交互设计是什么，怎样分析一次交互？', text)
+            self.assertIn('交互设计系统学习：概念、原理与案例', (root / 'index.html').read_text(encoding='utf-8'))
+            self.assertNotIn('点关闭后，软件去了哪里？', text)
+            # The window example is supplementary; core teaching crosses tasks.
+            main = text.split('<details id="window-example">')[0]
+            for term in ('User Interface', 'Interaction Design', 'User Experience', '任务流程', '空状态', '保存草稿'):
+                self.assertIn(term, main)
+            self.assertIn('lesson-0001-search-observation', text)
             self.assertFalse((root / 'learner-submissions').exists())
             self.assertFalse((root / 'learner-chats').exists())
             self.assertIn('阶段6', (root / 'ROADMAP.md').read_text(encoding='utf-8'))

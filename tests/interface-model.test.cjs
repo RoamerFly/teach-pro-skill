@@ -22,3 +22,13 @@ test('reachable states preserve task progress and process invariants for repeate
   for(const action of actions)for(const remember of [false,true])queue.push(transition(s,action,remember));
  }assert(seen.size>30);
 });
+const search=require('../teach-pro/references/examples/interface-design/search-flow.js');
+test('search state paths distinguish empty input, empty results and failure with retry',()=>{
+ let s=search.initial();s=search.transition(s,'search','  ');assert.equal(s.phase,'idle');
+ s=search.transition(s,'search','天文学');assert.equal(s.phase,'loading');s=search.transition(s,'resolve');assert.equal(s.phase,'empty');
+ s=search.transition(s,'search','界面');s=search.transition(s,'fail');assert.equal(s.phase,'error');assert.equal(s.query,'界面');s=search.transition(s,'retry');assert.equal(s.phase,'loading');s=search.transition(s,'resolve');assert.equal(s.phase,'results');assert.equal(s.items.length,1);
+});
+test('search detail return retains the committed query and results, and invalid actions are inert',()=>{
+ const original=search.initial();let s=search.transition(original,'search','交互');const loading=s;s=search.transition(s,'search','界面');assert.deepEqual(s,loading);s=search.transition(s,'resolve');assert.equal(s.items.length,2);
+ assert.deepEqual(search.transition(s,'open','不存在的课程'),s);const results=s;s=search.transition(s,'open',s.items[0]);assert.equal(s.phase,'detail');s=search.transition(s,'back');assert.equal(s.phase,'results');assert.equal(s.query,'交互');assert.deepEqual(s.items,results.items);assert.equal(original.phase,'idle');assert.deepEqual(search.transition(s,'reset'),search.initial());
+});

@@ -1,0 +1,21 @@
+/* Lesson-local diagrams and search interface, sharing the course's reading palette. */
+.interaction-loop { margin: 1.3rem 0; }
+.interaction-loop ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; padding: 0; list-style: none; }
+.interaction-loop li { padding-block: .7rem; border-block: 1px solid var(--border); min-width: 0; }
+.interaction-loop strong, .interaction-loop span { display: block; }
+.interaction-loop strong { color: var(--accent); }
+.interaction-loop span { margin-top: .3rem; font-size: .88rem; }
+.search-simulator { padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; }
+.search-simulator [hidden] { display: none !important; }
+.search-simulator form > div { display: flex; gap: .6rem; margin-block: .4rem 1rem; }
+.search-simulator input { flex: 1; width: 0; min-width: 0; padding: .6rem; border: 1px solid var(--border); border-radius: .4rem; color: var(--text); background: var(--surface-2); }
+.search-simulator [data-search-results] { padding-left: 0; list-style: none; }
+.search-simulator [data-search-results] button { width: 100%; margin-bottom: .5rem; text-align: start; }
+.search-detail { padding-block: 1rem; border-block: 1px solid var(--border); }
+.search-state-figure { padding: 1rem 0; margin: 1rem 0; overflow-x: auto; }
+.search-state-figure svg { display: block; width: 100%; max-width: 52rem; height: auto; margin-inline: auto; }
+.search-state-figure rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+.search-state-figure path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.search-state-figure text { fill: var(--text); font-family: inherit; font-size: 17px; }
+@container lesson-reading (max-width: 43rem) { .interaction-loop ol { grid-template-columns: minmax(0,1fr); gap: 0; } .interaction-loop li { display: grid; grid-template-columns: 7rem 1fr; gap: .7rem; border-top: 0; } .interaction-loop span { margin: 0; } }
+@media print { .search-simulator { break-inside: avoid; } .search-simulator form, .search-simulator button { display: none; } }
