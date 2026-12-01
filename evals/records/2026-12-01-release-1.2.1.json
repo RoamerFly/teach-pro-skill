@@ -23,5 +23,12 @@
   "browser_evidence": "evals/records/2026-12-01-interface-foundations.md",
   "release_notes": "docs/releases/1.2.1.md",
   "historical_comparison": "README中的68/25/7比例仍明确对应v1.2.0固定快照",
-  "publication": "通过release.yml显式publish=true执行；远程结果以Actions和Release回执为准"
+  "publication": "通过release.yml显式publish=true执行；远程结果以Actions和Release回执为准",
+  "ci_runner_adjustment": {
+    "reason": "前次Actions回执：macOS ARM runner容量不足，多次调度失败后取消；本轮ARM仍排队",
+    "runner": "macos-15-intel",
+    "matrix": "Windows/Linux/macOS，Python 3.10/3.12全部保留",
+    "tag_policy": "v1.2.1保持指向8958f05；仅在main更新执行工作流，以tag检出技能源码构建和发布",
+    "official_runner_reference": "https://github.com/actions/runner-images"
+  }
 }
