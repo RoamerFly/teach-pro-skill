@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 1920,
+      "theme": "light",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "noOverflow": true,
+      "overviewVisible": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "noOverflow": true,
+      "overviewVisible": true
+    }
+  ],
+  "focusedCharacters": 154,
+  "fullCharacters": 498,
+  "independentInstances": true,
+  "resume": true,
+  "keyboard": true,
+  "deepLink": true,
+  "fullOverview": true,
+  "noAssessmentWrites": true,
+  "largeText": true,
+  "print": true,
+  "noJavaScript": true,
+  "storageBlocked": true,
+  "errors": [],
+  "remote": []
+}

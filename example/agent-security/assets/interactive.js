@@ -98,6 +98,66 @@
   }
   scope.TeachInteractive = { register, models, mount };
 
+  // Learner-controlled example reading: keep the whole process visible and
+  // align one explanation with it. Reading position is not assessment evidence.
+  register('walkthrough', (root, c) => {
+    const steps = [...root.querySelectorAll('[data-walkthrough-step]')];
+    const controls = [...root.querySelectorAll('[data-walkthrough-go]')];
+    if (steps.length < 2 || steps.some(step => !step.id) || new Set(steps.map(step => step.id)).size !== steps.length ||
+        controls.length !== steps.length || new Set(controls.map(button => button.dataset.walkthroughGo)).size !== steps.length ||
+        controls.some(button => button.tagName !== 'BUTTON' || !steps.some(step => step.id === button.dataset.walkthroughGo)))
+      throw new Error('讲读步骤与过程入口需要一一对应。');
+    let index = Math.max(0, steps.findIndex(step => step.id === c.restored?.step));
+    let expanded = c.restored?.expanded === true;
+    root.querySelectorAll('.walkthrough-layout table').forEach(table => {
+      table.setAttribute('role', 'table');
+      const labels = [...table.querySelectorAll('thead th')].map(th => th.textContent);
+      table.querySelectorAll('thead,tbody').forEach(group => group.setAttribute('role', 'rowgroup'));
+      table.querySelectorAll('tr').forEach(row => row.setAttribute('role', 'row'));
+      table.querySelectorAll('th').forEach(th => th.setAttribute('role', 'columnheader'));
+      table.querySelectorAll('tbody tr').forEach(row => [...row.children].forEach((cell, i) => { cell.dataset.walkthroughLabel = labels[i] || ''; cell.setAttribute('role', 'cell'); }));
+    });
+    const previous = c.find('[data-walkthrough-previous]'), next = c.find('[data-walkthrough-next]');
+    const view = c.find('[data-walkthrough-view]'), status = c.find('[data-walkthrough-status]');
+    const render = () => {
+      root.classList.toggle('walkthrough-expanded', expanded);
+      steps.forEach((step, i) => { step.hidden = !expanded && i !== index; });
+      controls.forEach(button => {
+        const active = button.dataset.walkthroughGo === steps[index].id;
+        button.setAttribute('aria-current', active ? 'step' : 'false');
+        button.setAttribute('aria-controls', button.dataset.walkthroughGo);
+        button.setAttribute('aria-expanded', String(expanded || active));
+      });
+      root.querySelectorAll('[data-walkthrough-node]').forEach(node => node.classList.toggle('is-current', node.dataset.walkthroughNode === steps[index].id));
+      if (previous) previous.disabled = index === 0;
+      if (next) next.disabled = index === steps.length - 1;
+      if (view) { view.textContent = expanded ? '逐步讲读' : '展开全部讲读'; view.setAttribute('aria-pressed', String(expanded)); }
+      if (status) status.textContent = `第 ${index + 1} / ${steps.length} 步 · ${steps[index].querySelector('h3,h4')?.textContent || ''}`;
+      c.remember({ step: steps[index].id, expanded });
+    };
+    const select = (value, focus = false) => {
+      index = Math.max(0, Math.min(steps.length - 1, value)); render();
+      if (focus) controls.find(button => button.dataset.walkthroughGo === steps[index].id)?.focus({ preventScroll: true });
+    };
+    c.on('[data-walkthrough-go]', 'click', event => select(steps.findIndex(step => step.id === event.currentTarget.dataset.walkthroughGo)));
+    c.on('[data-walkthrough-go]', 'keydown', event => {
+      const own = steps.findIndex(step => step.id === event.currentTarget.dataset.walkthroughGo);
+      const value = { ArrowDown: own + 1, ArrowRight: own + 1, ArrowUp: own - 1, ArrowLeft: own - 1, Home: 0, End: steps.length - 1 }[event.key];
+      if (value !== undefined) { event.preventDefault(); select(value, true); }
+    });
+    c.on('[data-walkthrough-previous]', 'click', () => select(index - 1, true));
+    c.on('[data-walkthrough-next]', 'click', () => select(index + 1, true));
+    c.on('[data-walkthrough-view]', 'click', () => { expanded = !expanded; render(); });
+    const followHash = () => {
+      let target; try { target = doc.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+      const found = steps.findIndex(step => step === target || step.contains(target));
+      if (found >= 0) { select(found); target.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    };
+    root.querySelectorAll('[data-walkthrough-controls]').forEach(node => { node.hidden = false; });
+    controls.forEach(button => { button.disabled = false; });
+    render(); followHash(); scope.addEventListener('hashchange', followHash);
+  });
+
   register('statistics', (root, c) => {
     const data = c.find('[data-input="values"]'), outlier = c.find('[data-input="outlier"]');
     const defaults = { values: data.value, outlier: outlier.value };

@@ -56,6 +56,23 @@ class InteractiveTeachingTests(unittest.TestCase):
             self.assertIn('x_next', context['text'])
             self.assertIn('0<η<1/a', context['text'])
             self.assertNotIn('TeachInteractive.register', context['text'])
+            for explanation in ('先把方向变成位移', '在新位置重新判断坡度', '把单步计算连成轨迹'):
+                self.assertIn(explanation, context['text'])
+
+    def test_checker_catches_broken_walkthrough_and_missing_static_explanations(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = build(Path(temp) / 'course')
+            page = course / 'lessons/0002-gradient-descent.html'
+            source = page.read_text(encoding='utf-8')
+            cases = [
+                (source.replace('data-walkthrough-go="gradient-step-two"', 'data-walkthrough-go="gradient-step-one"'), 'WALKTHROUGH_STEPS'),
+                (source.replace('id="gradient-step-three"', 'id="wrong-target"'), 'WALKTHROUGH_STEPS'),
+                (source.replace('id="gradient-step-three" data-walkthrough-step', 'id="gradient-step-three" data-walkthrough-step hidden'), 'WALKTHROUGH_STATIC'),
+            ]
+            for content, expected in cases:
+                with self.subTest(expected=expected):
+                    page.write_text(content, encoding='utf-8')
+                    self.assertIn(expected, {i['code'] for i in check_course(course)['issues']})
 
     def test_checker_catches_incomplete_interactive_deployment(self):
         with tempfile.TemporaryDirectory() as temp:

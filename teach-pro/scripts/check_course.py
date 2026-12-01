@@ -230,6 +230,18 @@ def check_course(root):
             for lab in interactive:
                 if not lab.attrs.get('id'):
                     issue(relative, lab.line, 'INTERACTIVE_ID', '交互实例需有稳定唯一id')
+                if lab.attrs.get('data-interactive') == 'walkthrough':
+                    children = list(lab.descendants())
+                    steps = [n for n in children if 'data-walkthrough-step' in n.attrs]
+                    controls = [n for n in children if 'data-walkthrough-go' in n.attrs]
+                    step_ids = [n.attrs.get('id') for n in steps]
+                    targets = [n.attrs.get('data-walkthrough-go') for n in controls]
+                    if (len(steps) < 2 or not all(step_ids) or len(set(step_ids)) != len(steps)
+                            or len(targets) != len(steps) or set(targets) != set(step_ids)
+                            or any(n.tag != 'button' for n in controls)):
+                        issue(relative, lab.line, 'WALKTHROUGH_STEPS', '分步讲读需至少两个独立步骤，入口按钮与步骤id一一对应')
+                    if any('hidden' in n.attrs for n in steps):
+                        issue(relative, lab.line, 'WALKTHROUGH_STATIC', '初始HTML保留全部讲读步骤可见，脚本挂载后再增强')
                 for field in lab.descendants():
                     if 'data-experiment-record' in field.attrs and (field.tag != 'textarea' or not field.attrs.get('data-save-key') or 'hidden' in field.attrs):
                         issue(relative, field.line, 'INTERACTIVE_RECORD', '正式实验记录使用预声明的可见textarea与保存键')

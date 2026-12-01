@@ -9,11 +9,14 @@
   <p>可以直接从差值看这件事：令一次很小的变化为h，损失差为(x+h)²−x²=2xh+h²。除以h得到2x+h，再让h趋近0，就得到导数2x。这个展开把“局部坡度”和代数连接起来：小范围内，损失变化约为梯度乘以参数变化。</p>
   <p>在x=0时梯度为0，而且平方损失已经达到最小值。对本例，这两件事在同一位置成立。学习更复杂函数时，还要检查驻点周围的形状；本课先借助可直接看见的谷底建立直觉，再研究每一步为什么可能跨过它。</p>
 </section>
-<section id="gradient-update">
+<section id="gradient-update" class="walkthrough lesson-wide" data-interactive="walkthrough" data-remember="true">
   <h2>从下降方向得到更新公式</h2>
   <p>为了让损失在当前位置下降，我们沿<strong>梯度的反方向</strong>移动：新参数=旧参数−学习率×梯度。学习率η控制移动的尺度，梯度负责方向和局部陡峭程度。对当前函数，把梯度2x代入，得到<span class="inline-formula">x<sub>next</sub> = x − η·2x = (1−2η)x</span>。这个等式可以预测一次变化，也可以反复使用来追踪整个过程。</p>
-  <div class="table-wrap"><table><caption>起点3、学习率0.2，连续走三步</caption><thead><tr><th>本步起点</th><th>起点梯度2x</th><th>位移−0.2×梯度</th><th>更新后位置</th><th>更新后损失</th></tr></thead><tbody><tr><td>3</td><td>6</td><td>−1.2</td><td>1.8</td><td>3.24</td></tr><tr><td>1.8</td><td>3.6</td><td>−0.72</td><td>1.08</td><td>1.1664</td></tr><tr><td>1.08</td><td>2.16</td><td>−0.432</td><td>0.648</td><td>0.419904</td></tr></tbody></table></div>
-  <p>逐行读表：每一行都从当前起点重新计算梯度，再得到这一步的位移。第二步使用1.8对应的梯度3.6；如果一直使用最初的梯度6，执行的就成了另一种过程。对照每一行的损失，可以验证参数确实越来越接近谷底。接下来在实验台按同一顺序操作，看数字与曲线上的圆点怎样对应。</p>
+  <div class="walkthrough-controls" data-walkthrough-controls hidden><button type="button" data-walkthrough-previous>上一步</button><button type="button" data-walkthrough-next>下一步</button><p data-walkthrough-status role="status" aria-live="polite"></p><button type="button" data-walkthrough-view aria-pressed="false">展开全部讲读</button></div>
+  <div class="walkthrough-layout"><div class="table-wrap"><table><caption>起点3、学习率0.2：点步骤对照计算</caption><thead><tr><th>步</th><th>本步起点</th><th>起点梯度2x</th><th>位移</th><th>更新后位置</th><th>更新后损失</th></tr></thead><tbody><tr data-walkthrough-node="gradient-step-one"><td><button disabled type="button" data-walkthrough-go="gradient-step-one">第1步</button></td><td>3</td><td>6</td><td>−1.2</td><td>1.8</td><td>3.24</td></tr><tr data-walkthrough-node="gradient-step-two"><td><button disabled type="button" data-walkthrough-go="gradient-step-two">第2步</button></td><td>1.8</td><td>3.6</td><td>−0.72</td><td>1.08</td><td>1.1664</td></tr><tr data-walkthrough-node="gradient-step-three"><td><button disabled type="button" data-walkthrough-go="gradient-step-three">第3步</button></td><td>1.08</td><td>2.16</td><td>−0.432</td><td>0.648</td><td>0.419904</td></tr></tbody></table></div>
+  <div class="walkthrough-panels"><section id="gradient-step-one" data-walkthrough-step><h3>先把方向变成位移</h3><p>当前位置3，梯度为6。沿反方向走，位移是<span class="inline-formula">−0.2 × 6 = −1.2</span>。所以新位置为1.8，损失从9降到3.24。</p><p><strong>负位移表示向左移动。</strong>这里先区分当前位置、移动距离和新位置，再把它们与曲线上的圆点对应。</p></section>
+  <section id="gradient-step-two" data-walkthrough-step><h3>在新位置重新判断坡度</h3><p>第二步从1.8开始，因此梯度重新算成3.6。位移<span class="inline-formula">−0.2 × 3.6 = −0.72</span>，更新后为1.08，损失为1.1664。</p><p><strong>每一步都用当前位置的梯度。</strong>如果继续用最初的6，计算的就成了另一条路径；靠近谷底时，当前函数的坡度与位移也逐渐缩小。</p></section>
+  <section id="gradient-step-three" data-walkthrough-step><h3>把单步计算连成轨迹</h3><p>第三步梯度为2.16，位移为−0.432，位置到0.648，损失到0.419904。参数连续乘以<span class="inline-formula">1−2η = 0.6</span>，所以越来越接近0。</p><p>回看三行数据，<strong>起点更新、梯度重算、损失下降</strong>连接成同一个过程。接下来在实验台按同样顺序执行，对照数字与曲线。</p></section></div></div>
 </section>
 <section id="gradient-lab" class="learning-lab" data-interactive="gradient">
   <h2>沿着损失曲线走一步</h2>

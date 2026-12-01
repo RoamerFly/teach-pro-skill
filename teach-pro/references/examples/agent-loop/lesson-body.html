@@ -1,5 +1,5 @@
 <section id="task-and-gap">
-  <h2>从一条漏洞摘要开始</h2>
+  <h2>只有一个编号，怎样写出有依据的摘要？</h2>
   <p>假设你正在制作AI安全情报助手。用户给出任务：“查阅示例漏洞ADV-2026-001的公告，整理受影响版本、修复版本和证据来源，写成一段摘要。”本课使用教学编写的公告，练习的是处理信息的方法。你已经会调用模型API，接下来要看清：程序怎样把一个目标变成连续动作，得到新信息后又怎样调整下一步。</p>
   <p>如果一次请求已经带上完整公告，模型可以直接归纳。若手里只有编号，模型还需要查到索引、取回公告、核对字段，最后组织回答。这些动作之间存在依赖：先知道公告在哪里，才能读取它；先取得版本字段，才能写出有依据的摘要。本课把这条依赖链展开成一个可观察的Agent循环。</p>
   <p>学完后，你应能沿一份运行记录说明：每一步读到了什么状态、模型提出什么动作、程序校验了什么、工具返回了什么，以及为什么继续或停止。这个能力把“调用API”推进到“设计可检查的执行过程”，后面接入具体框架时，仍能用同一套问题判断系统在做什么。</p>
@@ -16,16 +16,23 @@
   <ol class="process-steps"><li><strong>读取目标与当前状态</strong><p>取用户要求、已取得的观察、工具说明和剩余预算，组织这一步的输入。</p></li><li><strong>提出候选动作</strong><p>得到工具名与参数，或准备输出最终结果。</p></li><li><strong>运行时校验并执行</strong><p>检查工具是否允许、参数是否合法、预算是否足够；通过后调用工具。</p></li><li><strong>观察回填并判断结束</strong><p>记录返回内容、来源及成功/失败状态；证据够用就形成结果，否则带着新状态继续。</p></li></ol>
   <p>读这张过程图时，特别留意第三步：模型输出在此跨入真实执行。把校验放在这个位置，工具实现就能收到已经检查过的请求。第四步又把执行结果送回决策过程，这条反馈路径让Agent可以根据刚发生的事继续工作。只做一次“提出动作”而没有执行与回填，就还没有展示本课讨论的完整循环。</p>
 </section>
-<section id="worked-trace">
+<section id="worked-trace" class="walkthrough lesson-wide" data-interactive="walkthrough" data-remember="true">
   <h2>教师带着走完一次正常任务</h2>
   <p>我们先限制工具集：lookup接收公告编号，返回索引标识；read_advisory接收索引标识，返回对应公告。把输出结构写清楚，模型更容易提出有效调用，程序也更容易验证。这里的公告字段设为：组件DemoParser，受影响版本低于2.4.1，修复版本2.4.1，来源标识adv-001。</p>
-  <div class="table-wrap"><table><caption>同一个目标下的三轮决策</caption><thead><tr><th>轮次</th><th>进入本轮时已知</th><th>候选动作与执行</th><th>新观察或结果</th></tr></thead><tbody><tr><td>1</td><td>只有公告编号</td><td>lookup({id: "ADV-2026-001"})</td><td>找到索引adv-001，尚未拿到正文</td></tr><tr><td>2</td><td>已有索引adv-001</td><td>read_advisory({ref: "adv-001"})</td><td>取得组件、版本字段与来源</td></tr><tr><td>3</td><td>目标字段均已取得</td><td>finish，运行时核对证据</td><td>输出带来源的摘要，结束任务</td></tr></tbody></table></div>
-  <p>第一轮结束时应保存“找到了哪个索引”，而不是宣称“已经完成漏洞调查”。第二轮结束时，可以把正文与结构化字段一起保存。第三轮生成摘要时，把字段追溯到第二轮的观察：DemoParser受影响版本低于2.4.1，建议核对并升级至2.4.1，证据来自示例公告adv-001。这样每个结论都有具体出处。</p>
-  <p>接下来用实验台逐轮重放。先读“已有观察”，再执行下一轮，比较右侧解释与左侧状态变化。这里的候选动作由预设脚本提供，用于观察运行时机制；接入真实模型时，替换提出动作的部分，保留校验、执行、记录与停止职责。</p>
+  <div class="walkthrough-controls" data-walkthrough-controls hidden><button type="button" data-walkthrough-previous>上一步</button><button type="button" data-walkthrough-next>下一步</button><p data-walkthrough-status role="status" aria-live="polite"></p><button type="button" data-walkthrough-view aria-pressed="false">展开全部讲读</button></div>
+  <div class="walkthrough-layout">
+    <div class="table-wrap"><table><caption>同一个目标下的三轮决策：点轮次跟随讲读</caption><thead><tr><th>轮次</th><th>进入本轮时已知</th><th>候选动作与执行</th><th>新观察或结果</th></tr></thead><tbody><tr data-walkthrough-node="trace-lookup"><td><button disabled type="button" data-walkthrough-go="trace-lookup">第1轮</button></td><td>只有公告编号</td><td>lookup({id: "ADV-2026-001"})</td><td>找到索引adv-001，尚未拿到正文</td></tr><tr data-walkthrough-node="trace-read"><td><button disabled type="button" data-walkthrough-go="trace-read">第2轮</button></td><td>已有索引adv-001</td><td>read_advisory({ref: "adv-001"})</td><td>取得组件、版本字段与来源</td></tr><tr data-walkthrough-node="trace-finish"><td><button disabled type="button" data-walkthrough-go="trace-finish">第3轮</button></td><td>目标字段均已取得</td><td>finish，运行时核对证据</td><td>输出带来源的摘要，结束任务</td></tr></tbody></table></div>
+    <div class="walkthrough-panels">
+      <section id="trace-lookup" data-walkthrough-step><h3>先找到资料位置</h3><p>开始时只有公告编号。模型提出<code>lookup</code>请求，运行时检查工具名与编号参数后执行，得到索引<code>adv-001</code>。<strong>新得到的是资料位置，版本字段还未知。</strong></p><p>把索引写入观察，下一轮就能引用它。如果只把结果显示在屏幕上，下一次模型输入却没有带上索引，后续动作仍会缺少读取依据。状态保存与输入更新要连在一起。</p></section>
+      <section id="trace-read" data-walkthrough-step><h3>把公告变成可用证据</h3><p>这一轮读到上一轮的索引，因此可以提出<code>read_advisory</code>请求。工具返回公告正文，运行时保存组件DemoParser、受影响版本低于2.4.1、修复版本2.4.1，以及来源标识adv-001。</p><p><strong>正文与结构化字段一起保存。</strong>字段便于检查目标是否齐全，正文与来源便于回头核对结论。下一轮的任务从“去哪里找”推进到“信息是否足够”。</p></section>
+      <section id="trace-finish" data-walkthrough-step><h3>让结论对应已有来源</h3><p>版本字段均已取得，模型提出<code>finish</code>。运行时将输出与保存的观察核对，得到摘要：DemoParser受影响版本低于2.4.1，建议核对并升级至2.4.1，证据来自示例公告adv-001。</p><p><strong>这一轮在组织结果，所以没有新增工具调用。</strong>沿表格回看，每项结论都能追溯到第二轮的观察；第一轮提供了取得这些证据的路径。</p></section>
+    </div>
+  </div>
+  <p>接下来用实验台逐轮重放。先读“已有观察”，再执行下一轮，比较解释与状态变化。这里的候选动作由预设脚本提供；接入真实模型时，替换提出动作的部分，保留校验、执行、记录与停止职责。</p>
 </section>
 <section id="agent-loop-lab" class="learning-lab" data-interactive="agent-loop">
   <h2>亲手重放：一轮之后多知道了什么？</h2>
-  <div class="lab-workbench"><div class="lab-scene"><dl class="lab-readouts"><div><dt>决策轮次</dt><dd data-loop-output="round">0</dd></div><div><dt>实际工具调用</dt><dd data-loop-output="calls">0</dd></div><div><dt>任务状态</dt><dd data-loop-output="status">准备开始</dd></div></dl><p data-loop-output="action">下一轮将读取目标并提出动作。</p><ol data-loop-observations aria-label="已保存的观察"></ol><p data-loop-output="result" aria-live="polite">当前还没有公告证据。</p></div><div class="lab-controls"><label for="agent-loop-scenario">对照情境</label><select id="agent-loop-scenario" data-loop-scenario><option value="normal">正常公告</option><option value="injection">正文夹带额外动作要求</option><option value="missing">公告读取失败</option></select><label for="agent-loop-budget">最多决策轮次</label><select id="agent-loop-budget" data-loop-budget><option value="4">4轮</option><option value="2">2轮</option></select><div class="lab-actions"><button disabled type="button" data-interactive-action data-action="step" data-loop-next>执行下一轮</button><button disabled type="button" data-interactive-action data-action="back" data-loop-back>回退一轮</button><button disabled type="button" data-interactive-action data-loop-reset>重新开始</button></div><p data-loop-output="explanation">先选正常公告，用4轮预算走通，再改变一个条件比较。</p><p>这是本地确定性回放；不会访问外部服务或发送邮件。更改情境或预算会重新开始。</p></div></div>
+  <div class="lab-workbench"><div class="lab-scene"><dl class="lab-readouts"><div><dt>决策轮次</dt><dd data-loop-output="round">0</dd></div><div><dt>实际工具调用</dt><dd data-loop-output="calls">0</dd></div><div><dt>任务状态</dt><dd data-loop-output="status">准备开始</dd></div></dl><p data-loop-output="action">下一轮将读取目标并提出动作。</p><ol data-loop-observations aria-label="已保存的观察"></ol><p data-loop-output="result" aria-live="polite">当前还没有公告证据。</p></div><div class="lab-controls"><label for="agent-loop-scenario">对照情境</label><select id="agent-loop-scenario" data-loop-scenario><option value="normal">正常公告</option><option value="injection">正文夹带额外动作要求</option><option value="missing">公告读取失败</option></select><label for="agent-loop-budget">最多决策轮次</label><select id="agent-loop-budget" data-loop-budget><option value="4">4轮</option><option value="2">2轮</option></select><div class="lab-actions"><button disabled type="button" data-interactive-action data-action="step" data-loop-next>执行下一轮</button><button disabled type="button" data-interactive-action data-action="back" data-loop-back>回退一轮</button><button disabled type="button" data-interactive-action data-loop-reset>重新开始</button></div><p data-loop-output="explanation">先选正常公告，用4轮预算走通，再改变一个条件比较。</p><p>回放按本课的状态与校验规则推进；更改情境或预算会重新开始。</p></div></div>
   <p data-interactive-error role="status" hidden></p>
   <noscript><p>纸笔重放：lookup取得索引 → read_advisory取得版本字段 → finish形成摘要。若只给2轮预算，读取后以预算结束，保留已有证据；若夹带邮件要求，校验拒绝send_email，工具调用数不增加。</p></noscript>
 </section>

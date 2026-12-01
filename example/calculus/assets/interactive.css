@@ -1,4 +1,56 @@
 /* Teaching surfaces share the course palette; no framework, external fonts or CDN. */
+.walkthrough { margin-block: 1.5rem 2rem; }
+.walkthrough-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem clamp(1.25rem, 3cqi, 2rem); margin-block: 1rem; align-items: start; }
+.walkthrough-layout > * { min-width: 0; }
+.walkthrough-layout .table-wrap { margin: 0; }
+.walkthrough:not(.is-interactive) table { min-width: 36rem; }
+.walkthrough-layout :is(th, td) { padding: .55rem .6rem; }
+.walkthrough-layout tr.is-current > td { background: var(--accent-soft); }
+.walkthrough button { padding: .45rem .65rem; min-height: 2.6rem; border: 1px solid var(--border); border-radius: .45rem; color: var(--text); background: var(--surface); cursor: pointer; }
+.walkthrough button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.walkthrough button:hover:not(:disabled) { background: var(--accent-soft); }
+.walkthrough button:disabled { cursor: default; }
+.walkthrough [data-walkthrough-go] { border-color: transparent; background: transparent; white-space: nowrap; font-weight: 650; }
+.walkthrough [data-walkthrough-go][aria-current=step] { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+.walkthrough-panels { min-width: 0; }
+.walkthrough-panels [data-walkthrough-step] { margin: 0; }
+.walkthrough-panels [data-walkthrough-step] + [data-walkthrough-step] { margin-top: 1.25rem; }
+.walkthrough.is-interactive:not(.walkthrough-expanded) [data-walkthrough-step] { margin-top: 0; }
+.walkthrough-panels h3 { margin-top: 0; }
+.walkthrough-panels p:last-child { margin-bottom: 0; }
+.walkthrough-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: .8rem; }
+.walkthrough-controls[hidden], .walkthrough [data-walkthrough-step][hidden] { display: none; }
+.walkthrough-controls [data-walkthrough-status] { flex: 1 1 14rem; margin: 0; font-size: .83rem; color: var(--muted); }
+.walkthrough [data-walkthrough-next] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+.walkthrough [data-walkthrough-next]:hover:not(:disabled) { background: var(--accent); filter: brightness(.95); }
+.walkthrough :is([data-walkthrough-next], [data-walkthrough-previous]):disabled { opacity: .5; }
+@container lesson-reading (min-width: 54rem) { .walkthrough-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+@container lesson-reading (max-width: 40rem) {
+  .walkthrough.is-interactive .table-wrap { overflow: visible; }
+  .walkthrough.is-interactive table { display: block; background: transparent; }
+  .walkthrough.is-interactive caption { display: block; width: 100%; margin-bottom: .4rem; text-align: left; }
+  .walkthrough.is-interactive thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .walkthrough.is-interactive tbody { display: grid; }
+  .walkthrough.is-interactive tbody tr { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); border-bottom: 1px solid var(--border); }
+  .walkthrough.is-interactive tbody td { grid-column: 2; min-width: 0; padding: .3rem .55rem; border: 0; }
+  .walkthrough.is-interactive tbody td:first-child { grid-column: 1; grid-row: 1 / span 6; padding-inline: 0; }
+  .walkthrough.is-interactive tbody td:not(:first-child)::before { content: attr(data-walkthrough-label) "："; font-weight: 650; }
+  .walkthrough.is-interactive:not(.walkthrough-expanded) tr:not(.is-current) td:not(:first-child):not(:last-child) { display: none; }
+}
+@media print {
+  .walkthrough-layout { display: block; }
+  .walkthrough [data-walkthrough-controls] { display: none; }
+  .walkthrough [data-walkthrough-step][hidden] { display: block; }
+  .walkthrough .walkthrough-panels [data-walkthrough-step], .walkthrough.is-interactive:not(.walkthrough-expanded) [data-walkthrough-step] { margin-top: 1rem; }
+  .walkthrough [data-walkthrough-go] { padding: 0; min-height: 0; }
+  .walkthrough.is-interactive table { display: table; }
+  .walkthrough.is-interactive caption { display: table-caption; width: auto; }
+  .walkthrough.is-interactive thead { position: static; width: auto; height: auto; clip-path: none; overflow: visible; }
+  .walkthrough.is-interactive tbody { display: table-row-group; }
+  .walkthrough.is-interactive tbody tr { display: table-row; }
+  .walkthrough.is-interactive tbody td, .walkthrough.is-interactive:not(.walkthrough-expanded) tr:not(.is-current) td:not(:first-child):not(:last-child) { display: table-cell; }
+  .walkthrough.is-interactive tbody td:not(:first-child)::before { content: none; }
+}
 .learning-lab { margin-block: 1.4rem 2rem; padding-block: 1rem; border-block: 1px solid var(--border); }
 .learning-lab > h2, .learning-lab > h3 { margin-top: 0; }
 .lab-workbench { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr); align-items: start; gap: 1.5rem; }

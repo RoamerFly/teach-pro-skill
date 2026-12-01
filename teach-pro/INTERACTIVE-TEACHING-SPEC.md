@@ -21,6 +21,16 @@
 
 `assets/interactive.css` 与 `assets/interactive.js` 提供局部实验台、控件、状态反馈、结果记录和四个可运行参考实现：`statistics`、`gradient`、`binary`、`annotation`。实例源在 [交互示例](./references/examples/interactive/README.md)。它们是可组合的参考，不是所有课程的固定结构。
 
+### 阅读节奏与分步讲读
+
+让每段内容有明确的阅读动作：先看具体问题和预期收获，再对照图表、跟随示范、改变一个条件观察结果，最后用少量解释或迁移收束。段落承担原理，图表承载结构和数据，操作展示变化；同一段推理保持连贯，局部版式随这些职责变化。
+
+多步示范可用共享`walkthrough`组件：根元素声明`data-interactive="walkthrough"`；完整过程表或图中的按钮使用`data-walkthrough-go="步骤id"`，对应解释节声明唯一id与`data-walkthrough-step`，相应行或节点标`data-walkthrough-node="步骤id"`。主体用`.walkthrough-layout`、`.walkthrough-panels`；控件区用`.walkthrough-controls[data-walkthrough-controls]`并在初始HTML隐藏，提供previous/next/view/status四个`data-walkthrough-*`标记。入口按钮初始disabled，静态解释全部可见。示例见完整Agent课的worked-trace与梯度例的gradient-update。
+
+完整过程、核心公式和决定性条件保持可见；当前步骤的讲读与对应位置联动高亮，支持任意回看、键盘前后选择和“展开全部讲读”。打印及无JS呈现全部步骤。可选`data-remember="true"`仅恢复讲读位置，存于独立探索键；点击与阅读状态不进入掌握判断。讲读无需强制作答或解锁下一步。
+
+图文邻近与示范/独立应用的组合参考[IES教学实践指南](https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published)；本组件是落实这些设计原则的产品实现，效果由实际学习反馈检验。
+
 根元素使用稳定 `id`、`class="learning-lab"`、`data-interactive="名称"`；控件使用原生 label/input/select/button。专属逻辑在共享脚本之后加载：
 
 ```js
