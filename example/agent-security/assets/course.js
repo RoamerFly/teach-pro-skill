@@ -132,6 +132,36 @@
     updateTheme();
   }
 
+  // Entry assessment belongs to the course sequence, before its formal lessons.
+  if (sidebar?.querySelectorAll) {
+    const entries = [...sidebar.querySelectorAll('a[href]')].filter(link => /(?:^|\/)practice\/entry-assessment\.html(?:[?#].*)?$/.test(link.getAttribute('href') || '') || link.dataset.courseEntry !== undefined);
+    let list = sidebar.querySelector('.course-list');
+    if (entries.length) {
+      if (!list) {
+        const nav = document.createElement('nav'); nav.className = 'sidebar-section'; nav.setAttribute('aria-label', '全部课程');
+        const heading = document.createElement('h2'); heading.textContent = '课程目录';
+        list = document.createElement('ol'); list.className = 'course-list'; nav.append(heading, list);
+        (sidebar.querySelector('.sidebar-scroll') || sidebar).append(nav);
+      }
+      const link = entries.find(item => list.contains(item)) || entries[0];
+      const previous = link.parentElement, owner = link.closest('nav');
+      const item = previous.tagName === 'LI' ? previous : document.createElement('li');
+      item.classList.add('course-entry-item');
+      if (link.parentElement !== item) item.append(link);
+      list.prepend(item); link.dataset.courseEntry = '';
+      if (!link.querySelector('.course-entry-caption')) {
+        const caption = document.createElement('small'); caption.className = 'course-entry-caption'; caption.textContent = '学习起点'; link.prepend(caption);
+      }
+      try { if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page'); } catch {}
+      for (const duplicate of entries) if (duplicate !== link) {
+        const parent = duplicate.parentElement, nav = duplicate.closest('nav'); duplicate.remove();
+        if (parent?.matches('li') && !parent.textContent.trim()) parent.remove();
+        if (nav && nav !== list.closest('nav') && !nav.querySelector('a, button')) nav.remove();
+      }
+      if (owner && owner !== list.closest('nav') && !owner.querySelector('a, button')) owner.remove();
+      if (previous !== item && previous.matches('li') && !previous.textContent.trim()) previous.remove();
+    }
+  }
   // Course-local navigation state. Settings must not replace the reader's scroll.
   if (sidebar && typeof URL === 'function' && location.href) {
     const settingsLink = sidebar.querySelector('.course-settings-nav a');

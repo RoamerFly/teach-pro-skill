@@ -46,21 +46,22 @@ def build(output: Path, learner: dict | None = None) -> Path:
                   ROADMAP_HTML=roadmap_html,
                   GENERATED_LESSON_CARDS=f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card" data-status="current"><h3><a href="./lessons/{LESSON}">第1课：交互设计是什么，怎样分析一次交互？</a></h3><p>通用概念、搜索原型、保存流程带读、多场景对照与一项分析任务；窗口行为可选看。</p></article></div>',
                   ASSESSMENT_DESCRIPTION='3个简短观察问题，约5分钟；按已有经验回答。')
-    values['ADDITIONAL_FILES_NAV'] = '<nav class="sidebar-section" aria-label="开始之前"><a href="./practice/entry-assessment.html">入门观察</a></nav>'
+    values['ADDITIONAL_FILES_NAV'] = ''
     values['COURSE_NAVIGATION'] = f'<li><a href="./lessons/{LESSON}">第1课 · 交互设计入门</a></li>'
     values['CURRENT_PAGE_NAV'] = '<li><a href="#review">从这里开始</a></li><li><a href="#mission">学习目标</a></li><li><a href="#roadmap">完整学习路线</a></li><li><a href="#lessons">已生成课程</a></li>'
-    (course / 'index.html').write_text(render('course-index.html', values), encoding='utf-8')
+    (course / 'index.html').write_text(render('course-index.html', values).replace('data-course-entry href="./practice/entry-assessment.html">入门评估', 'data-course-entry href="./practice/entry-assessment.html">入门观察'), encoding='utf-8')
+    values['COURSE_NAVIGATION_FROM_ASSESSMENT'] = f'<li><a href="../lessons/{LESSON}">第1课 · 交互设计入门</a></li>'
     values['ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA'] = ''.join(
         f'<section data-homework data-homework-title="{escape(title, quote=True)}"><h3>{escape(title)}</h3><p data-homework-question>{escape(question)}</p><div data-homework-response><label for="{key}">你的观察与想法</label><textarea id="{key}" data-save-key="{key}" rows="2" placeholder="按使用经验描述，不熟悉的部分也可以写下来。"></textarea></div></section>'
         for key, title, question in [
             ('entry-ui-observation', '回忆一次顺手或困惑的操作', '选一款常用软件，描述一次搜索、保存、返回或其他操作：你想做什么，系统怎样回应，哪里顺手或让你疑惑？'),
             ('entry-ui-explanation', '你怎样判断操作是否完成？', '搜索资料或保存内容时，哪些界面变化会让你知道正在处理、已经完成或需要重试？用自己的经验举一个例子。'),
             ('entry-ui-question', '你最想看懂哪个界面？', '你希望系统学习后能分析或设计什么？举一个特别感兴趣的界面或使用场景。')])
-    (course / 'practice/entry-assessment.html').write_text(render('entry-assessment.html', values), encoding='utf-8')
-    values['ADDITIONAL_FILES_NAV'] = '<nav class="sidebar-section" aria-label="开始之前"><a href="../practice/entry-assessment.html">入门观察</a></nav>'
+    (course / 'practice/entry-assessment.html').write_text(render('entry-assessment.html', values).replace('aria-current="page">入门评估</a>', 'aria-current="page">入门观察</a>'), encoding='utf-8')
+    values['ADDITIONAL_FILES_NAV'] = ''
     values['COURSE_NAVIGATION'] = f'<li><a href="./{LESSON}" aria-current="page">第1课 · 交互设计入门</a></li>'
     values['CURRENT_PAGE_NAV'] = ''.join(f'<li><a href="#{anchor}">{escape(title)}</a></li>' for anchor, title in re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2>([^<]+)</h2>', main_body))
-    page = render('lesson.html', values).replace('<link rel="stylesheet" href="../assets/interactive.css">', '<link rel="stylesheet" href="../assets/interactive.css">\n<link rel="stylesheet" href="../assets/window-behavior.css">\n<link rel="stylesheet" href="../assets/interaction-foundations.css">')
+    page = render('lesson.html', values).replace('data-course-entry href="../practice/entry-assessment.html">入门评估', 'data-course-entry href="../practice/entry-assessment.html">入门观察').replace('<link rel="stylesheet" href="../assets/interactive.css">', '<link rel="stylesheet" href="../assets/interactive.css">\n<link rel="stylesheet" href="../assets/window-behavior.css">\n<link rel="stylesheet" href="../assets/interaction-foundations.css">')
     page = page.replace('<script src="../assets/interactive.js"></script>', '<script src="../assets/interactive.js"></script>\n<script src="../assets/window-behavior.js"></script>\n<script src="../assets/search-flow.js"></script>')
     (course / 'lessons' / LESSON).write_text(page, encoding='utf-8')
     settings = (course / 'settings.html').read_text(encoding='utf-8').replace('statistics-campus-example', 'interface-interaction-design')

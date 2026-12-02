@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "light",
+      "first": true,
+      "unique": true
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "dark",
+      "first": true,
+      "unique": true
+    }
+  ],
+  "legacyDuplicateRemoved": true,
+  "entryNavigation": true,
+  "errors": []
+}

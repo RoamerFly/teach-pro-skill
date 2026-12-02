@@ -73,6 +73,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
     (output / 'settings.html').write_text(settings, encoding='utf-8')
     (output / 'index.html').write_text(render('course-index.html', values), encoding='utf-8')
     (output / 'practice').mkdir()
+    values['COURSE_NAVIGATION_FROM_ASSESSMENT'] = f'<li><a href="../lessons/{LESSON}">第 1 课 · 均值与中位数</a></li>' if stage == 'lesson' else ''
     (output / 'practice/entry-assessment.html').write_text(render('entry-assessment.html', values), encoding='utf-8')
     if stage == 'lesson':
         values['ADDITIONAL_FILES_NAV'] = assessment_link.format(prefix='../')

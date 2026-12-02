@@ -1450,6 +1450,9 @@ textarea[data-save-key]:focus-visible,
 .sidebar .sidebar-section > :is(.toc-list, .course-list) { margin: 0; }
 .sidebar .sidebar-section > :is(.toc-list, .course-list) a { padding: .4rem .45rem; border-radius: .4rem; }
 .sidebar .sidebar-section > .course-list a { color: var(--text); }
+.sidebar .course-entry-item { padding-bottom: .55rem; margin-bottom: .5rem; border-bottom: 1px solid var(--border); }
+.sidebar .course-entry-item > a { display: flex; flex-direction: column; gap: .1rem; font-weight: 650; }
+.sidebar .course-entry-caption { color: var(--muted); font-size: .72rem; font-weight: 550; }
 .sidebar .sidebar-section > :is(.toc-list, .course-list) a:is(:hover, .is-active, [aria-current="page"]) { color: var(--accent); background: var(--accent-soft); }
 .lesson-body { container: lesson-reading / inline-size; }
 /* One aligned page edge; flowing prose fills the width without overlong lines. */
