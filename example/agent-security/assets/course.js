@@ -408,10 +408,93 @@
   document.addEventListener('toggle', fitAnswers, true);
   if (answerAreas.length) window.addEventListener('resize', fitAnswers);
   fitAnswers();
+  // Preserve DOM order and live controls: only reading paragraphs get a fluid text flow.
+  function enhanceLessonContent() {
+    const main = document.querySelector('main');
+    if (!main?.querySelectorAll || document.body.classList.contains('settings-page')) return;
+    for (const section of main.querySelectorAll('.lesson-body > section, .lesson-page > .content-section, .reference-body > section')) {
+      if (section.matches('[data-interactive], [data-content-panel], .reading-linear') || section.closest('dialog, [data-interactive], .prose-grid, .code-explainer')) continue;
+      let run = [];
+      const flush = () => {
+        if (run.reduce((n, p) => n + p.textContent.length, 0) >= 160) {
+          const flow = document.createElement('div'); flow.className = 'prose-flow';
+          run[0].before(flow);
+          run.forEach((paragraph, index) => {
+            const card = document.createElement('div'); card.className = 'reading-card';
+            card.dataset.readingKind = paragraph.dataset.readingKind || 'concept';
+            const title = document.createElement('h3'); title.className = 'reading-card-label';
+            const order = document.createElement('span'); order.className = 'reading-order'; order.textContent = String(index + 1).padStart(2, '0');
+            const label = paragraph.dataset.readingLabel || paragraph.querySelector('.inline-concept, strong')?.textContent.trim().replace(/[。；：]$/, '').slice(0, 24) || '理解要点';
+            title.append(order, document.createTextNode(label)); card.append(title, paragraph); flow.append(card);
+          });
+        }
+        run = [];
+      };
+      for (const child of [...section.children]) {
+        if (child.matches('p:not([data-homework-question])') && !child.querySelector('[data-save-key], button, input, select')) run.push(child);
+        else flush();
+      }
+      flush();
+    }
+    for (const group of main.querySelectorAll('.lesson-body .prose-grid:not([data-reading-cards])')) {
+      group.dataset.readingCards = 'true';
+      [...group.children].forEach((block, index) => {
+        const title = block.querySelector(':scope > h3');
+        if (!title) return;
+        block.classList.add('reading-card'); title.classList.add('reading-card-label');
+        const order = document.createElement('span'); order.className = 'reading-order'; order.textContent = String(index + 1).padStart(2, '0'); title.prepend(order);
+      });
+    }
+    if (!window.HTMLDialogElement?.prototype.showModal) return;
+    let sequence = 0;
+    // Deepest first keeps nested resources and their IDs intact. Menus are separate controls.
+    const sources = [...main.querySelectorAll('[data-content-panel]:not([data-panel-ready]), details')].reverse();
+    for (const source of sources) {
+      if (source.closest('nav, .tutor-dialog, [data-tutor], .record-tools') || source.dataset.panelReady) continue;
+      const legacy = source.tagName === 'DETAILS';
+      const heading = legacy ? source.querySelector(':scope > summary') : source.querySelector(':scope > h2, :scope > h3');
+      const title = source.dataset.panelTitle || heading?.textContent.trim() || '补充讲解';
+      const entry = legacy ? document.createElement('div') : source;
+      if (legacy) {
+        for (const attr of source.attributes) if (attr.name !== 'open') entry.setAttribute(attr.name, attr.value);
+        source.replaceWith(entry);
+      }
+      entry.classList.add('content-panel-entry'); entry.dataset.panelReady = 'true';
+      const dialog = document.createElement('dialog'); dialog.className = 'content-dialog';
+      do { dialog.id = 'lesson-content-' + ++sequence; } while (document.getElementById(dialog.id));
+      const header = document.createElement('header'); header.className = 'content-dialog-header';
+      const h2 = document.createElement('h2'); h2.id = heading?.id || dialog.id + '-title'; h2.textContent = title;
+      dialog.setAttribute('aria-labelledby', h2.id);
+      const close = document.createElement('button'); close.type = 'button'; close.className = 'content-dialog-close'; close.setAttribute('aria-label', '关闭' + title);
+      close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      header.append(h2, close);
+      const body = document.createElement('div'); body.className = 'content-dialog-body';
+      for (const node of [...source.childNodes]) if (node !== heading) body.append(node);
+      if (!legacy) heading?.remove();
+      const footer = document.createElement('footer'); footer.className = 'content-dialog-footer';
+      const back = document.createElement('button'); back.type = 'button'; back.textContent = entry.closest('.homework-dialog') ? '返回作业' : '返回课堂'; footer.append(back);
+      dialog.append(header, body, footer);
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'content-panel-open'; button.dataset.contentOpen = dialog.id;
+      button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', dialog.id); button.textContent = title;
+      const mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); mark.setAttribute('viewBox', '0 0 24 24'); mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>'; button.append(mark);
+      entry.append(button, dialog);
+      button.addEventListener('click', () => {
+        if (dialog.open) return;
+        dialog.showModal(); close.focus({ preventScroll: true });
+        document.dispatchEvent(new CustomEvent('teach:answers-restored'));
+      });
+      close.addEventListener('click', () => dialog.close()); back.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => button.focus({ preventScroll: true }));
+    }
+    main.dataset.contentPanelsReady = 'true';
+  }
   // Classic local script works in both file and loopback modes; old pages need no HTML rewrite.
   if (document.currentScript?.src && document.querySelector('main')) {
     const homework = document.createElement('script');
     homework.src = new URL('homework.js', document.currentScript.src).href;
+    homework.addEventListener('load', enhanceLessonContent);
+    homework.addEventListener('error', enhanceLessonContent);
     document.head.appendChild(homework);
   }
 })();

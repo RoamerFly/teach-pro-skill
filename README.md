@@ -8,7 +8,7 @@
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 [v1.2.0](https://github.com/RoamerFly/teach-pro-skill/tree/v1.2.0/teach-pro)，对该版本 20 份教学规则文档逐段进行语义对照，按正文字符量加权估算：**约 68% 新增、25% 实质重写、7% 语义保留**，翻译和同义改写计入保留。该版本运行层另新增 **9 份源码、4,184 行**，单独核算。统计口径、对应条目与复算方法见[内容对照记录](./evals/records/2026-11-29-upstream-content-comparison.md)。
 
-最新正式版：[**1.2.1**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.1)。本次更新强化交互式理解、完整课节与响应式阅读；作业和疑难集中在弹窗中，课堂保留题目与作答入口。详见 [1.2.1 更新说明](./docs/releases/1.2.1.md)。
+最新正式版：[**1.2.1**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.1)。本次更新强化交互式理解、完整课节与响应式阅读；作业和疑难集中在弹窗中，课堂保留题目与作答入口。详见 [1.2.1 更新说明](./docs/releases/1.2.1.md)。main 分支继续优化正文自适应排版和补充内容弹窗。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 

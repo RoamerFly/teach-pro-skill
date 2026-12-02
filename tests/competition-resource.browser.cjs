@@ -1,3 +1,4 @@
+const {openHomework}=require('./helpers/homework.cjs');
 // Isolated synthetic answers; no video playback, credentials or provider calls.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
@@ -49,10 +50,11 @@ test('video links remain optional, navigable and save the adjacent resource task
         await page.goto('about:blank');
         await page.goto(base+'lessons/'+file+'#resources');
         await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;},theme);
-        const card=page.locator('#resources details[data-resource-id="'+id+'"]');
-        assert.equal(await card.getAttribute('open'),null);
-        await card.locator('summary').focus(); await page.keyboard.press('Enter');
-        assert.notEqual(await card.getAttribute('open'),null);
+        await page.waitForFunction(()=>document.querySelector('main')?.dataset.contentPanelsReady==='true');
+        const card=page.locator('#resources [data-resource-id="'+id+'"]');
+        const button=card.locator(':scope > [data-content-open]');
+        const dialog=page.locator('#'+await button.getAttribute('aria-controls'));assert.equal(await dialog.evaluate(d=>d.open),false);
+        await button.focus();await page.keyboard.press('Enter');assert(await dialog.evaluate(d=>d.open));
         const link=card.locator('a').first();
         assert.equal(await link.getAttribute('href'),url); assert(await link.isVisible());
         assert.equal(await link.getAttribute('target'),'_blank');
@@ -62,10 +64,10 @@ test('video links remain optional, navigable and save the adjacent resource task
         const geometry=await card.evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+1}));
         assert(!geometry.overflow); assert(geometry.left>=0 && geometry.right<=geometry.width+1);
         result.checks.push({file,width,theme,expanded:true,link:url,existing_input:key});
-        if(width===1280 && theme==='light') await card.screenshot({path:path.join(qa,id+'.png')});
+        if(width===1280 && theme==='light') await dialog.screenshot({path:path.join(qa,id+'.png')});
       }
       const text='合成测试：视频导学产出，提议不等于执行。';
-      await page.locator('[data-save-key="'+key+'"]').fill(text);
+      await openHomework(page,'[data-save-key="'+key+'"]');await page.locator('[data-save-key="'+key+'"]').fill(text);
       await page.waitForFunction(()=>document.querySelector('.sync-status')?.dataset.state==='saved');
       const state=await page.evaluate(async file=>{
         const response=await fetch('/api/submissions/'+file.replace(/\.html$/,''));

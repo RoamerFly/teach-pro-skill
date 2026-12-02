@@ -99,6 +99,7 @@
     root.addEventListener('keydown', event => { if (event.key === 'Escape' && state.prompt) { event.preventDefault(); stop(); act('cancel'); c.find('[data-ui-action="close"]').focus(); } });
     scope.document.addEventListener('visibilitychange', () => { if (scope.document.hidden) { stop(); draw(); } });
     scope.addEventListener('pagehide', stop);
+    scope.document.addEventListener('close', event => { if (event.target.contains(root)) { stop(); draw(); } }, true);
     c.on('[data-action="record"]', 'click', () => c.report(`原型观察：窗口=${labels[state.surface]}；进程=${state.process ? '运行' : '退出'}；任务=${tasks[state.task]}，进度${state.progress}%；偏好=${preferences[state.preference]}。最近变化：${logs.slice(-3).join(' ') || '尚未操作。'}`));
     draw();
   });

@@ -25,14 +25,15 @@ const rects=selector=>Array.from(document.querySelector(selector).children,e=>{c
   if(content.width>=1024){assert(code[1].x>code[0].right);assert(Math.abs(code[0].y-code[1].y)<1);}
   else assert(code[1].y>=code[0].bottom);
   const reading=await page.locator('#task-and-gap').boundingBox();
-  assert(Math.abs((reading.x-content.x)-(content.x+content.width-reading.x-reading.width))<2,'continuous prose must be centered');
-  assert(reading.width<=800,'continuous reading retains a comfortable measure');
+  assert(Math.abs(reading.x-content.x)<2,'continuous sections align with content');
+  assert(Math.abs(reading.width-content.width)<2,'continuous sections use available width');
+  const flow=page.locator('#task-and-gap .prose-flow');assert.equal(await flow.count(),1);assert.equal(await flow.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/\s+/).length.toString()),content.width>=1088?'2':'1');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert(await page.locator('#runtime-code pre').evaluate(e=>{const range=document.createRange();range.setStart(e.querySelector('code').firstChild,0);range.setEnd(e.querySelector('code').firstChild,1);return range.getBoundingClientRect().top>=e.querySelector('.copy-code').getBoundingClientRect().bottom;}),'copy button must not cover the first code line');
   assert.equal(await page.locator('.inline-concept').first().evaluate(e=>getComputedStyle(e).display),'inline');
   await page.locator('#runtime-code').evaluate(e=>window.scrollTo({top:e.offsetTop-90,behavior:'instant'}));
   await page.screenshot({path:path.join(qa,`code-${width}-${theme}.png`),animations:'disabled'});
-  layouts.push({width,theme,contentWidth:content.width,comparison:content.width>=800?'paired':'stacked',code:content.width>=1024?'paired':'stacked',proseCentered:true,noOverflow:true});
+  layouts.push({width,theme,contentWidth:content.width,comparison:content.width>=800?'paired':'stacked',code:content.width>=1024?'paired':'stacked',proseAligned:true,noOverflow:true});
  }
  await page.setViewportSize({width:1440,height:1100});
  await page.goto(agent);await page.waitForSelector('.sidebar-collapse');await page.locator('.sidebar-collapse').click();

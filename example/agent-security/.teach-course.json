@@ -17,6 +17,6 @@
     "content_manually_reviewed": true,
     "skill_version": "1.2.1",
     "teleagent_new_run": false,
-    "runtime_channel": "stable"
+    "runtime_channel": "unreleased-development"
   }
 }

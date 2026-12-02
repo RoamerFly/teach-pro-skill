@@ -31,7 +31,7 @@ class InterfaceCourseTests(unittest.TestCase):
             self.assertIn('交互设计系统学习：概念、原理与案例', (root / 'index.html').read_text(encoding='utf-8'))
             self.assertNotIn('点关闭后，软件去了哪里？', text)
             # The window example is supplementary; core teaching crosses tasks.
-            main = text.split('<details id="window-example">')[0]
+            main = text.split('<section id="window-example"')[0]
             for term in ('User Interface', 'Interaction Design', 'User Experience', '任务流程', '空状态', '保存草稿'):
                 self.assertIn(term, main)
             self.assertIn('lesson-0001-search-observation', text)

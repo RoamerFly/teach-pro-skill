@@ -44,7 +44,7 @@
     copy.querySelectorAll('button[data-annotation]').forEach(button => {
       const text = doc.createElement('span'); text.append(...button.childNodes); button.replaceWith(text);
     });
-    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, .quiz-options, .quiz-feedback, [data-quiz-feedback], [data-homework-response]').forEach(n => n.remove());
+    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, [data-content-panel], .content-dialog, .answer, [data-answer], .quiz-options, .quiz-feedback, [data-quiz-feedback], [data-homework-response]').forEach(n => n.remove());
     const nodes = [copy, ...copy.querySelectorAll('*')], ids = new Map(), prefix = `homework-question-${++questionSequence}-`;
     // SVG definitions and accessible MathML descriptions must resolve inside this
     // copy, without duplicating or depending on the classroom's original IDs.

@@ -1412,18 +1412,33 @@ textarea[data-save-key]:focus-visible,
 }
 .content-pair > *, .compare-grid > * { min-width: 0; margin-block: 0; }
 .content-pair > figure { margin: 0; }
+.lesson-page { max-width: none; --content-width: 100%; }
+.lesson-page { font-size: 1.125rem; line-height: 1.85; }
+.lesson-page .lesson-body > section > h2 { font-size: clamp(1.35rem, 1.6vw, 1.75rem); line-height: 1.45; }
+.lesson-page pre { font-size: .88em; line-height: 1.65; }
+.sidebar .toc-list a, .sidebar .course-list a { font-size: .875rem; line-height: 1.55; font-weight: 550; }
+.sidebar .toc-list a:not(.is-active) { color: var(--muted); }
 .lesson-body { container: lesson-reading / inline-size; }
-/* Continuous reading shares one centered measure. Related comparisons and code
-   explanations opt into a wider composition instead of stranding prose at left. */
+/* One aligned page edge; flowing prose fills the width without overlong lines. */
 .lesson-body > section {
-  max-width: 88ch;
-  margin-inline: auto;
+  max-width: 100%;
+  margin-inline: 0;
 }
 .lesson-body > section:is(.learning-lab, .lesson-wide),
 .lesson-body > section:has(> :is(.content-pair, .compare-grid, .prose-grid, .code-explainer, .table-wrap, .process-steps, pre, figure)) {
   max-width: 100%;
 }
-.lesson-body > section > p { max-width: 88ch; margin-inline: 0; }
+.lesson-page .content-section > p, .lesson-body > section > p { max-width: none; margin-inline: 0; }
+.prose-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.25rem; margin-block: 1rem 1.35rem; }
+.reading-card { min-width: 0; padding: clamp(1rem, 1.5cqi, 1.4rem); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 70%, var(--accent-soft) 30%); }
+.reading-card[data-reading-kind="example"] { background: color-mix(in srgb, var(--surface) 80%, var(--warning-soft) 20%); }
+.reading-card[data-reading-kind="takeaway"] { background: color-mix(in srgb, var(--surface) 75%, var(--success-soft) 25%); }
+.reading-card > p { max-width: none; margin-block: 0 .8rem; text-wrap: pretty; }
+.reading-card > p:last-child { margin-bottom: 0; }
+.reading-card-label, .lesson-body .prose-grid .reading-card-label { display: flex; align-items: baseline; gap: .65rem; margin: 0 0 .7rem; color: var(--accent); font-size: .95em; font-weight: 720; line-height: 1.5; }
+.reading-order { display: inline-grid; place-items: center; flex-shrink: 0; padding: .1em .35em; border-radius: .3rem; background: var(--accent-soft); font-size: .9em; font-variant-numeric: tabular-nums; }
+.reading-linear { columns: 1; }
+.lesson-body > .reading-linear { max-width: 88ch; }
 .lesson-body :is(.prose-grid, .code-explainer) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1460,6 +1475,14 @@ textarea[data-save-key]:focus-visible,
 @container lesson-reading (min-width: 64rem) {
   .lesson-body .code-explainer { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
+@container lesson-reading (min-width: 68rem) {
+  .prose-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prose-flow > .reading-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container lesson-reading (min-width: 120rem) {
+  .prose-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prose-flow > .reading-card:last-child:nth-child(odd) { grid-column: auto; }
+}
 @container lesson-reading (max-width: 43rem) {
   .lesson-body :is(.content-pair, .compare-grid) { grid-template-columns: minmax(0, 1fr); }
   .lesson-body .content-pair--reverse > :first-child { order: 0; }
@@ -1470,8 +1493,34 @@ textarea[data-save-key]:focus-visible,
   .lesson-body :is(.prose-grid, .code-explainer) > * + * { margin-top: 1rem; }
   .lesson-body pre:has(> .copy-code) { padding-block-start: 1.1rem; }
   .inline-concept, .inline-formula { background: transparent; }
+  .prose-flow { display: block; }
+  .reading-card { background: transparent; padding: .7rem 0; break-inside: avoid; }
 }
+@media (max-width: 650px) { .lesson-page { font-size: 1.0625rem; line-height: 1.8; } }
 .content-pair--reverse > :first-child { order: 2; }
+.content-panel-entry { margin-block: .85rem; }
+.content-panel-open { display: inline-flex; align-items: center; gap: .7rem; max-width: 100%; padding: .6rem .85rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); color: var(--accent); font: inherit; font-weight: 650; text-align: start; cursor: pointer; }
+.content-panel-open:hover { background: var(--accent-soft); border-color: var(--accent); }
+.content-panel-open svg, .content-dialog-close svg { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.content-panel-open:focus-visible, .content-dialog :is(button, a, input, textarea, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.content-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, 1680px); height: min(92dvh, 1100px); max-width: none; max-height: 96dvh; padding: 0; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); color: var(--text); box-shadow: 0 20px 70px #0004; font: inherit; overflow: hidden; }
+.content-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.content-dialog::backdrop { background: rgb(10 20 35 / .55); }
+.content-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem clamp(1rem, 2vw, 1.7rem); background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.content-dialog-header h2 { margin: 0; font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.4; }
+.content-dialog-close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: .65rem; border: 1px solid var(--border); border-radius: .45rem; color: var(--text); background: var(--surface); cursor: pointer; flex-shrink: 0; }
+.content-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(1rem, 2vw, 1.7rem); scrollbar-color: var(--muted) transparent; container: lesson-reading / inline-size; }
+.content-dialog-body > :first-child { margin-top: 0; }
+.content-dialog-body > section { max-width: 100%; margin-inline: 0; }
+.content-dialog-footer { display: flex; justify-content: flex-end; padding: .6rem clamp(1rem, 2vw, 1.7rem); border-top: 1px solid var(--border); background: var(--surface-2); }
+.content-dialog-footer button { padding: .55rem .9rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 650; cursor: pointer; }
+@media (max-width: 650px) { .content-dialog { width: 100vw; height: 96dvh; max-height: 100dvh; border-radius: .75rem .75rem 0 0; margin-bottom: 0; } }
+@media print {
+  .content-panel-open, .content-dialog-close, .content-dialog-footer { display: none; }
+  .content-dialog, .content-dialog:not([open]) { position: static; display: block; width: auto; height: auto; max-height: none; overflow: visible; border: 0; box-shadow: none; }
+  .content-dialog-body { overflow: visible; padding: 0; container-type: normal; }
+  .content-dialog-header { padding-inline: 0; background: transparent; }
+}
 .reading-focus { max-width: 68ch; margin-inline: auto; }
 .reading-focus blockquote {
   margin: 1.1rem 0;

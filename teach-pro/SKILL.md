@@ -146,7 +146,7 @@ metadata:
 
 ## 8. 练习与反馈
 
-练习服务于理解、保持或迁移；根据目标选择题型，逐步撤除支架。选择题的干扰项须对应真实误区，不能以长度、句式或信息密度泄露答案。答案默认折叠，并解释理由、错误原因和改进方式；必要时给新题复核。题型与反馈标准见 [EXERCISE-FORMAT.md](./EXERCISE-FORMAT.md)，交互结构见 [HTML-OUTPUT-SPEC.md](./HTML-OUTPUT-SPEC.md)。
+练习服务于理解、保持或迁移；根据目标选择题型，逐步撤除支架。选择题的干扰项须对应真实误区，不能以长度、句式或信息密度泄露答案。答案默认收起，通过按钮在大弹窗查看，并解释理由、错误原因和改进方式；必要时给新题复核。题型与反馈标准见 [EXERCISE-FORMAT.md](./EXERCISE-FORMAT.md)，交互结构见 [HTML-OUTPUT-SPEC.md](./HTML-OUTPUT-SPEC.md)。
 
 ## 9. 定向补救
 

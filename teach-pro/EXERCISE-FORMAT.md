@@ -26,16 +26,16 @@
   <div data-homework-response>
   <label for="lesson-0001-exercise-02">你的回答</label>
   <textarea id="lesson-0001-exercise-02" data-save-key="lesson-0001-exercise-02" rows="2" placeholder="写下推理、计算过程或作品说明。"></textarea>
-  <details>
-    <summary>查看提示</summary>
+  <section data-content-panel data-panel-title="查看提示">
+    <h3>查看提示</h3>
     <p>指出下一步可观察、可计算或可尝试的线索。</p>
-  </details>
-  <details class="answer">
-    <summary>查看答案与解析</summary>
+  </section>
+  <section class="answer" data-content-panel data-panel-title="查看答案与解析">
+    <h3>查看答案与解析</h3>
     <p>答案……</p>
     <p><strong>为什么：</strong>……</p>
     <p><strong>对照思路：</strong>……</p>
-  </details>
+  </section>
   </div>
 </section>
 ```
