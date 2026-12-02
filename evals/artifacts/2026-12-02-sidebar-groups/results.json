@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "visual": "studio",
+      "theme": "light",
+      "tocBg": "color(srgb 0.941647 0.979294 0.968)",
+      "courseBg": "rgb(255, 255, 255)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "studio",
+      "theme": "dark",
+      "tocBg": "color(srgb 0.088 0.228706 0.235765)",
+      "courseBg": "rgb(21, 42, 51)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "systems",
+      "theme": "light",
+      "tocBg": "color(srgb 0.954824 0.966118 0.996235)",
+      "courseBg": "rgb(255, 255, 255)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "systems",
+      "theme": "dark",
+      "tocBg": "color(srgb 0.120471 0.190118 0.306039)",
+      "courseBg": "rgb(24, 36, 55)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "reading",
+      "theme": "light",
+      "tocBg": "color(srgb 0.986824 0.958588 0.966118)",
+      "courseBg": "rgb(255, 255, 255)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "reading",
+      "theme": "dark",
+      "tocBg": "color(srgb 0.255686 0.171294 0.224)",
+      "courseBg": "rgb(46, 36, 48)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "field",
+      "theme": "light",
+      "tocBg": "color(srgb 0.945412 0.975529 0.951059)",
+      "courseBg": "rgb(255, 255, 255)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    },
+    {
+      "visual": "field",
+      "theme": "dark",
+      "tocBg": "color(srgb 0.140549 0.248627 0.18698)",
+      "courseBg": "rgb(32, 49, 40)",
+      "titleSize": 18,
+      "titleWeight": "800",
+      "itemSize": 14,
+      "radius": "12px",
+      "overflow": false,
+      "sidebarOverflow": false
+    }
+  ],
+  "mobileDrawer": true,
+  "errors": []
+}

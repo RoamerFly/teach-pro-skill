@@ -1418,6 +1418,39 @@ textarea[data-save-key]:focus-visible,
 .lesson-page pre { font-size: .88em; line-height: 1.65; }
 .sidebar .toc-list a, .sidebar .course-list a { font-size: .875rem; line-height: 1.55; font-weight: 550; }
 .sidebar .toc-list a:not(.is-active) { color: var(--muted); }
+/* Separate the current page's outline from the whole course's lesson list. */
+.sidebar .sidebar-section:has(> :is(.toc-list, .course-list)) {
+  margin-top: 1rem;
+  padding: .65rem .45rem .5rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.sidebar .sidebar-section:has(> .toc-list) {
+  background: color-mix(in srgb, var(--accent-soft) 48%, var(--surface) 52%);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+}
+.sidebar .sidebar-section:has(> :is(.toc-list, .course-list)) > h2 {
+  display: flex;
+  align-items: center;
+  margin: 0 .1rem .6rem;
+  padding: .1rem .2rem .6rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.sidebar .sidebar-section:has(> .toc-list) > h2 {
+  border-bottom-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+.sidebar .sidebar-section > :is(.toc-list, .course-list) { margin: 0; }
+.sidebar .sidebar-section > :is(.toc-list, .course-list) a { padding: .4rem .45rem; border-radius: .4rem; }
+.sidebar .sidebar-section > .course-list a { color: var(--text); }
+.sidebar .sidebar-section > :is(.toc-list, .course-list) a:is(:hover, .is-active, [aria-current="page"]) { color: var(--accent); background: var(--accent-soft); }
 .lesson-body { container: lesson-reading / inline-size; }
 /* One aligned page edge; flowing prose fills the width without overlong lines. */
 .lesson-body > section {
