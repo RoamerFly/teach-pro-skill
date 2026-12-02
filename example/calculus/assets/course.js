@@ -272,6 +272,35 @@
   });
 
   const tocLinks = [...document.querySelectorAll('[data-toc] a[href^="#"]')];
+  for (const list of document.querySelectorAll('[data-toc]')) {
+    const numberOutline = () => {
+    let chapter = 0, subsection = 0, detail = 0;
+    for (const link of list.querySelectorAll('a[href^="#"]')) {
+      const item = link.closest('li');
+      let target;
+      try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch {}
+      const level = target?.tagName === 'H4' || item?.classList.contains('level-4') ? 4 :
+        target?.tagName === 'H3' || item?.classList.contains('level-3') || item?.parentElement.closest('li') ? 3 : 2;
+      let label;
+      if (link.hash === '#lesson-tutor') { label = 'AI'; }
+      else if (level === 2) { chapter++; subsection = 0; detail = 0; label = String(chapter).padStart(2, '0'); }
+      else if (level === 3) { subsection++; detail = 0; label = `${chapter || 1}.${subsection}`; }
+      else { detail++; label = `${chapter || 1}.${subsection || 1}.${detail}`; }
+      if (link.dataset.tocNumbered) {
+        const existing = link.querySelector('.toc-number');
+        if (existing && existing.textContent !== label) existing.textContent = label;
+        continue;
+      }
+      const number = document.createElement('span'); number.className = 'toc-number'; number.textContent = label; number.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span'); text.className = 'toc-text'; text.append(...link.childNodes);
+      link.append(number, text); link.dataset.tocNumbered = 'true'; link.dataset.tocLevel = String(level);
+      if (level > 2) item?.classList.add('toc-subitem');
+    }
+    };
+    numberOutline();
+    // Tutor and older generators may append navigation after the shared script.
+    if ('MutationObserver' in window) new window.MutationObserver(numberOutline).observe(list, { childList: true, subtree: true });
+  }
   const tocTargets = tocLinks
     .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
     .filter(Boolean);
@@ -283,9 +312,9 @@
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (!visible) return;
-      tocLinks.forEach((link) => link.classList.remove('is-active'));
+      tocLinks.forEach((link) => { link.classList.remove('is-active'); link.removeAttribute('aria-current'); });
       const active = linkById.get(visible.target.id);
-      if (active) active.classList.add('is-active');
+      if (active) { active.classList.add('is-active'); active.setAttribute('aria-current', 'location'); }
     }, { rootMargin: '-12% 0px -72% 0px', threshold: [0, 1] });
     tocTargets.forEach((target) => observer.observe(target));
   }
