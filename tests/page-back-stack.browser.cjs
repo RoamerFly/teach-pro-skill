@@ -1,0 +1,74 @@
+// Course-local Back consumes page visits; anchors and reloads do not become pages.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'../example/agent-security'),qa=path.resolve(process.env.PAGE_BACK_QA_DIR||'../competition-work/page-back-browser');
+const first='lessons/0001-llm-to-agent-api-call.html',second='lessons/0002-react-reasoning-loop.html',supplement='lessons/0002-s01-injection-without-thought.html';
+const server=http.createServer((req,res)=>{
+  const relative=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname).slice(1)||'index.html',file=path.resolve(root,relative);
+  if(!file.startsWith(root+path.sep)||!['.html','.css','.js','.svg','.json'].includes(path.extname(file))||!fs.existsSync(file)){res.writeHead(404,{'Content-Type':'application/json'});res.end('{}');return;}
+  res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json'})[path.extname(file)]+'; charset=utf-8');res.end(fs.readFileSync(file));
+});
+(async()=>{let browser;const errors=[],remote=[],checks=[];try{
+  fs.mkdirSync(qa,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
+  for(const protocol of ['file','http']){
+    const base=protocol==='file'?pathToFileURL(root+path.sep).href:`http://127.0.0.1:${server.address().port}/`;
+    const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+    await context.route('**/*',r=>{const u=new URL(r.request().url());if(/^https?:$/.test(u.protocol)&&u.hostname!=='127.0.0.1'){remote.push(u.href);return r.abort();}return r.continue();});
+    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+    const ready=async()=>{await page.waitForSelector('.sidebar-back');};
+    const stack=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(k=>k.startsWith('course-page-stack:')))));
+    const at=async file=>{await page.waitForURL(u=>u.pathname.endsWith('/'+file));await ready();};
+    const clickLesson=async file=>{await page.locator(`.course-list a[href$="${file.split('/').pop()}"]`).click();await at(file);};
+    const back=async file=>{await page.locator('.sidebar-back').click();await at(file);};
+    await page.goto(protocol==='http'?base:base+'index.html');await ready();assert(await page.locator('.sidebar-back').isDisabled());
+    assert((await page.locator('.sidebar-back').getAttribute('aria-label')).includes('上一页'));
+    await clickLesson(first);assert.equal((await stack()).entries.length,2);
+    const anchor=page.locator('[data-toc] a[href^="#"]:not([href="#lesson-tutor"])').first();await anchor.click();
+    assert.equal((await stack()).entries.length,2);await page.reload();await ready();assert.equal((await stack()).entries.length,2);
+    await page.evaluate(()=>scrollTo({top:750,behavior:'instant'}));
+    await clickLesson(second);assert.equal((await stack()).entries.length,3);
+    await page.evaluate(()=>scrollTo({top:650,behavior:'instant'}));
+    await page.locator('.course-settings-nav a').click();await at('settings.html');assert.equal((await stack()).entries.length,4);
+    await back(second);assert.equal((await stack()).cursor,2);await page.waitForFunction(()=>Math.abs(scrollY-650)<6);
+    await back(first);assert.equal((await stack()).cursor,1);await page.waitForFunction(()=>Math.abs(scrollY-750)<6);
+    await back('index.html');assert.equal((await stack()).cursor,0);assert(await page.locator('.sidebar-back').isDisabled());
+    await clickLesson(first);await page.locator('.course-settings-nav a').click();await at('settings.html');
+    await page.locator('.sidebar-settings-return').click();await at(first);assert.equal((await stack()).cursor,1);
+    await back('index.html');assert(await page.locator('.sidebar-back').isDisabled());
+    await clickLesson(first);await clickLesson(second);await back(first);await clickLesson(supplement);
+    const branch=await stack();assert.equal(branch.entries.length,3);assert(!branch.entries.some(e=>e.href.endsWith(second)));
+    await back(first);await back('index.html');
+    await clickLesson(first);await clickLesson(second);await page.goBack();await at(first);assert.equal((await stack()).cursor,1);
+    await page.goForward();await at(second);assert.equal((await stack()).cursor,2);await page.reload();await ready();assert.equal((await stack()).entries.length,3);
+    for(const width of [2560,1440,1024]){
+      await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo({top:1200,behavior:'instant'}));
+      const geometry=await page.evaluate(()=>{const s=document.querySelector('.sidebar').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect(),r=document.querySelector('.sidebar-back').getBoundingClientRect();return {edge:Math.abs(b.x+b.width/2-s.right),middle:Math.abs(b.y+b.height/2-innerHeight/2),backTop:r.top,hit:document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.sidebar-collapse')!==null};});
+      assert(geometry.edge<2&&geometry.middle<2&&geometry.hit&&geometry.backTop<40,JSON.stringify(geometry));
+      await page.locator('.sidebar-collapse').click();assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'false');assert(await page.locator('.sidebar-back').isVisible());
+      const collapsed=await page.locator('.sidebar-collapse').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2);await page.locator('.sidebar-collapse').click();
+    }
+    await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));
+    await page.screenshot({path:path.join(qa,`${protocol}-expanded.png`)});
+    await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
+    await page.waitForFunction(()=>document.querySelector('.page-shell').classList.contains('is-immersive'));
+    assert(await page.locator('.sidebar-back').isVisible());const edge=await page.locator('.sidebar-collapse').boundingBox();assert(edge.x>=0&&Math.abs(edge.y+edge.height/2-450)<2);
+    await page.screenshot({path:path.join(qa,`${protocol}-immersive.png`)});await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
+    for(const width of [390,320]){
+      await page.setViewportSize({width,height:844});await page.locator('.nav-toggle').click();
+      assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-collapse').isHidden());
+      assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await page.locator('.sidebar-close').click();
+    }
+    await page.setViewportSize({width:1440,height:900});
+    const isolated=await context.newPage();isolated.on('pageerror',e=>errors.push(e.message));await isolated.goto(base+first);await isolated.waitForSelector('.sidebar-back');
+    await isolated.locator('.sidebar-back').click();await isolated.waitForURL(base+'index.html');assert(await isolated.locator('.sidebar-back').isDisabled());
+    await isolated.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('course-page-stack:'));sessionStorage.setItem(key,JSON.stringify({entries:[{id:'outside',href:'https://example.com/index.html',title:'outside'},{id:'query',href:location.href.replace('index.html','settings.html?lesson=../../x'),title:'invalid'}],cursor:1}));});
+    await isolated.reload();assert(await isolated.locator('.sidebar-back').isDisabled());
+    const blocked=await browser.newContext({viewport:{width:1440,height:900}});await blocked.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}}));
+    const fallback=await blocked.newPage();fallback.on('pageerror',e=>errors.push(e.message));await fallback.goto(base+first);await fallback.locator('.sidebar-back').click();await fallback.waitForURL(base+'index.html');assert(await fallback.locator('.sidebar-back').isDisabled());await blocked.close();
+    checks.push({protocol,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
+    await context.close();
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,checks,errors,remote},null,2));
+  console.log('PASS: file/HTTP page stacks, consecutive Back, anchors/reload, branch, native back/forward, scroll, centered edge handle, immersion, mobile and fallback.');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

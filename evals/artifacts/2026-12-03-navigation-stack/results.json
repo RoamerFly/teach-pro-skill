@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "protocol": "file",
+      "stackBack": true,
+      "reloadAndAnchors": true,
+      "scrollRestore": true,
+      "branch": true,
+      "nativeBackForward": true,
+      "edgePosition": true,
+      "immersive": true,
+      "mobile": true,
+      "standaloneFallback": true,
+      "invalidHistory": true,
+      "blockedStorage": true
+    },
+    {
+      "protocol": "http",
+      "stackBack": true,
+      "reloadAndAnchors": true,
+      "scrollRestore": true,
+      "branch": true,
+      "nativeBackForward": true,
+      "edgePosition": true,
+      "immersive": true,
+      "mobile": true,
+      "standaloneFallback": true,
+      "invalidHistory": true,
+      "blockedStorage": true
+    }
+  ],
+  "errors": [],
+  "remote": []
+}

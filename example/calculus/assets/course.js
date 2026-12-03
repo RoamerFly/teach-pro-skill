@@ -59,14 +59,14 @@
     collapseButton.type = 'button';
     collapseButton.className = 'sidebar-collapse';
     collapseButton.setAttribute('aria-controls', 'course-sidebar');
+    collapseButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
     const updateCollapse = (collapsed) => {
       shell.classList.toggle('is-sidebar-collapsed', collapsed);
       collapseButton.setAttribute('aria-expanded', String(!collapsed));
       collapseButton.setAttribute('aria-label', collapsed ? '展开左侧导航' : '收起左侧导航');
       collapseButton.title = collapsed ? '展开左侧导航' : '收起左侧导航';
-      collapseButton.textContent = collapsed ? '☰' : '‹';
     };
-    if (!collapseButton.isConnected) sidebar.prepend(collapseButton);
+    if (collapseButton.parentElement !== sidebar) sidebar.prepend(collapseButton);
     let savedCollapse = false;
     if (storage) { try { savedCollapse = storage.getItem(collapseKey) === '1'; } catch {} }
     updateCollapse(savedCollapse);
@@ -176,7 +176,7 @@
   // Course-local navigation state. Settings must not replace the reader's scroll.
   if (sidebar && typeof URL === 'function' && location.href) {
     const settingsLink = sidebar.querySelector('.course-settings-nav a');
-    const courseRoot = settingsLink ? new URL('.', settingsLink.href) : new URL('.', location.href);
+    const courseRoot = settingsLink ? new URL('.', settingsLink.href) : new URL(/\/(?:lessons|practice|reference)\//.test(location.pathname) ? '../' : '.', location.href);
     const courseScope = `${document.body.dataset.courseKey || 'default'}:${courseRoot.pathname}`;
     const isSettings = document.body.classList.contains('settings-page');
     let navigationStorage;
@@ -188,16 +188,95 @@
       try { navigationStorage?.setItem(key, JSON.stringify(value)); } catch {}
     };
     const returnKey = `course-return:${courseScope}`;
-    const withinCourse = (value) => {
+    const withinCourse = (value, includeSettings = false) => {
       try {
         const url = new URL(value, courseRoot);
-        const relative = url.pathname.slice(courseRoot.pathname.length);
+        let relative = url.pathname.slice(courseRoot.pathname.length);
+        if (!relative) { url.pathname += 'index.html'; relative = 'index.html'; }
+        const settings = includeSettings && relative === 'settings.html';
         if (url.origin !== courseRoot.origin || !url.pathname.startsWith(courseRoot.pathname)
-          || !/^(?:index|(?:lessons|practice|reference)\/[a-z0-9][a-z0-9-]*)\.html$/.test(relative)
-          || url.search) return null;
+          || !(settings || /^(?:index|(?:lessons|practice|reference)\/[a-z0-9][a-z0-9-]*)\.html$/.test(relative))) return null;
+        if (url.search && (!settings || [...url.searchParams.keys()].some(key => key !== 'lesson')
+          || url.searchParams.getAll('lesson').length !== 1 || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(url.searchParams.get('lesson')))) return null;
         return url;
       } catch { return null; }
     };
+    const actions = sidebar.querySelector('.sidebar-actions') || document.createElement('div');
+    actions.className = 'sidebar-actions';
+    if (!actions.isConnected) sidebar.prepend(actions);
+    const pageBack = sidebar.querySelector('.sidebar-back') || document.createElement('button'); pageBack.type = 'button'; pageBack.className = 'sidebar-back';
+    pageBack.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+    actions.appendChild(pageBack);
+    const close = sidebar.querySelector('.sidebar-close'); if (close) actions.appendChild(close);
+
+    // A tab-local page stack skips anchor changes and consumes entries on Back.
+    // History entry IDs also reconcile native browser back/forward and bfcache.
+    const stackKey = `course-page-stack:${courseScope}`;
+    const pageKey = value => { const url = withinCourse(value, true); return url ? url.origin + url.pathname + url.search : ''; };
+    const freshId = () => window.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    const loadStack = () => {
+      const saved = readNavigation(stackKey) || {}, seen = new Set();
+      const entries = (Array.isArray(saved.entries) ? saved.entries : []).filter(item => {
+        if (!item || typeof item.id !== 'string' || !/^[\w-]{1,120}$/.test(item.id) || seen.has(item.id) || !pageKey(item.href)) return false;
+        seen.add(item.id); return true;
+      }).map(item => ({ id: item.id, href: withinCourse(item.href, true).href,
+        title: typeof item.title === 'string' ? item.title.slice(0, 180) : '上一页',
+        x: Number.isFinite(item.x) && item.x >= 0 ? item.x : 0, y: Number.isFinite(item.y) && item.y >= 0 ? item.y : 0 }));
+      return { entries, cursor: Number.isInteger(saved.cursor) ? Math.min(Math.max(saved.cursor, 0), entries.length - 1) : entries.length - 1,
+        pending: typeof saved.pending === 'string' ? saved.pending : '' };
+    };
+    let navigation = loadStack(), currentEntry = '', restoreEntry = null;
+    const home = new URL('index.html', courseRoot);
+    const backTarget = () => navigation.cursor > 0 ? navigation.entries[navigation.cursor - 1]
+      : pageKey(location.href) !== pageKey(home.href) ? { href: home.href, title: '课程首页' } : null;
+    const renderBack = () => {
+      const target = backTarget(); pageBack.disabled = !target;
+      pageBack.title = target ? '返回：' + target.title : '暂无上一页';
+      pageBack.setAttribute('aria-label', target ? '返回上一页：' + target.title : '暂无上一页');
+    };
+    const rememberPage = () => {
+      const entry = navigation.entries.find(item => item.id === currentEntry);
+      if (entry) { entry.href = location.href; entry.x = Math.max(0, window.scrollX || 0); entry.y = Math.max(0, window.scrollY || 0); }
+      writeNavigation(stackKey, navigation);
+    };
+    const visitPage = () => {
+      navigation = loadStack(); const key = pageKey(location.href);
+      if (!key) { pageBack.disabled = true; return; }
+      const marker = window.history?.state?.teachCourseNavigation;
+      let index = marker?.scope === courseScope ? navigation.entries.findIndex(item => item.id === marker.id && pageKey(item.href) === key) : -1;
+      if (index < 0 && navigation.pending) index = navigation.entries.findIndex(item => item.id === navigation.pending && pageKey(item.href) === key);
+      const restoring = index >= 0 && navigation.pending === navigation.entries[index].id;
+      if (index < 0 && pageKey(navigation.entries[navigation.cursor]?.href) === key) index = navigation.cursor;
+      if (index < 0) {
+        navigation.entries = navigation.entries.slice(0, navigation.cursor + 1);
+        navigation.entries.push({ id: freshId(), href: location.href, title: '', x: 0, y: 0 }); index = navigation.entries.length - 1;
+      }
+      navigation.cursor = index; navigation.pending = ''; const entry = navigation.entries[index]; currentEntry = entry.id;
+      entry.href = location.href; entry.title = (document.querySelector('main h1')?.textContent.trim() || document.title).slice(0, 180);
+      restoreEntry = restoring ? { x: entry.x, y: entry.y } : null;
+      try { window.history.replaceState({ ...window.history.state, teachCourseNavigation: { scope: courseScope, id: entry.id } }, ''); } catch {}
+      writeNavigation(stackKey, navigation); renderBack();
+    };
+    visitPage();
+    const returnTo = (target, index, href = target.href) => {
+      rememberPage();
+      if (target.id) { navigation.cursor = index; navigation.pending = target.id; navigation.entries[index].href = href; }
+      else {
+        const entry = { id: freshId(), href: home.href, title: '课程首页', x: 0, y: 0 };
+        navigation = { entries: [entry], cursor: 0, pending: entry.id };
+      }
+      writeNavigation(stackKey, navigation); location.assign(href);
+    };
+    pageBack.addEventListener('click', () => {
+      const target = backTarget(); if (target) returnTo(target, navigation.cursor - 1);
+    });
+    window.addEventListener('pagehide', rememberPage);
+    window.addEventListener('hashchange', rememberPage);
+    window.addEventListener('popstate', () => { visitPage(); });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) visitPage();
+      if (restoreEntry) { const position = restoreEntry; restoreEntry = null; window.requestAnimationFrame(() => window.scrollTo({ left: position.x, top: position.y, behavior: 'instant' })); }
+    });
     const saveReader = () => {
       if (!isSettings && withinCourse(location.href)) {
         writeNavigation(returnKey, { href: location.href, title: document.querySelector('main h1')?.textContent.trim() || document.title });
@@ -220,18 +299,17 @@
       back.href = target.href;
       back.textContent = '← 返回' + title;
       back.title = back.textContent;
-      // Share a layout row rather than aligning an absolute link by offsets.
-      const actions = sidebar.querySelector('.sidebar-actions') || document.createElement('div');
-      actions.className = 'sidebar-actions';
-      if (!actions.isConnected) sidebar.prepend(actions);
-      const collapse = sidebar.querySelector('.sidebar-collapse');
-      const close = sidebar.querySelector('.sidebar-close');
-      if (collapse) actions.appendChild(collapse);
-      if (close) actions.appendChild(close);
       actions.appendChild(back);
       document.querySelectorAll('[data-settings-return]').forEach((link) => {
         link.href = target.href;
         link.textContent = back.textContent;
+      });
+      for (const link of [back, ...document.querySelectorAll('[data-settings-return]')]) link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+        let index = navigation.cursor - 1;
+        while (index >= 0 && pageKey(navigation.entries[index].href) !== pageKey(link.href)) index--;
+        if (index >= 0) { event.preventDefault(); returnTo(navigation.entries[index], index, link.href); }
+        else if (pageKey(link.href) === pageKey(home.href)) { event.preventDefault(); returnTo({ href: home.href, title: '课程首页' }, -1); }
       });
     }
     const scroll = sidebar.querySelector('.sidebar-scroll') || sidebar;
