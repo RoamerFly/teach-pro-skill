@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true
+    }
+  ],
+  "keyboardNavigation": true,
+  "currentLocation": true,
+  "enlargedText": true,
+  "print": true,
+  "errors": []
+}

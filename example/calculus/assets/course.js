@@ -289,6 +289,16 @@
       else if (level === 2) { chapter++; subsection = 0; detail = 0; label = String(chapter).padStart(2, '0'); }
       else if (level === 3) { subsection++; detail = 0; label = `${chapter || 1}.${subsection}`; }
       else { detail++; label = `${chapter || 1}.${subsection || 1}.${detail}`; }
+      const heading = target?.matches('h2, h3, h4') ? target : target?.querySelector('h2, h3, h4');
+      if (label !== 'AI' && heading?.closest('main') && !heading.closest('nav, dialog, [role="dialog"]')) {
+        let badge = heading.querySelector(':scope > .content-heading-number');
+        if (!badge) {
+          badge = document.createElement('span'); badge.className = 'content-heading-number'; badge.setAttribute('aria-hidden', 'true');
+          const text = document.createElement('span'); text.className = 'content-heading-text'; text.append(...heading.childNodes);
+          heading.append(badge, text); heading.dataset.tocHeadingNumbered = 'true';
+        }
+        if (badge.textContent !== label) badge.textContent = label;
+      }
       if (link.dataset.tocNumbered) {
         const existing = link.querySelector('.toc-number');
         if (existing && existing.textContent !== label) existing.textContent = label;

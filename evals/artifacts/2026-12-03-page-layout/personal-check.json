@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "index.html",
+      "centered": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "centered": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "centered": true,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

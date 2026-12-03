@@ -33,7 +33,8 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
         const bar = document.querySelector('.lesson-toolbar'), toggle = bar.querySelector('.lesson-toolbar-toggle');
         const r = bar.getBoundingClientRect(), t = toggle.getBoundingClientRect();
         return {center: Math.abs(t.x + t.width / 2 - r.x - r.width / 2),
-          palette: getComputedStyle(bar).backgroundImage === getComputedStyle(document.querySelector('.sidebar')).backgroundImage,
+          palette: getComputedStyle(bar).backgroundImage !== getComputedStyle(document.querySelector('.sidebar')).backgroundImage
+            && getComputedStyle(bar).color !== getComputedStyle(document.querySelector('.sidebar')).color,
           overlap: bar.querySelector('.lesson-toolbar-context').getBoundingClientRect().bottom > t.top + 1};
       });
       assert(geometry.center < 1); assert(geometry.palette); assert(!geometry.overlap);
@@ -86,7 +87,9 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
     await toggle.click(); await page.setViewportSize({width: 1440, height: 1000});
     await page.emulateMedia({colorScheme: 'dark'});
     await page.evaluate(() => document.documentElement.dataset.theme = 'auto');
-    assert(await bar.evaluate(e => getComputedStyle(e).backgroundImage.includes('6, 19, 28')));
+    const automaticPalette = await bar.evaluate(e => getComputedStyle(e).backgroundImage);
+    await page.evaluate(() => document.documentElement.dataset.theme = 'dark');
+    assert.equal(await bar.evaluate(e => getComputedStyle(e).backgroundImage), automaticPalette);
     await page.evaluate(() => document.documentElement.style.fontSize = '24px');
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
     const blocked = await browser.newContext();

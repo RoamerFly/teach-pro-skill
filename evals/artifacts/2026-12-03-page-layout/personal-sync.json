@@ -1,0 +1,9 @@
+{
+  "only_shared_assets_changed": true,
+  "changed_files": [
+    "assets/course.js",
+    "assets/style.css"
+  ],
+  "unchanged_files": 40,
+  "learner_records_preserved": true
+}

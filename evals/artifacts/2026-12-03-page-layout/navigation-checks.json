@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    "cross-lesson-scroll-anchor",
+    "reload",
+    "settings-scroll-isolation",
+    "named-quick-return",
+    "shared-action-row-top-height-gap",
+    "action-row-keyboard-order",
+    "action-row-fixed-outside-scroll",
+    "settings-collapse-expand",
+    "long-return-title-ellipsis",
+    "mobile-action-row-alignment",
+    "explicit-tutor-return",
+    "four-visual-themes-light-dark-auto",
+    "390-320px",
+    "fresh-tab-home",
+    "foreign-return-rejected",
+    "blocked-session-storage",
+    "file-mode-return"
+  ],
+  "external_requests": 0,
+  "page_errors": []
+}
