@@ -24,7 +24,8 @@ class LessonDepthTests(unittest.TestCase):
             self.assertEqual(sum(n.tag == 'pre' for n in page.nodes), 1)
             self.assertGreaterEqual(sum(n.tag == 'table' for n in page.nodes), 2)
             self.assertTrue((course / 'assets/agent-loop.js').is_file())
-            self.assertIn('学习预算', html)
+            self.assertNotIn('lesson-meta', html)
+            self.assertIn('学习预算', (course / 'COURSE.md').read_text(encoding='utf-8'))
             self.assertNotIn('statistics-campus-example', html)
             for name in ('COURSE.md', 'MISSION.md', 'ROADMAP.md', 'LEARNER-PROFILE.md', 'RESOURCES.md'):
                 self.assertNotIn('校园消费', (course / name).read_text(encoding='utf-8'))

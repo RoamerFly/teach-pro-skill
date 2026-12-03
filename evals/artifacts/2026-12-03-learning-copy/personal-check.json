@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "index.html",
+      "readingCopyClean": true
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "readingCopyClean": true
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "readingCopyClean": true
+    }
+  ],
+  "errors": []
+}

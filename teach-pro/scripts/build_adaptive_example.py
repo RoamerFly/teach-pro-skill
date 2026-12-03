@@ -48,13 +48,12 @@ def navigation(prefix, has_second, has_supplement):
 def base_values(key, label, has_second, has_supplement):
     return {
         'COURSE_TITLE': '校园消费统计', 'COURSE_SHORT_TITLE': '校园消费统计', 'COURSE_SLUG': key,
-        'COURSE_PHASE': '观察与解释', 'PROGRESS_LABEL': '第 2 课已交付 · 待作答' if has_second else '第 1 课已交付 · 待作答',
+        'COURSE_PHASE': '观察与解释',
         'COURSE_DESCRIPTION': label + '：用数字和图解读懂校园消费调查。',
-        'PROGRESS_NOTE': '合成教学案例；交付、作答与能力判断分开记录。',
         'MISSION_HTML': '<p>为一组校园消费数据写出有范围的解释，能说明中心、分散程度及适用条件。</p>',
-        'ROADMAP_HTML': '<article class="phase-card"><span class="phase-number">01</span><h3>描述数据</h3><p>中心与分散程度；当前按作答推进。</p></article><article class="phase-card"><span class="phase-number">02</span><h3>抽样与不确定性</h3><p>候选阶段，尚未生成课程。</p></article>',
+        'ROADMAP_HTML': '<article class="phase-card"><span class="phase-number">01</span><h3>描述数据</h3><p>中心位置与分散程度。</p></article><article class="phase-card"><span class="phase-number">02</span><h3>抽样与不确定性</h3><p>抽样设计、估计与不确定性的表达。</p></article>',
         'COURSE_NAVIGATION': navigation('./lessons/', has_second, has_supplement),
-        'CURRENT_PAGE_NAV': '<li><a href="#review">学习证据与下一步</a></li><li><a href="#mission">学习使命</a></li><li><a href="#roadmap">路线与阶段</a></li><li><a href="#lessons">课程列表</a></li>',
+        'CURRENT_PAGE_NAV': '<li><a href="#review">从这里开始</a></li><li><a href="#mission">学习目标</a></li><li><a href="#roadmap">路线与阶段</a></li><li><a href="#lessons">课程列表</a></li>',
         'ADDITIONAL_FILES_NAV': '<nav class="sidebar-section" aria-label="相关文件"><a href="./practice/entry-assessment.html">入门评估</a><a href="./reference/decision-trace.html">案例依据与教学决策</a></nav>',
     }
 
@@ -65,8 +64,6 @@ def write_lesson(course, values, filename, number, title, description, body, mod
     page.update(LESSON_LABEL='第 1 课补充' if supplement else '第 ' + str(int(number)) + ' 课',
                 LESSON_NUMBER=number, LESSON_TITLE=title, LESSON_DESCRIPTION=description,
                 LESSON_KIND='supplement' if supplement else 'formal', RELATED_LESSON_NUMBER='0001' if supplement else '',
-                LESSON_KIND_LABEL='补充课' if supplement else '正式课', ESTIMATED_TIME=minutes,
-                PROGRESS_LABEL='本页已交付 · 待作答',
                 ORIENTATION_AND_OBJECTIVES_HTML='<p>' + description + '</p>', LESSON_CONTENT_HTML=body,
                 MENTAL_MODEL_HTML='<p>' + model + '</p>', REVIEW_PLAN_HTML='<p>' + review + '</p>',
                 RESOURCES_HTML='' if supplement else resources(number),

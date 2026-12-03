@@ -1008,6 +1008,7 @@ html[data-theme="dark"] {
   pointer-events: none;
 }
 .course-hero > * { position: relative; z-index: 1; min-width: 0; }
+.course-hero:not(:has(.progress-panel)) { grid-template-columns: minmax(0, 1fr); }
 .course-hero .eyebrow { color: var(--accent); }
 .course-hero h1 { color: var(--text); font-size: clamp(1.65rem, 2.8vw, 2.25rem); max-width: 18ch; }
 .course-hero .lead { color: var(--muted); max-width: 66ch; }

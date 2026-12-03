@@ -1,0 +1,14 @@
+{
+  "changed_assets": [
+    "assets/course.js",
+    "assets/style.css",
+    "assets/tutor.js"
+  ],
+  "changed_html": [
+    "index.html",
+    "practice/entry-assessment.html",
+    "lessons/0001-actions-states-and-feedback.html"
+  ],
+  "answer_markup_preserved": true,
+  "other_course_files_preserved": true
+}

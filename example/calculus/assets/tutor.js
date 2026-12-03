@@ -13,11 +13,12 @@
   const main = anchor.closest('main');
   const entry = main.querySelector('.lesson-hero') || document.createElement('header');
   if (!entry.id) entry.id = 'lesson-tutor'; entry.classList.add('lesson-toolbar'); entry.setAttribute('aria-label', '本课工具栏');
-  const meta = entry.querySelector('.lesson-meta') || (entry.nextElementSibling?.matches('.lesson-meta.lesson-status') ? entry.nextElementSibling : null);
+  for (const item of entry.querySelectorAll('.eyebrow, .hero-facts, .lesson-meta')) item.remove();
+  for (const item of main.querySelectorAll(':scope > .lesson-details, :scope > .lesson-meta')) item.remove();
   let context = entry.querySelector('.lesson-toolbar-context');
   if (!context) {
     context = document.createElement('div'); context.className = 'lesson-toolbar-context';
-    for (const child of [...entry.childNodes]) if (child !== meta) context.append(child);
+    for (const child of [...entry.childNodes]) context.append(child);
     if (!context.textContent.trim()) {
       const title = main.querySelector('h1') || document.createElement('span');
       if (title.tagName !== 'H1') { title.className = 'lesson-toolbar-title'; title.textContent = document.title; }
@@ -31,9 +32,6 @@
   if (entry.id !== 'lesson-tutor') actions.id = 'lesson-tutor';
   actions.innerHTML = '<button type="button" class="tutor-open" aria-haspopup="dialog" aria-controls="tutor-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 3-2Z"/><path d="M7 9h10M7 13h6"/></svg>问 AI</button>';
   entry.prepend(actions); main.classList.add('lesson-page'); main.prepend(entry);
-  const details = document.createElement('div'); details.className = 'lesson-details';
-  for (const item of [context.querySelector('.eyebrow'), context.querySelector('.hero-facts'), meta]) if (item) { if (item === meta) item.classList.add('lesson-status'); details.append(item); }
-  if (details.childNodes.length) entry.after(details);
   const supplement = main.dataset.lessonKind === 'supplement' || /^\d+-s\d+-/.test(lesson);
   const number = Number(supplement ? (main.dataset.relatedLesson || lesson.match(/^(\d+)-/)?.[1]) : (entry.dataset.lessonNumber || lesson.match(/^(\d+)-/)?.[1]));
   const heading = context.querySelector('h1, .lesson-toolbar-title');
@@ -41,9 +39,6 @@
     const title = heading.textContent.trim().replace(/^第\s*(?:\d+|[一二三四五六七八九十百]+)\s*课(?:\s*补充)?\s*[·:：—-]\s*/, '');
     heading.textContent = '第 ' + number + ' 课' + (supplement ? '补充' : '') + ' · ' + title;
   }
-  let kindLabel = main.querySelector('.lesson-kind-label');
-  if (!kindLabel) { kindLabel = document.createElement('span'); kindLabel.className = 'lesson-kind-label'; details.prepend(kindLabel); if (!details.isConnected) entry.after(details); }
-  kindLabel.textContent = supplement ? '补充课' : '正式课';
   for (const text of context.querySelectorAll('h1, .lesson-toolbar-title, .lead')) text.title = text.textContent.trim();
   const measure = () => document.documentElement.style.setProperty('--lesson-toolbar-height', Math.ceil(entry.getBoundingClientRect().height) + 'px');
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(entry);

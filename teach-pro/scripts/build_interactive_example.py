@@ -30,9 +30,9 @@ def build(output: Path) -> Path:
         nav = ''.join(f'<li><a href="./{name}"' + (' aria-current="page"' if name == filename else '') + f'>{text}</a></li>' for name, text, _, _ in PAGES)
         values = dict(COURSE_TITLE='交互教学体验集', COURSE_SLUG='statistics-campus-example',
                       LESSON_LABEL=f'第 {index} 课', LESSON_NUMBER=f'{index:04d}', LESSON_KIND='formal',
-                      LESSON_KIND_LABEL='正式课', LESSON_TITLE=title, LESSON_DESCRIPTION='预测、操作、观察，再用自己的话解释。',
-                      COURSE_PHASE='独立知识类型样例', ESTIMATED_TIME='学习预算30—45分钟' if fragment == 'gradient' else '学习预算25—35分钟' if fragment == 'reading' else '短篇组件体验，按需探索', PROGRESS_LABEL='合成示例 · 待作答',
-                      ORIENTATION_AND_OBJECTIVES_HTML=f'<p>{title}。本页保存独立预测、实验记录与解释，供教学 AI 在继续时参考。</p>',
+                      LESSON_TITLE=title, LESSON_DESCRIPTION='预测、操作、观察，再用自己的话解释。',
+                      COURSE_PHASE='独立知识类型样例',
+                      ORIENTATION_AND_OBJECTIVES_HTML=f'<p>通过图解、示范和操作理解{title}，解释关键条件怎样改变结果。</p>',
                       LESSON_CONTENT_HTML=body, MENTAL_MODEL_HTML='<p>先说明现象，再连接规则与条件，用新情境检验理解。</p>',
                       REVIEW_PLAN_HTML='<p>明天先不看解析，换一个输入重新预测并说明依据。</p>',
                       COURSE_NAVIGATION=nav,

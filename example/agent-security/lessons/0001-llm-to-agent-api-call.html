@@ -47,12 +47,10 @@
       <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="1" aria-label="本课工具栏">
         <div class="lesson-toolbar-actions"><button type="button" class="tutor-open" aria-haspopup="dialog" aria-controls="tutor-dialog" disabled>问 AI</button></div>
         <div class="lesson-toolbar-context">
-          <span class="eyebrow">Phase 1 · 第 0001 课 · 60–90 分钟</span>
+
           <h1>第 1 课 · 从 LLM 到 Agent：一次 API 调用缺了什么</h1>
           <p class="lead">逐行解剖一次最小的对话 API 调用，练习自己写出并解释关键代码；再看本例尚未实现的历史、工具与上下文管理机制，理解工具型 Agent 如何补足它们。</p>
-          <div class="hero-facts" aria-label="课程信息">
-            <span>先修：能读基本 Python</span><span>本课目标：解释并改写调用代码</span>
-          </div>
+
         </div>
       </header>
       <p class="demo-note">展示课 · 内容经人工校核；续课依据你在本目录填写的新作答。</p>
@@ -174,7 +172,7 @@ $secret = Read-Host "请输入 API Key（不会回显）" -AsSecureString
 $env:LLM_API_KEY = [System.Net.NetworkCredential]::new("", $secret).Password
 Remove-Variable secret</code></pre>
         <p>这只为当前 PowerShell 会话及其子进程提供密钥，不会把密钥字面值写进命令历史；环境变量仍可能被同机进程或调试工具读取。不要在共享终端操作，练习结束后关闭该窗口。</p>
-        <p>然后把上面的 Python 代码存成 <code>first_call.py</code>，在设置了环境变量的终端里运行 <code>python first_call.py</code>。没有可用的 API Key 也不影响本课——后面的纸面练习已覆盖全部核心概念，实操标注为「待环境就绪后验证」即可。</p>
+        <p>然后把上面的 Python 代码存成 <code>first_call.py</code>，在设置了环境变量的终端里运行 <code>python first_call.py</code>。</p>
 
         <div class="exercise-card">
           <h3>即时检查 1 · system 消息的作用</h3>
@@ -381,7 +379,7 @@ print(response.choices[0].message.content)   # 可能回复：你叫小林；实
 
       <section id="practice" class="content-section">
         <h2>练习</h2>
-        <p>三个练习按支架递减排列：练习 1 帮你找错（概念刚建立时的巩固），练习 2 要求独立写出结构（迁移到你的毕业项目场景），练习 3 是可选实操。纸面完成 1、2 即覆盖本课核心；练习 3 待环境就绪后验证。</p>
+        <p>练习 1 找出结构问题，练习 2 写出执行结构，练习 3 运行代码并记录结果。</p>
 
         <article class="exercise-card" data-difficulty="medium" data-exercise="open">
           <h3>练习 1 · 改善三处写法</h3>
@@ -449,7 +447,7 @@ print(response)</code></pre>
           <h3>练习 3 · 可选实操：亲手跑通第一次调用</h3>
           <p>环境就绪时完成（没有可用 API Key 就跳过，纸面练习已覆盖本课概念）：安装 SDK、设置环境变量、把本课最小代码存为 <code>first_call.py</code> 运行。步骤见「最小代码逐行解剖」一节的「把它跑起来」。</p>
           <p><strong>完成标准：</strong>终端打印出模型对你问题的回答；若报错，把报错信息记进课末疑难框——报错本身就是下一课可用的证据，不算失败。</p>
-          <p class="resource-access">标注：此项为「待环境就绪后验证」——概念理解以练习 1、2 与题后解释为准，不因未实操判为未掌握。</p>
+          <p class="resource-access">运行后记录一次请求、返回结果与错误处理，再对照前两题解释数据流。</p>
         <label for="lesson-0001-exercise-run">你的代码与输出（选做）</label><textarea id="lesson-0001-exercise-run" data-save-key="lesson-0001-exercise-run" rows="5" placeholder="在这里写下你的回答。"></textarea></article>
       </section>
 
@@ -472,7 +470,7 @@ print(response)</code></pre>
         <details class="resource-card" data-resource-id="video-lee-agent">
           <summary>选看 · 李宏毅：AI Agent 原理 · 中文 · 约 12 分钟</summary>
           <p><a href="https://www.youtube.com/watch?v=M2Yg1kwPpts" target="_blank" rel="noopener noreferrer">观看 AI Agent 讲座 →</a>，来自李宏毅的 2025 年机器学习课程。用另一种讲解对照图 3 的模型、工具与环境反馈。</p>
-          <p><strong>看哪里：</strong>按“使用工具”主题定位，分配 8 分钟选看、4 分钟画图和解释；这是学习预算，不是视频片长，精确时间段未核验。</p>
+          <p><strong>看哪里：</strong>看“使用工具”主题，画出模型提出动作、应用执行工具及结果回填的过程。</p>
           <p><strong>看前预测：</strong>模型说“我已经查到了”，是否足以证明工具执行过？<strong>暂停任务：</strong>画出模型、应用、工具三个节点，标出请求与结果的箭头。<strong>看后产出：</strong>合上视频，用三句话解释谁提出调用、谁执行、谁管理历史，写在本项下方的回答框。</p>
           <p class="resource-access">中文讲座；需能访问 YouTube 的网络。也可从<a href="https://speech.ee.ntu.edu.tw/~hylee/ml/2025-spring.php" target="_blank" rel="noopener noreferrer">官方课表 3/7 的 AI Agent 条目</a>查找讲义，或对照本课图 3 完成同一任务。</p>
 
@@ -531,7 +529,7 @@ print(response)</code></pre>
         </div>
 
         <div class="learning-input-actions">
-          <button type="button" data-save-export>下载备份（可选）</button>
+          <button type="button" data-save-export>导出记录</button>
           <button type="button" data-save-clear>清空本页记录</button>
           <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
         </div>

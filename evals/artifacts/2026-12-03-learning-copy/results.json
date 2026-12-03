@@ -1,0 +1,300 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "file": "index.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    }
+  ],
+  "directPanel": true,
+  "narrowReading": true,
+  "referenceRegion": true,
+  "legacyNotesRetired": true,
+  "palettes": [
+    {
+      "visual": "studio",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551
+    },
+    {
+      "visual": "studio",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534
+    },
+    {
+      "visual": "systems",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551
+    },
+    {
+      "visual": "systems",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534
+    },
+    {
+      "visual": "reading",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551
+    },
+    {
+      "visual": "reading",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534
+    },
+    {
+      "visual": "field",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551
+    },
+    {
+      "visual": "field",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534
+    }
+  ],
+  "errors": []
+}

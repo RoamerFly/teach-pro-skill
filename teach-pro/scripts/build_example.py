@@ -36,16 +36,13 @@ def build(output: Path, stage: str = 'assessment') -> Path:
         'COURSE_SLUG': 'statistics-campus-example',
         'COURSE_DESCRIPTION': '读懂校园消费调查：从均值与中位数开始。',
         'ASSESSMENT_DESCRIPTION': '1 道选择题 + 1 道开放题，用计算和解释定位起点。',
-        'PROGRESS_LABEL': '入门评估待作答' if stage == 'assessment' else '第 1 课已交付 · 待作答',
-        'PROGRESS_NOTE': '合成教学示例；能力状态待真实作答验证。',
         'MISSION_HTML': '<p>用自己的话解释调查中的典型消费数字，并选择合适的统计量。</p>',
-        'REVIEW_AND_NEXT_HTML': '<p>当前没有学员记录。先完成入门评估，再让教学 AI 读取本地作答。</p>',
+        'REVIEW_AND_NEXT_HTML': '<p>先完成入门评估，回顾均值与中位数的计算和含义。</p>',
         'ROADMAP_HTML': '<article class="phase-card"><span class="phase-number">01</span><h3>描述数据</h3><p>均值、中位数与分布；后续主题依据作答决定。</p></article>',
         'ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA': (EXAMPLE / 'assessment-questions.html').read_text(encoding='utf-8'),
         'LESSON_LABEL': '第 1 课', 'LESSON_TITLE': '均值与中位数',
         'LESSON_DESCRIPTION': '理解两个典型数字，并解释极端值在什么条件下影响它们。',
-        'LESSON_NUMBER': '0001', 'LESSON_KIND': 'formal', 'LESSON_KIND_LABEL': '正式课',
-        'COURSE_PHASE': '描述数据', 'ESTIMATED_TIME': '短篇统计示例，按需探索',
+        'LESSON_NUMBER': '0001', 'LESSON_KIND': 'formal', 'COURSE_PHASE': '描述数据',
         'ORIENTATION_AND_OBJECTIVES_HTML': '<p>今天只解决一个问题：同一组数据，均值与中位数为什么可能不同？学完能算出它们，并解释一次高值变化的影响。</p>',
         'LESSON_CONTENT_HTML': with_statistics_lab((EXAMPLE / 'lesson-body.html').read_text(encoding='utf-8')),
         'MENTAL_MODEL_HTML': '<p>均值把总额平均分摊，中位数找排序后的中间位置。判断极端值影响前，先看人数与中间位置是否改变。</p>',
@@ -53,10 +50,10 @@ def build(output: Path, stage: str = 'assessment') -> Path:
     }
     assessment_link = '<nav class="sidebar-section" aria-label="相关文件"><a href="{prefix}practice/entry-assessment.html">入门评估</a></nav>'
     values['ADDITIONAL_FILES_NAV'] = assessment_link.format(prefix='./')
-    values['CURRENT_PAGE_NAV'] = '<li><a href="#review">学习证据与下一步</a></li><li><a href="#roadmap">路线与阶段</a></li>'
+    values['CURRENT_PAGE_NAV'] = '<li><a href="#review">从这里开始</a></li><li><a href="#roadmap">路线与阶段</a></li>'
     if stage == 'lesson':
         values['COURSE_NAVIGATION'] = f'<li><a href="./lessons/{LESSON}">第 1 课 · 均值与中位数</a></li>'
-        values['GENERATED_LESSON_CARDS'] = f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{LESSON}">第 1 课 · 均值与中位数</a><p>待作答；后续课尚未生成。</p></article></div>'
+        values['GENERATED_LESSON_CARDS'] = f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{LESSON}">第 1 课 · 均值与中位数</a><p>计算典型消费数字，比较极端值对它们的影响。</p></article></div>'
     output.mkdir(parents=True)
     assets = output / 'assets'
     assets.mkdir()

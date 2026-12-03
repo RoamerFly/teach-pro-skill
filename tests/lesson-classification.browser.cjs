@@ -29,7 +29,8 @@ test('formal and supplementary templates have distinct labels, links and persist
   ];
   for (const [slug, id, kind, parent, label, title] of pages) {
     fs.writeFileSync(path.join(root, `lessons/${slug}.html`), render(source, {...base, LESSON_NUMBER:id,
-      LESSON_KIND:kind, RELATED_LESSON_NUMBER:parent, LESSON_LABEL:label, LESSON_KIND_LABEL:kind==='supplement'?'补充课':'正式课', LESSON_TITLE:title}));
+      LESSON_KIND:kind, RELATED_LESSON_NUMBER:parent, LESSON_LABEL:label, LESSON_TITLE:title,
+      EXERCISES_HTML:`<section class="exercise-card" data-exercise="open"><h2>解释一个例子</h2><p data-homework-question>说明关键步骤。</p><div data-homework-response><label for="lesson-evidence">你的解释</label><textarea id="lesson-evidence" data-save-key="lesson-${id}-evidence"></textarea></div></section>`}));
   }
   const cards = '<section data-course-section="formal"><h3>正式课</h3><div class="lesson-grid"><a href="lessons/0001-basics.html">第 1 课 · 基础</a><a href="lessons/0002-new-goal.html">第 2 课 · 新目标</a></div></section><section data-course-section="supplement"><h3>补充课</h3><div class="lesson-grid"><a href="lessons/0001-s01-review.html">第 1 课补充 · 检查位置</a></div></section>';
   fs.writeFileSync(path.join(root, 'index.html'), render(home, {...base, COURSE_NAVIGATION:navigation.replaceAll('href="./000', 'href="./lessons/000'), GENERATED_LESSON_CARDS:cards}));
@@ -47,9 +48,12 @@ test('formal and supplementary templates have distinct labels, links and persist
     await page.locator('[data-course-section="supplement"] a').click();
     await page.locator('.tutor-open:not(:disabled)').waitFor();
     assert.equal(await page.locator('h1').textContent(), '第 1 课补充 · 检查位置');
-    assert.equal(await page.locator('.lesson-kind-label').textContent(), '补充课');
+    assert.equal(await page.locator('main').getAttribute('data-lesson-kind'), 'supplement');
+    assert.equal(await page.locator('.lesson-kind-label, .lesson-details, .lesson-meta').count(), 0);
+    await page.locator('[data-homework-open]').first().click();
     await page.locator('#lesson-evidence').fill('Synthetic supplementary work');
     await page.waitForFunction(() => [...Array(localStorage.length)].some((_,i)=>localStorage.getItem(localStorage.key(i)).includes('Synthetic supplementary work')));
+    await page.locator('.homework-close').click();
     await page.locator('.tutor-open').click();
     assert.equal(await page.locator('#tutor-dialog').evaluate(e=>e.open), true);
     assert.equal(await page.locator('.tutor-eyebrow').textContent(), '第 1 课补充 · 检查位置');
@@ -70,8 +74,9 @@ test('formal and supplementary templates have distinct labels, links and persist
     await page.setViewportSize({width:1440,height:900});
     await page.goto(pathToFileURL(path.join(root, 'lessons/0002-new-goal.html')).href);
     assert.equal(await page.locator('h1').textContent(), '第 2 课 · 新目标');
-    assert.equal(await page.locator('.lesson-kind-label').textContent(), '正式课');
+    assert.equal(await page.locator('main').getAttribute('data-lesson-kind'), 'formal');
     assert.equal(await page.locator('#lesson-evidence').inputValue(), '');
+    await page.locator('[data-homework-open]').first().click();
     await page.locator('#lesson-evidence').fill('Synthetic formal work');
     await page.waitForFunction(() => [...Array(localStorage.length)].some((_,i)=>localStorage.getItem(localStorage.key(i)).includes('Synthetic formal work')));
     await page.goto(pathToFileURL(path.join(root, 'lessons/0001-s01-review.html')).href);
@@ -82,7 +87,7 @@ test('formal and supplementary templates have distinct labels, links and persist
     const staticPage = await noJs.newPage();
     await staticPage.goto(pathToFileURL(path.join(root, 'lessons/0001-s01-review.html')).href);
     assert.equal(await staticPage.locator('h1').textContent(), '第 1 课补充 · 检查位置');
-    assert.equal(await staticPage.locator('.lesson-kind-label').textContent(), '补充课');
+    assert.equal(await staticPage.locator('main').getAttribute('data-related-lesson'), '0001');
     assert.deepEqual(errors, []);
     assert.deepEqual(network, []);
     fs.writeFileSync(path.join(qa,'summary.json'), JSON.stringify({fixture:root, errors, network, cases:['home-groups','navigation','formal-title','supplement-title','modal-title','save-restore-isolation','320px','390px','themes','print','no-js']},null,2));

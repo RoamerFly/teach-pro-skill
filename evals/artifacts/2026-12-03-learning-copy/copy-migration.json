@@ -1,0 +1,77 @@
+[
+  {
+    "scope": "example",
+    "file": "agent-security/index.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "agent-security/lessons/0001-llm-to-agent-api-call.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "agent-security/lessons/0002-react-reasoning-loop.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "agent-security/lessons/0002-s01-injection-without-thought.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "agent-security/lessons/0003-safe-tool-contract.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "agent-security/practice/entry-assessment.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "calculus/index.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "calculus/lessons/0001-function-graph.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "calculus/lessons/0001-s01-graph-translation.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "calculus/lessons/0002-limit-intuition.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "example",
+    "file": "calculus/practice/entry-assessment.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "fragments",
+    "file": "interface-design/lesson-body.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "personal",
+    "file": "index.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "personal",
+    "file": "lessons/0001-actions-states-and-feedback.html",
+    "answer_markup_preserved": true
+  },
+  {
+    "scope": "personal",
+    "file": "practice/entry-assessment.html",
+    "answer_markup_preserved": true
+  }
+]

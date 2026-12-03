@@ -3,6 +3,14 @@
 
   const root = document.documentElement;
   root.classList?.add('has-course-js');
+  // Older courses retain their learning content and fields while retiring page chrome.
+  const readingMain = document.querySelector('main.content');
+  if (readingMain && !document.body.classList.contains('settings-page')) {
+    for (const header of readingMain.querySelectorAll(':scope > .course-hero, :scope > .lesson-hero')) {
+      for (const note of header.querySelectorAll('.eyebrow, .hero-facts, .progress-panel, .lesson-meta')) note.remove();
+    }
+    for (const note of readingMain.querySelectorAll(':scope > .lesson-details, :scope > .lesson-meta, :scope > .lesson-kind-label')) note.remove();
+  }
   const sidebar = document.getElementById('course-sidebar');
   const navToggle = document.querySelector('.nav-toggle');
 

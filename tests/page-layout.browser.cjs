@@ -12,6 +12,7 @@ const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-page-layout-'
     for(const width of [2560,1440,1024,390,320]) for(const theme of ['light','dark']){
       await page.setViewportSize({width,height:1100});await page.goto(pathToFileURL(path.join(course,file)).href);await page.waitForSelector('.toc-number');
       await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+      assert.equal(await page.locator('main > .lesson-meta, main > .lesson-details, .course-hero .progress-panel, .lesson-toolbar .lesson-kind-label, .course-hero .hero-facts').count(),0);
       const result=await page.evaluate(()=>{
         const main=document.querySelector('main'),m=main.getBoundingClientRect();
         const regions=[...main.children].filter(e=>e.matches('header:not(.lesson-toolbar),section,article,aside,nav,.lesson-details,.content-panel-entry,.learning-input-section')&&!e.hidden&&getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,center:Math.abs(r.x+r.width/2-m.x-m.width/2),width:r.width};});
@@ -19,7 +20,7 @@ const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-page-layout-'
         return {regions,numbers,overflow:document.documentElement.scrollWidth>innerWidth+1};
       });
       assert(result.regions.length>=3);assert(result.regions.every(r=>r.center<2),JSON.stringify({file,width,theme,regions:result.regions}));
-      assert(result.numbers.length>=2);assert(result.numbers.every(n=>n.nav===n.heading&&n.count===1),JSON.stringify(result.numbers));assert(!result.overflow);
+      assert(result.numbers.length>=1);assert(result.numbers.every(n=>n.nav===n.heading&&n.count===1),JSON.stringify(result.numbers));assert(!result.overflow);
       if(width===1440)await page.screenshot({path:path.join(qa,`${path.basename(file,'.html')}-${theme}.png`)});
       layouts.push({file,width,theme,regionsCentered:true,matchingNumbers:true,overflow:false});
     }
@@ -47,6 +48,14 @@ const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-page-layout-'
       return {distinct:s.backgroundImage!==getComputedStyle(document.querySelector('.sidebar')).backgroundImage&&String(rgb(root.getPropertyValue('--toolbar-start')))!==String(rgb(root.getPropertyValue('--bg'))),contrast:Math.min(...stops.map(bg=>(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)))};
     });assert(colors.distinct);assert(colors.contrast>=4.5,JSON.stringify({visual,theme,...colors}));palettes.push({visual,theme,...colors});
   }
-  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,layouts,directPanel:true,narrowReading:true,referenceRegion:true,palettes,errors},null,2));
+  const original=fs.readFileSync(path.join(course,'lessons/0001-actions-states-and-feedback.html'),'utf8');
+  const legacy=original.replace('<div class="lesson-toolbar-context">','<div class="lesson-toolbar-context"><span class="eyebrow">0001 · 阶段一</span><div class="hero-facts">逐课推进</div>')
+    .replace('</header>','</header><dl class="lesson-meta"><dt>预计时间</dt><dd>45分钟</dd></dl><div class="lesson-details">已生成，待验证</div>');
+  const legacyFile=path.join(course,'lessons/0001-legacy-notes.html');fs.writeFileSync(legacyFile,legacy);
+  await page.goto(pathToFileURL(legacyFile).href);await page.waitForSelector('.lesson-toolbar-toggle');
+  assert.equal(await page.locator('.lesson-toolbar .eyebrow, .lesson-toolbar .hero-facts, main > .lesson-meta, main > .lesson-details, .lesson-kind-label').count(),0);
+  assert(await page.locator('.lesson-body').isVisible());assert(await page.locator('[data-save-key]').count()>0);
+  await page.locator('.tutor-open').click();assert(await page.locator('#tutor-dialog').evaluate(d=>d.open));await page.keyboard.press('Escape');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,layouts,directPanel:true,narrowReading:true,referenceRegion:true,legacyNotesRetired:true,palettes,errors},null,2));
   console.log('PASS: 30 generated page layouts; centered home, entry and lesson regions; matching heading numbers; extension and reference regions.');
 }finally{await browser?.close();}})().catch(e=>{console.error(e);process.exitCode=1});

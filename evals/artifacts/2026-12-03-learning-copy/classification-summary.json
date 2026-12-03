@@ -1,0 +1,18 @@
+{
+  "fixture": "isolated-course/",
+  "errors": [],
+  "network": [],
+  "cases": [
+    "home-groups",
+    "navigation",
+    "formal-title",
+    "supplement-title",
+    "modal-title",
+    "save-restore-isolation",
+    "320px",
+    "390px",
+    "themes",
+    "print",
+    "no-js"
+  ]
+}

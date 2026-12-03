@@ -43,7 +43,7 @@ function contrast(a, b) {
    const rgb=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data].slice(0,3);};
    const probe=document.createElement('i');hero.append(probe);
    const token=name=>{probe.style.color=`var(${name})`;return rgb(getComputedStyle(probe).color);};
-   const backgrounds=['--lesson-hero-start','--surface-2'].map(token);
+   const backgrounds=['--toolbar-start','--toolbar-end'].map(token);
    probe.remove();
    const h=hero.getBoundingClientRect();
    const selectors=['h1','.lead','.eyebrow','.hero-facts span','.progress-panel span','.progress-panel small'];
@@ -53,10 +53,10 @@ function contrast(a, b) {
     return {selector,color:rgb(s.color),backgrounds:(panel||chip)?[rgb(getComputedStyle(panel||el).backgroundColor)]:backgrounds,
      contained:r.left>=h.left-1&&r.right<=h.right+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1};
    }));
-   const title=hero.querySelector(':scope > div').getBoundingClientRect(),progress=hero.querySelector('.progress-panel').getBoundingClientRect();
+   const title=hero.querySelector(':scope > div').getBoundingClientRect(),progress=hero.querySelector('.progress-panel')?.getBoundingClientRect();
    return {background:style.backgroundImage,titleColor:getComputedStyle(hero.querySelector('h1')).color,
     pattern:getComputedStyle(hero,'::after').backgroundImage,text,overflow:document.documentElement.scrollWidth>innerWidth+1,
-    separated:progress.left>=title.right-1||progress.top>=title.bottom-1};
+    separated:!progress||progress.left>=title.right-1||progress.top>=title.bottom-1};
   });
   const state=async(visual,theme,osTheme,width=1440,scale=1)=>{
    await page.emulateMedia({media:'screen',colorScheme:osTheme});await page.setViewportSize({width,height:900});

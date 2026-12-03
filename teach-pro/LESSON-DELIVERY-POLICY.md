@@ -18,11 +18,11 @@
 
 正式课编号独立递增；补充课按关联正式课分配 `s01`、`s02`，避免覆盖已有文件。文件主名保持现有服务允许的短 dash-case（最多 80 字符），两类均在 `lessons/`，共享现有保存和答疑协议，不新增运行服务。
 
-课页模板：`LESSON_KIND` 为 `formal` / `supplement`，`LESSON_KIND_LABEL` 为“正式课”/“补充课”；`LESSON_NUMBER` 是上表稳定 ID；`RELATED_LESSON_NUMBER` 在补充页填关联正式课编号，正式页留空；`LESSON_LABEL` 是上表可读标签。`main` 的 `data-lesson-kind` 与 `data-related-lesson` 承载分类，标题、时间与阶段展示沿用原组件。保存键使用完整稳定 ID，如 `lesson-0001-s01-evidence`，不复用正式课字段。答案和聊天各自按页面主名存文件。
+课页模板：`LESSON_KIND` 为 `formal` / `supplement`；`LESSON_NUMBER` 是上表稳定 ID；`RELATED_LESSON_NUMBER` 在补充页填关联正式课编号，正式页留空；`LESSON_LABEL` 是上表可读标签。`main` 的 `data-lesson-kind` 与 `data-related-lesson` 承载分类，课标题用“第N课”或“第N课补充”表达关系；时间与阶段记在内部规划中。保存键使用完整稳定 ID，如 `lesson-0001-s01-evidence`，不复用正式课字段。答案和聊天各自按页面主名存文件。
 
 ## 导航与状态
 
-- 首页按“正式课 / 补充课”两个区块展示；补充区无内容时省略，存在时各用完整 `.lesson-grid` 放在 `GENERATED_LESSON_CARDS` 插槽中，不嵌套网格。分类文字使用 `.lesson-kind-label`，无需每课加大卡片。
+- 首页按“正式课 / 补充课”分区，补充区无内容时省略；存在时各用完整 `.lesson-grid` 放在 `GENERATED_LESSON_CARDS` 插槽中。课节顶部只保留课题与知识简介。
 - 全页课程导航保留正式课主线，关联补充入口放在所属正式课下的 `.lesson-supplements` 列表，链接显式写“补充 · 主题”；已有页仅同步实际生成链接，不写未来死链。
 - 正式课上下页链接沿正式课主线；补充课另提供关联正式课和本轮新正式课的入口，不把补充课当作下一正式课。
 - `COURSE.md` 和 `ROADMAP.md` 分开记录当前正式课、关联补充页、实际收到作答的页面与下一候选目标。正式课进度只用正式课计数；补充交付或完成不推进主线，也不等于能力已验证。

@@ -32,23 +32,21 @@ def build(output: Path, learner: dict | None = None) -> Path:
     roadmap_html = ''.join(f'<article class="phase-card"><span class="phase-number">{i:02d}</span><h3>{escape(name)}</h3><strong>{escape(goal)}</strong><p>{escape("；".join(topics))}</p><p>阶段收获：{escape(outcome)}</p></article>' for i, (name, goal, topics, outcome) in enumerate(PHASES, 1))
     values = dict(COURSE_TITLE=TITLE, COURSE_SHORT_TITLE='交互设计学习', COURSE_SLUG='interface-interaction-design',
                   COURSE_PHASE='阶段一 · 看懂交互', LESSON_LABEL='第 1 课', LESSON_NUMBER='0001',
-                  LESSON_KIND='formal', LESSON_KIND_LABEL='正式课', LESSON_TITLE='交互设计是什么，怎样分析一次交互？',
+                  LESSON_KIND='formal', LESSON_TITLE='交互设计是什么，怎样分析一次交互？',
                   LESSON_DESCRIPTION='从目标、操作、状态与反馈入门，用搜索、保存、撤销与返回理解完整交互。',
-                  PROGRESS_LABEL='第一课已生成 · 可以开始学习', PROGRESS_NOTE='完成入门观察，再跟随第一课；根据实际作答继续。',
                   COURSE_DESCRIPTION='从熟悉的软件行为出发，图文理解概念，操作原型观察变化，再用案例学会判断与设计。',
-                  ESTIMATED_TIME='学习预算45—60分钟，按理解速度调整',
                   ORIENTATION_AND_OBJECTIVES_HTML='<p>理解UI、交互设计与用户体验的关系；用目标、操作、状态、反馈和恢复分析一次完整交互，并提出有依据的改进。</p>',
                   LESSON_CONTENT_HTML=body,
                   MENTAL_MODEL_HTML='<p><strong>用户目标 → 可见操作 → 系统状态 → 结果反馈 → 下一步与恢复。</strong>从任务出发，说明正常、等待、完成与异常时用户知道什么、还能做什么。这套方法适用于搜索、表单、导航与其他界面。</p>',
-                  REVIEW_PLAN_HTML='<p>明天先回忆一次交互的五个观察角度，再选一款软件描述搜索或保存流程。三天后换成删除撤销或导航返回，比较目标、状态、反馈与恢复。还有疑问可点顶部“问AI”，或在本课疑难中记录；也可以让我换一种图解或补一个例子。</p>',
+                  REVIEW_PLAN_HTML='<p>明天先回忆一次交互的五个观察角度，再选一款软件描述搜索或保存流程。三天后换成删除撤销或导航返回，比较目标、状态、反馈与恢复。</p>',
                   MISSION_HTML='<p>系统掌握常见界面与交互设计的术语、原理与分析方法，能解释真实产品的设计，比较方案并给出有依据的改进。</p>',
-                  REVIEW_AND_NEXT_HTML='<p>建议顺序：先用约5分钟完成<a href="./practice/entry-assessment.html">入门观察</a>，再学习<a href="./lessons/'+LESSON+'">第一课</a>。第一课约30分钟讲解与图解、10—15分钟原型探索，剩余时间整理一项设计与疑难。每天约一小时；下一课依据你的实际回答调整。</p>',
+                  REVIEW_AND_NEXT_HTML='<p>先完成<a href="./practice/entry-assessment.html">入门观察</a>，再从<a href="./lessons/'+LESSON+'">第一课</a>的搜索与保存案例开始，学会分析目标、操作、状态和反馈。</p>',
                   ROADMAP_HTML=roadmap_html,
                   GENERATED_LESSON_CARDS=f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card" data-status="current"><h3><a href="./lessons/{LESSON}">第1课：交互设计是什么，怎样分析一次交互？</a></h3><p>通用概念、搜索原型、保存流程带读、多场景对照与一项分析任务；窗口行为可选看。</p></article></div>',
-                  ASSESSMENT_DESCRIPTION='3个简短观察问题，约5分钟；按已有经验回答。')
+                  ASSESSMENT_DESCRIPTION='结合常用软件的使用经历，描述你的观察与学习目标。')
     values['ADDITIONAL_FILES_NAV'] = ''
     values['COURSE_NAVIGATION'] = f'<li><a href="./lessons/{LESSON}">第1课 · 交互设计入门</a></li>'
-    values['CURRENT_PAGE_NAV'] = '<li><a href="#review">从这里开始</a></li><li><a href="#mission">学习目标</a></li><li><a href="#roadmap">完整学习路线</a></li><li><a href="#lessons">已生成课程</a></li>'
+    values['CURRENT_PAGE_NAV'] = '<li><a href="#review">从这里开始</a></li><li><a href="#mission">学习目标</a></li><li><a href="#roadmap">完整学习路线</a></li><li><a href="#lessons">课程列表</a></li>'
     (course / 'index.html').write_text(render('course-index.html', values).replace('data-course-entry href="./practice/entry-assessment.html">入门评估', 'data-course-entry href="./practice/entry-assessment.html">入门观察'), encoding='utf-8')
     values['COURSE_NAVIGATION_FROM_ASSESSMENT'] = f'<li><a href="../lessons/{LESSON}">第1课 · 交互设计入门</a></li>'
     values['ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA'] = ''.join(

@@ -19,17 +19,15 @@ def build(output: Path) -> Path:
     body = (SOURCE / 'lesson-body.html').read_text(encoding='utf-8')
     values = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE='智鉴 Agent', COURSE_SLUG='deep-agent-loop-example',
                   COURSE_PHASE='智能体开发与安全', LESSON_LABEL='第 1 课', LESSON_NUMBER='0001',
-                  LESSON_KIND='formal', LESSON_KIND_LABEL='正式课', LESSON_TITLE='追踪一个安全的Agent循环',
+                  LESSON_KIND='formal', LESSON_TITLE='追踪一个安全的Agent循环',
                   LESSON_DESCRIPTION='把目标、状态、工具与观察连成可解释的执行过程，用正常与异常情境建立理解。',
-                  PROGRESS_LABEL='示范课已交付 · 待作答', ESTIMATED_TIME='学习预算30—45分钟，选读另计',
-                  ORIENTATION_AND_OBJECTIVES_HTML='<p>通过同一条情报任务，解释每轮输入、候选动作、运行时校验、观察和停止。建议先阅读与跟随示范约15—20分钟，再用实验台比较情境约10—15分钟，最后用综合任务与疑难整理约5—10分钟；按自己的理解速度调整。</p>',
+                  ORIENTATION_AND_OBJECTIVES_HTML='<p>通过同一条情报任务，解释每轮输入、候选动作、运行时校验、观察和停止。</p>',
                   LESSON_CONTENT_HTML=body,
                   MENTAL_MODEL_HTML='<p>目标约束行动方向，状态承接已有信息，模型提出动作，运行时校验并执行，观察回填后决定继续或交还控制。每次结束都能说明证据和原因。</p>',
                   REVIEW_PLAN_HTML='<p>明天合上本课，画出循环并解释一次工具失败怎样进入下一轮；三天后换成课程资料检索任务，指出状态与权限检查的位置。</p>',
                   COURSE_DESCRIPTION='用充实讲解、执行轨迹与情境对照理解Agent开发和安全。',
-                  PROGRESS_NOTE='教学编写的完整示范；学员能力待实际作答验证。',
                   MISSION_HTML='<p>能独立设计和解释一个受控的情报Agent执行过程。</p>',
-                  REVIEW_AND_NEXT_HTML='<p>已提供一节完整示范课。先看角色与数据流，再跟随运行记录、比较情境，最后完成一项综合应用。后续正式课根据实际作答决定。</p>',
+                  REVIEW_AND_NEXT_HTML='<p>先从角色与数据流入手，再跟随执行记录，比较不同情境下的状态变化。</p>',
                   ROADMAP_HTML='<article class="phase-card"><span class="phase-number">01</span><h3>Agent执行与证据</h3><p>当前课建立执行模型；候选后续目标包括工具接口和状态管理。</p></article>',
                   GENERATED_LESSON_CARDS=f'<article class="lesson-card"><h3><a href="./lessons/{LESSON}">第1课：追踪安全Agent循环</a></h3><p>贯穿案例、完整示范与三种情境回放。</p></article>')
     resources = '''<section id="resources" class="content-section"><h2>本课一手阅读与视频</h2>

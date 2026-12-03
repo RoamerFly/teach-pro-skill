@@ -41,27 +41,19 @@
     <main id="main-content" class="content course-home">
       <header class="course-hero">
         <div>
-          <span class="eyebrow">个性化学习路线</span>
           <h1>{{COURSE_TITLE}}</h1>
           <p class="lead">{{COURSE_DESCRIPTION}}</p>
-          <div class="hero-facts" aria-label="课程特点">
-            <span>逐课推进</span><span>按需补充</span><span>本地保存</span>
-          </div>
-        </div>
-        <div class="progress-panel" aria-label="课程进度">
-          <span>{{PROGRESS_LABEL}}</span>
-          <small>{{PROGRESS_NOTE}}</small>
         </div>
       </header>
 
       <section id="review" class="content-section evidence-summary">
-        <!-- 摘要直接写已收到的作答、本次进展与下一步；内部证据分析保存在学习记录。 -->
-        <h2>学习证据与下一步</h2>
+        <!-- 简短给出当前适合的学习入口或具体复习建议，内部证据分析保存在学习记录。 -->
+        <h2>从这里开始</h2>
         {{REVIEW_AND_NEXT_HTML}}
       </section>
 
       <section id="mission" class="content-section">
-        <h2>学习使命</h2>
+        <h2>学习目标</h2>
         {{MISSION_HTML}}
       </section>
 
@@ -82,8 +74,6 @@
 
       <section id="lessons" class="content-section">
         <h2>课程列表</h2>
-        <p>只显示已经生成的课程链接。路线图中的后续主题是候选，下一课根据本课答案与疑难动态决定。</p>
-        <p>需要 AI 自动读取学习记录时，请从课程启动器打开网页；直接打开 HTML 仍可阅读，但答案只在浏览器中保存。</p>
         <!-- 插槽内按正式课 / 补充课分区，每区自带 lesson-grid；无补充页时省略补充分区。 -->
         {{GENERATED_LESSON_CARDS}}
       </section>

@@ -16,30 +16,22 @@
       <nav class="sidebar-section" aria-label="页面目录">
         <h2>本页目录</h2>
         <ol class="toc-list" data-toc>
-          <li><a href="#instructions">使用方法</a></li>
           <li><a href="#questions">评估任务</a></li>
-          <li><a href="#save">保存与提交</a></li>
         </ol>
       </nav>
       <nav class="sidebar-section" aria-label="全部课程"><h2>课程目录</h2><ol class="course-list"><li class="course-entry-item"><a data-course-entry href="./entry-assessment.html" aria-current="page">入门评估</a></li>{{COURSE_NAVIGATION_FROM_ASSESSMENT}}</ol></nav>
     </aside>
     <button class="nav-toggle" type="button" aria-controls="course-sidebar" aria-expanded="false">目录</button>
     <main id="main-content" class="content reference-body">
-      <header class="lesson-hero"><div><span class="eyebrow">起点诊断</span><h1>入门评估</h1><p class="lead">{{ASSESSMENT_DESCRIPTION}}</p></div></header>
-      <section id="instructions" class="content-section">
-        <h2>使用方法</h2>
-        <p>先试着作答，再展开参考标准。使用课程启动器时，答案会自动保存到课程目录，帮助教学 AI 安排你的学习起点。</p>
-      </section>
+      <header class="lesson-hero"><div><h1>入门评估</h1><p class="lead">{{ASSESSMENT_DESCRIPTION}}</p></div></header>
       <section id="questions" class="content-section">
         <h2>评估任务</h2>
         <!-- For each choice question, reuse templates/quiz.html: quiz-options, quiz-option and quiz-submit. Keep open-question labels and inputs separate. -->
         {{ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA}}
       </section>
       <section id="save" class="content-section callout note">
-        <h2>保存与交给 AI</h2>
-        <p>从课程启动器打开时，AI 会在下次对话中直接读取已同步的本地答案。若仅双击 HTML 打开，则只保存在浏览器，可下载备份或手动粘贴。</p>
         <div class="learning-input-actions">
-          <button type="button" data-save-export>下载备份（可选）</button>
+          <button type="button" data-save-export>导出记录</button>
           <button type="button" data-save-clear>清空本页答案</button>
           <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
         </div>
