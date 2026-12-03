@@ -48,6 +48,47 @@
   const measure = () => document.documentElement.style.setProperty('--lesson-toolbar-height', Math.ceil(entry.getBoundingClientRect().height) + 'px');
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(entry);
   measure(); window.addEventListener('resize', measure);
+  // Keep reading controls independent: either rail can be restored on its own.
+  const shell = main.closest('.page-shell'), sidebar = document.getElementById('course-sidebar');
+  const toolbarToggle = entry.querySelector('.lesson-toolbar-toggle') || document.createElement('button');
+  toolbarToggle.type = 'button'; toolbarToggle.className = 'lesson-toolbar-toggle'; toolbarToggle.hidden = false;
+  if (!actions.id) actions.id = 'lesson-toolbar-actions';
+  if (!context.id) context.id = 'lesson-toolbar-context';
+  toolbarToggle.setAttribute('aria-controls', actions.id + ' ' + context.id);
+  toolbarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+  entry.append(toolbarToggle);
+  let readingStorage;
+  try { readingStorage = window.localStorage; } catch {}
+  const toolbarKey = 'course-toolbar-collapsed:' + (document.body.dataset.courseKey || new URL('../', location.href).pathname);
+  const mobileNavigation = window.matchMedia('(max-width: 900px)');
+  const updateImmersion = () => {
+    if (!shell) return;
+    const navigationHidden = mobileNavigation.matches ? !sidebar?.classList.contains('is-open') : shell.classList.contains('is-sidebar-collapsed');
+    const immersive = entry.classList.contains('is-collapsed') && navigationHidden;
+    if (shell.classList.contains('is-immersive') !== immersive) shell.classList.toggle('is-immersive', immersive);
+    measure();
+  };
+  const collapseToolbar = collapsed => {
+    entry.classList.toggle('is-collapsed', collapsed);
+    toolbarToggle.setAttribute('aria-expanded', String(!collapsed));
+    toolbarToggle.title = collapsed ? '展开顶部工具栏' : '收起顶部工具栏';
+    toolbarToggle.setAttribute('aria-label', toolbarToggle.title);
+    updateImmersion();
+  };
+  let toolbarCollapsed = false;
+  try { toolbarCollapsed = readingStorage?.getItem(toolbarKey) === '1'; } catch {}
+  collapseToolbar(toolbarCollapsed);
+  toolbarToggle.addEventListener('click', () => {
+    const collapsed = !entry.classList.contains('is-collapsed');
+    collapseToolbar(collapsed);
+    try { readingStorage?.setItem(toolbarKey, collapsed ? '1' : '0'); } catch {}
+  });
+  if ('MutationObserver' in window && shell) {
+    const observer = new MutationObserver(updateImmersion);
+    observer.observe(shell, { attributes: true, attributeFilter: ['class'] });
+    if (sidebar) observer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+  }
+  mobileNavigation.addEventListener('change', updateImmersion);
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+({copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',edit:'<path d="m15 4 5 5M4 20l4-1L21 6l-5-5L3 14Z"/>',retry:'<path d="M20 8a8 8 0 1 0 0 8M20 2v6h-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',attach:'<path d="M8 12v5a4 4 0 0 0 8 0V6a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V7"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',send:'<path d="m6 11 6-6 6 6M12 5v15"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',file:'<path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16h6"/>'}[name]||'')+'</svg>';
   const dialog=document.createElement('dialog');dialog.id='tutor-dialog';dialog.className='tutor-dialog';dialog.setAttribute('aria-labelledby','tutor-title');
   dialog.innerHTML=`<header class="tutor-header"><div class="tutor-heading"><span class="tutor-eyebrow">本课的学习对话</span><h2 id="tutor-title">课内答疑</h2></div><span class="tutor-connection" data-tutor-model></span><details class="tutor-more"><summary aria-label="更多操作">···</summary><div class="tutor-menu"><a data-tutor-settings>课程设置</a><button type="button" data-tutor-connect hidden>重新连接</button><button type="button" data-tutor-export>导出聊天记录</button><button type="button" data-tutor-clear>清空本课聊天</button></div></details><button type="button" class="tutor-icon" data-tutor-close aria-label="关闭答疑">×</button></header>
@@ -205,9 +246,10 @@
   find('.tutor-question').addEventListener('submit',e=>{e.preventDefault();if(busy&&requestId)stop();else if(!find('button[type="submit"]').disabled)send(prompt.value);});
   function showSelection(){find('.tutor-selection').hidden=!selection;find('[data-selection-text]').textContent=selection;}
   function captureSelection(){const selected=window.getSelection();if(selected?.rangeCount&&main?.contains(selected.anchorNode)&&main.contains(selected.focusNode)&&!entry.contains(selected.anchorNode)&&!dialog.contains(selected.anchorNode)){const text=selected.toString().trim();if(text){selection=text.slice(0,2000);const n=selected.getRangeAt(0).commonAncestorContainer,e=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;selectionSection=e?.closest('[id]')?.id||'';}}showSelection();}
-  async function open(){if(dialog.open)return;captureSelection();dialog.showModal();grow();prompt.focus({preventScroll:true});if(online&&!busy)try{await refreshConfig();await render(await api('history/'+lesson),true);say();}catch(e){say(e.message,true);}controls();}
+  let dialogReturnFocus;
+  async function open(){if(dialog.open)return;dialogReturnFocus=document.activeElement===document.body?null:document.activeElement;captureSelection();dialog.showModal();grow();prompt.focus({preventScroll:true});if(online&&!busy)try{await refreshConfig();await render(await api('history/'+lesson),true);say();}catch(e){say(e.message,true);}controls();}
   opener.addEventListener('pointerdown',captureSelection);opener.addEventListener('click',open);find('[data-tutor-close]').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{find('.tutor-more').open=false;opener.focus({preventScroll:true});});dialog.addEventListener('cancel',e=>{if(find('.tutor-more').open){e.preventDefault();find('.tutor-more').open=false;find('.tutor-more summary').focus();}});
+  dialog.addEventListener('close',()=>{find('.tutor-more').open=false;const target=dialogReturnFocus?.isConnected&&dialogReturnFocus.getClientRects().length?dialogReturnFocus:entry.classList.contains('is-collapsed')?toolbarToggle:opener;target.focus({preventScroll:true});});dialog.addEventListener('cancel',e=>{if(find('.tutor-more').open){e.preventDefault();find('.tutor-more').open=false;find('.tutor-more summary').focus();}});
   dialog.addEventListener('click',e=>{if(!e.target.closest('.tutor-more'))find('.tutor-more').open=false;});find('[data-tutor-unselect]').addEventListener('click',()=>{selection='';selectionSection='';showSelection();prompt.focus();});jump.addEventListener('click',latest);log.addEventListener('scroll',()=>{if(nearBottom())jump.hidden=true;});
   find('[data-tutor-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=lesson+'-chat.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);find('.tutor-more').open=false;});
   find('[data-tutor-clear]').addEventListener('click',async()=>{find('.tutor-more').open=false;if(busy||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();}catch(e){say(e.message,true);}finally{busy=false;controls();}});
