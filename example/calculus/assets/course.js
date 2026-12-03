@@ -73,6 +73,9 @@
     // Only navigation scrolls; the theme card remains in the sidebar footer.
     const scroll = document.createElement('div');
     scroll.className = 'sidebar-scroll';
+    scroll.setAttribute('tabindex', '0');
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', '课程导航滚动区域');
     [...sidebar.children].forEach((child) => {
       if (!child.classList.contains('sidebar-collapse') && !child.classList.contains('sidebar-close') && !child.classList.contains('sidebar-settings-return') && !child.classList.contains('sidebar-actions')) scroll.appendChild(child);
     });

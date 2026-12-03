@@ -34,7 +34,7 @@
 .homework-footer button:disabled { opacity: .4; cursor: default; }
 .homework-footer .homework-finish { margin-left: auto; color: var(--on-accent, #fff); background: var(--accent); border-color: var(--accent); font-weight: 650; }
 [data-homework-error] { color: var(--danger); margin: 0; font-size: .85rem; }
-.lesson-page .learning-record-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; padding: .7rem 0; margin: 1.2rem 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+.lesson-page .learning-record-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; padding: .7rem 0; margin: 1.2rem auto; width: 100%; max-width: var(--reading-width, 62rem); border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
 .lesson-page .learning-record-bar > h2 { font-size: .95rem; margin: 0; padding: 0; border: 0; }
 .learning-record-bar > p, .learning-record-bar .homework-entry > span { display: none; }
 .learning-record-bar .homework-entry { margin: 0; }

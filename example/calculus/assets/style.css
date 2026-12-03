@@ -455,6 +455,7 @@ details[open] { padding-bottom: .6rem; }
 }
 .lesson-pager a:last-child { justify-self: end; }
 .pager-home { justify-self: center; }
+.lesson-page .lesson-pager > .pager-home { grid-column: 2; grid-row: 1; justify-self: center; }
 .lesson-pager .pager-pending {
   justify-self: end;
   color: var(--muted);
@@ -488,8 +489,7 @@ details[open] { padding-bottom: .6rem; }
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--sidebar-muted) transparent;
+  scrollbar-width: none;
 }
 .sidebar-scroll > .course-settings-nav { top: 0; }
 .theme-current {
@@ -601,6 +601,7 @@ details[open] { padding-bottom: .6rem; }
   .course-hero, .lesson-hero { padding: 1rem; }
   .lesson-pager { grid-template-columns: 1fr; }
   .lesson-pager a, .lesson-pager a:last-child, .pager-home { justify-self: stretch; text-align: center; }
+  .lesson-page .lesson-pager > .pager-home { grid-column: 1; grid-row: auto; justify-self: stretch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -813,25 +814,49 @@ body {
   font-size: 15.2px;
   line-height: 1.68;
 }
-/* Reader appearance also governs the navigation, in every visual language. */
+/* A distinct navigation rail, with its own readable palette in both appearances. */
 html[data-theme] {
-  --sidebar-start: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
-  --sidebar-mid: color-mix(in srgb, var(--surface-2) 96%, var(--accent) 4%);
-  --sidebar-end: var(--surface-2);
-  --sidebar-border: var(--border);
-  --sidebar-link: var(--text);
-  --sidebar-muted: var(--muted);
-  --sidebar-hover: color-mix(in srgb, var(--accent-soft) 70%, var(--surface) 30%);
-  --sidebar-active-bg: var(--accent-soft);
-  --sidebar-active-text: var(--accent);
-  --brand-mark: var(--accent-soft);
-  --brand-mark-text: var(--accent);
+  --nav-depth: #16323f;
+  --nav-deep: #102833;
+  --sidebar-start: color-mix(in srgb, var(--accent) 15%, var(--nav-depth));
+  --sidebar-mid: color-mix(in srgb, var(--accent) 9%, var(--nav-deep));
+  --sidebar-end: var(--nav-deep);
+  --sidebar-border: color-mix(in srgb, #c5e0e6 23%, var(--nav-depth));
+  --sidebar-link: #ecf5f7;
+  --sidebar-muted: #bfd0d8;
+  --sidebar-hover: color-mix(in srgb, #dceef2 13%, var(--nav-depth));
+  --sidebar-active-bg: color-mix(in srgb, var(--accent) 28%, var(--nav-depth));
+  --sidebar-active-text: #ffffff;
+  --sidebar-accent: color-mix(in srgb, var(--accent) 35%, #ffffff);
+  --sidebar-card: color-mix(in srgb, var(--accent) 8%, var(--nav-depth));
+  --brand-mark: var(--sidebar-active-bg);
+  --brand-mark-text: var(--sidebar-accent);
+}
+html[data-theme="dark"] {
+  --nav-depth: #091a24; --nav-deep: #06131c;
+  --sidebar-link: #ddecf3; --sidebar-muted: #abc2cf;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --nav-depth: #091a24; --nav-deep: #06131c;
+    --sidebar-link: #ddecf3; --sidebar-muted: #abc2cf;
+  }
 }
 .sidebar {
+  --surface: var(--sidebar-card);
+  --surface-2: var(--sidebar-mid);
+  --text: var(--sidebar-link);
+  --muted: var(--sidebar-muted);
+  --border: var(--sidebar-border);
+  --accent: var(--sidebar-accent);
+  --accent-soft: var(--sidebar-active-bg);
+  --on-accent: #0b202c;
   background: linear-gradient(175deg, var(--sidebar-start) 0%, var(--sidebar-mid) 52%, var(--sidebar-end) 100%);
   border-right: 1px solid var(--sidebar-border);
-  scrollbar-color: var(--sidebar-muted) transparent;
 }
+.sidebar, .sidebar-scroll { scrollbar-width: none; }
+.sidebar::-webkit-scrollbar, .sidebar-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.sidebar-scroll:focus-visible { outline: 2px solid var(--sidebar-accent); outline-offset: -2px; }
 .sidebar-collapse {
   position: sticky;
   top: .15rem;
@@ -1465,7 +1490,7 @@ textarea[data-save-key]:focus-visible,
 .sidebar .toc-list a:is(.is-active, [aria-current="location"]) .toc-text { font-weight: 750; }
 .sidebar .sidebar-section > :is(.toc-list, .course-list) a:is(:hover, .is-active, [aria-current="page"]) { color: var(--accent); background: var(--accent-soft); }
 .lesson-page { --reading-width: 62rem; }
-.lesson-page > :is(.lesson-body, .content-section, .lesson-meta, .lesson-details, .lesson-pager) { width: 100%; max-width: var(--reading-width); margin-inline: auto; }
+.lesson-page > :is(section, article, aside, nav, .lesson-meta, .lesson-details) { width: 100%; max-width: var(--reading-width); margin-inline: auto; }
 .lesson-body { container: lesson-reading / inline-size; }
 .lesson-body > section { display: flow-root; }
 .reading-inset { float: right; width: min(37%, 20rem); margin: .3rem 0 1rem 1.5rem; }
