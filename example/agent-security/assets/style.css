@@ -1464,7 +1464,14 @@ textarea[data-save-key]:focus-visible,
 .sidebar .toc-list a:is(.is-active, [aria-current="location"]) .toc-number { color: var(--on-accent); background: var(--accent); }
 .sidebar .toc-list a:is(.is-active, [aria-current="location"]) .toc-text { font-weight: 750; }
 .sidebar .sidebar-section > :is(.toc-list, .course-list) a:is(:hover, .is-active, [aria-current="page"]) { color: var(--accent); background: var(--accent-soft); }
+.lesson-page { --reading-width: 62rem; }
+.lesson-page > :is(.lesson-body, .content-section, .lesson-meta, .lesson-details, .lesson-pager) { width: 100%; max-width: var(--reading-width); margin-inline: auto; }
 .lesson-body { container: lesson-reading / inline-size; }
+.lesson-body > section { display: flow-root; }
+.reading-inset { float: right; width: min(37%, 20rem); margin: .3rem 0 1rem 1.5rem; }
+.reading-inset svg, .reading-inset img { display: block; width: 100%; height: auto; }
+.reading-inset figcaption { margin-top: .5rem; font-size: .85em; line-height: 1.6; color: var(--muted); }
+@container lesson-reading (max-width: 43rem) { .reading-inset { float: none; width: min(100%, 24rem); margin: 1rem auto; } }
 /* One aligned page edge; flowing prose fills the width without overlong lines. */
 .lesson-body > section {
   max-width: 100%;
@@ -1475,8 +1482,9 @@ textarea[data-save-key]:focus-visible,
   max-width: 100%;
 }
 .lesson-page .content-section > p, .lesson-body > section > p { max-width: none; margin-inline: 0; }
-.prose-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.25rem; margin-block: 1rem 1.35rem; }
-.reading-card { min-width: 0; padding: clamp(1rem, 1.5cqi, 1.4rem); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 70%, var(--accent-soft) 30%); }
+.prose-flow { display: block; margin-block: 1rem 1.35rem; }
+.prose-flow > p { margin-block: 0 1rem; text-wrap: pretty; }
+.reading-card { margin-block: 1.2rem; min-width: 0; padding: clamp(1rem, 1.5cqi, 1.4rem); border-radius: .75rem; background: color-mix(in srgb, var(--surface) 70%, var(--accent-soft) 30%); }
 .reading-card[data-reading-kind="example"] { background: color-mix(in srgb, var(--surface) 80%, var(--warning-soft) 20%); }
 .reading-card[data-reading-kind="takeaway"] { background: color-mix(in srgb, var(--surface) 75%, var(--success-soft) 25%); }
 .reading-card > p { max-width: none; margin-block: 0 .8rem; text-wrap: pretty; }
@@ -1515,20 +1523,9 @@ textarea[data-save-key]:focus-visible,
 .inline-formula { background: var(--surface-2); font-variant-numeric: tabular-nums; }
 .inline-formula :is(sub, sup) { font-size: .75em; }
 .lesson-body :not(pre) > code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@container lesson-reading (min-width: 50rem) {
-  .lesson-body .prose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container lesson-reading (min-width: 64rem) {
-  .lesson-body .code-explainer { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-}
-@container lesson-reading (min-width: 68rem) {
-  .prose-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .prose-flow > .reading-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
-@container lesson-reading (min-width: 120rem) {
-  .prose-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .prose-flow > .reading-card:last-child:nth-child(odd) { grid-column: auto; }
-}
+/* Explanatory text follows one reading path at every desktop width.
+   A figure or a local interactive canvas can arrange its own visual objects. */
+.lesson-body :is(.prose-grid, .code-explainer) { grid-template-columns: minmax(0, 1fr); }
 @container lesson-reading (max-width: 43rem) {
   .lesson-body :is(.content-pair, .compare-grid) { grid-template-columns: minmax(0, 1fr); }
   .lesson-body .content-pair--reverse > :first-child { order: 0; }

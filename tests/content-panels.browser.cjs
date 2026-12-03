@@ -14,7 +14,7 @@ let browser;const errors=[],requests=[],layouts=[];
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(file);await page.waitForFunction(()=>document.querySelector('main')?.dataset.contentPanelsReady==='true');
  assert.equal(await page.locator('main details:not(.record-tools)').count(),0,'classroom disclosures become dialog buttons');
  assert.equal(await page.locator('#window-example > [data-content-open]').count(),1);
- assert.equal(await page.locator('#start .reading-card').count(),3);assert((await page.locator('#start .reading-card-label').first().innerText()).includes('情境'));assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).fontSize),'18px');
+ assert.equal(await page.locator('#start .reading-card').count(),0);assert.equal(await page.locator('#concepts .reading-card').count(),1);assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).fontSize),'18px');
  const original=await page.locator('#prototype').evaluate(el=>{window.originalPrototype=el;return el.querySelector('[data-output=progress]').textContent;});
  const modal=await openContent(page,'#window-example');assert.equal(await modal.locator('#prototype').count(),1);assert(await modal.locator('.content-dialog-close').evaluate(e=>e===document.activeElement));
  await modal.locator('[data-ui-action=tick]').click();assert.equal(await modal.locator('[data-output=progress]').innerText(),'60%');
@@ -27,7 +27,7 @@ let browser;const errors=[],requests=[],layouts=[];
  for(const width of [2560,1920,1440,1024,390,320])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:1100});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);await page.evaluate(()=>scrollTo(0,0));
   const measure=await page.evaluate(()=>{const main=document.querySelector('main').getBoundingClientRect(),body=document.querySelector('.lesson-body').getBoundingClientRect(),first=document.querySelector('#start').getBoundingClientRect(),flow=document.querySelector('#start .prose-flow');return {mainRight:main.right,width:innerWidth,bodyWidth:body.width,firstWidth:first.width,aligned:Math.abs(first.x-body.x)<2,columns:getComputedStyle(flow).gridTemplateColumns.split(/\s+/).length.toString(),overflow:document.documentElement.scrollWidth>innerWidth+1};});
-  assert(measure.aligned);assert(Math.abs(measure.bodyWidth-measure.firstWidth)<2);assert(measure.mainRight>=width-2);assert(!measure.overflow);assert.equal(measure.columns,measure.bodyWidth>=1920?'3':measure.bodyWidth>=1088?'2':'1');
+  assert(measure.aligned);assert(Math.abs(measure.bodyWidth-measure.firstWidth)<2);assert(measure.mainRight>=width-2);assert(!measure.overflow);assert.equal(measure.columns,'1');assert(measure.bodyWidth<=992.5);
   await page.screenshot({path:path.join(qa,`reading-${width}-${theme}.png`),animations:'disabled'});
   const d=await openContent(page,'#window-example');assert(await d.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1&&r.width>innerWidth*.6}));assert.equal(await page.locator('.content-dialog-body').first().evaluate(e=>getComputedStyle(e).overflowY),'auto');
   await page.screenshot({path:path.join(qa,`dialog-${width}-${theme}.png`),animations:'disabled'});await closeContent(page);layouts.push({...measure,theme});

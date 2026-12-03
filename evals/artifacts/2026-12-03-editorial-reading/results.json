@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 2560,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 2560,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "dark"
+    },
+    {
+      "width": 1920,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 1920,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "readingWidth": 992,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "dark"
+    },
+    {
+      "width": 1024,
+      "readingWidth": 789.09375,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 1024,
+      "readingWidth": 789.09375,
+      "centerError": 0,
+      "float": "right",
+      "inlineFlow": true,
+      "overflow": false,
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "readingWidth": 361.21875,
+      "centerError": 0,
+      "float": "none",
+      "inlineFlow": false,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "readingWidth": 361.21875,
+      "centerError": 0,
+      "float": "none",
+      "inlineFlow": false,
+      "overflow": false,
+      "theme": "dark"
+    },
+    {
+      "width": 320,
+      "readingWidth": 291.21875,
+      "centerError": 0,
+      "float": "none",
+      "inlineFlow": false,
+      "overflow": false,
+      "theme": "light"
+    },
+    {
+      "width": 320,
+      "readingWidth": 291.21875,
+      "centerError": 0,
+      "float": "none",
+      "inlineFlow": false,
+      "overflow": false,
+      "theme": "dark"
+    }
+  ],
+  "singleTextPath": true,
+  "inlineIllustration": true,
+  "perspectiveSwitch": true,
+  "keyboard": true,
+  "enlargedText": true,
+  "staticConcepts": true,
+  "print": true,
+  "errors": [],
+  "requests": []
+}

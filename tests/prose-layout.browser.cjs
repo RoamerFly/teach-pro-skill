@@ -20,26 +20,24 @@ const rects=selector=>Array.from(document.querySelector(selector).children,e=>{c
   const content=await page.locator('.lesson-body').boundingBox();
   const pair=await page.evaluate(rects,'#data-and-authority .prose-grid');
   const code=await page.evaluate(rects,'#runtime-code .code-explainer');
-  if(content.width>=800){assert(pair[1].x>content.x+content.width/2-1);assert(Math.abs(pair[0].y-pair[1].y)<1);}
-  else{assert(pair[1].y>=pair[0].bottom);assert(Math.abs(pair[0].x-pair[1].x)<1);}
-  if(content.width>=1024){assert(code[1].x>code[0].right);assert(Math.abs(code[0].y-code[1].y)<1);}
-  else assert(code[1].y>=code[0].bottom);
+  assert(pair[1].y>=pair[0].bottom);assert(Math.abs(pair[0].x-pair[1].x)<1);
+  assert(code[1].y>=code[0].bottom);
   const reading=await page.locator('#task-and-gap').boundingBox();
   assert(Math.abs(reading.x-content.x)<2,'continuous sections align with content');
   assert(Math.abs(reading.width-content.width)<2,'continuous sections use available width');
-  const flow=page.locator('#task-and-gap .prose-flow');assert.equal(await flow.count(),1);assert.equal(await flow.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/\s+/).length.toString()),content.width>=1088?'2':'1');
+  const flow=page.locator('#task-and-gap .prose-flow');assert.equal(await flow.count(),1);assert.equal(await flow.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/\s+/).length.toString()),'1');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert(await page.locator('#runtime-code pre').evaluate(e=>{const range=document.createRange();range.setStart(e.querySelector('code').firstChild,0);range.setEnd(e.querySelector('code').firstChild,1);return range.getBoundingClientRect().top>=e.querySelector('.copy-code').getBoundingClientRect().bottom;}),'copy button must not cover the first code line');
   assert.equal(await page.locator('.inline-concept').first().evaluate(e=>getComputedStyle(e).display),'inline');
   await page.locator('#runtime-code').evaluate(e=>window.scrollTo({top:e.offsetTop-90,behavior:'instant'}));
   await page.screenshot({path:path.join(qa,`code-${width}-${theme}.png`),animations:'disabled'});
-  layouts.push({width,theme,contentWidth:content.width,comparison:content.width>=800?'paired':'stacked',code:content.width>=1024?'paired':'stacked',proseAligned:true,noOverflow:true});
+  layouts.push({width,theme,contentWidth:content.width,comparison:'stacked',code:'stacked',proseAligned:true,noOverflow:true});
  }
  await page.setViewportSize({width:1440,height:1100});
  await page.goto(agent);await page.waitForSelector('.sidebar-collapse');await page.locator('.sidebar-collapse').click();
  const expandedWidth=(await page.locator('.lesson-body').boundingBox()).width;
- const expandedPair=await page.evaluate(rects,'#data-and-authority .prose-grid');assert(Math.abs(expandedPair[0].y-expandedPair[1].y)<1);
- assert(expandedWidth>1100,'collapsed navigation must release width');await page.locator('.sidebar-collapse').click();
+ const expandedPair=await page.evaluate(rects,'#data-and-authority .prose-grid');assert(expandedPair[1].y>=expandedPair[0].bottom);
+ assert(expandedWidth<=992.5,'collapsed navigation preserves the centered reading measure');await page.locator('.sidebar-collapse').click();
  await page.evaluate(()=>document.documentElement.style.fontSize='32px');
  const enlarged=await page.evaluate(rects,'#data-and-authority .prose-grid');assert(enlarged[1].y>=enlarged[0].bottom,'large text must stack');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -63,7 +61,7 @@ const rects=selector=>Array.from(document.querySelector(selector).children,e=>{c
  await page.pdf({path:path.join(qa,'reading-print.pdf')});await page.emulateMedia({media:'screen'});
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:2118,height:1100}}),staticPage=await nojs.newPage();
  await staticPage.goto(agent);assert.equal(await staticPage.locator('#agent-loop-answer').count(),1);
- const staticPair=await staticPage.evaluate(rects,'#failure-and-stop .prose-grid');assert(staticPair[1].x>staticPair[0].right);
+ const staticPair=await staticPage.evaluate(rects,'#failure-and-stop .prose-grid');assert(staticPair[1].y>=staticPair[0].bottom);
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,layouts,formulaLayouts:4,sidebarCollapse:true,largeText:true,longInlineTokens:true,print:true,noJavaScript:true,errors,networkRequests:requests},null,2));
  console.log('PASS: 10 Agent layouts, 4 formula layouts, large text, print, no-JS, no external requests.');

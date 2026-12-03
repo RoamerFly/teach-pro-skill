@@ -25,7 +25,7 @@ PHASES = [
 def build(output: Path, learner: dict | None = None) -> Path:
     course = build_base(output, 'assessment')
     (course / 'lessons').mkdir()
-    for name in ('window-behavior.js', 'window-behavior.css', 'search-flow.js', 'interaction-foundations.css'):
+    for name in ('window-behavior.js', 'window-behavior.css', 'search-flow.js', 'interaction-foundations.css', 'interaction-lens.js'):
         shutil.copy2(SOURCE / name, course / 'assets' / name)
     main_body = (SOURCE / 'lesson-body.html').read_text(encoding='utf-8-sig')
     body = main_body.replace('{{OPTIONAL_WINDOW_CASE}}', (SOURCE / 'window-case.html').read_text(encoding='utf-8'))
@@ -62,7 +62,7 @@ def build(output: Path, learner: dict | None = None) -> Path:
     values['COURSE_NAVIGATION'] = f'<li><a href="./{LESSON}" aria-current="page">第1课 · 交互设计入门</a></li>'
     values['CURRENT_PAGE_NAV'] = ''.join(f'<li><a href="#{anchor}">{escape(title)}</a></li>' for anchor, title in re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2>([^<]+)</h2>', main_body))
     page = render('lesson.html', values).replace('data-course-entry href="../practice/entry-assessment.html">入门评估', 'data-course-entry href="../practice/entry-assessment.html">入门观察').replace('<link rel="stylesheet" href="../assets/interactive.css">', '<link rel="stylesheet" href="../assets/interactive.css">\n<link rel="stylesheet" href="../assets/window-behavior.css">\n<link rel="stylesheet" href="../assets/interaction-foundations.css">')
-    page = page.replace('<script src="../assets/interactive.js"></script>', '<script src="../assets/interactive.js"></script>\n<script src="../assets/window-behavior.js"></script>\n<script src="../assets/search-flow.js"></script>')
+    page = page.replace('<script src="../assets/interactive.js"></script>', '<script src="../assets/interactive.js"></script>\n<script src="../assets/window-behavior.js"></script>\n<script src="../assets/search-flow.js"></script>\n<script src="../assets/interaction-lens.js"></script>')
     (course / 'lessons' / LESSON).write_text(page, encoding='utf-8')
     settings = (course / 'settings.html').read_text(encoding='utf-8').replace('statistics-campus-example', 'interface-interaction-design')
     settings = settings.replace('>返回课程首页</a>', '>交互设计学习</a>')

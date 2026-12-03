@@ -63,10 +63,10 @@
       <!-- 按 INTERACTIVE-TEACHING-SPEC 选择知识表示和局部版式；交互、公式、示范与解释共同服务本课目标。
            按 DAILY-LESSON-FORMAT 的容量与深度规划连贯知识单元：讲透关键概念，完整示范，再改变条件对照。
            LESSON_CONTENT_HTML 可组合实验台、过程步进、对照与阅读，不固定章节数量。
-           宽屏按语义分组：.prose-grid 内放两个有各自H3的对照讲解，.code-explainer 内放 pre 与紧邻的讲读；
-           普通说明用 data-reading-label 标记阅读标签，脚本增强为带编号的背景卡片，按可用宽度并排，强顺序推导可用 reading-linear；网格按正文实际宽度回落单列。重点用 strong，术语用 code 或 .inline-concept，
-           短公式用 .inline-formula 配合 sub/sup；符号逐项解释，复杂公式沿用数学规范。版式实例见 HTML-OUTPUT-SPEC。
-           多步示范可选 walkthrough：保留完整过程图表，按步骤联动讲读；支持展开全部，核心定义和条件持续可见。
+           正文默认居中单栏，按DOM顺序阅读；段落与讲读不自动双栏，不逐段卡片化。
+           小图可用 reading-inset 与附近段落环绕混排，窄屏恢复顺序堆叠；大图、公式、表格和交互可穿插在讲解中。
+           每幅图承担明确讲解任务，正文就近引用；重点用 strong，术语用 inline-concept，公式符号就近解释。
+           仅显式takeaway/reading-card提示使用柔和背景；过程可用walkthrough按需步进，并保留静态讲解。
            正式预测、解释和实验记录字段预先声明，使用稳定 data-save-key；探索状态单独管理。 -->
       <article class="lesson-body">
         {{LESSON_CONTENT_HTML}}

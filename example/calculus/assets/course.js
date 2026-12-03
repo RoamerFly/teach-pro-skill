@@ -478,13 +478,18 @@
         if (run.reduce((n, p) => n + p.textContent.length, 0) >= 160) {
           const flow = document.createElement('div'); flow.className = 'prose-flow';
           run[0].before(flow);
-          run.forEach((paragraph, index) => {
+          run.forEach(paragraph => {
+            // Prose stays prose; only an explicit takeaway earns a quiet callout.
+            if (paragraph.dataset.readingKind !== 'takeaway' && !paragraph.hasAttribute('data-reading-card')) {
+              flow.append(paragraph); return;
+            }
             const card = document.createElement('div'); card.className = 'reading-card';
             card.dataset.readingKind = paragraph.dataset.readingKind || 'concept';
-            const title = document.createElement('h3'); title.className = 'reading-card-label';
-            const order = document.createElement('span'); order.className = 'reading-order'; order.textContent = String(index + 1).padStart(2, '0');
-            const label = paragraph.dataset.readingLabel || paragraph.querySelector('.inline-concept, strong')?.textContent.trim().replace(/[。；：]$/, '').slice(0, 24) || '理解要点';
-            title.append(order, document.createTextNode(label)); card.append(title, paragraph); flow.append(card);
+            if (paragraph.dataset.readingLabel) {
+              const title = document.createElement('h3'); title.className = 'reading-card-label';
+              title.textContent = paragraph.dataset.readingLabel; card.append(title);
+            }
+            card.append(paragraph); flow.append(card);
           });
         }
         run = [];
@@ -494,15 +499,6 @@
         else flush();
       }
       flush();
-    }
-    for (const group of main.querySelectorAll('.lesson-body .prose-grid:not([data-reading-cards])')) {
-      group.dataset.readingCards = 'true';
-      [...group.children].forEach((block, index) => {
-        const title = block.querySelector(':scope > h3');
-        if (!title) return;
-        block.classList.add('reading-card'); title.classList.add('reading-card-label');
-        const order = document.createElement('span'); order.className = 'reading-order'; order.textContent = String(index + 1).padStart(2, '0'); title.prepend(order);
-      });
     }
     if (!window.HTMLDialogElement?.prototype.showModal) return;
     let sequence = 0;
