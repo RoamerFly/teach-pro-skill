@@ -814,7 +814,7 @@ body {
   font-size: 15.2px;
   line-height: 1.68;
 }
-/* A distinct navigation rail, with its own readable palette in both appearances. */
+/* Three distinct surfaces share the selected light or dark appearance. */
 html[data-theme] {
   --toolbar-start: #e9e1d4;
   --toolbar-end: #f1ede5;
@@ -822,19 +822,20 @@ html[data-theme] {
   --toolbar-muted: #53666d;
   --toolbar-border: #ccc9bd;
   --toolbar-hover: #dcd7ca;
-  --nav-depth: #16323f;
-  --nav-deep: #102833;
-  --sidebar-start: color-mix(in srgb, var(--accent) 15%, var(--nav-depth));
-  --sidebar-mid: color-mix(in srgb, var(--accent) 9%, var(--nav-deep));
+  --nav-depth: #e2eaf1;
+  --nav-deep: #d9e4ed;
+  --sidebar-start: color-mix(in srgb, var(--accent) 3%, var(--nav-depth));
+  --sidebar-mid: color-mix(in srgb, var(--accent) 2%, var(--nav-deep));
   --sidebar-end: var(--nav-deep);
-  --sidebar-border: color-mix(in srgb, #c5e0e6 23%, var(--nav-depth));
-  --sidebar-link: #ecf5f7;
-  --sidebar-muted: #bfd0d8;
-  --sidebar-hover: color-mix(in srgb, #dceef2 13%, var(--nav-depth));
-  --sidebar-active-bg: color-mix(in srgb, var(--accent) 28%, var(--nav-depth));
-  --sidebar-active-text: #ffffff;
-  --sidebar-accent: color-mix(in srgb, var(--accent) 35%, #ffffff);
-  --sidebar-card: color-mix(in srgb, var(--accent) 8%, var(--nav-depth));
+  --sidebar-border: #b9ccd8;
+  --sidebar-link: #294556;
+  --sidebar-muted: #506574;
+  --sidebar-hover: color-mix(in srgb, var(--accent) 5%, #f4f7fa);
+  --sidebar-active-bg: color-mix(in srgb, var(--accent) 8%, #edf3f6);
+  --sidebar-active-text: #214252;
+  --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #173b4b);
+  --sidebar-on-accent: #ffffff;
+  --sidebar-card: color-mix(in srgb, var(--accent) 2%, #f3f6f9);
   --brand-mark: var(--sidebar-active-bg);
   --brand-mark-text: var(--sidebar-accent);
 }
@@ -842,16 +843,28 @@ html[data-theme="dark"] {
   --toolbar-start: #32322d; --toolbar-end: #292d2d;
   --toolbar-text: #f2eee4; --toolbar-muted: #c6c7bd;
   --toolbar-border: #4e524c; --toolbar-hover: #42463e;
-  --nav-depth: #091a24; --nav-deep: #06131c;
-  --sidebar-link: #ddecf3; --sidebar-muted: #abc2cf;
+  --nav-depth: #21303d; --nav-deep: #1c2a35;
+  --sidebar-link: #e4edf3; --sidebar-muted: #b3c6d3;
+  --sidebar-border: #445864; --sidebar-hover: #2c414f;
+  --sidebar-active-bg: color-mix(in srgb, var(--accent) 12%, #233746);
+  --sidebar-active-text: #eff6fb;
+  --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #ffffff);
+  --sidebar-on-accent: #102532;
+  --sidebar-card: color-mix(in srgb, var(--accent) 3%, #263541);
 }
 @media (prefers-color-scheme: dark) {
   html[data-theme="auto"] {
     --toolbar-start: #32322d; --toolbar-end: #292d2d;
     --toolbar-text: #f2eee4; --toolbar-muted: #c6c7bd;
     --toolbar-border: #4e524c; --toolbar-hover: #42463e;
-    --nav-depth: #091a24; --nav-deep: #06131c;
-    --sidebar-link: #ddecf3; --sidebar-muted: #abc2cf;
+    --nav-depth: #21303d; --nav-deep: #1c2a35;
+    --sidebar-link: #e4edf3; --sidebar-muted: #b3c6d3;
+    --sidebar-border: #445864; --sidebar-hover: #2c414f;
+    --sidebar-active-bg: color-mix(in srgb, var(--accent) 12%, #233746);
+    --sidebar-active-text: #eff6fb;
+    --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #ffffff);
+    --sidebar-on-accent: #102532;
+    --sidebar-card: color-mix(in srgb, var(--accent) 3%, #263541);
   }
 }
 .sidebar {
@@ -862,7 +875,7 @@ html[data-theme="dark"] {
   --border: var(--sidebar-border);
   --accent: var(--sidebar-accent);
   --accent-soft: var(--sidebar-active-bg);
-  --on-accent: #0b202c;
+  --on-accent: var(--sidebar-on-accent);
   background: linear-gradient(175deg, var(--sidebar-start) 0%, var(--sidebar-mid) 52%, var(--sidebar-end) 100%);
   border-right: 1px solid var(--sidebar-border);
 }

@@ -1,0 +1,553 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 2560,
+      "theme": "light",
+      "body": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "record": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "pager": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "home": {
+        "x": 1308.609375,
+        "right": 1447.390625,
+        "center": 1378,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 2560,
+      "theme": "dark",
+      "body": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "record": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "pager": {
+        "x": 882,
+        "right": 1874,
+        "center": 1378,
+        "width": 992
+      },
+      "home": {
+        "x": 1308.609375,
+        "right": 1447.390625,
+        "center": 1378,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "body": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "record": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "pager": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "home": {
+        "x": 748.609375,
+        "right": 887.390625,
+        "center": 818,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "body": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "record": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "pager": {
+        "x": 322,
+        "right": 1314,
+        "center": 818,
+        "width": 992
+      },
+      "home": {
+        "x": 748.609375,
+        "right": 887.390625,
+        "center": 818,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "body": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "record": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "pager": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "home": {
+        "x": 540.609375,
+        "right": 679.390625,
+        "center": 610,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "body": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "record": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "pager": {
+        "x": 215.453125,
+        "right": 1004.546875,
+        "center": 610,
+        "width": 789.09375
+      },
+      "home": {
+        "x": 540.609375,
+        "right": 679.390625,
+        "center": 610,
+        "width": 138.78125
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "body": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "record": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "pager": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "home": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "body": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "record": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "pager": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "home": {
+        "x": 14.390625,
+        "right": 375.609375,
+        "center": 195,
+        "width": 361.21875
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "body": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "record": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "pager": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "home": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "body": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "record": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "pager": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "home": {
+        "x": 14.390625,
+        "right": 305.609375,
+        "center": 160,
+        "width": 291.21875
+      },
+      "overflow": false,
+      "scrollbar": {
+        "width": "none",
+        "display": "none",
+        "overflow": "auto",
+        "tabindex": 0
+      }
+    }
+  ],
+  "palette": [
+    {
+      "visual": "studio",
+      "theme": "light",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 5.161459442384781
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.573254668302276
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 5.437842908151359
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 5.350809709193813
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.861216 0.904 0.929804) 0%, color(srgb 0.83498 0.88549 0.919529) 52%, rgb(217, 228, 237) 100%)",
+      "body": "rgb(244, 247, 247)"
+    },
+    {
+      "visual": "studio",
+      "theme": "dark",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 6.012904432361115
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.920700374799834
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 6.699864760516979
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 6.476040134395266
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.139059 0.208588 0.255569) 0%, color(srgb 0.116627 0.178745 0.219373) 52%, rgb(28, 42, 53) 100%)",
+      "body": "rgb(14, 30, 38)"
+    },
+    {
+      "visual": "systems",
+      "theme": "light",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 5.151385306537328
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.556521390990428
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 5.455040610170542
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 5.801052390059582
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.864392 0.900941 0.939804) 0%, color(srgb 0.837098 0.883451 0.926196) 52%, rgb(217, 228, 237) 100%)",
+      "body": "rgb(244, 246, 251)"
+    },
+    {
+      "visual": "systems",
+      "theme": "dark",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 6.063477914952807
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.99573081810483
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 6.7251374378954125
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 6.168908891181213
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.144824 0.205412 0.262039) 0%, color(srgb 0.120471 0.176627 0.223686) 52%, rgb(28, 42, 53) 100%)",
+      "body": "rgb(16, 25, 40)"
+    },
+    {
+      "visual": "reading",
+      "theme": "light",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 5.182523334253088
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.608242080546505
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 5.468156426851409
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 6.070514110028695
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.875451 0.899529 0.928157) 0%, color(srgb 0.844471 0.88251 0.918431) 52%, rgb(217, 228, 237) 100%)",
+      "body": "rgb(250, 247, 244)"
+    },
+    {
+      "visual": "reading",
+      "theme": "dark",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 6.092618377357298
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 9.03896339178329
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 6.711544901845763
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 6.34731646215464
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.153647 0.203765 0.255098) 0%, color(srgb 0.126353 0.175529 0.219059) 52%, rgb(28, 42, 53) 100%)",
+      "body": "rgb(33, 26, 34)"
+    },
+    {
+      "visual": "field",
+      "theme": "light",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 5.1771657628745995
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.599343081272345
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 5.447891630806719
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 5.652072552462248
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.86498 0.903412 0.926745) 0%, color(srgb 0.83749 0.885098 0.91749) 52%, rgb(217, 228, 237) 100%)",
+      "body": "rgb(246, 248, 242)"
+    },
+    {
+      "visual": "field",
+      "theme": "dark",
+      "checks": [
+        {
+          "sel": ".toc-list a:not(.is-active) .toc-text",
+          "ratio": 5.998255106331802
+        },
+        {
+          "sel": ".sidebar-section h2",
+          "ratio": 8.898966743462385
+        },
+        {
+          "sel": ".course-entry-caption",
+          "ratio": 6.678264584980414
+        },
+        {
+          "sel": ".toc-list .toc-number",
+          "ratio": 6.738453064665679
+        }
+      ],
+      "rail": "linear-gradient(175deg, color(srgb 0.143765 0.208941 0.251333) 0%, color(srgb 0.119765 0.17898 0.216549) 52%, rgb(28, 42, 53) 100%)",
+      "body": "rgb(21, 34, 27)"
+    }
+  ],
+  "wheelScroll": true,
+  "keyboardScroll": true,
+  "pagerVariants": true,
+  "errors": []
+}

@@ -1,0 +1,372 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "file": "index.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "practice/entry-assessment.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 2560,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 2560,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1440,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1024,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 1024,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 390,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 320,
+      "theme": "light",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    },
+    {
+      "file": "lessons/0001-actions-states-and-feedback.html",
+      "width": 320,
+      "theme": "dark",
+      "regionsCentered": true,
+      "matchingNumbers": true,
+      "overflow": false
+    }
+  ],
+  "directPanel": true,
+  "narrowReading": true,
+  "referenceRegion": true,
+  "legacyNotesRetired": true,
+  "palettes": [
+    {
+      "visual": "studio",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551,
+      "surfaces": [
+        0.7848189637505948,
+        0.7635294343063102,
+        0.7592753164989701,
+        0.8492628853023946,
+        0.9247002555603671
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 5.350809709193813
+    },
+    {
+      "visual": "studio",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534,
+      "surfaces": [
+        0.03285184719875202,
+        0.021598465749774583,
+        0.031487755705948264,
+        0.025376506027078964,
+        0.011618491769366326
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 6.476040134395266
+    },
+    {
+      "visual": "systems",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551,
+      "surfaces": [
+        0.7810054311397281,
+        0.7635294343063102,
+        0.7592753164989701,
+        0.8492628853023946,
+        0.9210966563830598
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 5.801052390059582
+    },
+    {
+      "visual": "systems",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534,
+      "surfaces": [
+        0.03254545361044414,
+        0.021598465749774583,
+        0.031487755705948264,
+        0.025376506027078964,
+        0.009586217627498707
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 6.168908891181213
+    },
+    {
+      "visual": "reading",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551,
+      "surfaces": [
+        0.778410228719628,
+        0.7635294343063102,
+        0.7592753164989701,
+        0.8492628853023946,
+        0.9337717576019423
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 6.070514110028695
+    },
+    {
+      "visual": "reading",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534,
+      "surfaces": [
+        0.0326897170504874,
+        0.021598465749774583,
+        0.031487755705948264,
+        0.025376506027078964,
+        0.011776151978090222
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 6.34731646215464
+    },
+    {
+      "visual": "field",
+      "theme": "light",
+      "distinct": true,
+      "contrast": 4.638779051930551,
+      "surfaces": [
+        0.7802190959823893,
+        0.7635294343063102,
+        0.7592753164989701,
+        0.8492628853023946,
+        0.9313843847487122
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 5.652072552462248
+    },
+    {
+      "visual": "field",
+      "theme": "dark",
+      "distinct": true,
+      "contrast": 7.550427302625534,
+      "surfaces": [
+        0.033096862092513994,
+        0.021598465749774583,
+        0.031487755705948264,
+        0.025376506027078964,
+        0.013826162014670823
+      ],
+      "sameAppearance": true,
+      "selectedNavContrast": 6.738453064665679
+    }
+  ],
+  "errors": []
+}
