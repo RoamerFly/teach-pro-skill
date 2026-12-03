@@ -814,57 +814,63 @@ body {
   font-size: 15.2px;
   line-height: 1.68;
 }
-/* Three distinct surfaces share the selected light or dark appearance. */
+/* Navigation, toolbar and reading surface are depths of one course palette. */
 html[data-theme] {
-  --toolbar-start: #e9e1d4;
-  --toolbar-end: #f1ede5;
-  --toolbar-text: #263b46;
-  --toolbar-muted: #53666d;
-  --toolbar-border: #ccc9bd;
-  --toolbar-hover: #dcd7ca;
-  --nav-depth: #e2eaf1;
-  --nav-deep: #d9e4ed;
-  --sidebar-start: color-mix(in srgb, var(--accent) 3%, var(--nav-depth));
-  --sidebar-mid: color-mix(in srgb, var(--accent) 2%, var(--nav-deep));
+  --toolbar-start: color-mix(in srgb, var(--bg) 94%, var(--accent));
+  --toolbar-end: color-mix(in srgb, var(--bg) 96%, var(--accent));
+  --toolbar-text: var(--text);
+  --toolbar-muted: color-mix(in srgb, var(--text) 76%, var(--bg));
+  --toolbar-border: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --toolbar-hover: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  --nav-depth: color-mix(in srgb, var(--bg) 86%, var(--accent));
+  --nav-deep: color-mix(in srgb, var(--bg) 88%, var(--accent));
+  --sidebar-start: var(--nav-depth);
+  --sidebar-mid: var(--nav-deep);
   --sidebar-end: var(--nav-deep);
-  --sidebar-border: #b9ccd8;
-  --sidebar-link: #294556;
-  --sidebar-muted: #506574;
-  --sidebar-hover: color-mix(in srgb, var(--accent) 5%, #f4f7fa);
-  --sidebar-active-bg: color-mix(in srgb, var(--accent) 8%, #edf3f6);
-  --sidebar-active-text: #214252;
-  --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #173b4b);
+  --sidebar-border: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  --sidebar-link: var(--text);
+  --sidebar-muted: color-mix(in srgb, var(--text) 76%, var(--bg));
+  --sidebar-hover: color-mix(in srgb, var(--bg) 90%, var(--accent));
+  --sidebar-active-bg: color-mix(in srgb, var(--bg) 82%, var(--accent));
+  --sidebar-active-text: var(--text);
+  --sidebar-accent: color-mix(in srgb, var(--accent) 75%, var(--text));
   --sidebar-on-accent: #ffffff;
-  --sidebar-card: color-mix(in srgb, var(--accent) 2%, #f3f6f9);
+  --sidebar-card: color-mix(in srgb, var(--bg) 96%, var(--accent));
   --brand-mark: var(--sidebar-active-bg);
   --brand-mark-text: var(--sidebar-accent);
 }
 html[data-theme="dark"] {
-  --toolbar-start: #32322d; --toolbar-end: #292d2d;
-  --toolbar-text: #f2eee4; --toolbar-muted: #c6c7bd;
-  --toolbar-border: #4e524c; --toolbar-hover: #42463e;
-  --nav-depth: #21303d; --nav-deep: #1c2a35;
-  --sidebar-link: #e4edf3; --sidebar-muted: #b3c6d3;
-  --sidebar-border: #445864; --sidebar-hover: #2c414f;
-  --sidebar-active-bg: color-mix(in srgb, var(--accent) 12%, #233746);
-  --sidebar-active-text: #eff6fb;
+  --toolbar-start: color-mix(in srgb, var(--bg) 93%, #ffffff);
+  --toolbar-end: color-mix(in srgb, var(--bg) 95%, #ffffff);
+  --toolbar-muted: color-mix(in srgb, var(--text) 80%, var(--bg));
+  --toolbar-border: color-mix(in srgb, var(--bg) 82%, #ffffff);
+  --toolbar-hover: color-mix(in srgb, var(--bg) 86%, #ffffff);
+  --nav-depth: color-mix(in srgb, var(--bg) 88%, #ffffff);
+  --nav-deep: color-mix(in srgb, var(--bg) 90%, #ffffff);
+  --sidebar-muted: color-mix(in srgb, var(--text) 80%, var(--bg));
+  --sidebar-border: color-mix(in srgb, var(--bg) 76%, #ffffff);
+  --sidebar-hover: color-mix(in srgb, var(--bg) 80%, #ffffff);
+  --sidebar-active-bg: color-mix(in srgb, var(--bg) 85%, var(--accent));
   --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #ffffff);
-  --sidebar-on-accent: #102532;
-  --sidebar-card: color-mix(in srgb, var(--accent) 3%, #263541);
+  --sidebar-on-accent: var(--bg);
+  --sidebar-card: color-mix(in srgb, var(--bg) 84%, #ffffff);
 }
 @media (prefers-color-scheme: dark) {
   html[data-theme="auto"] {
-    --toolbar-start: #32322d; --toolbar-end: #292d2d;
-    --toolbar-text: #f2eee4; --toolbar-muted: #c6c7bd;
-    --toolbar-border: #4e524c; --toolbar-hover: #42463e;
-    --nav-depth: #21303d; --nav-deep: #1c2a35;
-    --sidebar-link: #e4edf3; --sidebar-muted: #b3c6d3;
-    --sidebar-border: #445864; --sidebar-hover: #2c414f;
-    --sidebar-active-bg: color-mix(in srgb, var(--accent) 12%, #233746);
-    --sidebar-active-text: #eff6fb;
+    --toolbar-start: color-mix(in srgb, var(--bg) 93%, #ffffff);
+    --toolbar-end: color-mix(in srgb, var(--bg) 95%, #ffffff);
+    --toolbar-muted: color-mix(in srgb, var(--text) 80%, var(--bg));
+    --toolbar-border: color-mix(in srgb, var(--bg) 82%, #ffffff);
+    --toolbar-hover: color-mix(in srgb, var(--bg) 86%, #ffffff);
+    --nav-depth: color-mix(in srgb, var(--bg) 88%, #ffffff);
+    --nav-deep: color-mix(in srgb, var(--bg) 90%, #ffffff);
+    --sidebar-muted: color-mix(in srgb, var(--text) 80%, var(--bg));
+    --sidebar-border: color-mix(in srgb, var(--bg) 76%, #ffffff);
+    --sidebar-hover: color-mix(in srgb, var(--bg) 80%, #ffffff);
+    --sidebar-active-bg: color-mix(in srgb, var(--bg) 85%, var(--accent));
     --sidebar-accent: color-mix(in srgb, var(--accent) 75%, #ffffff);
-    --sidebar-on-accent: #102532;
-    --sidebar-card: color-mix(in srgb, var(--accent) 3%, #263541);
+    --sidebar-on-accent: var(--bg);
+    --sidebar-card: color-mix(in srgb, var(--bg) 84%, #ffffff);
   }
 }
 .sidebar {

@@ -47,14 +47,18 @@ const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-page-layout-'
       const fg=lum(getComputedStyle(bar.querySelector('.lead')).color),stops=['--toolbar-start','--toolbar-end'].map(p=>lum(root.getPropertyValue(p)));
       const surfaces=['--sidebar-start','--sidebar-end','--toolbar-start','--toolbar-end','--bg'].map(p=>lum(root.getPropertyValue(p)));
       const light=document.documentElement.dataset.theme==='light';
+      const base=rgb(root.getPropertyValue('--bg')),nav=rgb(root.getPropertyValue('--sidebar-start')),top=rgb(root.getPropertyValue('--toolbar-start'));
+      const a=nav.map((v,i)=>v-base[i]),b=top.map((v,i)=>v-base[i]);
+      const direction=a.reduce((sum,v,i)=>sum+v*b[i],0)/(Math.hypot(...a)*Math.hypot(...b));
+      const depthOrder=light?surfaces[4]>surfaces[2]&&surfaces[2]>surfaces[0]:surfaces[4]<surfaces[2]&&surfaces[2]<surfaces[0];
       const link=document.querySelector('.sidebar [data-toc] a');link.classList.add('is-active');
       const navContrast=['.toc-text','.toc-number'].map(sel=>{
         const el=link.querySelector(sel);let parent=el,bg='';
         while(parent){bg=getComputedStyle(parent).backgroundColor;if(bg!=='transparent'&&bg!=='rgba(0, 0, 0, 0)')break;parent=parent.parentElement;}
         const a=lum(getComputedStyle(el).color),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
       });
-      return {distinct:s.backgroundImage!==getComputedStyle(document.querySelector('.sidebar')).backgroundImage&&String(rgb(root.getPropertyValue('--toolbar-start')))!==String(rgb(root.getPropertyValue('--bg'))),contrast:Math.min(...stops.map(bg=>(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05))),surfaces,sameAppearance:surfaces.every(l=>light?l>.6:l<.12),selectedNavContrast:Math.min(...navContrast)};
-    });assert(colors.distinct);assert(colors.contrast>=4.5,JSON.stringify({visual,theme,...colors}));assert(colors.sameAppearance,JSON.stringify({visual,theme,...colors}));assert(colors.selectedNavContrast>=4.5,JSON.stringify({visual,theme,...colors}));palettes.push({visual,theme,...colors});
+      return {distinct:s.backgroundImage!==getComputedStyle(document.querySelector('.sidebar')).backgroundImage&&String(rgb(root.getPropertyValue('--toolbar-start')))!==String(rgb(root.getPropertyValue('--bg'))),contrast:Math.min(...stops.map(bg=>(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05))),surfaces,sameAppearance:surfaces.every(l=>light?l>.6:l<.12),sameFamily:direction>.97,depthOrder,selectedNavContrast:Math.min(...navContrast)};
+    });assert(colors.distinct);assert(colors.contrast>=4.5,JSON.stringify({visual,theme,...colors}));assert(colors.sameAppearance&&colors.sameFamily&&colors.depthOrder,JSON.stringify({visual,theme,...colors}));assert(colors.selectedNavContrast>=4.5,JSON.stringify({visual,theme,...colors}));palettes.push({visual,theme,...colors});
   }
   const original=fs.readFileSync(path.join(course,'lessons/0001-actions-states-and-feedback.html'),'utf8');
   const legacy=original.replace('<div class="lesson-toolbar-context">','<div class="lesson-toolbar-context"><span class="eyebrow">0001 · 阶段一</span><div class="hero-facts">逐课推进</div>')

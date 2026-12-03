@@ -33,8 +33,7 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
         const bar = document.querySelector('.lesson-toolbar'), toggle = bar.querySelector('.lesson-toolbar-toggle');
         const r = bar.getBoundingClientRect(), t = toggle.getBoundingClientRect();
         return {center: Math.abs(t.x + t.width / 2 - r.x - r.width / 2),
-          palette: getComputedStyle(bar).backgroundImage !== getComputedStyle(document.querySelector('.sidebar')).backgroundImage
-            && getComputedStyle(bar).color !== getComputedStyle(document.querySelector('.sidebar')).color,
+          palette: getComputedStyle(bar).backgroundImage !== getComputedStyle(document.querySelector('.sidebar')).backgroundImage,
           overlap: bar.querySelector('.lesson-toolbar-context').getBoundingClientRect().bottom > t.top + 1};
       });
       assert(geometry.center < 1); assert(geometry.palette); assert(!geometry.overlap);
