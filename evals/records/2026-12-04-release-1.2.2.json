@@ -1,0 +1,31 @@
+{
+  "version": "1.2.2",
+  "date": "2026-12-04",
+  "authorization": "用户明确要求更新并发布1.2.2，同时更新README及基座改写程度",
+  "stage": "prepared-and-locally-verified",
+  "checks": {
+    "python": {"total": 185, "passed": 176, "skipped": 9},
+    "node": {"total": 44, "passed": 44},
+    "streaming_response": {"total": 40, "passed": 40},
+    "skill_metadata": "passed",
+    "diff_whitespace": "passed",
+    "upstream_comparison": "source anchors, hashes, coverage, references and arithmetic passed",
+    "upgrade_rollback": "shared tutor.js now included; existing learner-state preservation test passed"
+  },
+  "browser_check": {
+    "script": "tests/immersive-reading.browser.cjs",
+    "result": "passed",
+    "layouts": 10,
+    "covered": ["light/dark", "320-2560px", "independent collapse", "reload/restore", "keyboard", "Tutor", "print", "system theme", "storage fallback"]
+  },
+  "readme_captures": {
+    "source": "current public agent-security course, headless Edge, file mode",
+    "updated": ["course-preview.png", "settings-preview.png"],
+    "paid_model_requests": 0,
+    "two_turn_tutor_capture": "existing actual capture preserved"
+  },
+  "content_comparison": "evals/records/2026-12-04-upstream-content-comparison.json",
+  "comparison_body_snapshot": "6bdb7f661bbd5da11880449ca426fda2750ff90a",
+  "release_notes": "docs/releases/1.2.2.md",
+  "publication": "release.yml workflow_dispatch with existing v1.2.2 tag and explicit publish=true; remote outcome pending"
+}

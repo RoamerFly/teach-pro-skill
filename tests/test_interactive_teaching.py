@@ -114,18 +114,22 @@ class InteractiveTeachingTests(unittest.TestCase):
             course = build(Path(temp) / 'course')
             style = course / 'assets/style.css'
             style.write_text('old-custom-style', encoding='utf-8')
+            tutor_script = course / 'assets/tutor.js'
+            tutor_script.write_text('old-tutor-script', encoding='utf-8')
             keep = {}
             for name in ('lessons/0001-mean-and-median.html', 'COURSE.md', 'settings.html', 'learner-submissions/a.json', 'learner-chats/a.json', '.tutor-settings.json'):
                 p = course / name
                 if not p.exists():
                     p.parent.mkdir(exist_ok=True); p.write_text('synthetic-local-state', encoding='utf-8')
                 keep[name] = p.read_bytes()
-            self.assertEqual(upgrade(course)['files'], ['style.css'])
+            self.assertEqual(upgrade(course)['files'], ['style.css', 'tutor.js'])
             self.assertEqual(style.read_text(encoding='utf-8'), 'old-custom-style')
             result = upgrade(course, True)
             self.assertEqual(style.read_bytes(), (SKILL / 'assets/style.css').read_bytes())
+            self.assertEqual(tutor_script.read_bytes(), (SKILL / 'assets/tutor.js').read_bytes())
             rollback(course, result['backup'])
             self.assertEqual(style.read_text(encoding='utf-8'), 'old-custom-style')
+            self.assertEqual(tutor_script.read_text(encoding='utf-8'), 'old-tutor-script')
             self.assertEqual({name: (course / name).read_bytes() for name in keep}, keep)
 
     def test_rollback_checks_current_content_and_identifier(self):

@@ -1,8 +1,8 @@
 # Version
 
-- Version: 1.2.1
-- Release: Unreleased improvements after 1.2.1; latest published version is 1.2.1
-- Edition: Interactive knowledge building · adaptive lessons with local sync
+- Version: 1.2.2
+- Release: Stable 1.2.2 · 2026-12-04
+- Edition: Continuous reading · interactive lessons · persistent learning navigation
 - Invocation: explicit only (`agents/openai.yaml` sets `allow_implicit_invocation: false`)
 - Primary output: learner-facing HTML
 - Internal state: Markdown
