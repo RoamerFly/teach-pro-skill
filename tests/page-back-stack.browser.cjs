@@ -21,6 +21,8 @@ const server=http.createServer((req,res)=>{
     const at=async file=>{await page.waitForURL(u=>u.pathname.endsWith('/'+file));await ready();};
     const clickLesson=async file=>{await page.locator(`.course-list a[href$="${file.split('/').pop()}"]`).click();await at(file);};
     const back=async file=>{await page.locator('.sidebar-back').click();await at(file);};
+    const hiddenRail=()=>page.evaluate(()=>{const rail=document.querySelector('.sidebar'),r=rail.getBoundingClientRect(),s=getComputedStyle(rail),main=document.querySelector('main').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect();return r.width===0&&r.height===0&&main.left<1&&s.backgroundImage==='none'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&parseFloat(s.borderRightWidth)===0&&b.left>=3&&b.right<=innerWidth;});
+    const hiddenToolbar=()=>page.locator('.lesson-toolbar').evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),b=e.querySelector('.lesson-toolbar-toggle').getBoundingClientRect();return r.height===0&&s.backgroundImage==='none'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.boxShadow==='none'&&b.width>0&&b.height>0;});
     await page.goto(protocol==='http'?base:base+'index.html');await ready();assert(await page.locator('.sidebar-back').isDisabled());
     assert((await page.locator('.sidebar-back').getAttribute('aria-label')).includes('上一页'));
     assert.equal(await page.locator('.sidebar-home').count(),1);assert.equal(await page.locator('.sidebar-home').getAttribute('aria-current'),'page');
@@ -60,7 +62,7 @@ const server=http.createServer((req,res)=>{
       const geometry=await page.evaluate(()=>{const s=document.querySelector('.sidebar').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect(),r=document.querySelector('.sidebar-back').getBoundingClientRect(),list=document.querySelector('.sidebar-scroll').getBoundingClientRect();return {inside:b.left>=s.left+3&&b.right<=s.right-3,directoryClear:b.left>=list.right+2,middle:Math.abs(b.y+b.height/2-innerHeight/2),backTop:r.top,hit:[.1,.5,.9].every(x=>document.elementFromPoint(b.x+b.width*x,b.y+b.height/2)?.closest('.sidebar-collapse')!==null)};});
       assert(geometry.inside&&geometry.directoryClear&&geometry.middle<2&&geometry.hit&&geometry.backTop<40,JSON.stringify(geometry));
       await page.locator('.sidebar-collapse').click();assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'false');assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());
-      const collapsed=await page.locator('.sidebar-collapse').boundingBox(),rail=await page.locator('.sidebar').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2&&collapsed.x>=rail.x+3&&collapsed.x+collapsed.width<=rail.x+rail.width-3);await page.locator('.sidebar-collapse').click();
+      const collapsed=await page.locator('.sidebar-collapse').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2&&await hiddenRail());await page.locator('.sidebar-collapse').click();
     }
     await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));
     await page.evaluate(()=>document.documentElement.style.fontSize='24px');
@@ -83,13 +85,27 @@ const server=http.createServer((req,res)=>{
       await page.goto(base+file);await ready();assert.equal(await page.locator('.sidebar-home').getAttribute('href'),base+'index.html');
       await page.locator('.sidebar-home').click();await at('index.html');await back(file);
     }
+    // A collapsed sidebar is the same floating control state on every page, even without Tutor.
+    await page.goto(base+'index.html');await clickLesson(first);await page.locator('.sidebar-collapse').click();assert(await hiddenRail());
+    await back('index.html');assert(await hiddenRail());await page.goBack();await at(first);assert(await hiddenRail());
+    await page.goForward();await at('index.html');assert(await hiddenRail());
+    await page.goto(base+'settings.html');await ready();assert(await hiddenRail());await page.reload();await ready();assert(await hiddenRail());
+    await page.evaluate(()=>{localStorage.setItem('course-sidebar-collapsed:'+document.body.dataset.courseKey,'0');window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
+    assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'true');
+    await page.evaluate(()=>{localStorage.setItem('course-sidebar-collapsed:'+document.body.dataset.courseKey,'1');window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});assert(await hiddenRail());
+    await page.locator('.sidebar-collapse').click();
+    await page.goto(base+first);await ready();await page.locator('.lesson-toolbar-toggle').click();assert(await hiddenToolbar());
+    await clickLesson(second);assert(await hiddenToolbar());await back(first);assert(await hiddenToolbar());
+    await page.evaluate(()=>{localStorage.setItem('course-toolbar-collapsed:'+document.body.dataset.courseKey,'0');window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
+    assert.equal(await page.locator('.lesson-toolbar-toggle').getAttribute('aria-expanded'),'true');
+    await page.evaluate(()=>{localStorage.setItem('course-toolbar-collapsed:'+document.body.dataset.courseKey,'1');window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});assert(await hiddenToolbar());await page.locator('.lesson-toolbar-toggle').click();
     const isolated=await context.newPage();isolated.on('pageerror',e=>errors.push(e.message));await isolated.goto(base+first);await isolated.waitForSelector('.sidebar-back');
     await isolated.locator('.sidebar-back').click();await isolated.waitForURL(base+'index.html');assert(await isolated.locator('.sidebar-back').isDisabled());
     await isolated.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('course-page-stack:'));sessionStorage.setItem(key,JSON.stringify({entries:[{id:'outside',href:'https://example.com/index.html',title:'outside'},{id:'query',href:location.href.replace('index.html','settings.html?lesson=../../x'),title:'invalid'}],cursor:1}));});
     await isolated.reload();assert(await isolated.locator('.sidebar-back').isDisabled());
     const blocked=await browser.newContext({viewport:{width:1440,height:900}});await blocked.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}}));
     const fallback=await blocked.newPage();fallback.on('pageerror',e=>errors.push(e.message));await fallback.goto(base+first);await fallback.locator('.sidebar-back').click();await fallback.waitForURL(base+'index.html');assert(await fallback.locator('.sidebar-back').isDisabled());await blocked.close();
-    checks.push({protocol,homeLink:true,homeKeyboard:true,homeFromNestedPages:true,homePreservesBack:true,actionStyles,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
+    checks.push({protocol,backgroundFreeSidebarAcrossPages:true,backgroundFreeToolbarAcrossLessons:true,backForwardAndCachedPreferences:true,homeLink:true,homeKeyboard:true,homeFromNestedPages:true,homePreservesBack:true,actionStyles,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
     await context.close();
   }
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,checks,errors,remote},null,2));

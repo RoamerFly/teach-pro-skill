@@ -952,12 +952,15 @@ html[data-theme="dark"] {
   .has-course-js .page-shell { --sidebar-edge: calc(max(var(--sidebar-width), 12.25rem) + 1.5rem); grid-template-columns: var(--sidebar-edge) minmax(0, 1fr); }
   .has-course-js .page-shell:not(.is-sidebar-collapsed) .sidebar { padding-right: 2.3rem; }
   .page-shell .sidebar.has-theme-control { z-index: 60; overflow: visible; }
-  .page-shell.is-sidebar-collapsed { --sidebar-edge: 3.35rem; grid-template-columns: 3.35rem minmax(0, 1fr); }
-  .page-shell.is-sidebar-collapsed .sidebar { padding: .65rem .4rem; }
+  .page-shell.is-sidebar-collapsed { --sidebar-edge: 0rem; grid-template-columns: 0 minmax(0, 1fr); }
+  .page-shell.is-sidebar-collapsed .sidebar { width: 0; height: 0; min-width: 0; padding: 0; border: 0; overflow: visible; background: none; }
   .page-shell.is-sidebar-collapsed .sidebar > :not(.sidebar-collapse):not(.sidebar-actions) { display: none; }
   .page-shell.is-sidebar-collapsed .sidebar-actions { margin: 0; justify-content: center; flex-direction: column; }
   .page-shell.is-sidebar-collapsed .sidebar-actions > :not(.sidebar-back):not(.sidebar-home):not(.course-settings-nav) { display: none; }
   .page-shell.is-sidebar-collapsed .sidebar-home { margin-left: 0; }
+  .page-shell.is-sidebar-collapsed .sidebar-back { position: fixed; top: 0; left: .45rem; }
+  .page-shell.is-sidebar-collapsed .sidebar-home { position: fixed; top: 2.4rem; left: .45rem; }
+  .page-shell.is-sidebar-collapsed .sidebar-actions .course-settings-nav { position: fixed; top: 4.8rem; left: .45rem; }
 }
 .brand-block { border-color: var(--sidebar-border); padding: .55rem .6rem .95rem; }
 .brand-block::before {
@@ -1254,15 +1257,10 @@ h3 { margin: 1.2rem 0 .45rem; font-size: 1.08rem; }
 .lesson-toolbar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .lesson-toolbar-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lesson-toolbar.is-collapsed .lesson-toolbar-toggle svg { transform: rotate(180deg); }
-.lesson-page .lesson-toolbar.is-collapsed { min-height: 2rem; height: 2rem; padding-block: 0; border-radius: 0; }
+.lesson-page .lesson-toolbar.is-collapsed { min-height: 0; height: 0; padding: 0; margin-block: 0; border: 0; border-radius: 0; background: none !important; box-shadow: none; overflow: visible; pointer-events: none; }
+.lesson-toolbar.is-collapsed .lesson-toolbar-toggle { top: .25rem; bottom: auto; pointer-events: auto; }
+.lesson-toolbar.is-collapsed + .learning-objectives { margin-top: 2rem; }
 .lesson-toolbar.is-collapsed > :is(.lesson-toolbar-actions, .lesson-toolbar-context) { display: none; }
-@media (min-width: 901px) {
-  .page-shell.is-immersive { --sidebar-edge: 0rem; grid-template-columns: 0 minmax(0, 1fr); }
-  .page-shell.is-immersive .sidebar { z-index: 60; width: 0; height: 0; min-width: 0; padding: 0; border: 0; overflow: visible; background: none; }
-  .page-shell.is-immersive .sidebar-back { position: fixed; top: 0; left: .45rem; }
-  .page-shell.is-immersive .sidebar-home { position: fixed; top: 2.4rem; left: .45rem; }
-  .page-shell.is-immersive .sidebar-actions .course-settings-nav { position: fixed; top: 4.8rem; left: .45rem; }
-}
 .lesson-toolbar-context > div { min-width: 0; }
 .lesson-toolbar .eyebrow { display: none; }
 .lesson-toolbar :is(h1, .lesson-toolbar-title) { display: block; margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1276,7 +1274,7 @@ h3 { margin: 1.2rem 0 .45rem; font-size: 1.08rem; }
 .lesson-meta.lesson-status div { display: flex; align-items: baseline; gap: .45rem; margin: 0; padding: 0; border: 0; }
 .lesson-meta.lesson-status dd { margin: 0; font-weight: 500; }
 .lesson-details .lesson-status { margin: 0; }
-.lesson-page :where(section[id], article[id], h2[id], h3[id], h4[id], textarea[id]) { scroll-margin-top: calc(var(--lesson-toolbar-height, 76px) + 1rem); }
+.lesson-page :where(section[id], article[id], h2[id], h3[id], h4[id], textarea[id]) { scroll-margin-top: max(2.25rem, calc(var(--lesson-toolbar-height, 76px) + 1rem)); }
 @media (max-width: 900px) { .lesson-page { --lesson-inset: .9rem; } }
 @media (max-width: 560px) {
   .lesson-page .lesson-toolbar { gap: .6rem; min-height: 4.8rem; padding-block: .5rem 2rem; }

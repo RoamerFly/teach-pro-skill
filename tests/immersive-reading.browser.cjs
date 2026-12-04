@@ -45,8 +45,10 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
       await toggle.focus(); await page.keyboard.press('Enter');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
       assert(await page.locator('.lesson-toolbar-context').isHidden());
-      assert((await bar.boundingBox()).height <= 33);
-      assert(await toggle.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return b.top>=p.top+1&&b.bottom<=p.bottom-1;}));
+      assert.equal((await bar.boundingBox()).height,0);
+      assert(await bar.evaluate(e=>{const s=getComputedStyle(e);return s.backgroundImage==='none'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.boxShadow==='none'&&parseFloat(s.borderBottomWidth)===0;}));
+      assert(await toggle.evaluate(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth&&document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.lesson-toolbar-toggle')===e;}));
+      assert(await toggle.evaluate(e=>document.querySelector('#orientation h2').getBoundingClientRect().top>e.getBoundingClientRect().bottom));
       if (width > 900) {
         assert(!await immersive());
         await page.locator('.sidebar-collapse').click();
@@ -60,6 +62,9 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
           frameFits:left<=b.left-4&&left+w>=b.right+4&&Math.abs(parseFloat(s.top)-document.querySelector('.lesson-toolbar').getBoundingClientRect().height-parseFloat(getComputedStyle(document.documentElement).fontSize)*.45)<1};
       });
       assert(fit.center < 2); assert(!fit.overflow); assert(fit.frameFits,JSON.stringify(fit));
+      await page.evaluate(()=>scrollTo({top:700,behavior:'instant'}));
+      assert(await toggle.evaluate(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<10&&document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.lesson-toolbar-toggle')===e;}));
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       if ([1440, 390].includes(width)) await page.screenshot({path: path.join(qa, `immersive-${width}-${theme}.png`)});
       await page.reload(); await page.waitForSelector('.lesson-toolbar-toggle');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false'); assert(await immersive());

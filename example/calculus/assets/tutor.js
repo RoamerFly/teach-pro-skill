@@ -73,6 +73,9 @@
   let toolbarCollapsed = false;
   try { toolbarCollapsed = readingStorage?.getItem(toolbarKey) === '1'; } catch {}
   collapseToolbar(toolbarCollapsed);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && readingStorage) { try { collapseToolbar(readingStorage.getItem(toolbarKey) === '1'); } catch {} }
+  });
   toolbarToggle.addEventListener('click', () => {
     const collapsed = !entry.classList.contains('is-collapsed');
     collapseToolbar(collapsed);

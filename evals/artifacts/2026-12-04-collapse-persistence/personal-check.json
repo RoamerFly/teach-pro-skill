@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "sidebarBackgroundAndSlotRemoved": true,
+  "toolbarBackgroundAndSlotRemoved": true,
+  "homeBackReloadAndSettingsConsistent": true,
+  "independentRestore": true,
+  "tutorAndHomeworkOpen": true,
+  "errors": []
+}

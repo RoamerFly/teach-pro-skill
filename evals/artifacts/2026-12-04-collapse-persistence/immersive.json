@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 2560,
+      "theme": "light",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 2560,
+      "theme": "dark",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "palette": true,
+      "centered": true,
+      "independentRestore": true,
+      "persisted": true,
+      "tutor": true
+    }
+  ],
+  "printRestoration": true,
+  "systemTheme": true,
+  "enlargedText": true,
+  "blockedStorage": true,
+  "staticReading": true,
+  "errors": []
+}

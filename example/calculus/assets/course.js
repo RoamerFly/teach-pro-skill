@@ -70,6 +70,9 @@
     let savedCollapse = false;
     if (storage) { try { savedCollapse = storage.getItem(collapseKey) === '1'; } catch {} }
     updateCollapse(savedCollapse);
+    window.addEventListener?.('pageshow', event => {
+      if (event.persisted && storage) { try { updateCollapse(storage.getItem(collapseKey) === '1'); } catch {} }
+    });
     collapseButton.addEventListener('click', () => {
       const collapsed = !shell.classList.contains('is-sidebar-collapsed');
       updateCollapse(collapsed);
