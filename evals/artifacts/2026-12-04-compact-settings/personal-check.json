@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "compactSettings": true,
+  "duplicateChromeRemoved": true,
+  "lessonNumberRetained": true,
+  "homeAndBack": true,
+  "tutorAndHomeworkOpen": true,
+  "errors": []
+}

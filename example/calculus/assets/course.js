@@ -227,8 +227,21 @@
     };
     let navigation = loadStack(), currentEntry = '', restoreEntry = null;
     const home = new URL('index.html', courseRoot);
-    const backTarget = () => navigation.cursor > 0 ? navigation.entries[navigation.cursor - 1]
-      : pageKey(location.href) !== pageKey(home.href) ? { href: home.href, title: '课程首页' } : null;
+    const remembered = isSettings ? readNavigation(returnKey) : null;
+    const requestedLesson = isSettings ? new URLSearchParams(location.search).get('lesson') : null;
+    const settingsLesson = /^[a-z0-9][a-z0-9-]{0,79}$/.test(requestedLesson || '') ? requestedLesson : null;
+    const rememberedPage = withinCourse(remembered?.href);
+    const settingsReturn = isSettings ? (settingsLesson
+      ? new URL(`lessons/${settingsLesson}.html#lesson-tutor`, courseRoot) : rememberedPage || home) : null;
+    const settingsReturnTitle = settingsLesson ? '本课答疑' : rememberedPage && typeof remembered?.title === 'string' ? remembered.title.slice(0, 180) : '课程首页';
+    const backTarget = () => {
+      const previous = navigation.cursor > 0 ? navigation.entries[navigation.cursor - 1] : null;
+      const matches = previous && pageKey(previous.href) === pageKey(settingsReturn?.href);
+      if (settingsReturn && (settingsLesson || !previous || matches)) {
+        return { ...(matches ? previous : null), href: settingsReturn.href, title: (matches && previous.title) || settingsReturnTitle };
+      }
+      return previous || (pageKey(location.href) !== pageKey(home.href) ? { href: home.href, title: '课程首页' } : null);
+    };
     const renderBack = () => {
       const target = backTarget(); pageBack.disabled = !target;
       pageBack.title = target ? '返回：' + target.title : '暂无上一页';
@@ -262,7 +275,7 @@
       rememberPage();
       if (target.id) { navigation.cursor = index; navigation.pending = target.id; navigation.entries[index].href = href; }
       else {
-        const entry = { id: freshId(), href: home.href, title: '课程首页', x: 0, y: 0 };
+        const entry = { id: freshId(), href, title: target.title || '上一页', x: 0, y: 0 };
         navigation = { entries: [entry], cursor: 0, pending: entry.id };
       }
       writeNavigation(stackKey, navigation); location.assign(href);
@@ -284,33 +297,13 @@
     };
     saveReader();
     if (isSettings) {
-      const remembered = readNavigation(returnKey);
-      const lesson = new URLSearchParams(location.search).get('lesson');
-      let target = withinCourse(remembered?.href);
-      let title = target && typeof remembered.title === 'string' ? remembered.title.slice(0, 180) : '课程首页';
-      if (/^[a-z0-9][a-z0-9-]{0,79}$/.test(lesson || '')) {
-        const explicit = new URL(`lessons/${lesson}.html#lesson-tutor`, courseRoot);
-        if (!target || target.pathname !== explicit.pathname) title = '本课答疑';
-        target = explicit;
+      for (const nav of sidebar.querySelectorAll('.sidebar-section')) {
+        if (nav.querySelector('[data-settings-return]') || nav.querySelector('h2')?.textContent.trim() === '继续学习') nav.remove();
       }
-      if (!target) target = new URL('index.html', courseRoot);
-      const back = sidebar.querySelector('.sidebar-settings-return') || document.createElement('a');
-      back.className = 'sidebar-settings-return';
-      back.href = target.href;
-      back.textContent = '← 返回' + title;
-      back.title = back.textContent;
-      actions.appendChild(back);
-      document.querySelectorAll('[data-settings-return]').forEach((link) => {
-        link.href = target.href;
-        link.textContent = back.textContent;
-      });
-      for (const link of [back, ...document.querySelectorAll('[data-settings-return]')]) link.addEventListener('click', event => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target === '_blank') return;
-        let index = navigation.cursor - 1;
-        while (index >= 0 && pageKey(navigation.entries[index].href) !== pageKey(link.href)) index--;
-        if (index >= 0) { event.preventDefault(); returnTo(navigation.entries[index], index, link.href); }
-        else if (pageKey(link.href) === pageKey(home.href)) { event.preventDefault(); returnTo({ href: home.href, title: '课程首页' }, -1); }
-      });
+      for (const link of document.querySelectorAll('.sidebar-settings-return, [data-settings-return]')) {
+        const parent = link.parentElement; link.remove();
+        if (parent?.tagName === 'P' && !parent.textContent.trim() && !parent.children.length) parent.remove();
+      }
     }
     const pageHome = sidebar.querySelector('.sidebar-home') || document.createElement('a');
     pageHome.className = 'sidebar-home'; pageHome.href = home.href;
@@ -319,6 +312,13 @@
     if (pageKey(location.href) === pageKey(home.href)) pageHome.setAttribute('aria-current', 'page');
     else pageHome.removeAttribute('aria-current');
     actions.appendChild(pageHome);
+    const settingsNav = settingsLink?.closest('.course-settings-nav') || document.createElement('nav');
+    settingsNav.className = 'course-settings-nav'; settingsNav.setAttribute('aria-label', '课程设置');
+    const pageSettings = settingsLink || document.createElement('a'); pageSettings.classList.add('sidebar-settings');
+    pageSettings.href = new URL('settings.html', courseRoot).href; pageSettings.title = '课程设置'; pageSettings.setAttribute('aria-label', '课程设置');
+    pageSettings.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.3-2 .9L4.8 5.6 2.3 9.9 4 11.6v.8l-1.7 1.7 2.5 4.3 2.1-.6 2 .9.6 2.3h5l.6-2.3 2-.9 2.1.6 2.5-4.3-1.7-1.7v-.8l1.7-1.7-2.5-4.3-2.1.6-2-.9L14.5 3Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    if (isSettings) pageSettings.setAttribute('aria-current', 'page'); else pageSettings.removeAttribute('aria-current');
+    settingsNav.appendChild(pageSettings); actions.appendChild(settingsNav);
     const scroll = sidebar.querySelector('.sidebar-scroll') || sidebar;
     const scrollKey = `course-nav-scroll:${courseScope}:${isSettings ? 'settings' : 'reader'}`;
     const saveScroll = () => {

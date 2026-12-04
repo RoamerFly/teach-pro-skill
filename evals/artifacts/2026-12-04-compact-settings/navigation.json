@@ -1,0 +1,415 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "protocol": "file",
+      "homeLink": true,
+      "homeKeyboard": true,
+      "homeFromNestedPages": true,
+      "homePreservesBack": true,
+      "actionStyles": [
+        {
+          "visual": "studio",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            }
+          ]
+        },
+        {
+          "visual": "studio",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            }
+          ]
+        },
+        {
+          "visual": "systems",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            }
+          ]
+        },
+        {
+          "visual": "systems",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            }
+          ]
+        },
+        {
+          "visual": "reading",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            }
+          ]
+        },
+        {
+          "visual": "reading",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            }
+          ]
+        },
+        {
+          "visual": "field",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            }
+          ]
+        },
+        {
+          "visual": "field",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            }
+          ]
+        }
+      ],
+      "stackBack": true,
+      "reloadAndAnchors": true,
+      "scrollRestore": true,
+      "branch": true,
+      "nativeBackForward": true,
+      "edgePosition": true,
+      "immersive": true,
+      "mobile": true,
+      "standaloneFallback": true,
+      "invalidHistory": true,
+      "blockedStorage": true
+    },
+    {
+      "protocol": "http",
+      "homeLink": true,
+      "homeKeyboard": true,
+      "homeFromNestedPages": true,
+      "homePreservesBack": true,
+      "actionStyles": [
+        {
+          "visual": "studio",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.307286595857593
+            }
+          ]
+        },
+        {
+          "visual": "studio",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.738959731251403
+            }
+          ]
+        },
+        {
+          "visual": "systems",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.4455402590456075
+            }
+          ]
+        },
+        {
+          "visual": "systems",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 7.043618391103127
+            }
+          ]
+        },
+        {
+          "visual": "reading",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 5.258844123769738
+            }
+          ]
+        },
+        {
+          "visual": "reading",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.769459541822646
+            }
+          ]
+        },
+        {
+          "visual": "field",
+          "theme": "light",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 4.7295542866177795
+            }
+          ]
+        },
+        {
+          "visual": "field",
+          "theme": "dark",
+          "oppositeEdges": true,
+          "sameSize": true,
+          "borders": [
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            },
+            {
+              "width": 1,
+              "opacity": "1",
+              "contrast": 6.641825306611783
+            }
+          ]
+        }
+      ],
+      "stackBack": true,
+      "reloadAndAnchors": true,
+      "scrollRestore": true,
+      "branch": true,
+      "nativeBackForward": true,
+      "edgePosition": true,
+      "immersive": true,
+      "mobile": true,
+      "standaloneFallback": true,
+      "invalidHistory": true,
+      "blockedStorage": true
+    }
+  ],
+  "errors": [],
+  "remote": []
+}

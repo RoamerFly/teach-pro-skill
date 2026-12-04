@@ -34,6 +34,7 @@ test('default lesson script and settings scripts resolve to deployable assets', 
     for (const name of scripts) assert.ok(fs.existsSync(path.join(root, 'assets', name)), name);
   }
   const settings = read('assets/course-settings.html');
+  assert.doesNotMatch(settings, /data-settings-return|<h2>继续学习/);
   assert.match(settings, /name="api_key" type="password"/);
   assert.doesNotMatch(settings, /name="api_key"[^>]*\bvalue=/);
   assert.doesNotMatch(read('templates/lesson.html'), /name="(?:api_key|base_url)"/);

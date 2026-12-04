@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "total_files": 42,
+  "updated_assets": [
+    "assets/course.js",
+    "assets/style.css"
+  ],
+  "other_files_unchanged": 40,
+  "learner_files_preserved": true,
+  "asset_sha256": {
+    "assets/style.css": "faec65bc759b4689d07e937d77d53573427929434df47de1deb0bc56a661cd5e",
+    "assets/course.js": "83c698097adc1f78313b6744f5dcf747862907f0997de17a23ac0afe40c07b44"
+  }
+}

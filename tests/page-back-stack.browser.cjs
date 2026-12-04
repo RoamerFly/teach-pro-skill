@@ -28,10 +28,10 @@ const server=http.createServer((req,res)=>{
     for(const visual of ['studio','systems','reading','field'])for(const theme of ['light','dark']){
       await page.evaluate(([v,t])=>{document.documentElement.dataset.visualTheme=v;document.documentElement.dataset.theme=t;},[visual,theme]);
       const style=await page.evaluate(()=>{
-        const back=document.querySelector('.sidebar-back'),home=document.querySelector('.sidebar-home'),row=home.parentElement.getBoundingClientRect(),b=back.getBoundingClientRect(),h=home.getBoundingClientRect();
+        const back=document.querySelector('.sidebar-back'),home=document.querySelector('.sidebar-home'),settings=document.querySelector('.sidebar-settings'),row=home.parentElement.getBoundingClientRect(),b=back.getBoundingClientRect(),h=home.getBoundingClientRect(),s=settings.getBoundingClientRect();
         const c=document.createElement('canvas').getContext('2d');const lum=color=>{c.clearRect(0,0,1,1);c.fillStyle=color;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);};
-        return {oppositeEdges:Math.abs(b.left-row.left)<1&&Math.abs(h.right-row.right)<1,sameSize:Math.abs(b.top-h.top)<1&&b.width===h.width&&b.height===h.height,
-          borders:[back,home].map(el=>{const s=getComputedStyle(el),a=lum(s.borderTopColor),bg=lum(s.backgroundColor);return {width:parseFloat(s.borderTopWidth),opacity:s.opacity,contrast:(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)};})};
+        return {oppositeEdges:Math.abs(b.left-row.left)<1&&Math.abs(s.right-row.right)<1&&s.left>h.right,sameSize:Math.abs(b.top-h.top)<1&&Math.abs(s.top-h.top)<1&&b.width===h.width&&b.height===h.height&&h.width===s.width&&h.height===s.height,
+          borders:[back,home,settings].map(el=>{const s=getComputedStyle(el),a=lum(s.borderTopColor),bg=lum(s.backgroundColor);return {width:parseFloat(s.borderTopWidth),opacity:s.opacity,contrast:(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)};})};
       });assert(style.oppositeEdges&&style.sameSize,JSON.stringify(style));assert(style.borders.every(b=>b.width===1&&b.opacity==='1'&&b.contrast>=3),JSON.stringify({visual,theme,...style}));actionStyles.push({visual,theme,...style});
       if(visual==='systems')await page.locator('.sidebar').screenshot({path:path.join(qa,`${protocol}-sidebar-${theme}.png`)});
     }
@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{
     await back(first);assert.equal((await stack()).cursor,1);await page.waitForFunction(()=>Math.abs(scrollY-750)<6);
     await back('index.html');assert.equal((await stack()).cursor,0);assert(await page.locator('.sidebar-back').isDisabled());
     await clickLesson(first);await page.locator('.course-settings-nav a').click();await at('settings.html');
-    await page.locator('.sidebar-settings-return').click();await at(first);assert.equal((await stack()).cursor,1);
+    await page.locator('.sidebar-back').click();await at(first);assert.equal((await stack()).cursor,1);
     await back('index.html');assert(await page.locator('.sidebar-back').isDisabled());
     await clickLesson(first);await clickLesson(second);await back(first);await clickLesson(supplement);
     const branch=await stack();assert.equal(branch.entries.length,3);assert(!branch.entries.some(e=>e.href.endsWith(second)));
