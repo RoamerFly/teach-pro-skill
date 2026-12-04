@@ -32,15 +32,21 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
       const geometry = await page.evaluate(() => {
         const bar = document.querySelector('.lesson-toolbar'), toggle = bar.querySelector('.lesson-toolbar-toggle');
         const r = bar.getBoundingClientRect(), t = toggle.getBoundingClientRect();
+        const style=getComputedStyle(toggle),canvas=document.createElement('canvas').getContext('2d');
+        const lum=color=>{canvas.clearRect(0,0,1,1);canvas.fillStyle=color;canvas.fillRect(0,0,1,1);return [...canvas.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);};
+        const line=lum(style.borderTopColor),surface=lum(style.backgroundColor);
         return {center: Math.abs(t.x + t.width / 2 - r.x - r.width / 2),
+          contained:t.left>=r.left&&t.right<=r.right&&t.top>=r.top+1&&t.bottom<=r.bottom-1,
+          outlined:['Top','Right','Bottom','Left'].every(side=>parseFloat(style['border'+side+'Width'])===1),borderContrast:(Math.max(line,surface)+.05)/(Math.min(line,surface)+.05),
           palette: getComputedStyle(bar).backgroundImage !== getComputedStyle(document.querySelector('.sidebar')).backgroundImage,
           overlap: bar.querySelector('.lesson-toolbar-context').getBoundingClientRect().bottom > t.top + 1};
       });
-      assert(geometry.center < 1); assert(geometry.palette); assert(!geometry.overlap);
+      assert(geometry.center < 1); assert(geometry.palette); assert(!geometry.overlap);assert(geometry.contained&&geometry.outlined&&geometry.borderContrast>=3,JSON.stringify(geometry));
       await toggle.focus(); await page.keyboard.press('Enter');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
       assert(await page.locator('.lesson-toolbar-context').isHidden());
       assert((await bar.boundingBox()).height <= 33);
+      assert(await toggle.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return b.top>=p.top+1&&b.bottom<=p.bottom-1;}));
       if (width > 900) {
         assert(!await immersive());
         await page.locator('.sidebar-collapse').click();

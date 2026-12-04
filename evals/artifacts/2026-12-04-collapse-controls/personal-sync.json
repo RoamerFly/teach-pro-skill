@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "total_files": 42,
+  "updated_assets": [
+    "assets/style.css"
+  ],
+  "other_files_unchanged": 41,
+  "learner_files_preserved": true,
+  "shared_css_sha256": "bfd9fbdd4f64a08fd56e66e342139e331a040332b25ee155fd181fbbe92a0430"
+}

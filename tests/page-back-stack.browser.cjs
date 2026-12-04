@@ -57,12 +57,15 @@ const server=http.createServer((req,res)=>{
     await page.goForward();await at(second);assert.equal((await stack()).cursor,2);await page.reload();await ready();assert.equal((await stack()).entries.length,3);
     for(const width of [2560,1440,1024]){
       await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo({top:1200,behavior:'instant'}));
-      const geometry=await page.evaluate(()=>{const s=document.querySelector('.sidebar').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect(),r=document.querySelector('.sidebar-back').getBoundingClientRect();return {edge:Math.abs(b.x+b.width/2-s.right),middle:Math.abs(b.y+b.height/2-innerHeight/2),backTop:r.top,hit:document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.sidebar-collapse')!==null};});
-      assert(geometry.edge<2&&geometry.middle<2&&geometry.hit&&geometry.backTop<40,JSON.stringify(geometry));
+      const geometry=await page.evaluate(()=>{const s=document.querySelector('.sidebar').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect(),r=document.querySelector('.sidebar-back').getBoundingClientRect(),list=document.querySelector('.sidebar-scroll').getBoundingClientRect();return {inside:b.left>=s.left+3&&b.right<=s.right-3,directoryClear:b.left>=list.right+2,middle:Math.abs(b.y+b.height/2-innerHeight/2),backTop:r.top,hit:[.1,.5,.9].every(x=>document.elementFromPoint(b.x+b.width*x,b.y+b.height/2)?.closest('.sidebar-collapse')!==null)};});
+      assert(geometry.inside&&geometry.directoryClear&&geometry.middle<2&&geometry.hit&&geometry.backTop<40,JSON.stringify(geometry));
       await page.locator('.sidebar-collapse').click();assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'false');assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());
-      const collapsed=await page.locator('.sidebar-collapse').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2);await page.locator('.sidebar-collapse').click();
+      const collapsed=await page.locator('.sidebar-collapse').boundingBox(),rail=await page.locator('.sidebar').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2&&collapsed.x>=rail.x+3&&collapsed.x+collapsed.width<=rail.x+rail.width-3);await page.locator('.sidebar-collapse').click();
     }
     await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));
+    await page.evaluate(()=>document.documentElement.style.fontSize='24px');
+    assert(await page.locator('.sidebar-collapse').evaluate(b=>{const r=b.getBoundingClientRect(),s=document.querySelector('.sidebar').getBoundingClientRect(),list=document.querySelector('.sidebar-scroll').getBoundingClientRect();return r.left>=list.right+2&&r.right<=s.right-3;}));
+    await page.evaluate(()=>document.documentElement.style.fontSize='');
     await page.screenshot({path:path.join(qa,`${protocol}-expanded.png`)});
     await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
     await page.waitForFunction(()=>document.querySelector('.page-shell').classList.contains('is-immersive'));
