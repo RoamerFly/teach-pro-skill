@@ -17,12 +17,19 @@ const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-page-layout-'
         const main=document.querySelector('main'),m=main.getBoundingClientRect();
         const regions=[...main.children].filter(e=>e.matches('header:not(.lesson-toolbar),section,article,aside,nav,.lesson-details,.content-panel-entry,.learning-input-section')&&!e.hidden&&getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,center:Math.abs(r.x+r.width/2-m.x-m.width/2),width:r.width};});
         const numbers=[...document.querySelectorAll('[data-toc] a')].filter(a=>a.hash!=='#lesson-tutor').map(a=>{const target=document.getElementById(decodeURIComponent(a.hash.slice(1))),h=target?.matches('h2,h3,h4')?target:target?.querySelector('h2,h3,h4');return {id:target?.id,nav:a.querySelector('.toc-number')?.textContent,heading:h?.querySelector(':scope > .content-heading-number')?.textContent,count:h?.querySelectorAll(':scope > .content-heading-number').length};});
-        return {regions,numbers,overflow:document.documentElement.scrollWidth>innerWidth+1};
+        let readingFrame=null;
+        if(main.classList.contains('lesson-page')){
+          const s=getComputedStyle(main,'::before'),w=parseFloat(s.width),left=m.left+parseFloat(s.left)-w/2;
+          const body=main.querySelector('.lesson-body').getBoundingClientRect(),first=main.querySelector('#orientation').getBoundingClientRect(),last=main.querySelector('.lesson-pager').getBoundingClientRect();
+          readingFrame={leftGutter:body.left-left,rightGutter:left+w-body.right,topInset:first.top-m.top-parseFloat(s.top),bottomInset:m.bottom-parseFloat(s.bottom)-last.bottom,border:parseFloat(s.borderTopWidth),background:s.backgroundColor,pointerEvents:s.pointerEvents};
+        }
+        return {regions,numbers,readingFrame,overflow:document.documentElement.scrollWidth>innerWidth+1};
       });
       assert(result.regions.length>=3);assert(result.regions.every(r=>r.center<2),JSON.stringify({file,width,theme,regions:result.regions}));
       assert(result.numbers.length>=1);assert(result.numbers.every(n=>n.nav===n.heading&&n.count===1),JSON.stringify(result.numbers));assert(!result.overflow);
+      if(result.readingFrame){const f=result.readingFrame;assert(f.leftGutter>=4&&f.rightGutter>=4&&f.topInset>=0&&f.bottomInset>=0&&f.border===1&&f.pointerEvents==='none',JSON.stringify({width,theme,frame:f}));}
       if(width===1440)await page.screenshot({path:path.join(qa,`${path.basename(file,'.html')}-${theme}.png`)});
-      layouts.push({file,width,theme,regionsCentered:true,matchingNumbers:true,overflow:false});
+      layouts.push({file,width,theme,regionsCentered:true,matchingNumbers:true,readingFrame:result.readingFrame,overflow:false});
     }
   }
   await page.setViewportSize({width:1440,height:1100});

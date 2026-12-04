@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 2560,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 2560,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "aligned": true,
+      "sticky": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "aligned": true,
+      "sticky": true
+    }
+  ],
+  "collapse": true,
+  "enlargedText": true,
+  "tutorEntry": true,
+  "focusReturn": true,
+  "errors": []
+}

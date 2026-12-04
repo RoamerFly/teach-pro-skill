@@ -48,10 +48,12 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
       await page.waitForFunction(() => document.querySelector('.page-shell').classList.contains('is-immersive'));
       assert(await immersive());
       const fit = await page.evaluate(() => {
-        const b = document.querySelector('.lesson-body').getBoundingClientRect();
-        return {center: Math.abs(b.x + b.width / 2 - innerWidth / 2), overflow: document.documentElement.scrollWidth > innerWidth + 1};
+        const b = document.querySelector('.lesson-body').getBoundingClientRect(),main=document.querySelector('.lesson-page'),m=main.getBoundingClientRect(),s=getComputedStyle(main,'::before');
+        const w=parseFloat(s.width),left=m.left+parseFloat(s.left)-w/2;
+        return {center: Math.abs(b.x + b.width / 2 - innerWidth / 2), overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          frameFits:left<=b.left-4&&left+w>=b.right+4&&Math.abs(parseFloat(s.top)-document.querySelector('.lesson-toolbar').getBoundingClientRect().height-parseFloat(getComputedStyle(document.documentElement).fontSize)*.45)<1};
       });
-      assert(fit.center < 2); assert(!fit.overflow);
+      assert(fit.center < 2); assert(!fit.overflow); assert(fit.frameFits,JSON.stringify(fit));
       if ([1440, 390].includes(width)) await page.screenshot({path: path.join(qa, `immersive-${width}-${theme}.png`)});
       await page.reload(); await page.waitForSelector('.lesson-toolbar-toggle');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false'); assert(await immersive());
@@ -81,6 +83,7 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
     await page.emulateMedia({media: 'print'});
     assert(await page.locator('.lesson-toolbar-context').isVisible()); assert(await toggle.isHidden());
     assert.equal(await page.locator('.lesson-toolbar h1').evaluate(e => getComputedStyle(e).color), 'rgb(0, 0, 0)');
+    assert.equal(await page.locator('.lesson-page').evaluate(e=>getComputedStyle(e,'::before').content),'none');
     await page.emulateMedia({media: 'screen'});
     await page.setViewportSize({width: 390, height: 1000});
     await toggle.click(); await page.setViewportSize({width: 1440, height: 1000});

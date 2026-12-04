@@ -1555,6 +1555,16 @@ textarea[data-save-key]:focus-visible,
 /* Center page regions, preserving left-aligned prose within each region. */
 body:not(.settings-page) .content { --reading-width: 62rem; max-width: none; min-width: 0; }
 body:not(.settings-page) .course-home { --reading-width: 76rem; font-size: 1.0625rem; }
+/* A continuous reading surface preserves the existing content and interaction layout. */
+.lesson-page { position: relative; isolation: isolate; --reading-frame-gutter: clamp(.6rem, 1.25vw, 1.5rem); }
+.lesson-page::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(var(--lesson-toolbar-height, 5.2rem) + .45rem); bottom: .75rem; left: 50%; transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(calc(var(--reading-width, 62rem) + 2 * var(--reading-frame-gutter)), calc(100% - .75rem));
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border)); border-radius: .8rem;
+  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
+}
 body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, article, aside, nav, .lesson-meta, .lesson-details, .content-panel-entry, .learning-input-section) {
   width: 100%; max-width: var(--reading-width); margin-inline: auto;
 }
@@ -1751,6 +1761,7 @@ html[data-theme="dark"] th { background: var(--surface-2); }
 .lesson-supplements a { font-size: .78rem; }
 @media print {
   .visual-figure.is-scrollable figcaption::before { content: none; }
+  .lesson-page::before { content: none; }
   html[data-visual-theme][data-theme] {
     --bg: #fff; --surface: #fff; --surface-2: #f5f5f5;
     --text: #000; --muted: #333; --border: #bbb;
