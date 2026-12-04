@@ -312,6 +312,13 @@
         else if (pageKey(link.href) === pageKey(home.href)) { event.preventDefault(); returnTo({ href: home.href, title: '课程首页' }, -1); }
       });
     }
+    const pageHome = sidebar.querySelector('.sidebar-home') || document.createElement('a');
+    pageHome.className = 'sidebar-home'; pageHome.href = home.href;
+    pageHome.title = '课程主页'; pageHome.setAttribute('aria-label', '课程主页');
+    pageHome.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg>';
+    if (pageKey(location.href) === pageKey(home.href)) pageHome.setAttribute('aria-current', 'page');
+    else pageHome.removeAttribute('aria-current');
+    actions.appendChild(pageHome);
     const scroll = sidebar.querySelector('.sidebar-scroll') || sidebar;
     const scrollKey = `course-nav-scroll:${courseScope}:${isSettings ? 'settings' : 'reader'}`;
     const saveScroll = () => {

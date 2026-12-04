@@ -23,7 +23,21 @@ const server=http.createServer((req,res)=>{
     const back=async file=>{await page.locator('.sidebar-back').click();await at(file);};
     await page.goto(protocol==='http'?base:base+'index.html');await ready();assert(await page.locator('.sidebar-back').isDisabled());
     assert((await page.locator('.sidebar-back').getAttribute('aria-label')).includes('上一页'));
+    assert.equal(await page.locator('.sidebar-home').count(),1);assert.equal(await page.locator('.sidebar-home').getAttribute('aria-current'),'page');
+    const actionStyles=[];
+    for(const visual of ['studio','systems','reading','field'])for(const theme of ['light','dark']){
+      await page.evaluate(([v,t])=>{document.documentElement.dataset.visualTheme=v;document.documentElement.dataset.theme=t;},[visual,theme]);
+      const style=await page.evaluate(()=>{
+        const back=document.querySelector('.sidebar-back'),home=document.querySelector('.sidebar-home'),row=home.parentElement.getBoundingClientRect(),b=back.getBoundingClientRect(),h=home.getBoundingClientRect();
+        const c=document.createElement('canvas').getContext('2d');const lum=color=>{c.clearRect(0,0,1,1);c.fillStyle=color;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);};
+        return {oppositeEdges:Math.abs(b.left-row.left)<1&&Math.abs(h.right-row.right)<1,sameSize:Math.abs(b.top-h.top)<1&&b.width===h.width&&b.height===h.height,
+          borders:[back,home].map(el=>{const s=getComputedStyle(el),a=lum(s.borderTopColor),bg=lum(s.backgroundColor);return {width:parseFloat(s.borderTopWidth),opacity:s.opacity,contrast:(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)};})};
+      });assert(style.oppositeEdges&&style.sameSize,JSON.stringify(style));assert(style.borders.every(b=>b.width===1&&b.opacity==='1'&&b.contrast>=3),JSON.stringify({visual,theme,...style}));actionStyles.push({visual,theme,...style});
+      if(visual==='systems')await page.locator('.sidebar').screenshot({path:path.join(qa,`${protocol}-sidebar-${theme}.png`)});
+    }
+    await page.evaluate(()=>{document.documentElement.dataset.visualTheme='systems';document.documentElement.dataset.theme='light';});
     await clickLesson(first);assert.equal((await stack()).entries.length,2);
+    assert.equal(await page.locator('.sidebar-home').getAttribute('aria-current'),null);
     const anchor=page.locator('[data-toc] a[href^="#"]:not([href="#lesson-tutor"])').first();await anchor.click();
     assert.equal((await stack()).entries.length,2);await page.reload();await ready();assert.equal((await stack()).entries.length,2);
     await page.evaluate(()=>scrollTo({top:750,behavior:'instant'}));
@@ -45,28 +59,34 @@ const server=http.createServer((req,res)=>{
       await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo({top:1200,behavior:'instant'}));
       const geometry=await page.evaluate(()=>{const s=document.querySelector('.sidebar').getBoundingClientRect(),b=document.querySelector('.sidebar-collapse').getBoundingClientRect(),r=document.querySelector('.sidebar-back').getBoundingClientRect();return {edge:Math.abs(b.x+b.width/2-s.right),middle:Math.abs(b.y+b.height/2-innerHeight/2),backTop:r.top,hit:document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.sidebar-collapse')!==null};});
       assert(geometry.edge<2&&geometry.middle<2&&geometry.hit&&geometry.backTop<40,JSON.stringify(geometry));
-      await page.locator('.sidebar-collapse').click();assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'false');assert(await page.locator('.sidebar-back').isVisible());
+      await page.locator('.sidebar-collapse').click();assert.equal(await page.locator('.sidebar-collapse').getAttribute('aria-expanded'),'false');assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());
       const collapsed=await page.locator('.sidebar-collapse').boundingBox();assert(Math.abs(collapsed.y+collapsed.height/2-450)<2);await page.locator('.sidebar-collapse').click();
     }
     await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));
     await page.screenshot({path:path.join(qa,`${protocol}-expanded.png`)});
     await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
     await page.waitForFunction(()=>document.querySelector('.page-shell').classList.contains('is-immersive'));
-    assert(await page.locator('.sidebar-back').isVisible());const edge=await page.locator('.sidebar-collapse').boundingBox();assert(edge.x>=0&&Math.abs(edge.y+edge.height/2-450)<2);
+    assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());const edge=await page.locator('.sidebar-collapse').boundingBox();assert(edge.x>=0&&Math.abs(edge.y+edge.height/2-450)<2);
     await page.screenshot({path:path.join(qa,`${protocol}-immersive.png`)});await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
     for(const width of [390,320]){
       await page.setViewportSize({width,height:844});await page.locator('.nav-toggle').click();
-      assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-collapse').isHidden());
+      assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());assert(await page.locator('.sidebar-collapse').isHidden());
       assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await page.locator('.sidebar-close').click();
     }
     await page.setViewportSize({width:1440,height:900});
+    await page.locator('.sidebar-back').focus();await page.keyboard.press('Tab');assert(await page.locator('.sidebar-home').evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Enter');await at('index.html');await back(second);
+    for(const file of ['practice/entry-assessment.html','reference/resource-learning-center.html','settings.html']){
+      await page.goto(base+file);await ready();assert.equal(await page.locator('.sidebar-home').getAttribute('href'),base+'index.html');
+      await page.locator('.sidebar-home').click();await at('index.html');await back(file);
+    }
     const isolated=await context.newPage();isolated.on('pageerror',e=>errors.push(e.message));await isolated.goto(base+first);await isolated.waitForSelector('.sidebar-back');
     await isolated.locator('.sidebar-back').click();await isolated.waitForURL(base+'index.html');assert(await isolated.locator('.sidebar-back').isDisabled());
     await isolated.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('course-page-stack:'));sessionStorage.setItem(key,JSON.stringify({entries:[{id:'outside',href:'https://example.com/index.html',title:'outside'},{id:'query',href:location.href.replace('index.html','settings.html?lesson=../../x'),title:'invalid'}],cursor:1}));});
     await isolated.reload();assert(await isolated.locator('.sidebar-back').isDisabled());
     const blocked=await browser.newContext({viewport:{width:1440,height:900}});await blocked.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}}));
     const fallback=await blocked.newPage();fallback.on('pageerror',e=>errors.push(e.message));await fallback.goto(base+first);await fallback.locator('.sidebar-back').click();await fallback.waitForURL(base+'index.html');assert(await fallback.locator('.sidebar-back').isDisabled());await blocked.close();
-    checks.push({protocol,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
+    checks.push({protocol,homeLink:true,homeKeyboard:true,homeFromNestedPages:true,homePreservesBack:true,actionStyles,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
     await context.close();
   }
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,checks,errors,remote},null,2));

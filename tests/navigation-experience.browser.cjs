@@ -73,7 +73,7 @@ const {chromium} = require('playwright');
   assert(await page.locator('.sidebar-scroll').evaluate(el=>el.scrollTop>0),'settings did not overwrite reader scroll');
   await page.goto(base+'settings.html?lesson=0001-llm-to-agent-api-call');
   assert((await back.getAttribute('href')).endsWith('0001-llm-to-agent-api-call.html#lesson-tutor'),'explicit tutor return');
-  await back.click();assert(await page.locator('dialog').evaluate(el=>el.open),'return reopens tutor');
+  await back.click();assert(await page.locator('#tutor-dialog').evaluate(el=>el.open),'return reopens tutor');
   await page.keyboard.press('Escape');
   for(const visual of ['studio','systems','reading','field']) {
    await page.evaluate(value=>document.documentElement.dataset.visualTheme=value,visual);
