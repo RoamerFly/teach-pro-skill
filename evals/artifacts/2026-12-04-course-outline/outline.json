@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "numbering": true,
+      "nesting": true,
+      "longTitles": true,
+      "matchingCourseOutline": true
+    }
+  ],
+  "matchingCourseOutline": true,
+  "entryAndLessonNumbers": true,
+  "supplementHierarchy": true,
+  "currentCourseLink": true,
+  "keyboardNavigation": true,
+  "currentLocation": true,
+  "enlargedText": true,
+  "print": true,
+  "errors": []
+}

@@ -172,6 +172,28 @@
       if (owner && owner !== list.closest('nav') && !owner.querySelector('a, button')) owner.remove();
       if (previous !== item && previous.matches('li') && !previous.textContent.trim()) previous.remove();
     }
+    for (const link of sidebar.querySelectorAll('.course-list a[href]')) {
+      let url; try { url = new URL(link.href, location.href); } catch { continue; }
+      if (url.origin !== location.origin) continue;
+      const lesson = url.pathname.match(/\/lessons\/(\d+)(?:-s(\d+))?-[^/]+\.html$/);
+      const entry = link.dataset.courseEntry !== undefined;
+      if (!entry && !lesson) continue;
+      if (url.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      if (link.dataset.courseNumbered) continue;
+      const label = entry ? '00' : lesson[2] ? `${Number(lesson[1])}.${Number(lesson[2])}` : String(Number(lesson[1])).padStart(2, '0');
+      const original = link.textContent.trim();
+      const number = document.createElement('span'); number.className = 'toc-number'; number.textContent = label; number.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span'); text.className = 'toc-text'; text.append(...link.childNodes);
+      if (!entry) {
+        for (const node of text.childNodes) if (node.nodeType === 3 && node.textContent.trim()) {
+          node.textContent = node.textContent.replace(/^\s*第\s*\d+\s*课(?:\s*补充)?\s*[·:：—-]?\s*/, '').replace(/^\s*补充(?:课)?\s*[·:：—-]\s*/, ''); break;
+        }
+        if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', /^第\s*\d+\s*课/.test(original) ? original : `第 ${Number(lesson[1])} 课${lesson[2] ? '补充' : ''} · ${text.textContent.trim()}`);
+        if (lesson[2]) link.closest('li')?.classList.add('course-subitem');
+      }
+      link.append(number, text); link.dataset.courseNumbered = 'true';
+    }
   }
   // Course-local navigation state. Settings must not replace the reader's scroll.
   if (sidebar && typeof URL === 'function' && location.href) {
