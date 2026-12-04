@@ -2,11 +2,21 @@
   "version": "1.2.2",
   "date": "2026-12-04",
   "authorization": "用户明确要求更新并发布1.2.2，同时更新README及基座改写程度",
-  "stage": "prepared-and-locally-verified",
+  "stage": "published-and-download-verified",
   "checks": {
-    "python": {"total": 185, "passed": 176, "skipped": 9},
-    "node": {"total": 44, "passed": 44},
-    "streaming_response": {"total": 40, "passed": 40},
+    "python": {
+      "total": 185,
+      "passed": 176,
+      "skipped": 9
+    },
+    "node": {
+      "total": 44,
+      "passed": 44
+    },
+    "streaming_response": {
+      "total": 40,
+      "passed": 40
+    },
     "skill_metadata": "passed",
     "diff_whitespace": "passed",
     "upstream_comparison": "source anchors, hashes, coverage, references and arithmetic passed",
@@ -16,16 +26,104 @@
     "script": "tests/immersive-reading.browser.cjs",
     "result": "passed",
     "layouts": 10,
-    "covered": ["light/dark", "320-2560px", "independent collapse", "reload/restore", "keyboard", "Tutor", "print", "system theme", "storage fallback"]
+    "covered": [
+      "light/dark",
+      "320-2560px",
+      "independent collapse",
+      "reload/restore",
+      "keyboard",
+      "Tutor",
+      "print",
+      "system theme",
+      "storage fallback"
+    ],
+    "page_back_stack": "passed for file and HTTP; restored page positions and consistent collapsed state"
   },
   "readme_captures": {
     "source": "current public agent-security course, headless Edge, file mode",
-    "updated": ["course-preview.png", "settings-preview.png"],
+    "updated": [
+      "course-preview.png",
+      "settings-preview.png"
+    ],
     "paid_model_requests": 0,
     "two_turn_tutor_capture": "existing actual capture preserved"
   },
   "content_comparison": "evals/records/2026-12-04-upstream-content-comparison.json",
   "comparison_body_snapshot": "6bdb7f661bbd5da11880449ca426fda2750ff90a",
   "release_notes": "docs/releases/1.2.2.md",
-  "publication": "release.yml workflow_dispatch with existing v1.2.2 tag and explicit publish=true; remote outcome pending"
+  "publication": "release.yml workflow_dispatch with v1.2.2 and explicit publish=true completed successfully",
+  "source_revision": "e5507ca34ff695f0a1a036ebe16abf419faa94da",
+  "actions": {
+    "id": 47252462248,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/47252462248",
+    "head_sha": "e5507ca34ff695f0a1a036ebe16abf419faa94da"
+  },
+  "release": {
+    "url": "https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.2",
+    "id": 468613177,
+    "latest": true,
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "id": 830115623,
+        "name": "release-manifest.json",
+        "size": 644,
+        "digest": "sha256:1a806d01b18ec7bbbd49d9cdb1cb595e706055a976f78ccd4bc5ee64745e990a",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.2/release-manifest.json"
+      },
+      {
+        "id": 830115628,
+        "name": "SHA256SUMS",
+        "size": 272,
+        "digest": "sha256:c3776159645f07ab10a29ec264a2f2376fe4e88f6e8b5367080deab73c676da9",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.2/SHA256SUMS"
+      },
+      {
+        "id": 830115621,
+        "name": "teach-pro-1.2.2-competition.zip",
+        "size": 347393,
+        "digest": "sha256:340abc60bf6581bdf14d7d8ad1655bac197b8b15cafa0a4950777bfa53ed4d1c",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.2/teach-pro-1.2.2-competition.zip"
+      },
+      {
+        "id": 830115626,
+        "name": "teach-pro-1.2.2.zip",
+        "size": 346316,
+        "digest": "sha256:33bd2350c65f0e47c246136a482d199c63e5ed09be3ecff07251325f21bc4194",
+        "browser_download_url": "https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.2/teach-pro-1.2.2.zip"
+      }
+    ]
+  },
+  "verification": {
+    "official_assets_downloaded": true,
+    "api_digest_and_sha256sums_verified": true,
+    "local_build_payload_equivalent_after_lf_normalization": true,
+    "line_ending_differences_before_official_sync": {
+      "normal_use": [
+        "teach-pro/UPSTREAM-LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE-MPL",
+        "teach-pro/assets/vendor/marked.LICENSE",
+        "teach-pro/references/examples/statistics-adaptive/cases.json",
+        "teach-pro/references/examples/statistics-adaptive/resources.json"
+      ],
+      "competition_submit": [
+        "teach-pro/UPSTREAM-LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE",
+        "teach-pro/assets/vendor/dompurify.LICENSE-MPL",
+        "teach-pro/assets/vendor/marked.LICENSE",
+        "teach-pro/references/examples/statistics-adaptive/cases.json",
+        "teach-pro/references/examples/statistics-adaptive/resources.json"
+      ]
+    },
+    "local_profiles_and_extracted_files_synced_to_official_bytes": true,
+    "unix_launchers_mode": "755",
+    "installed_example_builds": "normal and competition profiles each build 4 pages with no warnings",
+    "release_notes_content_verified": true,
+    "comparison_teaching_body_matches_release": true,
+    "cross_platform_matrix": "Windows/Linux/macOS Intel x Python 3.10/3.12: all six succeeded"
+  }
 }
