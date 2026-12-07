@@ -1,7 +1,7 @@
 # Version
 
 - Version: 1.2.2
-- Release: Stable 1.2.2 · 2026-12-04
+- Release: Unreleased guidance improvements after 1.2.2; latest published version is 1.2.2
 - Edition: Continuous reading · interactive lessons · persistent learning navigation
 - Invocation: explicit only (`agents/openai.yaml` sets `allow_implicit_invocation: false`)
 - Primary output: learner-facing HTML
