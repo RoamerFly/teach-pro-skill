@@ -29,6 +29,7 @@ class Fragment(HTMLParser):
 
 def assemble(body, read, course):
     seen = set()
+    fragment_ids = set()
     styles, scripts = {}, {}
     def replace(match):
         kind, instance = match.groups()
@@ -45,12 +46,15 @@ def assemble(body, read, course):
         parser.feed(fragment)
         if parser.roots != [(kind, instance)] or len(parser.ids) != len(set(parser.ids)) or not any(parser.text):
             raise ValueError(f'{instance}: expected one matching root, unique IDs and static text')
+        if fragment_ids.intersection(parser.ids):
+            raise ValueError(f'{instance}: repeated fragment ID; prefix local IDs with {{{{instance}}}}')
+        fragment_ids.update(parser.ids)
         assets = meta.get('assets')
-        if not isinstance(assets, list) or len(assets) != len(set(assets)):
-            raise ValueError(f'{kind}: invalid or duplicate assets')
+        if not isinstance(assets, list) or 'component.js' not in assets:
+            raise ValueError(f'{prefix}component.json: list component.js in assets; add component.css if used')
+        if not all(name in ('component.js', 'component.css') for name in assets) or len(assets) != len(set(assets)):
+            raise ValueError(f'{prefix}component.json: assets accepts component.js and component.css once each')
         for filename in assets:
-            if filename not in ('component.css', 'component.js'):
-                raise ValueError('Expected local component.css or component.js')
             asset = 'assets/components/' + kind + '/' + filename
             destination = Path(course) / asset
             content = read(prefix + filename)
@@ -60,8 +64,6 @@ def assemble(body, read, course):
                 styles[asset] = f'<link rel="stylesheet" href="../{asset}">'
             else:
                 scripts[asset] = f'<script src="../{asset}"></script>'
-        if 'component.js' not in meta['assets']:
-            raise ValueError(f'{kind}: missing registration script')
         return fragment
     result = MARKER.sub(replace,body)
     if '<!-- component:' in result:

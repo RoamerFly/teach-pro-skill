@@ -83,7 +83,7 @@ def schema_errors(value, schema, document, location='$'):
     if 'const' in schema and value != schema['const']:
         yield location, '值必须为 ' + repr(schema['const'])
     if 'enum' in schema and value not in schema['enum']:
-        yield location, '值不在允许的枚举中'
+        yield location, '请使用以下值之一：' + '、'.join(map(str, schema['enum']))
     if isinstance(value, dict):
         for key in schema.get('required', []):
             if key not in value:

@@ -6,7 +6,7 @@
 
 **原创局部组件**　在作者目录建 `components/local-<type>/`，里面放 component.json、fragment.html、component.js 及可选的 component.css。正文调用 `<!-- component: local-<type> <instance-id> -->`。元数据写 type、version: 1、goal、inputs、outputs、initial、checks、fallback、assets（本目录内的 component.js 和可选 CSS）。静态 HTML 只有一个带 `id="{{instance}}" data-interactive="local-<type>"` 的组件根；额外 ID 用 {{instance}} 作前缀。图形、正文及结论随 HTML 离线交付。
 
-作者 JS 调用 `TeachInteractive.register('local-…', (root,c) => { … })`。从 c.find 查根内节点，以 c.listen、c.on 订阅，c.cleanup 释放定时器、观察者及恢复初态；用同一模型函数绘图和解释。按钮要能 Tab 和 Enter/空格操作。CSS 选择器限定在该类型根节点。计划 interactions 写实际实例 ID、type、知识点、静态锚点及真实 assets/components/local-…/component.js 引用。正文资产是经过审阅的本地作者代码。引用材料、输入和学习记录走文本通道。生成课程只增加局部资产；通用资产变更按维护流程审核。
+作者 JS 调用 `TeachInteractive.register('local-…', (root,c) => { … })`。从 c.find 查根内节点，以 c.listen、c.on 订阅，c.cleanup 释放定时器、观察者及恢复初态；用同一模型函数绘图和解释。按钮要能 Tab 和 Enter/空格操作。CSS 选择器限定在该类型根节点。计划 design.strategy 使用 Reuse、Adapt、Compose、Invent 的原样拼写。计划 interactions 写实际实例 ID、type、知识点、静态锚点及真实 assets/components/local-…/component.js 引用。正文资产是经过审阅的本地作者代码。引用材料、输入和学习记录走文本通道。生成课程只增加局部资产；通用资产变更按维护流程审核。
 
 **验证**　渲染两个同类型实例，改变其中一个，检查另一个、复位、销毁和重新挂载。对预期数值及图形位置分别断言。明暗、窄屏、打印、无脚本逐一查看。
 
