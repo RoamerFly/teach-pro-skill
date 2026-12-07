@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-binary",
+  "page": "lessons/0001-binary.html",
+  "mode": "systematic",
+  "delivery": "multi-chapter",
+  "goals": [
+    "从有序条件和候选区间推导二分查找，跟踪成功与失败过程，并核对单元素和重复值边界。"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "能比较整数大小；正文解释数组、索引、闭区间及Python语句"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "order",
+      "name": "有序数组与索引",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#bs-order",
+      "source_ids": [],
+      "examples": [
+        "#bs-success-example"
+      ]
+    },
+    {
+      "concept_id": "interval",
+      "name": "闭区间与循环不变式",
+      "importance": "core",
+      "prerequisites": [
+        "order"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#bs-interval",
+      "source_ids": [],
+      "examples": [
+        "#bs-rules-example"
+      ]
+    },
+    {
+      "concept_id": "trace",
+      "name": "查找过程与返回位置",
+      "importance": "core",
+      "prerequisites": [
+        "interval"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#bs-success-example",
+      "source_ids": [],
+      "examples": [
+        "#bs-success-example"
+      ]
+    },
+    {
+      "concept_id": "code",
+      "name": "规则到Python代码",
+      "importance": "core",
+      "prerequisites": [
+        "trace"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#bs-code",
+      "source_ids": [],
+      "examples": [
+        "#bs-code"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "bs-order",
+      "anchor": "#bs-order",
+      "question": "把“找一个数”变成候选范围的问题",
+      "depends_on": [],
+      "concept_ids": [
+        "order"
+      ],
+      "reasoning_chain": [
+        "有序使比较中点后能排除整侧",
+        "数组位置从0开始",
+        "值与索引分离",
+        "规定找不到返回−1"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "必须先升序；只要求任意相同值的位置，不保证最左重复值。",
+      "transition": "明确输入输出以后，约定候选区间两端的含义。"
+    },
+    {
+      "chapter_id": "bs-interval",
+      "anchor": "#bs-interval",
+      "question": "闭区间约定：两端都仍是候选",
+      "depends_on": [
+        "bs-order"
+      ],
+      "concept_ids": [
+        "interval"
+      ],
+      "reasoning_chain": [
+        "闭区间起点为0和n−1",
+        "向下取整求mid",
+        "比较后排除mid及不可能一侧",
+        "low≤high保留最后候选",
+        "以不变式说明排除安全"
+      ],
+      "worked_example_anchors": [
+        "#bs-rules-example"
+      ],
+      "boundaries": "闭区间的更新必须用mid±1，不能混用半开区间规则。",
+      "transition": "用目标11与8分别走通成功和失败。"
+    },
+    {
+      "chapter_id": "bs-success-example",
+      "anchor": "#bs-success-example",
+      "question": "从头找到11：位置、值和范围同步看",
+      "depends_on": [
+        "bs-interval"
+      ],
+      "concept_ids": [
+        "trace"
+      ],
+      "reasoning_chain": [
+        "查11先比位置3的7",
+        "保留4到6再比位置5的11",
+        "查8依次比较7、11、9",
+        "low=4且high=3时为空"
+      ],
+      "worked_example_anchors": [
+        "#bs-success-example"
+      ],
+      "boundaries": "返回5是索引而不是目标11；介于相邻值之间不等于存在。",
+      "transition": "在实验里逐次检查每个保留区间。"
+    },
+    {
+      "chapter_id": "bs-main-lab",
+      "anchor": "#bs-main-lab",
+      "question": "一步一步排除候选",
+      "depends_on": [
+        "bs-success-example"
+      ],
+      "concept_ids": [
+        "interval",
+        "trace"
+      ],
+      "reasoning_chain": [
+        "载入升序数组和目标",
+        "步进显示刚比较的mid",
+        "观察下一步low和high",
+        "回退检查一次排除"
+      ],
+      "worked_example_anchors": [
+        "#bs-main-static"
+      ],
+      "boundaries": "修改输入会重置；非法无序输入应提示，不能继续套用有序证明。",
+      "transition": "将同一套规则逐行翻译成Python。"
+    },
+    {
+      "chapter_id": "bs-code",
+      "anchor": "#bs-code",
+      "question": "把区间规则翻译成可运行代码",
+      "depends_on": [
+        "bs-main-lab"
+      ],
+      "concept_ids": [
+        "code"
+      ],
+      "reasoning_chain": [
+        "函数接收数组与目标",
+        "while保留非空区间",
+        "if匹配立即返回",
+        "elif和else执行互斥更新",
+        "循环退出返回−1"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "代码为Python 3，排序成本不计入查找；空数组会直接返回−1。",
+      "transition": "单元素最容易发现循环条件是否漏掉最后候选。"
+    },
+    {
+      "chapter_id": "bs-boundary-lab",
+      "anchor": "#bs-boundary-lab",
+      "question": "只剩一个位置，边界最能暴露错误",
+      "depends_on": [
+        "bs-code"
+      ],
+      "concept_ids": [
+        "interval",
+        "trace"
+      ],
+      "reasoning_chain": [
+        "[7]找7应一次返回0",
+        "[7]找8应变空返回−1",
+        "[1,3,3,7]找3返回合法位置1"
+      ],
+      "worked_example_anchors": [
+        "#bs-edge-static"
+      ],
+      "boundaries": "重复值实例只验证任意命中，不证明总是返回第一个。",
+      "transition": "用四个元素查最左目标，独立检查两轮边界。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "bs-check",
+      "anchor": "#bs-check",
+      "required_concepts": [
+        "order",
+        "interval",
+        "trace"
+      ],
+      "required_depth": 3,
+      "operations": [
+        "初始化low=0、high=3",
+        "算mid=1并比较值4与目标2",
+        "更新high=0而low保持0",
+        "再算mid=0并返回位置0"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "order",
+          "anchor": "#bs-order"
+        },
+        {
+          "concept_id": "interval",
+          "anchor": "#bs-interval"
+        },
+        {
+          "concept_id": "trace",
+          "anchor": "#bs-success-example"
+        }
+      ],
+      "answer_example_anchors": [
+        "#bs-rules-example",
+        "#bs-success-example",
+        "#bs-edge-static"
+      ],
+      "transfer": "同一闭区间规则迁移到四元素数组的最左目标，不要求查第一个重复值。",
+      "required": false,
+      "minutes": 3,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "bs-main-lab",
+      "anchor": "#bs-main-lab",
+      "concept_ids": [
+        "order",
+        "interval",
+        "trace"
+      ],
+      "type": "binary",
+      "inputs": [
+        "values：升序数组",
+        "target：目标数"
+      ],
+      "model": "以闭区间[low,high]保留候选；mid向下取整，比较值后用mid±1排除已比位置；历史保存完整状态用于回退。",
+      "states": [
+        "默认查11",
+        "比较7后low=4",
+        "比较11后命中5",
+        "查8区间变空",
+        "回退",
+        "重置"
+      ],
+      "expected_output": "查11比较两次返回位置5；查8比较7、11、9后low=4、high=3并返回−1。",
+      "static_anchor": "#bs-main-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "bs-boundary-lab",
+      "anchor": "#bs-boundary-lab",
+      "concept_ids": [
+        "interval",
+        "trace"
+      ],
+      "type": "binary",
+      "inputs": [
+        "values：默认单元素7，可改升序数组",
+        "target：默认7"
+      ],
+      "model": "沿用同一闭区间算法，专门暴露最后候选与重复值情况；返回任意一个相等位置。",
+      "states": [
+        "[7]找7",
+        "[7]找8",
+        "[1,3,3,7]找3",
+        "回退到初始"
+      ],
+      "expected_output": "分别返回0、−1、1；只剩一条仍需比较，无序输入显示错误。",
+      "static_anchor": "#bs-edge-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 30,
+    "exploration_minutes": 8,
+    "assessment_minutes": 3
+  }
+}

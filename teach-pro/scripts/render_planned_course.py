@@ -1,0 +1,148 @@
+"""Render reviewed local authoring materials into a new, offline course workspace."""
+from __future__ import annotations
+
+import argparse
+from html import escape
+import json
+from pathlib import Path
+import re
+import tempfile
+
+from build_example import SKILL, install_runtime, render
+from check_course import check_course
+
+
+def plain(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError('Expected nonempty author text')
+    return escape(value, quote=True)
+
+
+def write(path, content):
+    path.write_text(content, encoding='utf-8')
+
+
+def without_entry(template, values):
+    # The longitudinal templates also serve workspaces with a real entry assessment.
+    return re.sub(r'<!-- optional-entry -->.*?<!-- /optional-entry -->', '',
+                  render(template, values), flags=re.S)
+
+
+def render_course(source, target):
+    source = Path(source).resolve()
+    target = Path(target).absolute()
+    if target.exists() or target.is_symlink():
+        raise FileExistsError('Choose a new output directory; existing courses keep their records.')
+    if target.resolve().is_relative_to(SKILL) or target.resolve().is_relative_to(source):
+        raise ValueError('Choose an output directory outside the Skill and author sources.')
+    def read(relative):
+        path = (source / relative).resolve()
+        if not path.is_relative_to(source):
+            raise ValueError('Author input is outside the selected directory')
+        return path.read_text(encoding='utf-8-sig')
+
+    manifest = json.loads(read('course.json'))
+    title = plain(manifest['title'])
+    description = plain(manifest['description'])
+    slug = manifest['slug']
+    modules = manifest['lessons']
+    if not isinstance(modules, list) or not modules:
+        raise ValueError('The course needs at least one authored lesson.')
+    ids = []
+    labels = {}
+    for module in modules:
+        key = module['id']
+        if not re.fullmatch(r'[0-9]{4}-[a-z][a-z0-9]*(?:-[a-z0-9]+)*', key) or len(key) > 80:
+            raise ValueError('Use a stable NNNN-dash-case formal lesson ID')
+        if key[:4] in {other[:4] for other in ids} or (ids and key[:4] <= ids[-1][:4]):
+            raise ValueError('Formal lesson numbers must increase within the learning route.')
+        if re.match(r'^\d{4}-s\d{2}-', key):
+            raise ValueError('This new-course renderer accepts formal pages; use the continuation workflow for supplements.')
+        ids.append(key)
+        labels[key] = f'第 {int(key[:4])} 课 · ' + plain(module['title'])
+    def nav(prefix):
+        return ''.join(f'<li><a href="{prefix}{key}.html">{labels[key]}</a></li>' for key in ids)
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.teach-render-', dir=target.parent) as temp:
+        course = Path(temp) / 'course'
+        course.mkdir()
+        install_runtime(course, slug)
+        for folder in ('lessons', 'lesson-plans'):
+            (course / folder).mkdir()
+        common = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE=title, COURSE_SLUG=slug,
+                      COURSE_DESCRIPTION=description, COURSE_PHASE="")
+        cards = ''.join(f'<article class="lesson-card"><a href="./lessons/{key}.html">{labels[key]}</a>'
+                        f'<p>{plain(module["summary"])}</p></article>' for key, module in zip(ids, modules))
+        route = ''.join(f'<li>{labels[key]}</li>' for key in ids)
+        first = ids[0]
+        values = dict(common, COURSE_NAVIGATION=nav('./lessons/'),
+                      GENERATED_LESSON_CARDS='<div class="lesson-grid">'+cards+'</div>',
+                      REVIEW_AND_NEXT_HTML=f'<p><a href="./lessons/{first}.html">{labels[first]}</a></p>',
+                      MISSION_HTML=f'<p>{description}</p>', ROADMAP_HTML='<ol>'+route+'</ol>',
+                      CURRENT_PAGE_NAV='<li><a href="#review">从这里开始</a></li><li><a href="#roadmap">学习路线</a></li><li><a href="#lessons">课程列表</a></li>')
+        write(course / 'index.html', without_entry('course-index.html', values))
+        references = manifest.get('references', [])
+        if references:
+            (course / 'reference').mkdir()
+        for entry in references:
+            key = entry['id']
+            if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key):
+                raise ValueError('Reference IDs must use dash-case')
+            destination = course / 'reference' / (key+'.html')
+            if destination.exists():
+                raise ValueError('Duplicate reference ID: '+key)
+            values = dict(common, REFERENCE_TITLE=plain(entry['title']),
+                          REFERENCE_DESCRIPTION=plain(entry['description']),
+                          COURSE_NAVIGATION=nav('../lessons/'),
+                          REFERENCE_CONTENT_HTML=read('references/'+key+'.html'))
+            write(destination, without_entry('reference.html', values))
+        if (source / 'BUILD-RECORD.md').is_file():
+            write(course / 'BUILD-RECORD.md', read('BUILD-RECORD.md'))
+        for i, (key, module) in enumerate(zip(ids, modules)):
+            plan_text = read('lesson-plans/'+key+'.json')
+            plan = json.loads(plan_text)
+            toc = []
+            for chapter in plan['chapters']:
+                anchor = chapter['anchor'].lstrip('#')
+                if not re.fullmatch(r'[A-Za-z][\w.:-]*', anchor):
+                    raise ValueError('chapter.anchor must be a local section ID: '+anchor)
+                toc.append(f'<li><a href="#{anchor}">{plain(chapter["question"])}</a></li>')
+            values = dict(common, LESSON_NUMBER=key[:4], LESSON_KIND='formal', LESSON_LABEL=f'第 {int(key[:4])} 课',
+                          LESSON_TITLE=plain(module['title']), LESSON_DESCRIPTION=plain(module['summary']),
+                          TEACHING_PLAN_ATTRIBUTE=' data-teaching-plan="1.0"',
+                          ORIENTATION_AND_OBJECTIVES_HTML='<p>'+'；'.join(map(plain, plan['goals']))+'。</p>',
+                          LESSON_CONTENT_HTML=read('bodies/'+key+'.html'), COURSE_NAVIGATION=nav('./'),
+                          CURRENT_PAGE_NAV=''.join(toc), MENTAL_MODEL_HTML='<p>'+plain(module['takeaway'])+'</p>',
+                          REVIEW_PLAN_HTML='<p>'+plain(module['review'])+'</p>')
+            if i:
+                values['PREVIOUS_LESSON_LINK'] = f'<a href="./{ids[i-1]}.html">{labels[ids[i-1]]}</a>'
+            if i+1 < len(ids):
+                values['NEXT_LESSON_LINK_IF_GENERATED'] = f'<a href="./{ids[i+1]}.html">{labels[ids[i+1]]}</a>'
+            write(course / 'lessons' / (key+'.html'), without_entry('lesson.html', values))
+            write(course / 'lesson-plans' / (key+'.json'), plan_text)
+        write(course / 'COURSE.md', '# '+manifest['title']+'\n\n'+manifest['description']+'\n')
+        write(course / 'MISSION.md', manifest['description']+'\n')
+        write(course / 'ROADMAP.md', '\n'.join(module['id']+' · '+module['title'] for module in modules)+'\n')
+        write(course / 'LEARNER-PROFILE.md', '起点及来源见各课计划的 starting_point。\n')
+        for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
+                           ('NOTES',''), ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
+            write(course / (name+'.md'), text+'\n')
+        result = check_course(course, strict_plans=True)
+        if result['issues']:
+            raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
+        course.rename(target)
+    return target
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    try:
+        print(render_course(args.source, args.output))
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(2, f'{type(error).__name__}: {error}\n')

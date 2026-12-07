@@ -1,5 +1,6 @@
 """Install the unified Skill and exercise its references and all course builders."""
 import importlib.util
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -81,6 +82,20 @@ class PackageLayoutTests(unittest.TestCase):
                 self.assertEqual(len(list(course.rglob('*.html'))), pages)
                 self.assertEqual((course / 'assets/style.css').read_bytes(), self.files['teach-pro/assets/style.css'][1])
                 self.assertFalse((course / 'learner-submissions').exists())
+
+    def test_installed_representative_courses_include_reviewable_plans(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            skill = self.install(root / 'installed')
+            courses = root / 'courses'
+            subprocess.run([sys.executable, '-X', 'utf8', '-B',
+                            str(skill / 'scripts/build_representative_courses.py'), str(courses)],
+                           capture_output=True, check=True)
+            for topic in ('statistics', 'gradient', 'binary', 'english', 'report'):
+                plan = Path('lesson-plans') / f'0001-{topic}.json'
+                self.assertEqual(json.loads((courses/topic/plan).read_text(encoding='utf-8')),
+                                 json.loads((skill/'references/examples/reconstructed'/plan).read_text(encoding='utf-8')))
+            self.assertTrue((courses/'report/reference/report-source.html').is_file())
 
     def test_installed_adaptive_example_keeps_three_working_branches(self):
         with tempfile.TemporaryDirectory() as temp:

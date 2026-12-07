@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-english",
+  "page": "lessons/0001-english.html",
+  "mode": "systematic",
+  "delivery": "multi-chapter",
+  "goals": [
+    "用丢钥匙和参观博物馆的具体情境解释两种时态，先选时间框架，再组句并检查形式。"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "能理解I、she、key、museum等例句词义；不预设两种时态的选择规则"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "focus",
+      "name": "事件与时间焦点",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#en-sentence",
+      "source_ids": [],
+      "examples": [
+        "#en-sentence"
+      ]
+    },
+    {
+      "concept_id": "past",
+      "name": "一般过去时结构",
+      "importance": "core",
+      "prerequisites": [
+        "focus"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#en-past",
+      "source_ids": [],
+      "examples": [
+        "#en-past-example"
+      ]
+    },
+    {
+      "concept_id": "perfect",
+      "name": "现在完成时结构",
+      "importance": "core",
+      "prerequisites": [
+        "past"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#en-perfect",
+      "source_ids": [],
+      "examples": [
+        "#en-perfect-example"
+      ]
+    },
+    {
+      "concept_id": "form",
+      "name": "按语境组织与核对句子",
+      "importance": "core",
+      "prerequisites": [
+        "perfect"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#en-form",
+      "source_ids": [],
+      "examples": [
+        "#en-form-example"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "en-sentence",
+      "anchor": "#en-sentence",
+      "question": "先听出一句话要把注意力放在哪里",
+      "depends_on": [],
+      "concept_ids": [
+        "focus"
+      ],
+      "reasoning_chain": [
+        "同一丢钥匙事件可用于叙述过去或说明当前处境",
+        "先确定说话人关注的时间框架"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "中文“已经”或是否有日期都不能单独决定英语时态。",
+      "transition": "先学习结束的过去框架对应的句子结构。"
+    },
+    {
+      "chapter_id": "en-past",
+      "anchor": "#en-past",
+      "question": "一般过去时：把事件放在结束的过去时间里",
+      "depends_on": [
+        "en-sentence"
+      ],
+      "concept_ids": [
+        "past"
+      ],
+      "reasoning_chain": [
+        "主语说明谁发生动作",
+        "过去叙述使用过去式",
+        "规则动词加ed而不规则需记形式",
+        "did之后使用原形"
+      ],
+      "worked_example_anchors": [
+        "#en-past-example"
+      ],
+      "boundaries": "过去式可以叙述对现在仍有影响的事件；它并不宣称现在毫无关联。",
+      "transition": "再比较从现在回看结果或经历时的完成结构。"
+    },
+    {
+      "chapter_id": "en-perfect",
+      "anchor": "#en-perfect",
+      "question": "现在完成时：从过去事件看现在的结果或截至现在的经历",
+      "depends_on": [
+        "en-past"
+      ],
+      "concept_ids": [
+        "perfect"
+      ],
+      "reasoning_chain": [
+        "主语选择have或has",
+        "助动词后接过去分词",
+        "结果视角联系现在",
+        "经历视角统计截至现在",
+        "区分过去式与过去分词"
+      ],
+      "worked_example_anchors": [
+        "#en-perfect-example"
+      ],
+      "boundaries": "常规教学对照中不把完成时与明确结束的过去时间状语混用；结果要由语境确认。",
+      "transition": "把两种表达放到同一丢钥匙情境中点读。"
+    },
+    {
+      "chapter_id": "en-read-lab",
+      "anchor": "#en-read-lab",
+      "question": "在同一事件上点读两种焦点",
+      "depends_on": [
+        "en-perfect"
+      ],
+      "concept_ids": [
+        "focus",
+        "past",
+        "perfect"
+      ],
+      "reasoning_chain": [
+        "点读lost或have lost识别结构",
+        "点读yesterday或当前结果识别时间焦点",
+        "把结构与语境配对"
+      ],
+      "worked_example_anchors": [
+        "#en-read-static"
+      ],
+      "boundaries": "点读给解释而不评分；不是寻找一个万能关键词。",
+      "transition": "接着把“选框架”落实成完整句子。"
+    },
+    {
+      "chapter_id": "en-form",
+      "anchor": "#en-form",
+      "question": "先搭句子，再检查形式与时间是否相容",
+      "depends_on": [
+        "en-read-lab"
+      ],
+      "concept_ids": [
+        "form"
+      ],
+      "reasoning_chain": [
+        "先选结束过去或截至现在的视角",
+        "再搭过去式或have/has加分词",
+        "检查时间状语",
+        "检查第三人称与助动词后动词形式"
+      ],
+      "worked_example_anchors": [
+        "#en-form-example"
+      ],
+      "boundaries": "同一动词过去式与分词可能同形，如found，但语法位置不同。",
+      "transition": "用博物馆的两种语境检查表达是否忠实。"
+    },
+    {
+      "chapter_id": "en-context-lab",
+      "anchor": "#en-context-lab",
+      "question": "哪一句能忠实表达给定语境？",
+      "depends_on": [
+        "en-form"
+      ],
+      "concept_ids": [
+        "form",
+        "past",
+        "perfect"
+      ],
+      "reasoning_chain": [
+        "2024旅行使用visited",
+        "截至现在两次经历使用has visited",
+        "辨别语法成立与符合给定语境的差异"
+      ],
+      "worked_example_anchors": [
+        "#en-context-static"
+      ],
+      "boundaries": "She visited the museum twice可描述结束的过去阶段，不能说永远不合语法。",
+      "transition": "自测把昨天经过与当前结果分别组织成句。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "en-check",
+      "anchor": "#en-check",
+      "required_concepts": [
+        "past",
+        "perfect",
+        "form"
+      ],
+      "required_depth": 3,
+      "operations": [
+        "据yesterday afternoon选择过去叙述",
+        "用find过去式found补全第一句",
+        "当前结果情境选has found并检查she对应has",
+        "用She can get in now说明结果联系"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "past",
+          "anchor": "#en-past"
+        },
+        {
+          "concept_id": "perfect",
+          "anchor": "#en-perfect"
+        },
+        {
+          "concept_id": "form",
+          "anchor": "#en-form"
+        }
+      ],
+      "answer_example_anchors": [
+        "#en-past-example",
+        "#en-perfect-example",
+        "#en-form-example"
+      ],
+      "transfer": "将博物馆与丢钥匙示范组合到明确的昨天经过及当前结果语境。",
+      "required": false,
+      "minutes": 3,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "en-read-lab",
+      "anchor": "#en-read-lab",
+      "concept_ids": [
+        "focus",
+        "past",
+        "perfect"
+      ],
+      "type": "annotation",
+      "inputs": [
+        "点选lost、have lost及时间/结果短语"
+      ],
+      "model": "annotation读取每个短语的作者解释，连接动词结构、时间框架与说话焦点；不做自动判分。",
+      "states": [
+        "未选择",
+        "点读过去式",
+        "点读完成结构",
+        "点读时间线索",
+        "复位"
+      ],
+      "expected_output": "输出所选短语如何支持过去叙述或当前结果视角，并提示不能仅凭单一关键词判时态。",
+      "static_anchor": "#en-read-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "en-context-lab",
+      "anchor": "#en-context-lab",
+      "concept_ids": [
+        "past",
+        "perfect",
+        "form"
+      ],
+      "type": "annotation",
+      "inputs": [
+        "点选两种博物馆语境中的四个句子"
+      ],
+      "model": "annotation返回该句的语境适配解释；区分“句法可能成立”和“忠实表达本题给定时间视角”。",
+      "states": [
+        "2024语境选visited",
+        "2024语境选has visited",
+        "当前经历选has visited twice",
+        "当前经历选visited twice",
+        "复位"
+      ],
+      "expected_output": "2024推荐过去时；截至现在经历推荐完成时；过去时twice句在结束过去阶段可成立，不判为永远错误。",
+      "static_anchor": "#en-context-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 25,
+    "exploration_minutes": 6,
+    "assessment_minutes": 3
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-statistics",
+  "page": "lessons/0001-statistics.html",
+  "mode": "systematic",
+  "delivery": "multi-chapter",
+  "goals": [
+    "从金额数据理解中心位置，再用平方偏差描述分散；比较极端值与平移的影响。"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "能读整数金额并完成加减乘除；不预设已会均值或方差"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "data",
+      "name": "数据与观察单位",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#stats-data",
+      "source_ids": [],
+      "examples": [
+        "#stats-data"
+      ]
+    },
+    {
+      "concept_id": "center",
+      "name": "均值与中位数",
+      "importance": "core",
+      "prerequisites": [
+        "data"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#stats-center",
+      "source_ids": [],
+      "examples": [
+        "#stats-center-example"
+      ]
+    },
+    {
+      "concept_id": "spread",
+      "name": "总体方差与标准差",
+      "importance": "core",
+      "prerequisites": [
+        "center"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#stats-spread",
+      "source_ids": [],
+      "examples": [
+        "#stats-variance-example"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "stats-data",
+      "anchor": "#stats-data",
+      "question": "先有一组数据，才有“典型”和“分散”",
+      "depends_on": [],
+      "concept_ids": [
+        "data"
+      ],
+      "reasoning_chain": [
+        "一次记录对应一位同学的一笔金额",
+        "明确五条金额与元的单位",
+        "区分这五人的描述和全校推断"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "只描述给定五条记录，不能据此代表全校。",
+      "transition": "确定观察单位以后，才能用同一组数比较中心。"
+    },
+    {
+      "chapter_id": "stats-center",
+      "anchor": "#stats-center",
+      "question": "均值分摊总额，中位数寻找中间位置",
+      "depends_on": [
+        "stats-data"
+      ],
+      "concept_ids": [
+        "center"
+      ],
+      "reasoning_chain": [
+        "总和150除以5得到均值30",
+        "排序后第三个位置是20",
+        "偶数条时平均中间两条",
+        "一条增加Δ使均值增加Δ/5"
+      ],
+      "worked_example_anchors": [
+        "#stats-center-example"
+      ],
+      "boundaries": "中位数必须排序；均值不表示多数人实际等于该数。",
+      "transition": "两种中心受到高值影响不同，下一段只替换最后一条。"
+    },
+    {
+      "chapter_id": "stats-outlier",
+      "anchor": "#stats-outlier",
+      "question": "只改变最后一笔，比较两种中心",
+      "depends_on": [
+        "stats-center"
+      ],
+      "concept_ids": [
+        "center"
+      ],
+      "reasoning_chain": [
+        "固定前四条与样本量",
+        "将70替换为700",
+        "均值变156而中位数20",
+        "比较变化量126和0"
+      ],
+      "worked_example_anchors": [
+        "#stats-outlier-static"
+      ],
+      "boundaries": "中位数是否变化取决于排序后的中间位置，不能概括为永远不变。",
+      "transition": "中心没有包含离散信息，接着比较同中心的两组数。"
+    },
+    {
+      "chapter_id": "stats-spread",
+      "anchor": "#stats-spread",
+      "question": "中心相同，还可能非常不同",
+      "depends_on": [
+        "stats-outlier"
+      ],
+      "concept_ids": [
+        "spread"
+      ],
+      "reasoning_chain": [
+        "相同中心不保证相同分布",
+        "先减均值再平方",
+        "平方和除以n得到总体方差",
+        "开方恢复单位",
+        "平移不改偏差而倍乘改变平方偏差"
+      ],
+      "worked_example_anchors": [
+        "#stats-variance-example"
+      ],
+      "boundaries": "这里使用总体方差除以n；样本估计的n−1不在本课混用。",
+      "transition": "将三条数的偏离统一记为d，可单独操作离散程度。"
+    },
+    {
+      "chapter_id": "stats-variance-lab",
+      "anchor": "#stats-variance-lab",
+      "question": "把“离均值更远”变成可操作关系",
+      "depends_on": [
+        "stats-spread"
+      ],
+      "concept_ids": [
+        "spread"
+      ],
+      "reasoning_chain": [
+        "构造20−d、20、20+d",
+        "均值固定20",
+        "平方偏差和2d²",
+        "除以3得到(2/3)d²",
+        "d翻倍时方差四倍"
+      ],
+      "worked_example_anchors": [
+        "#stats-variance-static"
+      ],
+      "boundaries": "只展示对称三点且d在0到20；并未改变人数或均值。",
+      "transition": "用2、4、6独立重算并检查同时平移。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "stats-check",
+      "anchor": "#stats-check",
+      "required_concepts": [
+        "center",
+        "spread"
+      ],
+      "required_depth": 3,
+      "operations": [
+        "求2、4、6的总和并除以3",
+        "排序取中间数4",
+        "算平方偏差和8再除以3",
+        "每条加5后重算中心并比较偏差"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "center",
+          "anchor": "#stats-center"
+        },
+        {
+          "concept_id": "spread",
+          "anchor": "#stats-spread"
+        }
+      ],
+      "answer_example_anchors": [
+        "#stats-center-example",
+        "#stats-variance-example"
+      ],
+      "transfer": "沿用均值、中位数、总体方差定义，将示例数据换成2、4、6，再检查共同平移。",
+      "required": false,
+      "minutes": 3,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "stats-outlier",
+      "anchor": "#stats-outlier",
+      "concept_ids": [
+        "center"
+      ],
+      "type": "comparison",
+      "inputs": [
+        "values：有限金额列表",
+        "outlier：替换末项，0到1000"
+      ],
+      "model": "保持前n−1项与n不变，仅替换末项；分别计算原始与替换数列的均值、中位数及差值。图的横轴为原位置，纵轴为金额。",
+      "states": [
+        "默认末项70",
+        "末项700",
+        "末项0",
+        "自定义完整基准数据",
+        "复位"
+      ],
+      "expected_output": "默认均值30、中位数20；末项700时均值156、中位数20，差值126和0。图比较原始/替换数列，不画中心位置。",
+      "static_anchor": "#stats-outlier-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "stats-variance-lab",
+      "anchor": "#stats-variance-lab",
+      "concept_ids": [
+        "spread"
+      ],
+      "type": "parameter",
+      "inputs": [
+        "x：偏离量d，0到20",
+        "a：只读2/3",
+        "b：只读0"
+      ],
+      "model": "三点为20−d、20、20+d；均值20，方差y=(2/3)d²。parameter组件按ax²+b计算，a与b固定。",
+      "states": [
+        "d=0",
+        "d=10",
+        "d=20",
+        "复位d=10"
+      ],
+      "expected_output": "d=0方差0，d=10方差66.667，d=20方差266.667；曲线点与代入式同步。",
+      "static_anchor": "#stats-variance-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 25,
+    "exploration_minutes": 7,
+    "assessment_minutes": 3
+  }
+}

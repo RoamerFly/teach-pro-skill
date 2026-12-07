@@ -1,0 +1,61 @@
+# 知识依赖与教学计划
+
+本规范用于生成正式课、补充课或多章节系统教程。专项答疑可直接解释；一旦形成 `lessons/*.html`，新课就随附计划。计划是教师的内部工作文件，不向学生展示审核过程，也不包含真实答案、聊天、密钥或私人画像。
+
+## 工作次序
+
+1. 确认目标、模式和来源版本，区分学习者自述、初学假设与已证实先修。
+2. 提取概念，建立有向无环的先修关系，按依赖决定章节顺序。总览可预览整体，但不要求读者用未讲概念完成任务。
+3. 为核心概念规划解释、必要术语、机制、中间步骤、完整示范、条件变化与实际用途。先写完整正文。
+4. 选择能说明特定关系的图或探索互动，记录模型、输入、状态、输出及无 JS 静态替代。
+5. 正文完成后编少量题目，逐项反查所需概念、操作和解题示范。优先补前置或示范，仍无法覆盖时删题或简化。
+6. 运行结构检查，再实际通读、独立求解、验算、渲染并记录语义审核。参见 [教学质量门禁](./TEACHING-QUALITY-GATES.md)。
+
+## 文件及版本
+
+每页使用 `lesson-plans/<lesson-id>.json`，例如 `lesson-plans/0001-statistics.json` 对应 `lessons/0001-statistics.html`。稳定 ID、正式/补充编号和原保存键继续有效。新页的 `main` 标记 `data-teaching-plan="1.0"`；旧页不强制迁移。对一个新工作区使用 `--strict-plans`，防止生成者漏标记。无需新增数据库或依赖库。
+
+契约见 [JSON Schema](./schemas/teaching-plan.schema.json)。字段采用以下约定：
+
+| 字段 | 内容 |
+| --- | --- |
+| `schema_version`, `lesson_id`, `page` | 当前版本 `1.0`、稳定 ID、相对于课程根目录的课页路径，三者与计划文件名一致 |
+| `mode`, `goals`, `delivery` | `systematic` 系统精讲、`deep-reading` 文档深读、`long-term` 长期私教、`qa` 专项答疑、`exam` 考试训练、`project` 项目实践；目标数组；可选 `multi-chapter` 标记长教程 |
+| `starting_point` | `assumptions` 初学假设、`self_report` 用户自述、`verified` 有证据的先修分别存放；未知保留未知 |
+| `sources` | 每项 `source_id`、`version`、课程内来源说明 `anchor`；说明中列原文章节/页/公式/图表及来源与教学示意的边界 |
+| `concepts` | `concept_id`、`name`、`aliases` 中英文名称/别名、`importance`、`prerequisites`、`depth`、`status`、`teaching_anchor`、`source_ids`、`examples`、`visualization` |
+| `chapters` | `chapter_id`、`anchor`、`question` 本章问题、`depends_on`、`concept_ids`、`reasoning_chain`、`worked_example_anchors`、`boundaries`、`transition` |
+| `exercises` | `exercise_id`、`anchor`、`required_concepts`、`required_depth`、`operations`、`teaching_evidence`、`answer_example_anchors`、`transfer`、`required`、`minutes`、`kind` |
+| `interactions` | `interaction_id`、`anchor`、`concept_ids`、`type`、`inputs`、`model`、`states`、`expected_output`、`static_anchor`、`assets` |
+| `budget` | `teaching_minutes`、`exploration_minutes`、`assessment_minutes`；必要时 `exception_reason`，必须说明用户要求或教学依据 |
+
+`importance` 为 `core`、`supporting`、`optional`。深度 `1–5` 是本计划内的操作性层次：1 识别与定义，2 解释关系，3 跟随完整计算/操作，4 独立变式应用，5 综合迁移。写清对应动作，数字不能代替语义判断。题目所需深度不得高于正文实际已解释的深度；独立审核仍要逐步求解。
+
+概念状态分别为 `planned` 计划、`introduced` 提及/简述、`explained` 达到所需讲解深度、`practiced` 实际练习、`verified` 已有适当学习证据。`explained` 不代表掌握，浏览、操作滑块、单次点击或提交空答案不升级掌握状态。`verified` 对应 `starting_point.verified` 中 `{concept_id, evidence, anchor}`，锚点指向公开、去标识的证据摘要，真实学习记录仍按原隐私规则保留；摘要的可靠性由教师审核。
+
+## 锚点与先教后练
+
+锚点写为当前页 `#vector-example` 或相对课程根目录 `lessons/0001-intro.html#vector-example`，不使用 `../`、外部 URL 或私人文件。定义、示范、来源说明、题目、互动及静态替代都必须实际存在且 ID 唯一。来源的外部原始 URL 写在公开来源说明里，由人工另行核验；机器不联网。
+
+每道题的 `teaching_evidence` 是 `[{"concept_id":"vector", "anchor":"#vector-explanation"}]`。本页证据和对应概念的首次讲授必须在题目之前，不能把答案区的第一次解释作为教学。`answer_example_anchors` 指向已示范的解题步骤，`transfer` 描述允许改变的数据或条件。必做题不能依赖选读。先前可靠掌握可豁免本课重讲，但仍须提供可追溯证据；机器仅检查引用，不评估证据真伪。
+
+每个先修均声明为概念节点；当前课不重讲的节点可标为 supporting。系统精讲拆页时，允许引用已生成的更早正式课讲解，状态仍为 explained，不升级为已掌握；机器按稳定四位正式课编号确认先后，同编号补充页不推断先后。未来课、未生成课及没有可确认顺序的跨页引用须修复；有可靠先前掌握证据时可使用 verified。`concepts`、`chapters` 的数组用于表达计划，同页最终顺序以 HTML 锚点位置为准。概念和章节依赖各自校验 DAG。
+
+`kind` 分为 `formal` 正式作答、`diagnostic` 可跳过诊断、`exploration` 可选探究。只有后两类同时 `required:false` 时允许探索未知前置，且页面要提供支架、明确用途、不计达标。所有作答任务耗时合并计入 assessment，不能靠改名规避预算。HTML 中每个 `data-quiz` 或 `data-exercise="open"` 区须有稳定 id 并映射到计划。带做示范不加作答标记。
+
+## 互动与预算
+
+`interaction_id` 等于 HTML 的 `id`，`type` 等于 `data-interactive`。`model` 说明真实计算、教学模拟或有限预计算及其范围，不能把固定文本切换称为拟合或实时计算。`assets` 使用相对课程根的 `assets/…`，对应页实际引用这些本地文件。`static_anchor` 初始 HTML 可读，不能藏于 hidden、display:none 或关闭的 details。输入、复位、正常/边界/非法状态、计算输出和静态示范的数值一致性须实际运行确认。
+
+初学系统精讲/文档深读默认时间参考 70/20/10（讲解及完整示范/主动探索/正式作答），合理范围约 65–80%/15–25%/5–15%。普通课正式题通常 1–3 道，综合任务通常 1 项；多章节教程末尾通常 3–8 道可选自测。短答疑不强制题目。考试训练及明确用户要求允许调整，写出例外并报告。超出建议时间比例/题数产生复核警告；预算少于所列题目总耗时为错误。
+
+`check_course.py` 对带计划课同时给出 25% 题面/选项/解析字符量提示。可见文字比例只是启发式，公式、代码、图解及实际学习时间需要另评。不得刷字数、伪造互动或把独立作答改称带做示范。
+
+## 命令
+
+```console
+python teach-pro/scripts/check_teaching_plan.py <course> --json
+python teach-pro/scripts/check_course.py <course> --strict-plans --json
+```
+
+旧课无计划时仅 `PLAN_MISSING` 兼容警告；新页标记或严格模式缺计划为错误。现有计划无论页是否标记都检查，不能通过删标记隐藏坏计划。输出给出文件、JSON 字段位置、错误码和修复动作；退出码 0 代表结构通过、1 代表检测到错误、2 代表无法读取公开课程。`semantic_review` 始终为 `not_performed`，独立审核使用下述量规另记证据。

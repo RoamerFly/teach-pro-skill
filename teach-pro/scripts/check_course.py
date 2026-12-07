@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 from dataclasses import dataclass, field
@@ -9,6 +10,12 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+# Loaded by path as this checker is also imported directly by third-party hosts.
+_plan_spec = importlib.util.spec_from_file_location('teach_pro_plan_check', Path(__file__).with_name('check_teaching_plan.py'))
+_plan_module = importlib.util.module_from_spec(_plan_spec)
+_plan_spec.loader.exec_module(_plan_module)
+check_teaching_plans = _plan_module.check_teaching_plans
 
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 COUNT_RE = re.compile(r'(\d+)\s*道选择题\s*(?:[+＋和、]|与)\s*(\d+)\s*道(?:开放|自述)题')
@@ -183,7 +190,7 @@ def visual_warnings(root, file, page, text):
     return warnings
 
 
-def check_course(root):
+def check_course(root, strict_plans=False):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError('课程目录不存在')
@@ -344,9 +351,18 @@ def check_course(root):
             for match in COUNT_RE.finditer(unescape(re.sub(r'<[^>]*>', '', text)) if relative.endswith('.html') else text):
                 if (int(match[1]), int(match[2])) != (choice, opened):
                     issue(relative, 1, 'ASSESSMENT_COUNT', '题型数量描述与评估页输入结构不一致')
+    plan_report = check_teaching_plans(root, strict=strict_plans)
+    issues.extend(plan_report['issues'])
+    planned_pages = {'lessons/' + Path(name).stem + '.html' for name in plan_report['plan_files']}
+    for balance in balances:
+        if balance['file'] in planned_pages and balance['exercise_characters'] > .25 * balance['teaching_characters']:
+            teaching_warnings.append({'file': balance['file'], 'line': 1, 'code': 'EXERCISE_DENSITY_25',
+                                      'message': '题面/选项/解析字符量超过核心教学量 25%；检查全局负担及计划例外。公式、代码和图解需人工另计，此提示不证明理解质量。'})
     return {'structurally_valid': not issues, 'pages_checked': len(pages),
             'assessment_counts': counts, 'issues': issues, 'visual_warnings': warnings,
             'content_balance': balances, 'teaching_warnings': teaching_warnings,
+            'teaching_plan': plan_report,
+            'plan_warnings': plan_report['warnings'],
             'semantic_review': 'not_performed',
             'limits': '不检查学员能力、概念正确性、外链可用性、播放器或真实模型连接；不读取答案、聊天或密钥配置。'}
 
@@ -355,9 +371,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('course', type=Path)
     parser.add_argument('--json', action='store_true', help='print JSON; does not write a report file')
+    parser.add_argument('--strict-plans', action='store_true', help='require teaching plans for all lesson pages, including legacy pages')
     args = parser.parse_args()
     try:
-        report = check_course(args.course)
+        report = check_course(args.course, strict_plans=args.strict_plans)
     except (ValueError, OSError) as error:
         print(json.dumps({'error': type(error).__name__, 'message': '无法读取课程公开文件'}, ensure_ascii=False))
         return 2
@@ -371,6 +388,8 @@ def main():
             print(f"{warning['file']}:{warning['line']} [复核 {warning['code']}] {warning['message']}")
         for warning in report['teaching_warnings']:
             print(f"{warning['file']}:{warning['line']} [复核 {warning['code']}] {warning['message']}")
+        for warning in report['plan_warnings']:
+            print(f"{warning['file']}:{warning['line']} [计划复核 {warning['code']}] {warning['message']}")
         print(report['limits'])
     return 0 if report['structurally_valid'] else 1
 

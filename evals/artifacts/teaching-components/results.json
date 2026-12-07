@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "mode": "file",
+      "interactions": "parameters, matrix steps, comparison, keyboard, playback, destroy/remount, multi-instance, errors/reset passed"
+    },
+    {
+      "mode": "HTTP",
+      "interactions": "parameters, matrix steps, comparison, keyboard, playback, destroy/remount, multi-instance, errors/reset passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "theme": "light",
+      "wholePageOverflow": false
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "theme": "dark",
+      "wholePageOverflow": false
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "noJS": true,
+  "print": true,
+  "reducedMotion": true
+}

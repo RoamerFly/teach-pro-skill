@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-gradient",
+  "page": "lessons/0001-gradient.html",
+  "mode": "systematic",
+  "delivery": "multi-chapter",
+  "goals": [
+    "从平方误差开始推导导数与更新，手算一次迭代，再比较学习率和曲率怎样改变收敛。"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "能完成四则运算与平方；不预设导数、梯度或学习率知识"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "loss",
+      "name": "参数与平方损失",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#gd-parameter",
+      "source_ids": [],
+      "examples": [
+        "#gd-parameter"
+      ]
+    },
+    {
+      "concept_id": "derivative",
+      "name": "导数与梯度",
+      "importance": "core",
+      "prerequisites": [
+        "loss"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#gd-derivative",
+      "source_ids": [],
+      "examples": [
+        "#gd-derivative-example"
+      ]
+    },
+    {
+      "concept_id": "update",
+      "name": "学习率与一步更新",
+      "importance": "core",
+      "prerequisites": [
+        "derivative"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#gd-update",
+      "source_ids": [],
+      "examples": [
+        "#gd-update-example"
+      ]
+    },
+    {
+      "concept_id": "convergence",
+      "name": "二次函数收敛条件",
+      "importance": "core",
+      "prerequisites": [
+        "update"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#gd-convergence",
+      "source_ids": [],
+      "examples": [
+        "#gd-boundary-example"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "gd-parameter",
+      "anchor": "#gd-parameter",
+      "question": "先把“调得更准”变成一个具体问题",
+      "depends_on": [],
+      "concept_ids": [
+        "loss"
+      ],
+      "reasoning_chain": [
+        "参数x表示可调输出",
+        "目标固定0",
+        "误差平方避免正负抵消",
+        "L=x²的最小值在0"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "本课只有一个实数参数与平方损失，不推断一般神经网络表现。",
+      "transition": "要知道向哪边调，先量化当前位置的变化率。"
+    },
+    {
+      "chapter_id": "gd-derivative",
+      "anchor": "#gd-derivative",
+      "question": "导数是当前位置的变化率",
+      "depends_on": [
+        "gd-parameter"
+      ],
+      "concept_ids": [
+        "derivative"
+      ],
+      "reasoning_chain": [
+        "先算区间平均变化率",
+        "缩小增量趋向6",
+        "展开(x+h)²消去x²",
+        "除以h再令h趋0得到2x"
+      ],
+      "worked_example_anchors": [
+        "#gd-derivative-example"
+      ],
+      "boundaries": "2x只针对x²；导数为负表示向右移动损失下降。",
+      "transition": "有了方向，还要由学习率决定实际位移。"
+    },
+    {
+      "chapter_id": "gd-update",
+      "anchor": "#gd-update",
+      "question": "把方向和尺度组合成更新",
+      "depends_on": [
+        "gd-derivative"
+      ],
+      "concept_ids": [
+        "update"
+      ],
+      "reasoning_chain": [
+        "代入x_next=x−ηL′(x)",
+        "旧点3的梯度6",
+        "η=0.2产生位移−1.2",
+        "新点1.8的损失3.24",
+        "在新点重新求梯度"
+      ],
+      "worked_example_anchors": [
+        "#gd-update-example"
+      ],
+      "boundaries": "位移与新位置不同；每一步必须重新使用当前点梯度。",
+      "transition": "把连续三次重新求梯度拆成可回看的状态。"
+    },
+    {
+      "chapter_id": "gd-trace",
+      "anchor": "#gd-trace",
+      "question": "把更新过程拆成三个可回看的状态",
+      "depends_on": [
+        "gd-update"
+      ],
+      "concept_ids": [
+        "update"
+      ],
+      "reasoning_chain": [
+        "第一步3到1.8",
+        "第二步梯度3.6到1.08",
+        "第三步梯度2.16到0.648"
+      ],
+      "worked_example_anchors": [
+        "#gd-trace-one",
+        "#gd-trace-two",
+        "#gd-trace-three"
+      ],
+      "boundaries": "固定轨迹只对应a=1、η=0.2，并不运行任意代码。",
+      "transition": "动态实验再独立改变学习率和曲率。"
+    },
+    {
+      "chapter_id": "gd-lab",
+      "anchor": "#gd-lab",
+      "question": "在同一条曲线上改变学习率",
+      "depends_on": [
+        "gd-trace"
+      ],
+      "concept_ids": [
+        "update"
+      ],
+      "reasoning_chain": [
+        "选定起点、学习率与曲率",
+        "每次步进计算2ax",
+        "减去η倍梯度",
+        "同时记录新位置和新损失",
+        "回退复查前一真实状态"
+      ],
+      "worked_example_anchors": [
+        "#gd-lab-static"
+      ],
+      "boundaries": "改变输入将重置迭代；图按轨迹缩放，比较时看数值而非屏幕距离。",
+      "transition": "用更新乘数解释跨谷后为何可能收敛或发散。"
+    },
+    {
+      "chapter_id": "gd-convergence",
+      "anchor": "#gd-convergence",
+      "question": "跨过谷底，为什么有时仍能收敛？",
+      "depends_on": [
+        "gd-lab"
+      ],
+      "concept_ids": [
+        "convergence"
+      ],
+      "reasoning_chain": [
+        "将损失推广到ax²且a>0",
+        "导数变2ax",
+        "更新乘数q=1−2ηa",
+        "绝对值小于1时位置趋0",
+        "等于1时检查停留或震荡",
+        "大于1时非零点发散"
+      ],
+      "worked_example_anchors": [
+        "#gd-boundary-example"
+      ],
+      "boundaries": "收敛条件针对a>0、固定非负η的精确二次模型；零起点保持最优。",
+      "transition": "自测改用a=2，检查梯度与位移是否随曲率改变。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "gd-check",
+      "anchor": "#gd-check",
+      "required_concepts": [
+        "derivative",
+        "update"
+      ],
+      "required_depth": 3,
+      "operations": [
+        "代入a=2、x=4求梯度2ax=16",
+        "乘η=0.25得到位移−4",
+        "旧位置加位移得到0",
+        "代入2x²得新损失0"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "derivative",
+          "anchor": "#gd-derivative"
+        },
+        {
+          "concept_id": "update",
+          "anchor": "#gd-update"
+        }
+      ],
+      "answer_example_anchors": [
+        "#gd-update-example",
+        "#gd-boundary-example"
+      ],
+      "transfer": "将已推导的二次损失更新换成a=2，不要求额外优化算法。",
+      "required": false,
+      "minutes": 3,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "gd-trace",
+      "anchor": "#gd-trace",
+      "concept_ids": [
+        "update"
+      ],
+      "type": "walkthrough",
+      "inputs": [
+        "三个步骤入口",
+        "上一步、下一步、展开全部"
+      ],
+      "model": "固定a=1、η=0.2，按x_next=0.6x给出三次精确演算；只切换可见说明，不执行用户代码。",
+      "states": [
+        "3到1.8",
+        "1.8到1.08",
+        "1.08到0.648",
+        "全部步骤可见"
+      ],
+      "expected_output": "逐步显示对应旧点梯度、位移、新点及损失；展开全部后能顺读三段。",
+      "static_anchor": "#gd-trace-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "gd-lab",
+      "anchor": "#gd-lab",
+      "concept_ids": [
+        "loss",
+        "derivative",
+        "update"
+      ],
+      "type": "gradient",
+      "inputs": [
+        "start：有限实数起点",
+        "rate：0到1.5，步长0.05",
+        "curvature：1或2"
+      ],
+      "model": "L=ax²；当前位置梯度2ax，位移−η2ax，新点为(1−2ηa)x，新损失a·x_next²；参数变化清空轨迹。",
+      "states": [
+        "默认x=3、η=0.2、a=1",
+        "执行一步",
+        "连续三步",
+        "回退",
+        "η=0.75、1、1.2",
+        "更改曲率后重置"
+      ],
+      "expected_output": "默认一步到x=1.8、损失3.24；η=0.75交替收敛，η=1等幅震荡，η=1.2非零起点发散。",
+      "static_anchor": "#gd-lab-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 35,
+    "exploration_minutes": 10,
+    "assessment_minutes": 3
+  }
+}

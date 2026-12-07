@@ -23,6 +23,24 @@ def with_statistics_lab(body: str) -> str:
     return body.replace(marker, lab + '\n' + marker, 1) if marker in body else lab + body
 
 
+def install_runtime(output: Path, course_slug: str) -> None:
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', course_slug):
+        raise ValueError('Expected a dash-case course slug')
+    assets = output / 'assets'
+    assets.mkdir()
+    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
+        shutil.copy2(SKILL / 'assets' / name, assets / name)
+    shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
+        shutil.copy2(SKILL / 'assets' / name, output / name)
+        if name.endswith(('.sh', '.command')):
+            (output / name).chmod(0o755)
+    shutil.copy2(SKILL / 'templates/course.gitignore', output / '.gitignore')
+    settings = (SKILL / 'assets/course-settings.html').read_text(encoding='utf-8')
+    settings = settings.replace('<body class="settings-page">', f'<body class="settings-page" data-course-key="{course_slug}">')
+    (output / 'settings.html').write_text(settings, encoding='utf-8')
+
+
 def build(output: Path, stage: str = 'assessment') -> Path:
     if stage not in ('assessment', 'lesson'):
         raise ValueError('Unknown example stage')
@@ -55,19 +73,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
         values['COURSE_NAVIGATION'] = f'<li><a href="./lessons/{LESSON}">第 1 课 · 均值与中位数</a></li>'
         values['GENERATED_LESSON_CARDS'] = f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{LESSON}">第 1 课 · 均值与中位数</a><p>计算典型消费数字，比较极端值对它们的影响。</p></article></div>'
     output.mkdir(parents=True)
-    assets = output / 'assets'
-    assets.mkdir()
-    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
-        shutil.copy2(SKILL / 'assets' / name, assets / name)
-    shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-    for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
-        shutil.copy2(SKILL / 'assets' / name, output / name)
-        if name.endswith(('.sh', '.command')):
-            (output / name).chmod(0o755)
-    shutil.copy2(SKILL / 'templates/course.gitignore', output / '.gitignore')
-    settings = (SKILL / 'assets/course-settings.html').read_text(encoding='utf-8')
-    settings = settings.replace('<body class="settings-page">', '<body class="settings-page" data-course-key="statistics-campus-example">')
-    (output / 'settings.html').write_text(settings, encoding='utf-8')
+    install_runtime(output, values['COURSE_SLUG'])
     (output / 'index.html').write_text(render('course-index.html', values), encoding='utf-8')
     (output / 'practice').mkdir()
     values['COURSE_NAVIGATION_FROM_ASSESSMENT'] = f'<li><a href="../lessons/{LESSON}">第 1 课 · 均值与中位数</a></li>' if stage == 'lesson' else ''

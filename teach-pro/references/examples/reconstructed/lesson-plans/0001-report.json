@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-report",
+  "page": "lessons/0001-report.html",
+  "mode": "deep-reading",
+  "delivery": "multi-chapter",
+  "goals": [
+    "逐章精读合成报告R1，从零解释向量、外积、归一化和投影，区分手算验证与未来实验。"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "能进行四则运算；流、软分配、向量、转置与矩阵均在正文首次解释"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [
+    {
+      "source_id": "r1",
+      "version": "合成报告R1，2026-12-07，课程作者教学材料",
+      "anchor": "reference/report-source.html#r1-status"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "scope",
+      "name": "来源与结论范围",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#doc-source",
+      "source_ids": [
+        "r1"
+      ],
+      "examples": [
+        "#doc-evidence-static"
+      ]
+    },
+    {
+      "concept_id": "vector",
+      "name": "向量与软分配",
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#doc-vector",
+      "source_ids": [
+        "r1"
+      ],
+      "examples": [
+        "#doc-vector-example"
+      ]
+    },
+    {
+      "concept_id": "outer",
+      "name": "外积与去除自身流",
+      "importance": "core",
+      "prerequisites": [
+        "vector"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#doc-outer",
+      "source_ids": [
+        "r1"
+      ],
+      "examples": [
+        "#doc-outer-example"
+      ]
+    },
+    {
+      "concept_id": "normalize",
+      "name": "有序异流配对与归一化",
+      "importance": "core",
+      "prerequisites": [
+        "outer"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#doc-normalization",
+      "source_ids": [
+        "r1"
+      ],
+      "examples": [
+        "#doc-normalization-example"
+      ]
+    },
+    {
+      "concept_id": "projection",
+      "name": "逐元素开方与带权投影",
+      "importance": "core",
+      "prerequisites": [
+        "vector",
+        "outer"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#doc-projection",
+      "source_ids": [
+        "r1"
+      ],
+      "examples": [
+        "#doc-projection-example"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "doc-source",
+      "anchor": "#doc-source",
+      "question": "先读清这份报告究竟声称什么",
+      "depends_on": [],
+      "concept_ids": [
+        "scope"
+      ],
+      "reasoning_chain": [
+        "确认R1是作者合成材料",
+        "按原文对象、公式、投影、检查表与边界建立阅读路线",
+        "区分已手算结果与未来实验"
+      ],
+      "worked_example_anchors": [],
+      "boundaries": "原文没有训练过程或分类精度，不补写成报告结论。",
+      "transition": "先把通信对象翻译成向量，避免公式先行。"
+    },
+    {
+      "chapter_id": "doc-vector",
+      "anchor": "#doc-vector",
+      "question": "从通信记录到一列数",
+      "depends_on": [
+        "doc-source"
+      ],
+      "concept_ids": [
+        "vector"
+      ],
+      "reasoning_chain": [
+        "一条流是一次通信记录",
+        "软分配向量分量非负且和为1",
+        "三条one-hot向量相加得到b=[1,1,1]",
+        "转置把列变行"
+      ],
+      "worked_example_anchors": [
+        "#doc-vector-example"
+      ],
+      "boundaries": "权重不是新增流数量；包形如何获得作为给定输入。",
+      "transition": "有了向量与转置，逐格解释外积表。"
+    },
+    {
+      "chapter_id": "doc-outer",
+      "anchor": "#doc-outer",
+      "question": "外积把“每一种与每一种配对”排成表",
+      "depends_on": [
+        "doc-vector"
+      ],
+      "concept_ids": [
+        "outer"
+      ],
+      "reasoning_chain": [
+        "bbᵀ逐格乘出总配对贡献",
+        "Σsᵢsᵢᵀ是同一条流自身贡献",
+        "相减保留不同流",
+        "同包形的不同流仍可产生对角贡献"
+      ],
+      "worked_example_anchors": [
+        "#doc-outer-example"
+      ],
+      "boundaries": "去除自身流不等于清空包形对角；矩阵已经不保留流身份。",
+      "transition": "剩下的有序异流配对数决定归一化分母。"
+    },
+    {
+      "chapter_id": "doc-normalization",
+      "anchor": "#doc-normalization",
+      "question": "为什么除以六，而不是三？",
+      "depends_on": [
+        "doc-outer"
+      ],
+      "concept_ids": [
+        "normalize"
+      ],
+      "reasoning_chain": [
+        "三条流每条可选两个伙伴",
+        "有序异流对数为n(n−1)",
+        "异流矩阵除以6",
+        "检查元素总和1",
+        "n<2时停止"
+      ],
+      "worked_example_anchors": [
+        "#doc-normalization-example"
+      ],
+      "boundaries": "归一化只在n≥2且输入是合法软分配时成立。",
+      "transition": "在同一个组件里替换输入，检验三流、同包形与单流边界。"
+    },
+    {
+      "chapter_id": "doc-matrix-lab",
+      "anchor": "#doc-matrix-lab",
+      "question": "把三流输入代入同一个配对公式",
+      "depends_on": [
+        "doc-normalization"
+      ],
+      "concept_ids": [
+        "vector",
+        "outer",
+        "normalize"
+      ],
+      "reasoning_chain": [
+        "从每行一条流读入矩阵",
+        "计算b和自身项",
+        "相减后除以n(n−1)",
+        "核对同包形保留与单流报错"
+      ],
+      "worked_example_anchors": [
+        "#doc-matrix-static"
+      ],
+      "boundaries": "转置选项只展示输入矩阵转置，不代表执行异流归一化。",
+      "transition": "后续表示使用另给的P，不能与当前M的来源混淆。"
+    },
+    {
+      "chapter_id": "doc-projection",
+      "anchor": "#doc-projection",
+      "question": "投影：带权组合，不自动得到概率",
+      "depends_on": [
+        "doc-matrix-lab"
+      ],
+      "concept_ids": [
+        "projection"
+      ],
+      "reasoning_chain": [
+        "读取给定行归一化P与权重w",
+        "逐元素开方",
+        "按w对两行带权求和",
+        "分别得到0.52906与0.82893",
+        "检查和不必为1"
+      ],
+      "worked_example_anchors": [
+        "#doc-projection-example"
+      ],
+      "boundaries": "sqrt是逐元素开方而非矩阵平方根；c未声明为概率，P没有真实训练数据。",
+      "transition": "改变w看每列线性组合怎样移动。"
+    },
+    {
+      "chapter_id": "doc-projection-lab",
+      "anchor": "#doc-projection-lab",
+      "question": "改变新流权重，逐列重算投影",
+      "depends_on": [
+        "doc-projection"
+      ],
+      "concept_ids": [
+        "projection"
+      ],
+      "reasoning_chain": [
+        "固定P后选w=[1,0]得到第一行平方根",
+        "选[0,1]得到第二行平方根",
+        "中间权重是两行线性组合"
+      ],
+      "worked_example_anchors": [
+        "#doc-proj-static"
+      ],
+      "boundaries": "权重必须非负且和为1，P须满足组件声明的行归一化条件。",
+      "transition": "最后回原文措辞，判断检查表支持什么结论。"
+    },
+    {
+      "chapter_id": "doc-evidence",
+      "anchor": "#doc-evidence",
+      "question": "检查表证明了什么，后续计划又是什么？",
+      "depends_on": [
+        "doc-projection-lab"
+      ],
+      "concept_ids": [
+        "scope"
+      ],
+      "reasoning_chain": [
+        "三行合成检查覆盖总和、同包形与单流边界",
+        "检查没有分类准确率分母",
+        "把“只验证”与“下一步计划”分开",
+        "关联不能直接推出因果"
+      ],
+      "worked_example_anchors": [
+        "#doc-evidence-static"
+      ],
+      "boundaries": "合成一致性不证明真实分类提升、发现新类别或业务因果。",
+      "transition": "自测同时迁移一次配对计算与一次结论范围判断。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "doc-check",
+      "anchor": "#doc-check",
+      "required_concepts": [
+        "vector",
+        "outer",
+        "normalize",
+        "scope"
+      ],
+      "required_depth": 3,
+      "operations": [
+        "相加两条[0,1]得到b=[0,2]",
+        "外积第二格对角为4",
+        "减去两个自身项后为2",
+        "除以2得到M第二格对角1",
+        "根据R1范围说明没有证明真实精度提升"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "scope",
+          "anchor": "#doc-source"
+        },
+        {
+          "concept_id": "vector",
+          "anchor": "#doc-vector"
+        },
+        {
+          "concept_id": "outer",
+          "anchor": "#doc-outer"
+        },
+        {
+          "concept_id": "normalize",
+          "anchor": "#doc-normalization"
+        }
+      ],
+      "answer_example_anchors": [
+        "#doc-vector-example",
+        "#doc-outer-example",
+        "#doc-normalization-example",
+        "#doc-evidence-static"
+      ],
+      "transfer": "把同包形示范从A换成B，并同时迁移结论范围判断；不要求新矩阵理论。",
+      "required": false,
+      "minutes": 3,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "doc-matrix-lab",
+      "anchor": "#doc-matrix-lab",
+      "concept_ids": [
+        "vector",
+        "outer",
+        "normalize"
+      ],
+      "type": "matrix",
+      "inputs": [
+        "matrix-a：每行一条流的软分配JSON矩阵",
+        "operation：cooccurrence或transpose"
+      ],
+      "model": "cooccurrence计算b=Σsᵢ、bbᵀ、Σsᵢsᵢᵀ，再计算M=(bbᵀ−Σsᵢsᵢᵀ)/(n(n−1))；transpose只转置输入。",
+      "states": [
+        "三条不同one-hot流",
+        "两条相同包形流",
+        "单流输入错误",
+        "转置",
+        "复位"
+      ],
+      "expected_output": "默认3×3矩阵对角0、非对角1/6，总和1；[[1,0],[1,0]]第一格1；单流拒绝除零。",
+      "static_anchor": "#doc-matrix-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "doc-projection-lab",
+      "anchor": "#doc-projection-lab",
+      "concept_ids": [
+        "projection"
+      ],
+      "type": "matrix",
+      "inputs": [
+        "matrix-a：伙伴矩阵P",
+        "matrix-b：单行表示的权重w",
+        "operation：projection"
+      ],
+      "model": "逐元素计算sqrt(P)，然后用单行w左乘开方后的P；P非负且行归一化，w非负且和为1。",
+      "states": [
+        "默认w=[0.75,0.25]",
+        "w=[1,0]",
+        "w=[0,1]",
+        "非法权重",
+        "复位"
+      ],
+      "expected_output": "默认输出[0.52906,0.82893]；两个端点分别为[0.447214,0.894427]与[0.774597,0.632456]，不将总和强制为1。",
+      "static_anchor": "#doc-proj-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    },
+    {
+      "interaction_id": "doc-evidence",
+      "anchor": "#doc-evidence",
+      "concept_ids": [
+        "scope"
+      ],
+      "type": "annotation",
+      "inputs": [
+        "点选“只验证”或“下一步计划”"
+      ],
+      "model": "annotation用作者说明解释报告中的限定范围与未来时态；不根据合成表推测真实性能。",
+      "states": [
+        "未选择",
+        "点选合成验证",
+        "点选未来计划",
+        "复位"
+      ],
+      "expected_output": "明确已有证据是手算一致性，真实授权数据实验尚未进行；不能据此声称分类提升。",
+      "static_anchor": "#doc-evidence-static",
+      "assets": [
+        "assets/interactive.js",
+        "assets/interactive.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 40,
+    "exploration_minutes": 10,
+    "assessment_minutes": 3
+  }
+}

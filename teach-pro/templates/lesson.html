@@ -32,13 +32,13 @@
       <nav class="sidebar-section" aria-label="全部课程">
         <h2>课程目录</h2>
         <ol class="course-list">
-          <li class="course-entry-item"><a data-course-entry href="../practice/entry-assessment.html">入门评估</a></li>
+          <!-- optional-entry --><li class="course-entry-item"><a data-course-entry href="../practice/entry-assessment.html">入门评估</a></li><!-- /optional-entry -->
           {{COURSE_NAVIGATION}}
         </ol>
       </nav>
     </aside>
 
-    <main id="main-content" class="content lesson-page" data-lesson-kind="{{LESSON_KIND}}" data-related-lesson="{{RELATED_LESSON_NUMBER}}">
+    <main id="main-content" class="content lesson-page" data-lesson-kind="{{LESSON_KIND}}" data-related-lesson="{{RELATED_LESSON_NUMBER}}"{{TEACHING_PLAN_ATTRIBUTE}}>
       <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="{{LESSON_NUMBER}}" aria-label="本课工具栏">
         <div class="lesson-toolbar-actions"><button type="button" class="tutor-open" aria-haspopup="dialog" aria-controls="tutor-dialog" disabled>问 AI</button></div>
         <div class="lesson-toolbar-context">
@@ -54,7 +54,8 @@
 
       {{PREREQUISITE_HTML}}
 
-      <!-- 按 INTERACTIVE-TEACHING-SPEC 选择知识表示和局部版式；交互、公式、示范与解释共同服务本课目标。
+      <!-- 新课在 main 写入 data-teaching-plan="1.0" 并配套 lesson-plans；各章保留静态推导、示范、题面与互动的稳定锚点。
+           按 INTERACTIVE-TEACHING-SPEC 选择知识表示和局部版式；交互、公式、示范与解释共同服务本课目标。
            按 DAILY-LESSON-FORMAT 的容量与深度规划连贯知识单元：讲透关键概念，完整示范，再改变条件对照。
            LESSON_CONTENT_HTML 可组合实验台、过程步进、对照与阅读，不固定章节数量。
            正文默认居中单栏，按DOM顺序阅读；段落与讲读不自动双栏，不逐段卡片化。

@@ -1,0 +1,31 @@
+{
+  "http": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3606
+    },
+    {
+      "path": "lessons/0001-statistics.html",
+      "status": 200,
+      "bytes": 14716
+    },
+    {
+      "path": "settings.html",
+      "status": 200,
+      "bytes": 5899
+    },
+    {
+      "path": "practice/entry-assessment.html",
+      "status": 200,
+      "bytes": 2899
+    },
+    {
+      "path": "assets/statistics-baseline.js",
+      "status": 200,
+      "bytes": 576
+    }
+  ],
+  "model_connection": "not_tested",
+  "learner_answers": "none"
+}

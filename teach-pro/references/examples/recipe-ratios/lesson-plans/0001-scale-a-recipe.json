@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-scale-a-recipe",
+  "page": "lessons/0001-scale-a-recipe.html",
+  "mode": "long-term",
+  "goals": [
+    "在同样大小的杯子之间换算配料用量"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "从均分的直觉开始"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "unit",
+      "name": "单位用量",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#per-cup",
+      "source_ids": [],
+      "examples": [
+        "#cup-example"
+      ],
+      "visualization": "同一配方的用量表或逐杯累加"
+    },
+    {
+      "concept_id": "scale",
+      "name": "按份数缩放",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "unit"
+      ],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#multiply",
+      "source_ids": [],
+      "examples": [
+        "#batch-example"
+      ],
+      "visualization": "同一配方的用量表或逐杯累加"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "one-cup",
+      "anchor": "#one-cup",
+      "question": "怎样求每杯用量？",
+      "depends_on": [],
+      "concept_ids": [
+        "unit"
+      ],
+      "reasoning_chain": [
+        "同一批均分",
+        "得到克/杯"
+      ],
+      "worked_example_anchors": [
+        "#cup-example"
+      ],
+      "boundaries": "杯子等大且茶已混匀",
+      "transition": "用一杯决定整批"
+    },
+    {
+      "chapter_id": "batch",
+      "anchor": "#batch",
+      "question": "怎样求整批用量？",
+      "depends_on": [
+        "one-cup"
+      ],
+      "concept_ids": [
+        "scale"
+      ],
+      "reasoning_chain": [
+        "求每杯用量",
+        "求五份总和",
+        "除回去核对"
+      ],
+      "worked_example_anchors": [
+        "#batch-example"
+      ],
+      "boundaries": "杯型改变需换算",
+      "transition": "换杯数练习"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "try",
+      "anchor": "#try",
+      "required_concepts": [
+        "unit",
+        "scale"
+      ],
+      "required_depth": 2,
+      "operations": [
+        "总量除以杯数",
+        "乘新杯数"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "unit",
+          "anchor": "#per-cup"
+        },
+        {
+          "concept_id": "scale",
+          "anchor": "#multiply"
+        }
+      ],
+      "answer_example_anchors": [
+        "#cup-example",
+        "#batch-example"
+      ],
+      "transfer": "五杯改为四杯",
+      "required": false,
+      "minutes": 1,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [],
+  "budget": {
+    "teaching_minutes": 8,
+    "exploration_minutes": 0,
+    "assessment_minutes": 1,
+    "exception_reason": "短篇比例跟读；对照表和完整算式足以表示单位关系。"
+  }
+}

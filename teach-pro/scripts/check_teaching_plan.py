@@ -1,0 +1,482 @@
+"""Read-only teaching-plan checks; metadata validity never proves teaching quality."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+MODES = ('systematic', 'deep-reading', 'long-term', 'qa', 'exam', 'project')
+STATES = ('planned', 'introduced', 'explained', 'practiced', 'verified')
+VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
+
+
+def finite_number(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+class Anchors(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.ids, self.stack, self.exercises, self.links = {}, [], [], set()
+        self.required = False
+        self.kind = None
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        hidden = ('hidden' in attrs or attrs.get('aria-hidden') == 'true'
+                  or bool(re.search(r'display\s*:\s*none', attrs.get('style', ''), re.I))
+                  or any(item[1] for item in self.stack))
+        # A closed disclosure is readable on demand but is not a static fallback.
+        hidden = hidden or (tag == 'details' and 'open' not in attrs)
+        answer = 'data-homework' in attrs or 'data-quiz' in attrs or attrs.get('data-exercise') == 'open' or any(item[2] for item in self.stack)
+        if tag == 'main' and 'data-teaching-plan' in attrs:
+            self.required = True
+        if tag == 'main':
+            self.kind = attrs.get('data-lesson-kind')
+        if attrs.get('id'):
+            self.ids.setdefault(attrs['id'], []).append((self.getpos()[0], len(self.ids), hidden, answer, attrs))
+        if 'data-quiz' in attrs or attrs.get('data-exercise') == 'open':
+            self.exercises.append(attrs.get('id'))
+        if tag in ('script', 'link'):
+            self.links.add(attrs.get('src' if tag == 'script' else 'href', ''))
+        if tag not in VOID:
+            self.stack.append((tag, hidden, answer))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                return
+
+
+def schema_errors(value, schema, document, location='$'):
+    """Small stdlib validator for this bundled schema's documented vocabulary."""
+    if '$ref' in schema:
+        target = document
+        for part in schema['$ref'][2:].split('/'):
+            target = target[part]
+        yield from schema_errors(value, target, document, location)
+        return
+    kind = schema.get('type')
+    matches = {'object': isinstance(value, dict), 'array': isinstance(value, list),
+               'string': isinstance(value, str), 'integer': type(value) is int,
+               'number': finite_number(value),
+               'boolean': type(value) is bool}
+    if kind and not matches[kind]:
+        yield location, '需要类型 ' + kind
+        return
+    if 'const' in schema and value != schema['const']:
+        yield location, '值必须为 ' + repr(schema['const'])
+    if 'enum' in schema and value not in schema['enum']:
+        yield location, '值不在允许的枚举中'
+    if isinstance(value, dict):
+        for key in schema.get('required', []):
+            if key not in value:
+                yield location + '.' + key, '缺少必需字段'
+        for key, child in schema.get('properties', {}).items():
+            if key in value:
+                yield from schema_errors(value[key], child, document, location + '.' + key)
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0):
+            yield location, '数组项目不足'
+        for index, child in enumerate(value):
+            yield from schema_errors(child, schema.get('items', {}), document, f'{location}[{index}]')
+    if isinstance(value, str):
+        if len(value) < schema.get('minLength', 0) or ('pattern' in schema and not re.search(schema['pattern'], value)):
+            yield location, '字符串长度或格式不符合契约'
+    if type(value) in (int, float):
+        if value < schema.get('minimum', -math.inf) or value > schema.get('maximum', math.inf):
+            yield location, '数值超出契约范围'
+
+
+def check_teaching_plans(course, strict=False):
+    """Only public lesson HTML, lesson-plans JSON and asset existence are inspected."""
+    root = Path(course).resolve()
+    if not root.is_dir():
+        raise ValueError('课程目录不存在')
+    issues, warnings, checked, exceptions = [], [], [], []
+    pages = {}
+    for folder in ('lessons', 'practice', 'reference'):
+        directory = root / folder
+        if directory.resolve().is_relative_to(root) and directory.is_dir():
+            for path in sorted(directory.glob('*.html')):
+                if path.resolve().is_relative_to(root):
+                    pages[path.relative_to(root).as_posix()] = Anchors(path.read_text(encoding='utf-8-sig'))
+
+    def emit(file, location, code, message, warning=False):
+        (warnings if warning else issues).append({'file': file, 'line': 1, 'location': location, 'code': code, 'message': message})
+
+    def safe_local(value, allowed):
+        if not isinstance(value, str):
+            return None
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc or parsed.query or '\\' in value:
+            return None
+        target = (root / unquote(parsed.path)).resolve()
+        if not target.is_relative_to(root) or not any(target.is_relative_to(root / folder) for folder in allowed):
+            return None
+        return target
+
+    lessons = {name: page for name, page in pages.items() if name.startswith('lessons/')}
+    plan_dir = root / 'lesson-plans'
+    plans = []
+    if plan_dir.resolve().is_relative_to(root) and plan_dir.is_dir():
+        plans = [p for p in sorted(plan_dir.glob('*.json')) if p.resolve().is_relative_to(root)]
+    schema = (json.loads((Path(__file__).resolve().parents[1] / 'schemas/teaching-plan.schema.json').read_text(encoding='utf-8'))
+              if plans else None)
+    found = set()
+    for path in plans:
+        file = path.relative_to(root).as_posix()
+        try:
+            def unique_keys(pairs):
+                value = {}
+                for key, item in pairs:
+                    if key in value:
+                        raise ValueError('重复 JSON 字段: ' + key)
+                    value[key] = item
+                return value
+            plan = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_keys)
+        except (ValueError, OSError, UnicodeError) as error:
+            emit(file, '$', 'PLAN_JSON', '计划必须为 UTF-8 JSON，且字段唯一；' + str(error))
+            continue
+        if not isinstance(plan, dict):
+            emit(file, '$', 'PLAN_SCHEMA', '计划顶层必须为对象')
+            continue
+        malformed = list(schema_errors(plan, schema, schema))
+        if malformed:
+            for location, message in malformed:
+                emit(file, location, 'PLAN_SCHEMA', message + '；参见 schemas/teaching-plan.schema.json')
+            continue
+        page_name = plan.get('page')
+        expected = 'lessons/' + path.stem + '.html'
+        found.add(expected)
+        if page_name != expected or plan.get('lesson_id') != path.stem:
+            emit(file, '$.page', 'PLAN_ID', 'lesson_id、计划文件名和 page 须一致；预期 ' + expected)
+        if not isinstance(page_name, str) or page_name not in lessons:
+            emit(file, '$.page', 'PLAN_PAGE', 'page 必须对应课程内已有 lessons/*.html')
+            continue
+        found.add(page_name)
+        checked.append(file)
+        page = pages[page_name]
+
+        def precedes(first, second):
+            if first[0] == second[0]:
+                return first[1] < second[1]
+            # Split systematic tutorials may cite previously taught formal pages.
+            # Numbering, rather than filesystem time or alphabetical order, is authoritative.
+            def ordinal(name):
+                match = re.fullmatch(r'lessons/(\d{4})-(?!s\d{2}-).+\.html', name)
+                return int(match[1]) if match and pages[name].kind != 'supplement' else None
+            left, right = ordinal(first[0]), ordinal(second[0])
+            return left is not None and right is not None and left < right
+
+        def error(location, code, message):
+            emit(file, location, code, message)
+
+        def objects(key):
+            values = plan.get(key)
+            if not isinstance(values, list) or any(not isinstance(value, dict) for value in values):
+                error('$.' + key, 'PLAN_SCHEMA', key + ' 必须为对象数组')
+                return []
+            return values
+
+        def strings(value, location, nonempty=False):
+            if not isinstance(value, list) or any(not isinstance(item, str) or not item.strip() for item in value) or (nonempty and not value):
+                error(location, 'PLAN_SCHEMA', '需要' + ('非空' if nonempty else '') + '字符串数组')
+                return []
+            return value
+
+        def text(value, location):
+            if not isinstance(value, str) or not value.strip():
+                error(location, 'PLAN_SCHEMA', '需要非空文字，说明实际内容')
+                return ''
+            return value
+
+        def anchor(value, location, before=None, static=False, teaching=False):
+            if not isinstance(value, str):
+                error(location, 'PLAN_ANCHOR', '需要实际正文锚点，如 #definition 或 lessons/0001-intro.html#definition')
+                return None
+            parsed = urlsplit(value)
+            target_name = parsed.path or page_name
+            if (parsed.scheme or parsed.netloc or parsed.query or not parsed.fragment
+                    or target_name not in pages):
+                error(location, 'PLAN_ANCHOR', '锚点须指向公开课程 HTML 中的已有 id')
+                return None
+            matches = pages[target_name].ids.get(unquote(parsed.fragment), [])
+            if len(matches) != 1:
+                error(location, 'PLAN_ANCHOR', '锚点不存在或重复：' + value)
+                return None
+            node = matches[0]
+            if static and node[2]:
+                error(location, 'PLAN_STATIC', '静态替代须在初始 HTML 可见，不能位于隐藏区或关闭的 details')
+            if teaching and node[3]:
+                error(location, 'PLAN_ANSWER_TEACHING', '题目或答案区中的首次解释不能作为先教证据；请补到正文')
+            result = (target_name, node[1])
+            if before and not precedes(result, before):
+                error(location, 'PLAN_ORDER', '本课讲授证据须位于所依赖的题目或概念之前')
+            return result
+
+        def index(values, key, location):
+            result = {}
+            for position, value in enumerate(values):
+                item_id = value.get(key)
+                if not isinstance(item_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', item_id):
+                    error(f'{location}[{position}].{key}', 'PLAN_ID', '需要稳定的字母/数字/点/下划线/连字符 ID')
+                elif item_id in result:
+                    error(f'{location}[{position}].{key}', 'PLAN_DUPLICATE_ID', '重复 ID：' + item_id)
+                else:
+                    result[item_id] = value
+            return result
+
+        def dag(nodes, dependency, location):
+            graph = {}
+            for key, value in nodes.items():
+                deps = strings(value.get(dependency), location + '.' + key + '.' + dependency)
+                graph[key] = deps
+                for dep in deps:
+                    if dep not in nodes:
+                        error(location + '.' + key, 'PLAN_REFERENCE', '未知依赖：' + dep)
+            active, complete = set(), set()
+            def visit(key):
+                if key in active:
+                    error(location + '.' + key, 'PLAN_CYCLE', '依赖有环；先修须形成有向无环图')
+                    return
+                if key in complete:
+                    return
+                active.add(key)
+                for dep in graph.get(key, []):
+                    if dep in nodes:
+                        visit(dep)
+                active.remove(key)
+                complete.add(key)
+            for key in graph:
+                visit(key)
+
+        if plan.get('schema_version') != '1.0':
+            error('$.schema_version', 'PLAN_SCHEMA', '当前支持 schema_version="1.0"')
+        if plan.get('mode') not in MODES:
+            error('$.mode', 'PLAN_SCHEMA', '未知交付模式：' + str(plan.get('mode')))
+        strings(plan.get('goals'), '$.goals', True)
+        sources = index(objects('sources'), 'source_id', '$.sources')
+        for key, source in sources.items():
+            text(source.get('version'), '$.sources.' + key + '.version')
+            anchor(source.get('anchor'), '$.sources.' + key + '.anchor')
+        concepts = index(objects('concepts'), 'concept_id', '$.concepts')
+        chapters = index(objects('chapters'), 'chapter_id', '$.chapters')
+        exercises = index(objects('exercises'), 'exercise_id', '$.exercises')
+        interactions = index(objects('interactions'), 'interaction_id', '$.interactions')
+        if not concepts or not chapters:
+            error('$', 'PLAN_SCHEMA', '至少需要一个概念和一个章节；不强制题目或互动数量')
+        dag(concepts, 'prerequisites', '$.concepts')
+        dag(chapters, 'depends_on', '$.chapters')
+        starting = plan.get('starting_point')
+        verified = {}
+        if not isinstance(starting, dict):
+            error('$.starting_point', 'PLAN_SCHEMA', '起点须区分 assumptions、self_report、verified')
+        else:
+            strings(starting.get('assumptions'), '$.starting_point.assumptions')
+            strings(starting.get('self_report'), '$.starting_point.self_report')
+            prior = starting.get('verified')
+            if not isinstance(prior, list) or any(not isinstance(item, dict) for item in prior):
+                error('$.starting_point.verified', 'PLAN_SCHEMA', 'verified 必须为证据对象数组')
+            else:
+                for pos, item in enumerate(prior):
+                    loc = f'$.starting_point.verified[{pos}]'
+                    if text(item.get('concept_id'), loc + '.concept_id') and text(item.get('evidence'), loc + '.evidence'):
+                        if anchor(item.get('anchor'), loc + '.anchor'):
+                            verified[item['concept_id']] = item
+        for key in verified:
+            if key not in concepts:
+                error('$.starting_point.verified', 'PLAN_REFERENCE', '掌握证据的概念须在 concepts 声明：' + key)
+        positions = {}
+        for key, concept in concepts.items():
+            loc = '$.concepts.' + key
+            text(concept.get('name'), loc + '.name')
+            strings(concept.get('aliases', []), loc + '.aliases')
+            if concept.get('importance') not in ('core', 'supporting', 'optional') or concept.get('status') not in STATES:
+                error(loc, 'PLAN_SCHEMA', 'importance 或 status 不在约定枚举内')
+            depth = concept.get('depth')
+            if type(depth) is not int or not 1 <= depth <= 5:
+                error(loc + '.depth', 'PLAN_SCHEMA', 'depth 必须为 1–5 整数')
+            positions[key] = anchor(concept.get('teaching_anchor'), loc + '.teaching_anchor', teaching=True)
+            examples = strings(concept.get('examples'), loc + '.examples')
+            if concept.get('importance') == 'core' and concept.get('status') in STATES[2:] and not examples:
+                error(loc + '.examples', 'PLAN_EXAMPLE', '核心已讲概念需要至少一个完整示范锚点')
+            for example in examples:
+                anchor(example, loc + '.examples', teaching=True)
+            for source in strings(concept.get('source_ids'), loc + '.source_ids'):
+                if source not in sources:
+                    error(loc + '.source_ids', 'PLAN_REFERENCE', '来源不存在：' + source)
+            if concept.get('status') == 'verified' and key not in verified:
+                error(loc + '.status', 'PLAN_EVIDENCE', 'verified 需要 starting_point.verified 中的可追溯学习证据')
+        for key, concept in concepts.items():
+            for dep in concept.get('prerequisites', []) if isinstance(concept.get('prerequisites'), list) else []:
+                if dep in concepts and dep not in verified and positions.get(dep) and positions.get(key):
+                    if not precedes(positions[dep], positions[key]):
+                        error('$.concepts.' + key, 'PLAN_ORDER', '先修概念 ' + dep + ' 须先讲；总览可独立标为预览')
+        chapter_positions = {}
+        taught = set()
+        for key, chapter in chapters.items():
+            loc = '$.chapters.' + key
+            chapter_positions[key] = anchor(chapter.get('anchor'), loc + '.anchor')
+            text(chapter.get('question'), loc + '.question')
+            for field in ('reasoning_chain', 'worked_example_anchors'):
+                values = strings(chapter.get(field), loc + '.' + field)
+                if field == 'worked_example_anchors':
+                    for value in values:
+                        anchor(value, loc + '.' + field, teaching=True)
+            for value in strings(chapter.get('concept_ids'), loc + '.concept_ids', True):
+                if value not in concepts:
+                    error(loc + '.concept_ids', 'PLAN_REFERENCE', '讲授概念不存在：' + value)
+                taught.add(value)
+            text(chapter.get('boundaries'), loc + '.boundaries')
+            text(chapter.get('transition'), loc + '.transition')
+        for key, chapter in chapters.items():
+            for dep in chapter.get('depends_on', []) if isinstance(chapter.get('depends_on'), list) else []:
+                if chapter_positions.get(key) and chapter_positions.get(dep) and not precedes(chapter_positions[dep], chapter_positions[key]):
+                    error('$.chapters.' + key, 'PLAN_ORDER', '章节依赖须在当前章之前')
+        for key in concepts.keys() - taught - verified.keys():
+            error('$.concepts.' + key, 'PLAN_COVERAGE', '概念未映射到章节，也无先前掌握证据')
+        formal_minutes = 0
+        for key, exercise in exercises.items():
+            loc = '$.exercises.' + key
+            position = anchor(exercise.get('anchor'), loc + '.anchor')
+            if type(exercise.get('required')) is not bool or exercise.get('kind') not in ('formal', 'diagnostic', 'exploration'):
+                error(loc, 'PLAN_SCHEMA', '题目需标明 required 布尔值和 kind')
+            minutes = exercise.get('minutes')
+            if not finite_number(minutes) or minutes < 0:
+                error(loc + '.minutes', 'PLAN_SCHEMA', '耗时须为非负有限数值')
+            else:
+                formal_minutes += minutes  # Includes diagnostic and renamed activities.
+            depth = exercise.get('required_depth')
+            if type(depth) is not int or not 1 <= depth <= 5:
+                error(loc + '.required_depth', 'PLAN_SCHEMA', '所需深度须为 1–5 整数')
+                depth = 5
+            required = strings(exercise.get('required_concepts'), loc + '.required_concepts', True)
+            strings(exercise.get('operations'), loc + '.operations', True)
+            text(exercise.get('transfer'), loc + '.transfer')
+            evidence = exercise.get('teaching_evidence')
+            if not isinstance(evidence, list) or any(not isinstance(item, dict) for item in evidence):
+                error(loc + '.teaching_evidence', 'PLAN_SCHEMA', '需要 concept_id 与 anchor 组成的讲授证据数组')
+                evidence = []
+            mapped = {}
+            for item in evidence:
+                cid = item.get('concept_id')
+                if not isinstance(cid, str) or cid not in concepts:
+                    error(loc + '.teaching_evidence', 'PLAN_REFERENCE', '讲授证据引用未知概念')
+                    continue
+                mapped[cid] = anchor(item.get('anchor'), loc + '.teaching_evidence.' + cid, before=position if cid not in verified else None, teaching=True)
+            scaffolded = exercise.get('kind') in ('diagnostic', 'exploration') and exercise.get('required') is False
+            for cid in required:
+                concept = concepts.get(cid)
+                if not concept:
+                    error(loc, 'PLAN_REFERENCE', '题目要求未声明的概念：' + cid)
+                    continue
+                if cid not in verified and not scaffolded:
+                    if concept.get('status') not in STATES[2:] or type(concept.get('depth')) is not int or concept['depth'] < depth:
+                        error(loc, 'PLAN_UNTAUGHT', '题目要求的概念尚未按所需深度讲解：' + cid)
+                    if not mapped.get(cid):
+                        error(loc, 'PLAN_EVIDENCE', '缺少题目前的实际讲授证据：' + cid)
+                    if positions.get(cid) and position and not precedes(positions[cid], position):
+                        error(loc, 'PLAN_ORDER', '概念首次讲授在题目之后：' + cid)
+                if exercise.get('required') and concept.get('importance') == 'optional' and cid not in verified:
+                    error(loc, 'PLAN_OPTIONAL_DEPENDENCY', '必做题不得隐藏依赖选读概念：' + cid)
+            examples = strings(exercise.get('answer_example_anchors'), loc + '.answer_example_anchors', not scaffolded)
+            for value in examples:
+                anchor(value, loc + '.answer_example_anchors', before=position, teaching=True)
+        declared = {urlsplit(item.get('anchor', '')).fragment for item in exercises.values() if isinstance(item.get('anchor'), str) and urlsplit(item['anchor']).path in ('', page_name)}
+        for value in page.exercises:
+            if not value or value not in declared:
+                error('$.exercises', 'PLAN_EXERCISE_COVERAGE', 'HTML 作答区必须有稳定 id 并纳入全局题量预算：' + str(value))
+        for key, interaction in interactions.items():
+            loc = '$.interactions.' + key
+            value = interaction.get('anchor')
+            anchor(value, loc + '.anchor')
+            if isinstance(value, str):
+                parsed = urlsplit(value)
+                matches = pages.get(parsed.path or page_name, page).ids.get(parsed.fragment, [])
+                if matches and (parsed.fragment != key or matches[0][4].get('data-interactive') != interaction.get('type')):
+                    error(loc, 'PLAN_INTERACTION', 'interaction_id、HTML id、type 与 data-interactive 必须一致')
+            anchor(interaction.get('static_anchor'), loc + '.static_anchor', static=True)
+            for cid in strings(interaction.get('concept_ids'), loc + '.concept_ids', True):
+                if cid not in concepts:
+                    error(loc + '.concept_ids', 'PLAN_REFERENCE', '互动目标概念不存在：' + cid)
+            for field in ('type', 'model', 'expected_output'):
+                text(interaction.get(field), loc + '.' + field)
+            strings(interaction.get('inputs'), loc + '.inputs')
+            strings(interaction.get('states'), loc + '.states', True)
+            for asset in strings(interaction.get('assets'), loc + '.assets'):
+                target = safe_local(asset, ('assets',))
+                if not target or not target.is_file():
+                    error(loc + '.assets', 'PLAN_ASSET', '互动资产须为课程内已有 assets/ 文件：' + asset)
+                elif not any((root / page_name).parent.joinpath(unquote(urlsplit(link).path)).resolve() == target for link in page.links if not urlsplit(link).scheme):
+                    error(loc + '.assets', 'PLAN_ASSET_REFERENCE', '计划声明的共享资产未在当前 HTML 引用：' + asset)
+        actual_interactions = {key for key, nodes in page.ids.items() if nodes[0][4].get('data-interactive')}
+        for key in actual_interactions - interactions.keys():
+            error('$.interactions', 'PLAN_INTERACTION_COVERAGE', 'HTML 教学互动未纳入计划：' + key)
+        budget = plan.get('budget')
+        if not isinstance(budget, dict):
+            error('$.budget', 'PLAN_SCHEMA', '需要全局学习活动时间预算')
+        else:
+            values = [budget.get(key) for key in ('teaching_minutes', 'exploration_minutes', 'assessment_minutes')]
+            if (any(not finite_number(value) or value < 0 for value in values)
+                    or not finite_number(sum(values)) or sum(values) <= 0):
+                error('$.budget', 'PLAN_SCHEMA', '三项时间预算须为非负有限数值且总计大于零')
+            else:
+                teaching, exploration, assessment = values
+                reason = budget.get('exception_reason')
+                if reason:
+                    text(reason, '$.budget.exception_reason')
+                    exceptions.append({'file': file, 'reason': reason})
+                if assessment < formal_minutes:
+                    error('$.budget.assessment_minutes', 'PLAN_BUDGET', '评估预算少于所有题目（含诊断/预测）耗时总计')
+                total = sum(values)
+                count = sum(item.get('kind') == 'formal' for item in exercises.values())
+                if plan.get('mode') != 'exam' and not reason and (assessment / total > .15 or count > (8 if plan.get('delivery') == 'multi-chapter' else 3)):
+                    emit(file, '$.budget', 'PLAN_BUDGET_REVIEW', '教学型模式正式作答超过 15% 或推荐题量；精简重复任务，必要例外须写明理由', True)
+    for name, page in lessons.items():
+        if name not in found:
+            emit(name, 'main', 'PLAN_MISSING', '新课须先建立 lesson-plans/' + Path(name).stem + '.json；旧课可继续使用，补计划后再做语义审查', not (strict or page.required))
+    return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
+            'warnings': warnings, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
+            'limits': '仅校验公开计划、引用和顺序；不读取答案/聊天/密钥，不证明解释正确、证据可靠或教学讲透。'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('course', type=Path)
+    parser.add_argument('--strict-plans', action='store_true', help='require a plan for every lesson, including legacy pages')
+    parser.add_argument('--json', action='store_true')
+    args = parser.parse_args()
+    try:
+        report = check_teaching_plans(args.course, args.strict_plans)
+    except (ValueError, OSError, UnicodeError):
+        print(json.dumps({'error': '无法读取课程公开文件'}, ensure_ascii=False))
+        return 2
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(f"教学计划结构：{'通过' if report['valid'] else '未通过'}；计划 {report['plans_checked']}；语义未审查")
+        for item in report['issues'] + report['warnings']:
+            print(f"{item['file']} {item['location']} [{item['code']}] {item['message']}")
+        print(report['limits'])
+    return 0 if report['valid'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

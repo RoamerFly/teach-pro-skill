@@ -1,0 +1,25 @@
+# 从作者材料生成课程
+
+接到请求后，先按 SKILL.md 判断交付方式。对新建的系统教程，作者负责讲授和取舍，渲染器负责把已审核的正文、计划、相邻课页、离线资源、保存与答疑装配成可运行工作区。
+
+## 从零制作
+
+1. 确定本次要让学习者独立解释或完成的事，依照 [知识规划](./KNOWLEDGE-PLANNING-SPEC.md) 排章节、定深度。文档精读把原文章节、图表和公式各自映射到课内解释。
+2. 创建作者目录，内含 `course.json`、`bodies/<id>.html` 和 `lesson-plans/<id>.json`。先完成正文中的直觉、示范和边界，再编题并反查每一步依据。可参考 [厨房比例的清单](./references/examples/recipe-ratios/course.json)、[正文](./references/examples/recipe-ratios/bodies/0001-scale-a-recipe.html) 和 [知识计划](./references/examples/recipe-ratios/lesson-plans/0001-scale-a-recipe.json)。例中厨用单位靠一张对照表就能讲清，因此没有增加操作控件。
+3. `course.json` 的 `slug/title/description` 是课程标识、标题和使命。`lessons` 按学习顺序列出 `id/title/summary/takeaway/review`。用章节点的 `question` 作目录标签，用正文的稳定 HTML id 作锚点。正文片段是作者准备的本地 HTML；把外部文档摘录转为纯文本或已清理的语义标记。按需添加 `references` 数组，每项给出 `id/title/description`，原文片段放在 `references/<id>.html`。页面可链接 `../reference/<id>.html#段落锚点`。选学材料可省略。
+4. 以 Skill 目录为当前目录运行下面两行。输出选一个新目录；严格验收通过才交付。作者可以先单页多章，也可按先修顺序列出多个正式页。
+
+```sh
+python scripts/render_planned_course.py references/examples/recipe-ratios ../kitchen-course
+python scripts/check_course.py ../kitchen-course --strict-plans --json
+```
+
+学习者打开输出目录的 `index.html` 即可离线阅读；需同步本地作答或使用答疑时运行课程启动器。长期私教继续原工作区时，沿用 [续课协议](./LESSON-DELIVERY-POLICY.md)，新增课页及其计划，保留历史题面与保存键，更新已生成页面的导航。通用渲染器用于创建全新工作区。
+
+## 看不同主题怎样落地
+
+在 Skill 目录运行 `python scripts/build_representative_courses.py ../representative-courses`，打开生成目录的 `index.html`。统计课替换末值比较中心和离散；梯度下降逐步代入；二分查找回看边界；文档深读从合成报告原文推导矩阵；英语从时间与语境辨析时态。[课程作者材料](./references/examples/reconstructed/README.md)
+
+## 验收
+
+按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。最后运行结构检查，实际打开桌面与窄屏页面，确认无脚本时也可读完核心过程。

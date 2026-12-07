@@ -1,0 +1,20 @@
+{
+  "structurally_valid": true,
+  "pages_checked": 4,
+  "assessment_counts": {
+    "choice": 0,
+    "open_inputs": 1
+  },
+  "issues": [],
+  "visual_warnings": [],
+  "content_balance": [
+    {
+      "file": "lessons/0001-statistics.html",
+      "teaching_characters": 2168,
+      "exercise_characters": 246
+    }
+  ],
+  "teaching_warnings": [],
+  "semantic_review": "not_performed",
+  "limits": "不检查学员能力、概念正确性、外链可用性、播放器或真实模型连接；不读取答案、聊天或密钥配置。"
+}

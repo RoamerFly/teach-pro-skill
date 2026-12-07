@@ -1,5 +1,7 @@
 # Course Workspace Specification
 
+新教程在 `lesson-plans/` 保存每个课页的知识与题目映射。单页可容纳多个章节；拆页则使用现有正式课和关联补充课编号。旧课保留原标识与已有记录。见 [知识规划规范](./KNOWLEDGE-PLANNING-SPEC.md)。
+
 ## 必需结构
 
 ```text
