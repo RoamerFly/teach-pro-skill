@@ -1,0 +1,4 @@
+[data-interactive="local-shadow"] svg { width:100%; max-height:22rem; color:var(--text); }
+[data-interactive="local-shadow"] svg text { fill:currentColor; font:14px system-ui; }
+[data-interactive="local-shadow"] [data-board] { cursor:ew-resize; touch-action:none; }
+[data-interactive="local-shadow"] input { vertical-align:middle; max-width:100%; accent-color:var(--accent); }

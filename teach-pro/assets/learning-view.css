@@ -95,3 +95,10 @@
   .learning-view[data-composition="annotated"] h4 { grid-column: 1 / -1; }
   .learning-view[data-composition="inline"] .scene-panels { max-inline-size: 34rem; }
 }
+
+.reference-gallery [data-gallery-filter] button {
+  font:inherit; padding:.35em .75em; border:1px solid var(--rule); border-radius:.4em;
+  color:var(--text); background:var(--surface);
+}
+.reference-gallery [data-gallery-filter] [aria-pressed="true"] { font-weight:700; border-color:var(--accent); }
+.gallery-plates a img { display:block; width:100%; height:auto; margin-bottom:.55em; }

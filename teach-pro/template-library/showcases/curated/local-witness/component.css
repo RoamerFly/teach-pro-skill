@@ -1,0 +1,5 @@
+[data-interactive="local-witness"] table { border-collapse:collapse; width:100%; max-width:32rem; margin:1.2em 0; }
+[data-interactive="local-witness"] :is(td,th) { text-align:center; border:1px solid var(--rule); padding:.4em; }
+[data-interactive="local-witness"] caption { text-align:start; margin-bottom:.55em; }
+[data-interactive="local-witness"] button[aria-pressed=true] { border:2px solid var(--accent); font-weight:800; background:var(--accent-soft); }
+[data-interactive="local-witness"] button:disabled { color:var(--text); }

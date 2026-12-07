@@ -14,7 +14,7 @@ def catalog(root=LIBRARY):
         key = entry["id"]
         if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in by_id:
             raise ValueError(f"Invalid or duplicate pattern: {key}")
-        for field in ("entry", "example", *(["preview"] if "preview" in entry else [])):
+        for field in ("entry", "example", *(field for field in ("preview", "curated") if field in entry)):
             relative = Path(entry[field])
             path = (root / relative).resolve()
             allowed = [root.resolve()]
@@ -41,7 +41,7 @@ def catalog(root=LIBRARY):
 
 def lookup(tags):
     wanted = {tag.casefold() for tag in tags}
-    scored = [(len(wanted.intersection([*entry["tags"], entry.get("composition", "")])), key, entry) for key, entry in catalog().items()
+    scored = [(len(wanted.intersection([entry["id"], *entry["tags"], *entry.get("affordances", []), entry.get("composition", "")])), key, entry) for key, entry in catalog().items()
               if entry.get("status", "ready") == "ready"]
     return [entry for score, _, entry in sorted(scored, key=lambda row: (-row[0], row[1]))
             if score or not wanted]
@@ -53,6 +53,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     matches = lookup(args.tags)
     for entry in matches:
-        print(entry["id"], entry["entry"], entry.get("composition", ""), entry.get("preview", ""), " + ".join(entry["combine"]))
+        print(entry["id"], entry["entry"], entry.get("composition", ""), entry.get("curated", entry.get("preview", "")), " + ".join(entry["combine"]))
     if not matches:
         print("Invent: template-library/extension/author.md")

@@ -1,0 +1,23 @@
+{
+  "type": "local-witness",
+  "version": 1,
+  "title": "一条记录能推翻哪句话",
+  "mechanism": "证据与反例",
+  "goal": "条件句只排除前件成立而后件不成立的组合；反过来读会排除另一组。",
+  "inputs": "选择一句话和一份记录",
+  "outputs": "被命题排除的格子、所选记录的判断和理由",
+  "initial": "观察已登记、未领钥匙的记录",
+  "checks": [
+    "正向命题与乙相容、与丙冲突",
+    "逆向命题与乙冲突，两者都与丁相容"
+  ],
+  "fallback": "若领钥匙就已登记。甲两项都是，乙只登记，丙只领钥匙，丁两项都没有。丙是原话的反例；交换条件和结论，反例变成乙。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ],
+  "pattern": "limit-case",
+  "transfer": "核对语法规则的例句；核对材料分类中的必要条件。替换对象后，务必重算四种可能情况。",
+  "design": "把四种记录固定在同一张二维表里，切换命题后直接看反例落到哪一格。材料不足或规则有例外时，应回到原文限定范围。",
+  "license": "Original teaching text, graphics and code created for Teach Pro. No third-party assets."
+}

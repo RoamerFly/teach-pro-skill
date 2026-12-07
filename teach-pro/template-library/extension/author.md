@@ -13,3 +13,5 @@
 **复合图元**　group 以 children 组织一组图元，arrow 接收 x1/y1/x2/y2 并计算随方向变化的箭头，grid 用 x/y/width/height 与 columns/rows 标定等距网格。每幕最多展开 320 个图元。作者可据此画工序箭头、经纬网、坐标纸或图例。
 
 声明可选 remember: true，以课程、页面和实例 ID 恢复有效探索输入。它只写探索专用存储，复位从初始值重新开始。
+
+原创作者源示例：[拖动挡板](../showcases/curated/local-shadow/component.json)、[合并队列](../showcases/curated/local-merge/component.json)、[反例记录](../showcases/curated/local-witness/component.json)。在对应目录直接读 fragment.html 和 component.js；demo.html 由同一片段生成，样式用共享 teaching-plate 和根内局部 CSS。

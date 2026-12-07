@@ -1,0 +1,24 @@
+{
+  "type": "local-merge",
+  "version": 1,
+  "title": "相同号码，谁先出来",
+  "mechanism": "有序归并",
+  "goal": "每次只比较两个队首，先移出较小值。相等时的选择决定相同键的原相对顺序。",
+  "inputs": "执行步数及平局取队策略",
+  "outputs": "两列余项、合并序列和本步理由",
+  "initial": "两列的队首为 2A、2C",
+  "checks": [
+    "优先左队得到 A C D B",
+    "优先右队得到 C A D B",
+    "最后一个元素直接移出"
+  ],
+  "fallback": "两条已排序的队列依次为 2A、5B 和 2C、3D。相等先左完整输出 2A、2C、3D、5B；先右时 2C 排到 2A 前面。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ],
+  "pattern": "state-trace",
+  "transfer": "合并两条按时间排列的活动记录；印刷厂把同一优先级的工单排入总序。迁移前须约定等值时的先后。",
+  "design": "用两条横向队列保留来源字母，看得见已移出的空位。标号是身份，数字是排序键。只有一个待选队列时，静态例表已足够。",
+  "license": "Original teaching text, graphics and code created for Teach Pro. No third-party assets."
+}

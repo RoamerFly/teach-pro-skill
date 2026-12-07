@@ -23,9 +23,12 @@
       "fallback": "初始示范、边界和结论可离线阅读",
       "constraints": "配套说明见条目",
       "affordances": [
-        "过程回放"
+        "过程回放",
+        "有序归并"
       ],
-      "composition": "figure"
+      "composition": "figure",
+      "curated": "showcases/curated/local-merge/component.json",
+      "observe": "有序归并"
     },
     {
       "id": "aligned-comparison",
@@ -74,9 +77,12 @@
       "fallback": "初始示范、边界和结论可离线阅读",
       "constraints": "配套说明见条目",
       "affordances": [
-        "参数与边界"
+        "参数与边界",
+        "空间投影"
       ],
-      "composition": "paired"
+      "composition": "paired",
+      "curated": "showcases/curated/local-shadow/component.json",
+      "observe": "空间投影"
     },
     {
       "id": "source-annotation",
@@ -378,7 +384,8 @@
       ],
       "constraints": "检验明确的命题及条件",
       "affordances": [
-        "从四张增加到五张，检验比例猜想"
+        "从四张增加到五张，检验比例猜想",
+        "证据与反例"
       ],
       "kind": "pattern",
       "status": "ready",
@@ -386,7 +393,9 @@
       "dependencies": [],
       "license": "Repository-authored teaching example",
       "fallback": "初始示范、边界和结论可离线阅读",
-      "composition": "annotated"
+      "composition": "annotated",
+      "curated": "showcases/curated/local-witness/component.json",
+      "observe": "证据与反例"
     },
     {
       "id": "scale-detail",

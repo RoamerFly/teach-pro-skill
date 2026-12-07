@@ -36,11 +36,13 @@ async function noOverflow(page){assert(await page.evaluate(()=>document.document
   await page.locator('#matrix-demo [data-action=reset]').click();
   for (const summary of await page.locator('#matrix-demo .matrix-editor summary').all()) await summary.click();
   await input(page,'#matrix-a','[[1,0,0],[0,1,0],[0,0,1]]');await page.locator('#matrix-operation').selectOption('cooccurrence');assert.equal(await page.locator('#matrix-demo [data-output=sum]').innerText(),'1');
-  assert.equal(await page.locator('#matrix-demo table').count(),5);assert.equal(await page.locator('#matrix-demo table').last().locator('td').nth(1).innerText(),'0.166667');
+  assert.equal(await page.locator('#matrix-demo table').count(),5);
+  await page.locator('#matrix-demo table').nth(1).locator('td').nth(1).focus();
+  assert.match(await page.locator('#matrix-demo [data-output=substitution]').innerText(), /全部有序配对.*1 × 1 = 1/);assert.equal(await page.locator('#matrix-demo table').last().locator('td').nth(1).innerText(),'0.166667');
   await page.locator('#matrix-demo table').last().locator('td').nth(1).focus();assert((await page.locator('#matrix-demo [data-output=cell]').innerText()).includes('第 1 行第 2 列'));
   await input(page,'#matrix-a','[[0.2,0.8],[0.6,0.4]]');await input(page,'#matrix-b','[[0.75,0.25]]');await page.locator('#matrix-operation').selectOption('projection');assert.equal(await page.locator('#matrix-demo table').last().locator('td').first().innerText(),'0.529059');
   assert((await page.locator('#matrix-demo [data-output=substitution]').innerText()).includes('0.75×√0.2'));
-  await input(page,'#matrix-a','not json');assert(await page.locator('#matrix-demo [data-interactive-error]').isVisible());await page.locator('#matrix-demo [data-action=reset]').click();assert.equal(await page.locator('#matrix-demo table td').first().innerText(),'17');
+  await input(page,'#matrix-a','not json');assert.equal(await page.locator('#matrix-demo [data-output=substitution]').isVisible(),false);assert(await page.locator('#matrix-demo [data-interactive-error]').isVisible());await page.locator('#matrix-demo [data-action=reset]').click();assert.equal(await page.locator('#matrix-demo table td').first().innerText(),'17');
   await page.locator('#stepper-demo [data-action=step]').click();assert((await page.locator('#stepper-demo [data-output=variables]').innerText()).includes('新total=2'));assert.equal(await page.locator('#stepper-demo [data-code-line="3"]').getAttribute('class'),'is-current');
   await page.locator('[data-step-go=trace-two]').focus();await page.keyboard.press('End');assert((await page.locator('#stepper-demo [data-output=step-status]').innerText()).includes('第 3/3'));
   await page.locator('#stepper-demo [data-action=back]').click();await page.locator('#stepper-demo [data-action=reset]').click();

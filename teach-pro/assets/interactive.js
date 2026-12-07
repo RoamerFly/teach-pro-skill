@@ -469,7 +469,27 @@
       const activate = td => {
         resultNode.querySelectorAll('td').forEach(cell => cell.classList.toggle('is-current', cell === td));
         const [i, j] = td.dataset.cell.split(',').map(Number);
-        if (td.closest('.lab-matrix-wrap') === resultNode.lastElementChild) explain(i, j);
+        const stage = [...resultNode.children].indexOf(td.closest('.lab-matrix-wrap'));
+        if (stage === calculated.stages.length) {
+          explain(i, j);
+        } else {
+          for (const {grid} of editors.values()) {
+            grid.querySelectorAll('.matrix-source').forEach(cell => cell.classList.remove('matrix-source'));
+          }
+          const label = calculated.stages[stage].label;
+          let terms;
+          if (operation === 'projection') terms = '√' + number(left[i][j]);
+          else if (stage === 0) terms = left.map(row => number(row[j])).join(' + ');
+          else if (stage === 1) {
+            const totals = calculated.stages[0].value[0];
+            terms = number(totals[i]) + ' × ' + number(totals[j]);
+          } else if (stage === 2) {
+            terms = left.map(row => number(row[i]) + '×' + number(row[j])).join(' + ');
+          } else {
+            terms = number(calculated.stages[1].value[i][j]) + ' − ' + number(calculated.stages[2].value[i][j]);
+          }
+          c.output('substitution', label + ' [' + (i+1) + ',' + (j+1) + ']：' + terms + ' = ' + td.textContent);
+        }
         c.output('cell', `当前：第 ${i + 1} 行第 ${j + 1} 列 = ${td.textContent}；${td.closest('table').caption.textContent}。`);
       };
       resultNode.querySelectorAll('td').forEach(td => { td.addEventListener('focus', () => activate(td)); td.addEventListener('click', () => activate(td)); });
