@@ -11,6 +11,7 @@ import tempfile
 from build_example import SKILL, install_runtime, render
 from check_course import check_course
 from learning_views import compile_views
+from local_components import assemble
 import shutil
 
 
@@ -41,6 +42,8 @@ def render_course(source, target):
         path = (source / relative).resolve()
         if not path.is_relative_to(source):
             raise ValueError('Author input is outside the selected directory')
+        if relative.startswith('views/') and path.stat().st_size > 128 * 1024 + 3:
+            raise ValueError(f'{relative}: scene exceeds 128 KiB')
         return path.read_text(encoding='utf-8-sig')
 
     manifest = json.loads(read('course.json'))
@@ -110,11 +113,12 @@ def render_course(source, target):
                 if not re.fullmatch(r'[A-Za-z][\w.:-]*', anchor):
                     raise ValueError('chapter.anchor must be a local section ID: '+anchor)
                 toc.append(f'<li><a href="#{anchor}">{plain(chapter["question"])}</a></li>')
+            body, styles, scripts = assemble(read('bodies/'+key+'.html'), read, course)
             values = dict(common, LESSON_NUMBER=key[:4], LESSON_KIND='formal', LESSON_LABEL=f'第 {int(key[:4])} 课',
                           LESSON_TITLE=plain(module['title']), LESSON_DESCRIPTION=plain(module['summary']),
                           TEACHING_PLAN_ATTRIBUTE=' data-teaching-plan="1.0"',
                           ORIENTATION_AND_OBJECTIVES_HTML='<p>'+'；'.join(map(plain, plan['goals']))+'。</p>',
-                          LESSON_CONTENT_HTML=compile_views(read('bodies/'+key+'.html'), key, read), COURSE_NAVIGATION=nav('./'),
+                          LESSON_CONTENT_HTML=compile_views(body, key, read), COURSE_NAVIGATION=nav('./'),
                           CURRENT_PAGE_NAV=''.join(toc), MENTAL_MODEL_HTML='<p>'+plain(module['takeaway'])+'</p>',
                           REVIEW_PLAN_HTML='<p>'+plain(module['review'])+'</p>')
             if i:
@@ -127,6 +131,7 @@ def render_course(source, target):
                     shutil.copyfile(SKILL / 'assets' / asset, course / 'assets' / asset)
                 page = page.replace('</head>', '<link rel="stylesheet" href="../assets/learning-view.css">\n</head>')
                 page = page.replace('</body>', '<script src="../assets/learning-view.js"></script>\n</body>')
+            page = page.replace('</head>', styles + '\n</head>').replace('</body>', scripts + '\n</body>')
             write(course / 'lessons' / (key+'.html'), page)
             write(course / 'lesson-plans' / (key+'.json'), plan_text)
         write(course / 'COURSE.md', '# '+manifest['title']+'\n\n'+manifest['description']+'\n')

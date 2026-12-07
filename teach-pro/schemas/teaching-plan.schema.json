@@ -49,6 +49,7 @@
       "kind": {"enum": ["formal", "diagnostic", "exploration"]}
     }}},
     "interactions": {"type": "array", "items": {"type": "object", "required": ["interaction_id", "anchor", "concept_ids", "type", "inputs", "model", "states", "expected_output", "static_anchor", "assets"], "properties": {
+      "design": {"type":"object","required":["strategy","observation","invariant"],"properties":{"strategy":{"enum":["Reuse","Adapt","Compose","Invent"]},"observation":{"$ref":"#/$defs/text"},"invariant":{"$ref":"#/$defs/text"},"pattern_ids":{"$ref":"#/$defs/strings"}}},
       "interaction_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"},
       "concept_ids": {"$ref": "#/$defs/nonemptyStrings"}, "type": {"$ref": "#/$defs/text"},
       "inputs": {"$ref": "#/$defs/strings"}, "model": {"$ref": "#/$defs/text"},

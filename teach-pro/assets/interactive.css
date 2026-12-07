@@ -147,3 +147,15 @@ circle.lab-series-b { fill: var(--success); stroke: var(--surface); stroke-dasha
   max-inline-size: 100%;
   overflow-x: auto;
 }
+
+.learning-lab { border-block-start:2px solid var(--ink-primary,var(--accent)); }
+.lab-scene { background:var(--paper,var(--surface)); border:1px solid var(--rule,var(--border)); }
+.lab-path, .lab-series-b, .lab-median { stroke:var(--ink-alternate,var(--text)); }
+.lab-legend span:nth-child(2)::before { border-top-color:var(--ink-alternate,var(--text)); }
+.lab-scene text.lab-median { fill:var(--ink-alternate,var(--text)); stroke:none; }
+.lab-controls { padding-inline-start:1rem; border-inline-start:1px solid var(--border); }
+.lab-readouts { border-block:1px solid var(--border); padding-block:.65rem; }
+.lab-matrix-wrap :is(th,td) { font-variant-numeric:tabular-nums; }
+.lab-matrix-wrap th { font-size:.85em; font-weight:600; background:var(--surface-2); text-align:center; padding:.4rem .6rem; }
+.lab-matrix-wrap td.is-current { font-weight:700; text-decoration:underline; }
+@media(max-width:760px) { .lab-controls { border-inline-start:0; padding-inline-start:0; } }

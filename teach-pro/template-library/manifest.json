@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "patterns": [
     {
       "id": "state-trace",
@@ -14,6 +14,16 @@
       "example": "showcases/hinge.json",
       "combine": [
         "aligned-comparison"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/route.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "constraints": "配套说明见条目",
+      "affordances": [
+        "过程回放"
       ]
     },
     {
@@ -29,6 +39,16 @@
       "example": "showcases/hinge.json",
       "combine": [
         "state-trace"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/cut.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "constraints": "配套说明见条目",
+      "affordances": [
+        "同尺度对照"
       ]
     },
     {
@@ -43,6 +63,16 @@
       "example": "../references/examples/interactive/gradient.html",
       "combine": [
         "aligned-comparison"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/lever.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "constraints": "配套说明见条目",
+      "affordances": [
+        "参数与边界"
       ]
     },
     {
@@ -57,7 +87,317 @@
       "example": "../references/examples/interactive/reading.html",
       "combine": [
         "aligned-comparison"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "../references/examples/interactive/reading.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "constraints": "配套说明见条目",
+      "affordances": [
+        "原文与旁注"
       ]
+    },
+    {
+      "id": "concept-anatomy",
+      "name": "组成与功能",
+      "version": 1,
+      "tags": [
+        "structure",
+        "part"
+      ],
+      "goal": "识别可省去的修饰与固定主干",
+      "entry": "patterns/concept-anatomy.md",
+      "example": "showcases/sentence.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "强调部件及其功能；因果量化另选参数实验",
+      "affordances": [
+        "切换地点修饰，主谓宾仍在原位"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/sentence.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "workflow",
+      "name": "工序与交付",
+      "version": 1,
+      "tags": [
+        "sequence",
+        "process"
+      ],
+      "goal": "解释进入下一道工序的前提",
+      "entry": "patterns/workflow.md",
+      "example": "showcases/route.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "适用于单链；并行工序应画分支",
+      "affordances": [
+        "切到校样，观察上一步供给的版面"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/route.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "causal-link",
+      "name": "原因与中介",
+      "version": 1,
+      "tags": [
+        "cause",
+        "variable"
+      ],
+      "goal": "从力臂经力矩预测转动趋势",
+      "entry": "patterns/causal-link.md",
+      "example": "showcases/lever.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "相关性数据本身不足以解释因果",
+      "affordances": [
+        "只移动右侧力，比较右侧柱形"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/lever.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "formula-chain",
+      "name": "公式与代入",
+      "version": 1,
+      "tags": [
+        "formula",
+        "quantity"
+      ],
+      "goal": "解释一个输入如何传到平均值",
+      "entry": "patterns/formula-chain.md",
+      "example": "showcases/mean.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "数值示范用于解释公式，证明另写正文",
+      "affordances": [
+        "增加三厘米并反算均值变化"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/mean.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "spatial-control",
+      "name": "空间与构形",
+      "version": 1,
+      "tags": [
+        "space",
+        "geometry"
+      ],
+      "goal": "区分控制点与曲线上的点",
+      "entry": "patterns/spatial-control.md",
+      "example": "showcases/bend.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "投影或坐标缩放须说明",
+      "affordances": [
+        "移动一点，观察虚线与曲线的相对位置"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/bend.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "dependency",
+      "name": "前置与连接",
+      "version": 1,
+      "tags": [
+        "relation",
+        "structure"
+      ],
+      "goal": "说明哪个节点等待哪项产出",
+      "entry": "patterns/dependency.md",
+      "example": "showcases/route.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "有环系统应显示回边",
+      "affordances": [
+        "从印制逆向追到校样"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/route.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "interval-time",
+      "name": "时段重叠",
+      "version": 1,
+      "tags": [
+        "interval",
+        "time"
+      ],
+      "goal": "解释相交时长",
+      "entry": "patterns/interval-time.md",
+      "example": "showcases/overlap.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "跨日需统一时间轴",
+      "affordances": [
+        "平移一段到只接触端点"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/overlap.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "observations",
+      "name": "观测与汇总",
+      "version": 1,
+      "tags": [
+        "data",
+        "distribution"
+      ],
+      "goal": "区分观测值与汇总值",
+      "entry": "patterns/observations.md",
+      "example": "showcases/mean.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "标明示意数据和单位",
+      "affordances": [
+        "移动实点再看均值竖线"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/mean.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "diagnose",
+      "name": "定位误差",
+      "version": 1,
+      "tags": [
+        "diagnosis",
+        "error"
+      ],
+      "goal": "从正负余量识别缺料或超长",
+      "entry": "patterns/diagnose.md",
+      "example": "showcases/cut.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "观测误差要另交代精度",
+      "affordances": [
+        "把长度设为六厘米，核对超出端点"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/cut.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "scenario",
+      "name": "条件与决策",
+      "version": 1,
+      "tags": [
+        "scenario",
+        "decision"
+      ],
+      "goal": "从需求量推出整包购买数量",
+      "entry": "patterns/scenario.md",
+      "example": "showcases/bundle.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "购买约束来自案例设定",
+      "affordances": [
+        "跨过第一包边界再看付款"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/bundle.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "limit-case",
+      "name": "临界反例",
+      "version": 1,
+      "tags": [
+        "counterexample",
+        "boundary"
+      ],
+      "goal": "判断按用量付费的推断何时失效",
+      "entry": "patterns/limit-case.md",
+      "example": "showcases/bundle.json",
+      "combine": [
+        "parameter-study"
+      ],
+      "constraints": "检验明确的命题及条件",
+      "affordances": [
+        "从四张增加到五张，检验比例猜想"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/bundle.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
+    },
+    {
+      "id": "scale-detail",
+      "name": "局部与整体",
+      "version": 1,
+      "tags": [
+        "scale",
+        "part"
+      ],
+      "goal": "区分局部修饰与整句功能",
+      "entry": "patterns/scale-detail.md",
+      "example": "showcases/sentence.json",
+      "combine": [
+        "aligned-comparison"
+      ],
+      "constraints": "几何多尺度需另配缩放控件",
+      "affordances": [
+        "加入短语，再完整读句子"
+      ],
+      "kind": "pattern",
+      "status": "ready",
+      "preview": "showcases/sentence.html",
+      "dependencies": [],
+      "license": "Repository-authored teaching example",
+      "fallback": "初始示范、边界和结论可离线阅读"
     }
   ]
 }

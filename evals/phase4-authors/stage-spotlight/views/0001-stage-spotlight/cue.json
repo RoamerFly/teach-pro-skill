@@ -1,0 +1,324 @@
+{
+  "version": 2,
+  "patterns": [
+    "spatial-control",
+    "interval-time"
+  ],
+  "goal": "对准同一时刻，比较舞台上的光斑和时间图上的点",
+  "inputs": {
+    "t": {
+      "kind": "range",
+      "label": "排练时刻",
+      "min": 0,
+      "max": 8,
+      "step": 0.25,
+      "initial": 0,
+      "unit": "秒"
+    }
+  },
+  "derived": {
+    "pos": [
+      "-",
+      [
+        "min",
+        6,
+        [
+          "*",
+          1.5,
+          "t"
+        ]
+      ],
+      [
+        "*",
+        2,
+        [
+          "max",
+          0,
+          [
+            "-",
+            "t",
+            6
+          ]
+        ]
+      ]
+    ],
+    "stagex": [
+      "+",
+      50,
+      [
+        "*",
+        30,
+        "pos"
+      ]
+    ],
+    "timex": [
+      "+",
+      40,
+      [
+        "*",
+        30,
+        "t"
+      ]
+    ],
+    "timey": [
+      "-",
+      100,
+      [
+        "*",
+        10,
+        "pos"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "label": "舞台俯视 · 圆点是演员，外圈为光斑",
+      "size": [
+        320,
+        145
+      ],
+      "shapes": [
+        {
+          "shape": "line",
+          "x1": 50,
+          "y1": 85,
+          "x2": 230,
+          "y2": 85,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 40,
+          "y": 115,
+          "text": "0 米",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 215,
+          "y": 115,
+          "text": "6 米",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 148,
+          "y": 26,
+          "text": "固定灯位",
+          "role": "label"
+        },
+        {
+          "shape": "circle",
+          "cx": 140,
+          "cy": 25,
+          "r": 4,
+          "role": "result"
+        },
+        {
+          "shape": "line",
+          "x1": 140,
+          "y1": 25,
+          "x2": "stagex",
+          "y2": 85,
+          "role": "guide"
+        },
+        {
+          "shape": "path",
+          "commands": [
+            [
+              "M",
+              [
+                "-",
+                "stagex",
+                9
+              ],
+              85
+            ],
+            [
+              "C",
+              [
+                "-",
+                "stagex",
+                9
+              ],
+              73,
+              [
+                "+",
+                "stagex",
+                9
+              ],
+              73,
+              [
+                "+",
+                "stagex",
+                9
+              ],
+              85
+            ],
+            [
+              "C",
+              [
+                "+",
+                "stagex",
+                9
+              ],
+              97,
+              [
+                "-",
+                "stagex",
+                9
+              ],
+              97,
+              [
+                "-",
+                "stagex",
+                9
+              ],
+              85
+            ]
+          ],
+          "role": "guide"
+        },
+        {
+          "shape": "circle",
+          "cx": "stagex",
+          "cy": 85,
+          "r": 4,
+          "role": "current"
+        }
+      ]
+    },
+    {
+      "label": "排练记录 · 横轴时间，纵轴距左端位置",
+      "size": [
+        320,
+        145
+      ],
+      "shapes": [
+        {
+          "shape": "line",
+          "x1": 40,
+          "y1": 100,
+          "x2": 289,
+          "y2": 100,
+          "role": "context"
+        },
+        {
+          "shape": "line",
+          "x1": 40,
+          "y1": 100,
+          "x2": 40,
+          "y2": 28,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 4,
+          "y": 45,
+          "text": "6 米",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 8,
+          "y": 103,
+          "text": "0",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 35,
+          "y": 130,
+          "text": "0 秒",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 149,
+          "y": 130,
+          "text": "4",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 209,
+          "y": 130,
+          "text": "6",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 270,
+          "y": 130,
+          "text": "8 秒",
+          "role": "label"
+        },
+        {
+          "shape": "polyline",
+          "points": [
+            [
+              40,
+              100
+            ],
+            [
+              160,
+              40
+            ],
+            [
+              220,
+              40
+            ],
+            [
+              280,
+              80
+            ]
+          ],
+          "role": "result"
+        },
+        {
+          "shape": "line",
+          "x1": "timex",
+          "y1": 100,
+          "x2": "timex",
+          "y2": "timey",
+          "role": "guide"
+        },
+        {
+          "shape": "circle",
+          "cx": "timex",
+          "cy": "timey",
+          "r": 5,
+          "role": "current"
+        }
+      ]
+    }
+  ],
+  "feedback": "第 {t} 秒，演员距左端 {pos} 米；理想跟随时光斑中心也在 {pos} 米。",
+  "fallback": "0 到 4 秒向右走 6 米，4 到 6 秒站在 6 米处，6 到 8 秒向左回到 2 米。折返时灯头反向追随。",
+  "presets": [
+    {
+      "label": "过半程",
+      "values": {
+        "t": 2
+      }
+    },
+    {
+      "label": "台词停顿",
+      "values": {
+        "t": 5
+      }
+    },
+    {
+      "label": "折返途中",
+      "values": {
+        "t": 7
+      }
+    },
+    {
+      "label": "收光位置",
+      "values": {
+        "t": 8
+      }
+    }
+  ]
+}

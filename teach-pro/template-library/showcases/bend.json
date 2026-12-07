@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "goal": "二次曲线一定穿过中间的控制点吗？",
+  "inputs": {
+    "lift": {
+      "kind": "range",
+      "label": "控制点高度",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "initial": 40,
+      "unit": "格"
+    }
+  },
+  "derived": {
+    "y": [
+      "-",
+      95,
+      "lift"
+    ],
+    "mid": [
+      "-",
+      95,
+      [
+        "/",
+        "lift",
+        2
+      ]
+    ],
+    "rise": [
+      "/",
+      "lift",
+      2
+    ]
+  },
+  "views": [
+    {
+      "label": "端点固定 · 虚线连接控制点",
+      "shapes": [
+        {
+          "shape": "polyline",
+          "points": [
+            [
+              22,
+              95
+            ],
+            [
+              155,
+              "y"
+            ],
+            [
+              288,
+              95
+            ]
+          ],
+          "role": "guide"
+        },
+        {
+          "shape": "path",
+          "role": "current",
+          "commands": [
+            [
+              "M",
+              22,
+              95
+            ],
+            [
+              "Q",
+              155,
+              "y",
+              288,
+              95
+            ]
+          ]
+        },
+        {
+          "shape": "circle",
+          "cx": 155,
+          "cy": "y",
+          "r": 5,
+          "role": "context"
+        },
+        {
+          "shape": "circle",
+          "cx": 155,
+          "cy": "mid",
+          "r": 4,
+          "role": "current"
+        },
+        {
+          "shape": "text",
+          "x": 8,
+          "y": 117,
+          "text": "起点",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 268,
+          "y": 117,
+          "text": "终点",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "控制点抬高 {lift} 格，参数走到一半时曲线抬高 {rise} 格。空心点与实心点之间的距离随之改变。",
+  "fallback": "从起点到控制点、从控制点到终点分别取中点，再取这两个中点的中点，得到曲线在参数一半处的位置。",
+  "presets": [
+    {
+      "label": "拉高控制点",
+      "values": {
+        "lift": 80
+      }
+    },
+    {
+      "label": "共线",
+      "values": {
+        "lift": 0
+      }
+    }
+  ]
+}

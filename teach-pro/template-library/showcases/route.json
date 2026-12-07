@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "goal": "哪一道工序正在等上一道完成？",
+  "inputs": {
+    "phase": {
+      "kind": "choice",
+      "label": "工序",
+      "initial": 0,
+      "options": [
+        {
+          "label": "排版",
+          "value": 0
+        },
+        {
+          "label": "校样",
+          "value": 1
+        },
+        {
+          "label": "印制",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "derived": {
+    "pos": [
+      "+",
+      47,
+      [
+        "*",
+        108,
+        "phase"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "label": "印制顺序 · 圈标出当前工序",
+      "shapes": [
+        {
+          "shape": "line",
+          "x1": 47,
+          "y1": 55,
+          "x2": 262,
+          "y2": 55,
+          "role": "context"
+        },
+        {
+          "shape": "rect",
+          "x": 23,
+          "y": 44,
+          "width": 48,
+          "height": 22,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 30,
+          "y": 91,
+          "text": "排版",
+          "role": "label"
+        },
+        {
+          "shape": "rect",
+          "x": 131,
+          "y": 44,
+          "width": 48,
+          "height": 22,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 138,
+          "y": 91,
+          "text": "校样",
+          "role": "label"
+        },
+        {
+          "shape": "rect",
+          "x": 239,
+          "y": 44,
+          "width": 48,
+          "height": 22,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 246,
+          "y": 91,
+          "text": "印制",
+          "role": "label"
+        },
+        {
+          "shape": "circle",
+          "cx": "pos",
+          "cy": 55,
+          "r": 8,
+          "role": "current"
+        },
+        {
+          "shape": "text",
+          "x": 20,
+          "y": 20,
+          "text": "前一步交付的成果是下一步的输入",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "当前位置从左向右依次移动。校样使用排好的版面，印制使用确认过的校样。",
+  "fallback": "顺序依赖看交付物。即使机器空闲，印制也需要已经确认的校样。",
+  "presets": [
+    {
+      "label": "检查版面",
+      "values": {
+        "phase": 1
+      }
+    },
+    {
+      "label": "交付印制",
+      "values": {
+        "phase": 2
+      }
+    }
+  ]
+}

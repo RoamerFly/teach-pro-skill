@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "goal": "移动一个测量值，平均值会跟着移动多少？",
+  "inputs": {
+    "b": {
+      "kind": "range",
+      "label": "第三次读数",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "initial": 6,
+      "unit": "厘米"
+    }
+  },
+  "derived": {
+    "avg": [
+      "/",
+      [
+        "+",
+        6,
+        "b"
+      ],
+      3
+    ],
+    "x": [
+      "+",
+      22,
+      [
+        "*",
+        25,
+        "b"
+      ]
+    ],
+    "mid": [
+      "+",
+      22,
+      [
+        "*",
+        25,
+        "avg"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "label": "三次测量 · 数轴单位为厘米",
+      "shapes": [
+        {
+          "shape": "line",
+          "x1": 22,
+          "y1": 80,
+          "x2": 275,
+          "y2": 80,
+          "role": "context"
+        },
+        {
+          "shape": "circle",
+          "cx": 72,
+          "cy": 57,
+          "r": 5,
+          "role": "context"
+        },
+        {
+          "shape": "circle",
+          "cx": 122,
+          "cy": 47,
+          "r": 5,
+          "role": "context"
+        },
+        {
+          "shape": "circle",
+          "cx": "x",
+          "cy": 37,
+          "r": 6,
+          "role": "current"
+        },
+        {
+          "shape": "line",
+          "x1": "mid",
+          "y1": 20,
+          "x2": "mid",
+          "y2": 83,
+          "role": "result"
+        },
+        {
+          "shape": "text",
+          "x": 16,
+          "y": 103,
+          "text": "0",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 264,
+          "y": 103,
+          "text": "10",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 18,
+          "y": 17,
+          "text": "实点：可动读数　竖线：平均值",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "三次为 2、4、{b} 厘米。总和除以 3，得到 {avg} 厘米。",
+  "fallback": "第三次增加 3 厘米，总和也增加 3 厘米；平均分到三次，均值只增加 1 厘米。",
+  "presets": [
+    {
+      "label": "增加三厘米",
+      "values": {
+        "b": 9
+      }
+    }
+  ]
+}

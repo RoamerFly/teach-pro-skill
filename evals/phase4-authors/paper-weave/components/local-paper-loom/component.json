@@ -1,0 +1,38 @@
+{
+  "type": "local-paper-loom",
+  "version": 1,
+  "goal": "比较四行纸编样片中局部与整体改变起手的结果",
+  "inputs": [
+    "四行各自的起手",
+    "交换全幅",
+    "复位"
+  ],
+  "outputs": [
+    "每格上层方向",
+    "同面相邻对数",
+    "最长同面"
+  ],
+  "initial": {
+    "starts": [
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "checks": [
+    {
+      "action": "翻第 2 行",
+      "expected": "8/12，最长 3"
+    },
+    {
+      "action": "复位后全幅交换",
+      "expected": "0/12，最长 1，左上露经"
+    }
+  ],
+  "fallback": "默认棋盘格与静态算例说明整幅交换仍交替、只翻第二行得到前 3 行相同。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

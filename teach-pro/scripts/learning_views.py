@@ -4,6 +4,7 @@ import json
 import re
 from math import isfinite
 from design_patterns import catalog
+from scene_v2 import compile_scene
 
 MARKER = re.compile(r'<!-- learning-view: ([a-z][a-z0-9-]{0,63}) -->')
 
@@ -57,7 +58,26 @@ def compile_views(body, lesson, read):
         if key in seen:
             raise ValueError("Repeated learning view: " + key)
         seen.add(key)
-        spec = json.loads(read(f"views/{lesson}/{key}.json"))
+        raw = read(f"views/{lesson}/{key}.json")
+        if len(raw.encode("utf8")) > 128 * 1024:
+            raise ValueError(f"views/{key}: scene exceeds 128 KiB")
+        def unique(pairs):
+            result = {}
+            for name, value in pairs:
+                if name in result:
+                    raise ValueError(f"views/{key}: duplicate key {name}")
+                result[name] = value
+            return result
+        try:
+            spec = json.loads(raw, object_pairs_hook=unique)
+        except RecursionError as exc:
+            raise ValueError(f"views/{key}: JSON nesting exceeds parser capacity") from exc
+        if not isinstance(spec, dict):
+            raise ValueError(f"views/{key}: expected a scene object")
+        if spec.get("version") == 2:
+            if set(spec.get("patterns", [])) - catalog().keys():
+                raise ValueError(f"views/{key}: unknown pattern")
+            return compile_scene(key, spec)
         if spec.get("version") != 1 or not spec.get("states"):
             raise ValueError("Expected learning view v1 with at least one state")
         if spec.get("patterns") and set(spec["patterns"]) - catalog().keys():

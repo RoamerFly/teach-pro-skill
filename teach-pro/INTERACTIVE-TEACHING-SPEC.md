@@ -90,3 +90,5 @@ TeachInteractive.register('lesson-specific-name', (root, context) => {
 动态插入实例后调用 TeachInteractive.mount(root)，移除前调用 TeachInteractive.destroy(root)。探索状态可按实例记住；只有明确提交的字段进入作答记录。
 
 比较多个离散状态时，可以让一个选择同时驱动图形与解释。将每个状态的共同参数绑定到图元坐标与文字读数，再核对边界与静态替代，详见[图解原语](template-library/INDEX.md)。
+
+连续输入、可见 SVG 标签、共享模型及局部注册的实际装配流程见[原语与扩展](template-library/extension/author.md)。多视图比较共用坐标尺度，探索操作独立于正式作答。

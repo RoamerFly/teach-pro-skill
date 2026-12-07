@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "goal": "两段纸带能拼满一条书脊吗？",
+  "inputs": {
+    "width": {
+      "kind": "range",
+      "label": "每段纸带长度",
+      "min": 1,
+      "max": 7,
+      "step": 0.5,
+      "initial": 4,
+      "unit": "厘米"
+    }
+  },
+  "derived": {
+    "total": [
+      "*",
+      2,
+      "width"
+    ],
+    "gap": [
+      "-",
+      10,
+      "total"
+    ],
+    "w": [
+      "*",
+      18,
+      "width"
+    ],
+    "second": [
+      "+",
+      22,
+      "w"
+    ]
+  },
+  "views": [
+    {
+      "label": "书脊基准线 · 十厘米",
+      "shapes": [
+        {
+          "shape": "rect",
+          "x": 22,
+          "y": 30,
+          "width": 180,
+          "height": 42,
+          "role": "guide"
+        },
+        {
+          "shape": "rect",
+          "x": 22,
+          "y": 39,
+          "width": "w",
+          "height": 12,
+          "role": "current"
+        },
+        {
+          "shape": "rect",
+          "x": "second",
+          "y": 54,
+          "width": "w",
+          "height": 12,
+          "role": "result"
+        },
+        {
+          "shape": "line",
+          "x1": 202,
+          "y1": 21,
+          "x2": 202,
+          "y2": 82,
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 22,
+          "y": 103,
+          "text": "左端对齐",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 174,
+          "y": 103,
+          "text": "书脊末端",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "2 × {width} = {total} 厘米；剩余 10 − {total} = {gap} 厘米。",
+  "fallback": "余量为正表示还短，为零表示刚好，负数表示超过末端。例如每段六厘米会多出两厘米。",
+  "presets": [
+    {
+      "label": "恰好相等",
+      "values": {
+        "width": 5
+      }
+    },
+    {
+      "label": "越过边界",
+      "values": {
+        "width": 6
+      }
+    }
+  ]
+}

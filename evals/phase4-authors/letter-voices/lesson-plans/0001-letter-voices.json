@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-letter-voices",
+  "page": "lessons/0001-letter-voices.html",
+  "mode": "qa",
+  "goals": [
+    "根据收信人、写信人和写信的场合，给同一封信配出呼应的称谓与落款"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "从生活语言引入术语"
+    ],
+    "self_report": [
+      "请求指定零基础"
+    ],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "address",
+      "name": "称谓所指的收信人",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#reader-idea",
+      "source_ids": [],
+      "examples": [
+        "#reader-example"
+      ],
+      "visualization": "两段短笺开头"
+    },
+    {
+      "concept_id": "sign",
+      "name": "落款标明的写信人",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "address"
+      ],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#writer-idea",
+      "source_ids": [],
+      "examples": [
+        "#writer-example"
+      ],
+      "visualization": "两封正文完整的手写信示范"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "reader",
+      "anchor": "#reader",
+      "question": "第一行要怎样叫对方？",
+      "depends_on": [],
+      "concept_ids": [
+        "address"
+      ],
+      "reasoning_chain": [
+        "辨认收信人",
+        "选双方在此场合使用的称呼",
+        "在行首写称谓"
+      ],
+      "worked_example_anchors": [
+        "#reader-example"
+      ],
+      "boundaries": "现代中文书信；私人关系和事务场合影响称呼",
+      "transition": "从谁在读，转向谁在写"
+    },
+    {
+      "chapter_id": "writer",
+      "anchor": "#writer",
+      "question": "怎样落款才能和第一行读成一封信？",
+      "depends_on": [
+        "reader"
+      ],
+      "concept_ids": [
+        "sign"
+      ],
+      "reasoning_chain": [
+        "从收信人的角度识别写信人",
+        "按需补关系或身份",
+        "署名下另起一行写日期"
+      ],
+      "worked_example_anchors": [
+        "#writer-example"
+      ],
+      "boundaries": "熟人可用习惯称呼；对方难以识别时补足姓名与身份",
+      "transition": "将称谓和署名一起复读"
+    }
+  ],
+  "exercises": [],
+  "interactions": [],
+  "budget": {
+    "teaching_minutes": 9,
+    "exploration_minutes": 0,
+    "assessment_minutes": 0
+  }
+}

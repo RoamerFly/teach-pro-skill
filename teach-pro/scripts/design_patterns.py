@@ -14,11 +14,11 @@ def catalog(root=LIBRARY):
         key = entry["id"]
         if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in by_id:
             raise ValueError(f"Invalid or duplicate pattern: {key}")
-        for field in ("entry", "example"):
+        for field in ("entry", "example", *(["preview"] if "preview" in entry else [])):
             relative = Path(entry[field])
             path = (root / relative).resolve()
             allowed = [root.resolve()]
-            if field == "example" and root == LIBRARY:
+            if field in ("example", "preview") and root == LIBRARY:
                 allowed.append((LIBRARY.parent / "references/examples").resolve())
             if relative.is_absolute() or not any(path.is_relative_to(base) for base in allowed) or not path.is_file():
                 raise ValueError(f"Invalid {field} for {key}")
@@ -26,13 +26,33 @@ def catalog(root=LIBRARY):
     for entry in entries:
         if set(entry["combine"]) - by_id.keys():
             raise ValueError(f"Unknown companion for {entry['id']}")
+    visited = set()
+    def visit(key, path):
+        if key in path or key not in by_id:
+            raise ValueError(f"Invalid dependency: {key} in {path}")
+        if key not in visited:
+            for dependency in by_id[key].get("dependencies", []):
+                visit(dependency, path + [key])
+            visited.add(key)
+    for key in by_id:
+        visit(key, [])
     return by_id
+
+
+def lookup(tags):
+    wanted = {tag.casefold() for tag in tags}
+    scored = [(len(wanted.intersection(entry["tags"])), key, entry) for key, entry in catalog().items()
+              if entry.get("status", "ready") == "ready"]
+    return [entry for score, _, entry in sorted(scored, key=lambda row: (-row[0], row[1]))
+            if score or not wanted]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tags", nargs="*")
     args = parser.parse_args()
-    for entry in catalog().values():
-        if not args.tags or set(args.tags).intersection(entry["tags"]):
-            print(entry["id"], entry["entry"])
+    matches = lookup(args.tags)
+    for entry in matches:
+        print(entry["id"], entry["entry"], " + ".join(entry["combine"]))
+    if not matches:
+        print("Invent: template-library/extension/author.md")

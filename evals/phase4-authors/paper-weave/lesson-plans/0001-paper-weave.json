@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-paper-weave",
+  "page": "lessons/0001-paper-weave.html",
+  "mode": "qa",
+  "goals": [
+    "读出一个经纬交点哪条在上，预测换行起手对纹样与连续覆盖长度的影响"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "从生活语言引入术语"
+    ],
+    "self_report": [
+      "请求指定零基础"
+    ],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "crossing",
+      "name": "交点的上下层次",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#strip-idea",
+      "source_ids": [],
+      "examples": [
+        "#strip-example"
+      ],
+      "visualization": "四经四纬，用经或纬字和不同方向的纸带标识上层"
+    },
+    {
+      "concept_id": "alternate",
+      "name": "跨行交替和连续同面",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "crossing"
+      ],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#change-idea",
+      "source_ids": [],
+      "examples": [
+        "#change-example"
+      ],
+      "visualization": "第二块独立样片用于保留第一块作对照"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "strip",
+      "anchor": "#strip",
+      "question": "从正面看，交点上露出哪一根纸条？",
+      "depends_on": [],
+      "concept_ids": [
+        "crossing"
+      ],
+      "reasoning_chain": [
+        "区分经条和纬条",
+        "固定从左向右、从正面读",
+        "沿一行交替穿过"
+      ],
+      "worked_example_anchors": [
+        "#strip-example"
+      ],
+      "boundaries": "起压相对于同一根横纬条，均从同一正面读",
+      "transition": "比较上下两行的第一个交点"
+    },
+    {
+      "chapter_id": "change",
+      "anchor": "#change",
+      "question": "整幅交换和只换第二行，会得到怎样的纹样？",
+      "depends_on": [
+        "strip"
+      ],
+      "concept_ids": [
+        "alternate"
+      ],
+      "reasoning_chain": [
+        "比较每行的起手",
+        "沿每列比较相邻交点",
+        "找出同面连续长度"
+      ],
+      "worked_example_anchors": [
+        "#change-example"
+      ],
+      "boundaries": "只改变起手且每行内部保持一上一下；用四列同宽纸条比较",
+      "transition": "推算只换边缘一行的结果"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "try",
+      "anchor": "#try",
+      "required_concepts": [
+        "crossing",
+        "alternate"
+      ],
+      "required_depth": 2,
+      "operations": [
+        "识别只受影响的相邻接缝",
+        "数同列连续交点"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "crossing",
+          "anchor": "#strip-idea"
+        },
+        {
+          "concept_id": "alternate",
+          "anchor": "#change-idea"
+        }
+      ],
+      "answer_example_anchors": [
+        "#strip-example",
+        "#change-example"
+      ],
+      "transfer": "从标准平纹只翻第 4 行。12 对上下邻格中有几对同面？最长连续同面有几格？",
+      "required": false,
+      "minutes": 1,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "swatch-a",
+      "anchor": "#swatch-a",
+      "type": "local-paper-loom",
+      "concept_ids": [
+        "crossing",
+        "alternate"
+      ],
+      "static_anchor": "#strip-example",
+      "model": "四根经条与四根纬条；第 r 行第 c 列由该行起手与列奇偶共同决定",
+      "inputs": [
+        "逐行翻转起手",
+        "全幅交换",
+        "复位"
+      ],
+      "states": [
+        "标准交替",
+        "第二行改起手",
+        "全幅对调"
+      ],
+      "expected_output": "初态同面相邻 0/12；翻第二行变 8/12；全幅交换初态仍为 0/12",
+      "assets": [
+        "assets/components/local-paper-loom/component.js",
+        "assets/components/local-paper-loom/component.css"
+      ]
+    },
+    {
+      "interaction_id": "swatch-b",
+      "anchor": "#swatch-b",
+      "type": "local-paper-loom",
+      "concept_ids": [
+        "crossing",
+        "alternate"
+      ],
+      "static_anchor": "#change-example",
+      "model": "四根经条与四根纬条；第 r 行第 c 列由该行起手与列奇偶共同决定",
+      "inputs": [
+        "逐行翻转起手",
+        "全幅交换",
+        "复位"
+      ],
+      "states": [
+        "标准交替",
+        "第二行改起手",
+        "全幅对调"
+      ],
+      "expected_output": "初态同面相邻 0/12；翻第二行变 8/12；全幅交换初态仍为 0/12",
+      "assets": [
+        "assets/components/local-paper-loom/component.js",
+        "assets/components/local-paper-loom/component.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 9,
+    "exploration_minutes": 3,
+    "assessment_minutes": 1
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "version": 2,
+  "patterns": [
+    "parameter-study"
+  ],
+  "goal": "把量尺沿步道向前推，观察转弯处的位置和累计距离",
+  "inputs": {
+    "cm": {
+      "kind": "range",
+      "label": "沿步道已量图长",
+      "min": 0,
+      "max": 9,
+      "step": 0.25,
+      "initial": 0,
+      "unit": "厘米"
+    }
+  },
+  "derived": {
+    "x": [
+      "+",
+      35,
+      [
+        "*",
+        25,
+        [
+          "+",
+          [
+            "min",
+            "cm",
+            3
+          ],
+          [
+            "max",
+            0,
+            [
+              "-",
+              "cm",
+              5
+            ]
+          ]
+        ]
+      ]
+    ],
+    "y": [
+      "-",
+      90,
+      [
+        "*",
+        25,
+        [
+          "min",
+          2,
+          [
+            "max",
+            0,
+            [
+              "-",
+              "cm",
+              3
+            ]
+          ]
+        ]
+      ]
+    ],
+    "meters": [
+      "*",
+      250,
+      "cm"
+    ],
+    "km": [
+      "/",
+      "meters",
+      1000
+    ]
+  },
+  "views": [
+    {
+      "label": "步道俯视图 · 沿 A→B→C→D 前进",
+      "size": [
+        270,
+        130
+      ],
+      "shapes": [
+        {
+          "shape": "polyline",
+          "points": [
+            [
+              35,
+              90
+            ],
+            [
+              110,
+              90
+            ],
+            [
+              110,
+              40
+            ],
+            [
+              210,
+              40
+            ]
+          ],
+          "role": "context"
+        },
+        {
+          "shape": "text",
+          "x": 16,
+          "y": 114,
+          "text": "A 入口",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 100,
+          "y": 114,
+          "text": "B 水井",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 88,
+          "y": 26,
+          "text": "C 林口",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 190,
+          "y": 26,
+          "text": "D 营地",
+          "role": "label"
+        },
+        {
+          "shape": "circle",
+          "cx": "x",
+          "cy": "y",
+          "r": 6,
+          "role": "current"
+        }
+      ]
+    }
+  ],
+  "feedback": "已沿路线量 {cm} 厘米 × 250 米/厘米 = {meters} 米，即 {km} 千米。",
+  "fallback": "A 为 0 米，B 为 750 米，C 为 1250 米，D 为 2250 米。B、C 之间向上走，累计距离继续增加。",
+  "presets": [
+    {
+      "label": "水井",
+      "values": {
+        "cm": 3
+      }
+    },
+    {
+      "label": "林口",
+      "values": {
+        "cm": 5
+      }
+    },
+    {
+      "label": "营地",
+      "values": {
+        "cm": 9
+      }
+    }
+  ]
+}

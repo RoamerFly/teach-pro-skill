@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Teach Pro learning view v2",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fallback": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feedback": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 12,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "range"
+              },
+              "initial": {
+                "type": "number",
+                "minimum": -1000000000000,
+                "maximum": 1000000000000
+              },
+              "min": {
+                "type": "number",
+                "minimum": -1000000000000,
+                "maximum": 1000000000000
+              },
+              "max": {
+                "type": "number",
+                "minimum": -1000000000000,
+                "maximum": 1000000000000
+              },
+              "step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "initial",
+              "min",
+              "max",
+              "step",
+              "label"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "choice"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "initial": {
+                "type": "number",
+                "minimum": -1000000000000,
+                "maximum": 1000000000000
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1000000000000,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "initial",
+              "options"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "toggle"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "initial": {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "initial"
+            ]
+          }
+        ]
+      }
+    },
+    "derived": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      },
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/expression"
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "values": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            }
+          }
+        },
+        "required": [
+          "label",
+          "values"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 16
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 4000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "shape"
+              ],
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "rect",
+                    "line",
+                    "circle",
+                    "polyline",
+                    "polygon",
+                    "path",
+                    "text",
+                    "group",
+                    "arrow",
+                    "grid"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "context",
+                    "guide",
+                    "current",
+                    "result",
+                    "label"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "when": {
+                  "$ref": "#/$defs/expression"
+                },
+                "x": {
+                  "$ref": "#/$defs/expression"
+                },
+                "y": {
+                  "$ref": "#/$defs/expression"
+                },
+                "width": {
+                  "$ref": "#/$defs/expression"
+                },
+                "height": {
+                  "$ref": "#/$defs/expression"
+                },
+                "cx": {
+                  "$ref": "#/$defs/expression"
+                },
+                "cy": {
+                  "$ref": "#/$defs/expression"
+                },
+                "r": {
+                  "$ref": "#/$defs/expression"
+                },
+                "x1": {
+                  "$ref": "#/$defs/expression"
+                },
+                "x2": {
+                  "$ref": "#/$defs/expression"
+                },
+                "y1": {
+                  "$ref": "#/$defs/expression"
+                },
+                "y2": {
+                  "$ref": "#/$defs/expression"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 160
+          }
+        },
+        "required": [
+          "label",
+          "size",
+          "shapes"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "remember": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "goal",
+    "fallback",
+    "feedback",
+    "inputs",
+    "views"
+  ],
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "/",
+                "min",
+                "max",
+                "abs",
+                "sqrt",
+                "lt",
+                "eq",
+                "if"
+              ]
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/expression"
+          }
+        }
+      ]
+    }
+  }
+}

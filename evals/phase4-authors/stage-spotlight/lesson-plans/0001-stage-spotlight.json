@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-stage-spotlight",
+  "page": "lessons/0001-stage-spotlight.html",
+  "mode": "qa",
+  "goals": [
+    "用同一时刻在舞台平面图定位演员与光斑，并读出时间图上的移动、停留和折返"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "从生活语言引入术语"
+    ],
+    "self_report": [
+      "请求指定零基础"
+    ],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "aim",
+      "name": "舞台上的光斑中心",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#floor-idea",
+      "source_ids": [],
+      "examples": [
+        "#floor-example"
+      ],
+      "visualization": "舞台俯视图的固定灯位、照射方向和共心标记"
+    },
+    {
+      "concept_id": "cue",
+      "name": "时间与位置的对应",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "aim"
+      ],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#timing-idea",
+      "source_ids": [],
+      "examples": [
+        "#timing-example"
+      ],
+      "visualization": "两个视图共用排练时刻；移动点在固定的时间—位置折线上读数"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "floor",
+      "anchor": "#floor",
+      "question": "演员从左侧地标出发，追光要跟到哪里？",
+      "depends_on": [],
+      "concept_ids": [
+        "aim"
+      ],
+      "reasoning_chain": [
+        "选走位线和零点",
+        "给演员离零点的位置编号",
+        "把光斑中心对准该位置"
+      ],
+      "worked_example_anchors": [
+        "#floor-example"
+      ],
+      "boundaries": "俯视示意固定灯位，只模拟沿一条线走位和理想跟随",
+      "transition": "把每个时刻在舞台上的位置依次记下"
+    },
+    {
+      "chapter_id": "timing",
+      "anchor": "#timing",
+      "question": "时间向前走，为什么图上的线有时向下？",
+      "depends_on": [
+        "floor"
+      ],
+      "concept_ids": [
+        "cue"
+      ],
+      "reasoning_chain": [
+        "横轴从左到右读秒数",
+        "纵轴读同一时刻演员的位置",
+        "用线段斜率辨别方向和停留"
+      ],
+      "worked_example_anchors": [
+        "#timing-example"
+      ],
+      "boundaries": "图中每段匀速；纵轴表示距左端的位置，角色在同一深度线上",
+      "transition": "在新时刻回读演员和光斑的位置"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "try",
+      "anchor": "#try",
+      "required_concepts": [
+        "aim",
+        "cue"
+      ],
+      "required_depth": 2,
+      "operations": [
+        "根据折返速度计算位置",
+        "判读横轴与纵轴"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "aim",
+          "anchor": "#floor-idea"
+        },
+        {
+          "concept_id": "cue",
+          "anchor": "#timing-idea"
+        }
+      ],
+      "answer_example_anchors": [
+        "#floor-example",
+        "#timing-example"
+      ],
+      "transfer": "演员按刚才的走位排练。第 7.5 秒，光斑应当跟到哪里？时间图上的点相对第 7 秒向哪两个方向移动？",
+      "required": false,
+      "minutes": 1,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "view-cue",
+      "anchor": "#view-cue",
+      "type": "scene",
+      "concept_ids": [
+        "aim",
+        "cue"
+      ],
+      "static_anchor": "#timing-example",
+      "model": "匀速外走、原地停、匀速折返的分段函数，共享时刻到两个视图",
+      "inputs": [
+        "排练时刻"
+      ],
+      "states": [
+        "起步",
+        "站定",
+        "折返途中",
+        "停在新位"
+      ],
+      "expected_output": "5 秒在 6 米；7 秒在 4 米；8 秒在 2 米",
+      "assets": [
+        "assets/learning-view.js",
+        "assets/learning-view.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 9,
+    "exploration_minutes": 3,
+    "assessment_minutes": 1
+  }
+}

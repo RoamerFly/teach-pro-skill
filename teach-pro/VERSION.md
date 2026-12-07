@@ -17,3 +17,5 @@
 - Lesson closure: every lesson explicitly invites learner follow-up questions
 - Generation cadence: one formal lesson per continuation, plus one supplementary lesson when needed; evidence informs both without a blanket supplementary-completion gate
 - Learner input: browser autosave plus workspace-local sync; JSON export remains a fallback
+
+第四阶段开发更新沿用 1.2.2 发行基线。v1 声明可直接构建，v2 与局部组件按页装配。

@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "goal": "加上修饰语，句子的主干变了吗？",
+  "inputs": {
+    "extra": {
+      "kind": "toggle",
+      "label": "加入地点修饰语",
+      "initial": 0
+    }
+  },
+  "derived": {
+    "w": [
+      "*",
+      90,
+      "extra"
+    ]
+  },
+  "views": [
+    {
+      "label": "句子分层 · 底线标记主干",
+      "shapes": [
+        {
+          "shape": "text",
+          "x": 18,
+          "y": 40,
+          "text": "旅人",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 166,
+          "y": 40,
+          "text": "看见",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 241,
+          "y": 40,
+          "text": "灯塔",
+          "role": "label"
+        },
+        {
+          "shape": "line",
+          "x1": 15,
+          "y1": 52,
+          "x2": 55,
+          "y2": 52,
+          "role": "current"
+        },
+        {
+          "shape": "line",
+          "x1": 162,
+          "y1": 52,
+          "x2": 207,
+          "y2": 52,
+          "role": "current"
+        },
+        {
+          "shape": "line",
+          "x1": 237,
+          "y1": 52,
+          "x2": 283,
+          "y2": 52,
+          "role": "current"
+        },
+        {
+          "shape": "rect",
+          "x": 65,
+          "y": 61,
+          "width": "w",
+          "height": 5,
+          "role": "result"
+        },
+        {
+          "shape": "text",
+          "x": 65,
+          "y": 91,
+          "text": "地点修饰槽",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 15,
+          "y": 112,
+          "text": "修饰槽开启时读入“在海边”",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "role": "label",
+          "x": 67,
+          "y": 40,
+          "text": "在海边",
+          "when": "extra"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "修饰槽开关为 {extra}（0 省略，1 读入）。谁做什么，始终是“旅人看见灯塔”。",
+  "fallback": "“旅人在海边看见灯塔”多交代了地点。删去“在海边”，主语、谓语和宾语仍能组成完整句。",
+  "presets": [
+    {
+      "label": "加入地点",
+      "values": {
+        "extra": 1
+      }
+    }
+  ]
+}

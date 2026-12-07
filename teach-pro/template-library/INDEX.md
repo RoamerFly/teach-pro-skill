@@ -10,10 +10,16 @@
 
 将 [折页数据](showcases/hinge.json) 复制到作者目录 `views/0001-lesson/fold.json`，正文在对应知识点旁写 `<!-- learning-view: fold -->`。计划 interactions 增加 type 为 scene 的条目，id 与 anchor 对应 view-fold，填写实际知识点、独立正文 static_anchor、状态、输入、预期结果及 assets/learning-view.js 和 assets/learning-view.css。用正常作者渲染命令构建。续课可以在独立输出目录构建新增页，再按原续课流程追加其页面、计划和所用共享资产。
 
-每个状态有 name、explanation 和可选 values。共享 geometry 或单态 geometry 接受 rect、line、circle，各自使用标准 SVG 数值属性，坐标在 0–100 之间。字段可为常量、变量名或三元数组，例如 `["+",20,["*",2,"length"]]`。解释中的 `{length}` 从同一份状态取数。初始状态位于首项，点击其按钮可复位。关闭脚本即可一次读完全部状态。连续输入请选用已有参数实验；解释分歧可使用引文和并列解读。
+每个状态有 name、explanation 和可选 values。共享 geometry 或单态 geometry 接受 rect、line、circle，各自使用标准 SVG 数值属性，坐标在 0–100 之间。字段可为常量、变量名或三元数组，例如 `["+",20,["*",2,"length"]]`。解释中的 `{length}` 从同一份状态取数。初始状态位于首项，点击其按钮可复位。关闭脚本即可一次读完全部状态。连续输入可直接选用 v2 或已有参数实验；解释分歧可使用引文和并列解读。
 
 ## 观察与验收
 
 先在纸上算出两个状态的输出，再检查图元坐标与相邻解释。默认裸数据编辑框可换成具名预设；一条无单位的曲线应标明量纲；重复的按钮若只改变颜色，应补上随条件变化的知识对象。窄屏下检查文字、触控和图例，打印时应可读出全部关键状态。操作记录与掌握证据各自保存在合适的位置。
 
 新设计先留在课程目录。经维护者授权，移除私人材料、查重、核对来源许可，用第二个领域复现后再更新索引与版本；已有课程保留原资源。
+
+## 第四阶段设计入口
+
+[离线精品图解](showcases/index.html) · [读图与改造说明](showcases/README.md) · [声明与原创组件](extension/author.md) · [错误尺度前后对照](anti-patterns/scale.html)。
+
+先确定观察对象，按知识关系检索，例如 `python scripts/design_patterns.py interval boundary`。只读取命中的一两个条目。需要改几何或生命周期时再看对应源码。宽图、正文栏、图旁注、公式推导、时间轴、同尺度并列使用 style.css 中的 wide-stage、prose-column、figure-note、formula-step、teaching-timeline、figure-pair；旧实验控件与读数沿用 interactive.css。图形颜色用 ink-primary、ink-result、ink-alternate；文本标签、虚实线或形状同时传达状态。没有合适模式时直接按作者协议设计。

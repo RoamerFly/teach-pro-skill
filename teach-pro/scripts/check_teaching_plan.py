@@ -420,6 +420,13 @@ def check_teaching_plans(course, strict=False):
                 text(interaction.get(field), loc + '.' + field)
             strings(interaction.get('inputs'), loc + '.inputs')
             strings(interaction.get('states'), loc + '.states', True)
+            design = interaction.get('design')
+            if isinstance(design, dict) and design.get('pattern_ids'):
+                from design_patterns import catalog
+                names = catalog()
+                for name in strings(design['pattern_ids'], loc + '.design.pattern_ids'):
+                    if name not in names:
+                        error(loc + '.design.pattern_ids', 'PLAN_PATTERN', '找不到设计模式：' + name)
             for asset in strings(interaction.get('assets'), loc + '.assets'):
                 target = safe_local(asset, ('assets',))
                 if not target or not target.is_file():

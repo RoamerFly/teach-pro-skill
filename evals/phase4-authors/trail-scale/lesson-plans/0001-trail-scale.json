@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-trail-scale",
+  "page": "lessons/0001-trail-scale.html",
+  "mode": "qa",
+  "goals": [
+    "沿着一段有转弯的路线量出图上长度，并换算出实际水平距离"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "从生活语言引入术语"
+    ],
+    "self_report": [
+      "请求指定零基础"
+    ],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "unit",
+      "name": "地图比例尺",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#scale-key-idea",
+      "source_ids": [],
+      "examples": [
+        "#scale-key-example"
+      ],
+      "visualization": "正文算式"
+    },
+    {
+      "concept_id": "trace",
+      "name": "沿路分段累加",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "unit"
+      ],
+      "depth": 2,
+      "status": "explained",
+      "teaching_anchor": "#follow-trail-idea",
+      "source_ids": [],
+      "examples": [
+        "#follow-trail-example"
+      ],
+      "visualization": "指针沿有直角转折的步道前进，累计图长与换算读数同步"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "scale-key",
+      "anchor": "#scale-key",
+      "question": "图上 1 厘米在山里有多远？",
+      "depends_on": [],
+      "concept_ids": [
+        "unit"
+      ],
+      "reasoning_chain": [
+        "读比例尺的两个数",
+        "把两端放在同一单位",
+        "把实地厘米换成米"
+      ],
+      "worked_example_anchors": [
+        "#scale-key-example"
+      ],
+      "boundaries": "数字比例尺按标注时的地图尺寸使用",
+      "transition": "把一厘米的换算用于整条路线"
+    },
+    {
+      "chapter_id": "follow-trail",
+      "anchor": "#follow-trail",
+      "question": "路在水井处拐弯，该量哪条线？",
+      "depends_on": [
+        "scale-key"
+      ],
+      "concept_ids": [
+        "trace"
+      ],
+      "reasoning_chain": [
+        "照步行顺序分段",
+        "相加得到路线图长",
+        "按每厘米米数换算"
+      ],
+      "worked_example_anchors": [
+        "#follow-trail-example"
+      ],
+      "boundaries": "平面图上的折线给出水平估计；坡度与未画的小弯影响实际步行里程",
+      "transition": "换一幅图核算新步道"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "try",
+      "anchor": "#try",
+      "required_concepts": [
+        "unit",
+        "trace"
+      ],
+      "required_depth": 2,
+      "operations": [
+        "把实地厘米换为米",
+        "累计图长并乘单位距离"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "unit",
+          "anchor": "#scale-key-idea"
+        },
+        {
+          "concept_id": "trace",
+          "anchor": "#follow-trail-idea"
+        }
+      ],
+      "answer_example_anchors": [
+        "#scale-key-example",
+        "#follow-trail-example"
+      ],
+      "transfer": "新图标着 1∶50 000，步道在拐角前后两段分别长 1.5 厘米和 2.5 厘米。全程约多少千米？",
+      "required": false,
+      "minutes": 1,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "view-trail",
+      "anchor": "#view-trail",
+      "type": "scene",
+      "concept_ids": [
+        "unit",
+        "trace"
+      ],
+      "static_anchor": "#follow-trail-example",
+      "model": "随累计图长分段插值；实地米数=图长×250",
+      "inputs": [
+        "沿路量到的图长"
+      ],
+      "states": [
+        "起点",
+        "第一处转弯",
+        "第二处转弯",
+        "营地"
+      ],
+      "expected_output": "5 厘米在林口，1250 米；9 厘米在营地，2250 米",
+      "assets": [
+        "assets/learning-view.js",
+        "assets/learning-view.css"
+      ]
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 9,
+    "exploration_minutes": 3,
+    "assessment_minutes": 1
+  }
+}

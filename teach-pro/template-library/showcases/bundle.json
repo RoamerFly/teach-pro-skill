@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "goal": "必须整包购买时，用量与付款还成正比吗？",
+  "inputs": {
+    "need": {
+      "kind": "range",
+      "label": "需要的数量",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "initial": 3,
+      "unit": "张"
+    }
+  },
+  "derived": {
+    "packs": [
+      "if",
+      [
+        "lt",
+        "need",
+        5
+      ],
+      1,
+      2
+    ],
+    "cost": [
+      "*",
+      6,
+      "packs"
+    ]
+  },
+  "views": [
+    {
+      "label": "四张一包 · 虚线是第一包边界",
+      "shapes": [
+        {
+          "shape": "rect",
+          "x": 25,
+          "y": 34,
+          "width": [
+            "*",
+            32,
+            "need"
+          ],
+          "height": 23,
+          "role": "current"
+        },
+        {
+          "shape": "line",
+          "x1": 153,
+          "y1": 16,
+          "x2": 153,
+          "y2": 78,
+          "role": "guide"
+        },
+        {
+          "shape": "text",
+          "x": 34,
+          "y": 93,
+          "text": "1",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 66,
+          "y": 93,
+          "text": "2",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 98,
+          "y": 93,
+          "text": "3",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 130,
+          "y": 93,
+          "text": "4",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 162,
+          "y": 93,
+          "text": "5",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 194,
+          "y": 93,
+          "text": "6",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 226,
+          "y": 93,
+          "text": "7",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 258,
+          "y": 93,
+          "text": "8",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "需要 {need} 张，须买 {packs} 包，付款 {cost} 元。",
+  "fallback": "从四张变成五张，只多用一张，却需要再买整包。每包六元时付款从六元跳到十二元。",
+  "presets": [
+    {
+      "label": "四张",
+      "values": {
+        "need": 4
+      }
+    },
+    {
+      "label": "五张",
+      "values": {
+        "need": 5
+      }
+    }
+  ]
+}

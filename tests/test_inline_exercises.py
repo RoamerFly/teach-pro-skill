@@ -42,7 +42,9 @@ class InlineExerciseTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as temp:
                 course = build_minimal(Path(temp) / 'course', 'lesson')
                 page = next((course / 'lessons').glob('*.html'))
-                text = page.read_text(encoding='utf-8').replace('<article class="lesson-body">', '<article class="lesson-body"><section data-exercise="open">' + content + '</section>')
+                text = page.read_text(encoding='utf-8')
+                self.assertIn('</article>', text)
+                text = text.replace('</article>', '<section data-exercise="open">' + content + '</section></article>', 1)
                 page.write_text(text, encoding='utf-8')
                 self.assertIn(code, {i['code'] for i in check_course(course)['issues']})
 

@@ -1772,3 +1772,19 @@ html[data-theme="dark"] th { background: var(--surface-2); }
   html:not(.has-course-js) .page-shell { display: block; }
   html:not(.has-course-js) .nav-toggle { display: none; }
 }
+
+/* Shared editorial and graphic roles inherit each course theme. */
+:root {
+  --ink-primary: var(--accent); --ink-reference: var(--muted); --ink-result: var(--text);
+  --ink-alternate: light-dark(#74548b, #d5adef);
+  --paper: var(--surface); --paper-inset: var(--surface-2); --rule: var(--border);
+  --teaching-gap: clamp(.85rem, 2vw, 1.65rem);
+  --figure-line: 2px; --measure-prose: 68ch; --control-height: 2.75rem;
+}
+.teaching-article .prose-column { max-inline-size:var(--measure-prose); margin-inline:auto; }
+.teaching-article .wide-stage { max-inline-size:100%; margin-inline:auto; }
+.figure-pair, .figure-note { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:var(--teaching-gap); align-items:start; }
+.formula-step { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4em 1em; padding:.55em 0; border-block-end:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+.figure-aside { padding-inline-start:1em; border-inline-start:2px solid var(--ink-primary); color:var(--muted); }
+.teaching-timeline { padding-inline-start:1.4em; border-inline-start:1px solid var(--rule); }
+.teaching-timeline > li { padding-block:.35em; }

@@ -12,6 +12,9 @@ SKILL = Path(__file__).resolve().parents[1]
 NAMES = ('style.css', 'course.js', 'sync.js', 'interactive.js', 'interactive.css', 'homework.js', 'homework.css', 'tutor.js')
 
 
+OPTIONAL = ('learning-view.js', 'learning-view.css')
+
+
 def digest(data):
     return sha256(data).hexdigest()
 
@@ -25,7 +28,7 @@ def checked(course):
     for folder in ('assets', '.teach-asset-backups'):
         if (root / folder).is_symlink() or not (root / folder).resolve().is_relative_to(root):
             raise ValueError('Course asset and backup directories must stay inside the workspace')
-    for name in NAMES:
+    for name in NAMES + OPTIONAL:
         target = root / 'assets' / name
         if target.is_symlink():
             raise ValueError('Refusing symlink asset: ' + name)
@@ -34,7 +37,8 @@ def checked(course):
 
 def upgrade(course, apply=False):
     root = checked(Path(course))
-    changed = [name for name in NAMES if not (root / 'assets' / name).exists()
+    assets = NAMES + tuple(n for n in OPTIONAL if (root / 'assets' / n).is_file())
+    changed = [name for name in assets if not (root / 'assets' / name).exists()
                or (root / 'assets' / name).read_bytes() != (SKILL / 'assets' / name).read_bytes()]
     result = {'mode': 'apply' if apply else 'preview', 'files': changed,
               'preserved': 'lesson HTML, save keys, records, chats, settings and credentials'}
@@ -67,7 +71,7 @@ def rollback(course, backup_id):
     if backup.is_symlink() or not backup.resolve().is_relative_to(root / '.teach-asset-backups'):
         raise ValueError('Invalid backup directory')
     manifest = json.loads((backup / 'manifest.json').read_text(encoding='utf-8'))
-    if not isinstance(manifest, dict) or not manifest or set(manifest) - set(NAMES):
+    if not isinstance(manifest, dict) or not manifest or set(manifest) - set(NAMES + OPTIONAL):
         raise ValueError('Invalid backup manifest')
     for name, info in manifest.items():
         target = root / 'assets' / name

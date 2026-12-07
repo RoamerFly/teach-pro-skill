@@ -398,8 +398,13 @@
       stages.forEach(stage => {
         const wrap = doc.createElement('div'); wrap.className = 'lab-matrix-wrap';
         const table = doc.createElement('table'), caption = doc.createElement('caption'), body = doc.createElement('tbody'); caption.textContent = stage.label;
-        stage.value.forEach((row, i) => { const tr = doc.createElement('tr'); row.forEach((v, j) => { const td = doc.createElement('td'); td.textContent = number(v); td.dataset.cell = `${i},${j}`; td.tabIndex = 0; td.setAttribute('aria-label', `${stage.label}，第 ${i + 1} 行第 ${j + 1} 列：${number(v)}`); tr.append(td); }); body.append(tr); });
-        table.append(caption, body); wrap.append(table); resultNode.append(wrap);
+        const header = table.createTHead().insertRow();
+        const corner = doc.createElement('th'); corner.textContent = '行 / 列'; header.append(corner);
+        stage.value[0].forEach((_, j) => { const th = doc.createElement('th'); th.scope = 'col'; th.textContent = j + 1; header.append(th); });
+        stage.value.forEach((row, i) => { const tr = doc.createElement('tr');
+          const th = doc.createElement('th'); th.scope = 'row'; th.textContent = i + 1; tr.append(th);
+          row.forEach((v, j) => { const td = doc.createElement('td'); td.textContent = number(v); td.dataset.cell = `${i},${j}`; td.tabIndex = 0; td.setAttribute('aria-label', `${stage.label}，第 ${i + 1} 行第 ${j + 1} 列：${number(v)}`); tr.append(td); }); body.append(tr); });
+        table.prepend(caption); table.append(body); wrap.append(table); resultNode.append(wrap);
       });
       const activate = td => {
         resultNode.querySelectorAll('td').forEach(cell => cell.classList.toggle('is-current', cell === td));

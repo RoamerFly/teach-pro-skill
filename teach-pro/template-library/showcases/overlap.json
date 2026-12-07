@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "goal": "两间排练室同时使用了多久？",
+  "inputs": {
+    "start": {
+      "kind": "range",
+      "label": "乙组开始时间",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "initial": 3,
+      "unit": "时"
+    }
+  },
+  "derived": {
+    "end": [
+      "+",
+      2,
+      "start"
+    ],
+    "overlap": [
+      "max",
+      0,
+      [
+        "-",
+        [
+          "min",
+          6,
+          "end"
+        ],
+        [
+          "max",
+          2,
+          "start"
+        ]
+      ]
+    ],
+    "x": [
+      "+",
+      35,
+      [
+        "*",
+        28,
+        "start"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "label": "时间轴 · 同一刻度，单位为小时",
+      "shapes": [
+        {
+          "shape": "line",
+          "x1": 35,
+          "y1": 87,
+          "x2": 287,
+          "y2": 87,
+          "role": "context"
+        },
+        {
+          "shape": "rect",
+          "x": 91,
+          "y": 17,
+          "width": 112,
+          "height": 16,
+          "role": "current"
+        },
+        {
+          "shape": "rect",
+          "x": "x",
+          "y": 51,
+          "width": 56,
+          "height": 16,
+          "role": "result"
+        },
+        {
+          "shape": "text",
+          "x": 5,
+          "y": 31,
+          "text": "甲",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 5,
+          "y": 65,
+          "text": "乙",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 32,
+          "y": 106,
+          "text": "0",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 60,
+          "y": 106,
+          "text": "1",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 88,
+          "y": 106,
+          "text": "2",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 116,
+          "y": 106,
+          "text": "3",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 144,
+          "y": 106,
+          "text": "4",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 172,
+          "y": 106,
+          "text": "5",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 200,
+          "y": 106,
+          "text": "6",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 228,
+          "y": 106,
+          "text": "7",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 256,
+          "y": 106,
+          "text": "8",
+          "role": "label"
+        },
+        {
+          "shape": "text",
+          "x": 284,
+          "y": 106,
+          "text": "9",
+          "role": "label"
+        }
+      ],
+      "size": [
+        320,
+        120
+      ]
+    }
+  ],
+  "feedback": "甲组 2–6 时；乙组 {start}–{end} 时。共同使用 {overlap} 小时。",
+  "fallback": "先找两组中较晚的开始，再找较早的结束。两段只在端点相接时，共同使用的时长为零。",
+  "presets": [
+    {
+      "label": "刚好相接",
+      "values": {
+        "start": 6
+      }
+    },
+    {
+      "label": "完全错开",
+      "values": {
+        "start": 7
+      }
+    }
+  ]
+}
