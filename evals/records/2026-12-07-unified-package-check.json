@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-07",
+  "stage": "unified-built-and-live-verified",
+  "source_revision": "d9eff7555435200ee6dd8d6b0853fdf3e4ad649d",
+  "package": {
+    "version": "1.2.2",
+    "channel": "development",
+    "layout": "unified",
+    "source_revision": "d9eff7555435200ee6dd8d6b0853fdf3e4ad649d",
+    "minimum_python": "3.10",
+    "archive": {
+      "file": "teach-pro.zip",
+      "bytes": 346917,
+      "sha256": "362fe223e617302bb5d9ff3751258072b29723596bec36760e8a7cd298172339",
+      "members": 88,
+      "source_byte_parity": true
+    }
+  },
+  "checks": {
+    "python": {
+      "total": 186,
+      "passed": 177,
+      "skipped": 9
+    },
+    "node": 44,
+    "streaming": 40,
+    "skill_metadata": "passed",
+    "installed_course_pages": 4,
+    "installed_course_warnings": 0,
+    "source_files_equal_archive": true,
+    "public_zip_equals_local_zip": true
+  },
+  "local_distribution": {
+    "current": "competition-submission/current",
+    "zip_count": 1,
+    "old_variants_archived": true,
+    "competition_files_preserved": 238
+  },
+  "live": {
+    "url": "https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip",
+    "sha256": "362fe223e617302bb5d9ff3751258072b29723596bec36760e8a7cd298172339",
+    "bytes": 346917,
+    "members": 88,
+    "online_matches_current_zip": true,
+    "single_source_layout": true,
+    "chinese_identity_preserved": true,
+    "hub_credential_guidance_preserved": true
+  },
+  "ci": {
+    "pages.yml": {
+      "id": 47787545780,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/47787545780",
+      "head_sha": "d9eff7555435200ee6dd8d6b0853fdf3e4ad649d",
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "release.yml": {
+      "id": 47787545762,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/47787545762",
+      "head_sha": "d9eff7555435200ee6dd8d6b0853fdf3e4ad649d",
+      "jobs": [
+        {
+          "name": "Python 3.10 / ubuntu-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.12 / windows-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.10 / windows-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.12 / ubuntu-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.12 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.10 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build verified unified Skill package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish stable GitHub Release",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  },
+  "new_release_created": false,
+  "historical_releases_preserved": true
+}
