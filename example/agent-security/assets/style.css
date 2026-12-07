@@ -1596,12 +1596,21 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
   .content-dialog-header { padding-inline: 0; background: transparent; }
 }
 .reading-focus { max-width: 68ch; margin-inline: auto; }
-.reading-focus blockquote {
+/* Keep the evidence visible when a reader follows a link back to the source. */
+:where(.lesson-body, .reading-focus) blockquote {
   margin: 1.1rem 0;
-  padding: .35rem 1rem;
-  border-left: 3px solid var(--accent);
+  padding: .65rem 1rem;
+  border-inline-start: 3px solid var(--accent);
   background: var(--surface-2);
-  font-size: 1.04rem;
+}
+.lesson-body mark {
+  color: var(--text);
+  background: var(--accent-soft);
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: .22em;
+}
+.lesson-body :where(blockquote, mark)[id] {
+  scroll-margin-block-start: calc(var(--lesson-toolbar-height, 76px) + 1rem);
 }
 .process-steps { list-style: none; counter-reset: lesson-step; padding: 0; margin: 1rem 0; }
 .process-steps > li {
