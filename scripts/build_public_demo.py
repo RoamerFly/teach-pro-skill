@@ -21,7 +21,8 @@ SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RS
 
 def snapshot(ref):
     revision = subprocess.check_output(['git', 'rev-parse', ref], cwd=ROOT, text=True).strip()
-    raw = subprocess.check_output(['git', 'archive', '--format=zip', revision, '--', 'teach-pro', DEMO, SHOWCASE], cwd=ROOT)
+    raw = subprocess.check_output(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
+                                   'archive', '--format=zip', revision, '--', 'teach-pro', DEMO, SHOWCASE], cwd=ROOT)
     with ZipFile(io.BytesIO(raw)) as archive:
         files = {i.filename: (i, archive.read(i)) for i in archive.infolist() if not i.is_dir()}
     return revision, files

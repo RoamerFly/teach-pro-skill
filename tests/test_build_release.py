@@ -53,6 +53,21 @@ class BuildReleaseTests(unittest.TestCase):
             self.assertEqual(first['archive']['file'], 'teach-pro.zip')
             self.assertEqual(first['channel'], 'development')
 
+    def test_snapshot_uses_git_blob_bytes_for_licenses_json_and_markdown(self):
+        revision, files = release.snapshot('HEAD')
+        for name in ['teach-pro/UPSTREAM-LICENSE', 'teach-pro/assets/vendor/marked.LICENSE',
+                     'teach-pro/references/examples/statistics-adaptive/cases.json', 'teach-pro/SKILL.md']:
+            blob = subprocess.check_output(['git', 'show', revision + ':' + name], cwd=ROOT)
+            self.assertEqual(files[name][1], blob, name)
+
+    def test_package_timestamp_does_not_depend_on_source_archive_timezone(self):
+        with tempfile.TemporaryDirectory() as temp:
+            shifted = {name: (ZipInfo(name, (2030, 6, 1, 8, 0, 0)), data)
+                       for name, (_, data) in self.files.items()}
+            first = release.build_files(self.files, Path(temp) / 'a', 'same-source')
+            second = release.build_files(shifted, Path(temp) / 'b', 'same-source')
+            self.assertEqual(first, second)
+
     def test_tag_mismatch_is_rejected_before_writing(self):
         with tempfile.TemporaryDirectory() as temporary:
             target=Path(temporary)/'release'

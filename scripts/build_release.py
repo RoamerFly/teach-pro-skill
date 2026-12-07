@@ -51,7 +51,8 @@ def check_member(name, data):
 
 def write_member(archive, name, data, original=None):
     check_member(name, data)
-    info = ZipInfo(name, original.date_time if original else (2026, 1, 1, 0, 0, 0))
+    # Revision provenance lives in the manifest; ZIP timestamps stay timezone-independent.
+    info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
     info.create_system = 3
     info.compress_type = ZIP_DEFLATED
     info.external_attr = (0o100755 if name.endswith(('.sh', '.command')) else 0o100644) << 16
@@ -76,7 +77,8 @@ def extract_archive(archive_path, output):
 
 def snapshot(ref='HEAD'):
     revision = subprocess.check_output(['git', 'rev-parse', '--verify', ref + '^{commit}'], cwd=ROOT, text=True).strip()
-    raw = subprocess.check_output(['git', 'archive', '--format=zip', revision, '--', 'teach-pro'], cwd=ROOT)
+    raw = subprocess.check_output(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
+                                   'archive', '--format=zip', revision, '--', 'teach-pro'], cwd=ROOT)
     with ZipFile(io.BytesIO(raw)) as archive:
         files = {info.filename: (info, archive.read(info)) for info in archive.infolist() if not info.is_dir()}
     return revision, files
