@@ -35,16 +35,22 @@
       collapseButton.title = collapsed ? '展开左侧导航' : '收起左侧导航';
     };
     if (collapseButton.parentElement !== sidebar) sidebar.prepend(collapseButton);
-    let savedCollapse = window.matchMedia?.('(max-width: 900px)')?.matches ?? false;
-    if (storage) { try { const saved = storage.getItem(collapseKey); if (saved !== null) savedCollapse = saved === '1'; } catch {} }
-    updateCollapse(savedCollapse);
-    window.addEventListener?.('pageshow', event => {
-      if (event.persisted && storage) { try { const saved = storage.getItem(collapseKey); if (saved !== null) updateCollapse(saved === '1'); } catch {} }
+    const compact = window.matchMedia?.('(max-width: 900px)');
+    let preference = null;
+    const readPreference = () => {
+      try { if (storage) preference = storage.getItem(collapseKey); } catch {}
+      updateCollapse(preference === null ? Boolean(compact?.matches) : preference === '1');
+    };
+    readPreference();
+    compact?.addEventListener?.('change', () => {
+      if (preference === null) updateCollapse(compact.matches);
     });
+    window.addEventListener?.('pageshow', event => { if (event.persisted) readPreference(); });
     collapseButton.addEventListener('click', () => {
       const collapsed = !shell.classList.contains('is-sidebar-collapsed');
+      preference = collapsed ? '1' : '0';
       updateCollapse(collapsed);
-      if (storage) { try { storage.setItem(collapseKey, collapsed ? '1' : '0'); } catch {} }
+      try { storage?.setItem(collapseKey, preference); } catch {}
     });
   }
 

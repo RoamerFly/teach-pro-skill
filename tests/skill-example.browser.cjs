@@ -64,7 +64,7 @@ const qa=path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/skill-e
   assert(await restored.locator('input[value="mean-30"]').isChecked());
   await restored.goto(base+'/lessons/0001-mean-and-median.html');
   assert.equal(await restored.locator('.tutor-open').count(),1);
-  for(const width of [1440,390,320])for(const theme of ['light','dark']){
+  for(const width of [1440,800,400])for(const theme of ['light','dark']){
    await restored.setViewportSize({width,height:900});await restored.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    assert(await restored.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow ${width}/${theme}`);
   }

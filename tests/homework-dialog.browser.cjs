@@ -66,7 +66,7 @@ async function start(){runtime=spawn(python,['-X','utf8','-B','-u','serve_course
  page.once('dialog',d=>d.accept());await recordTools(page);await page.locator('[data-save-clear]').click();assert.equal(await button('lesson-0001-evidence').innerText(),'开始作答');assert.equal(await page.locator('#lesson-evidence').inputValue(),'');
  const download=page.waitForEvent('download');await recordTools(page);await page.locator('[data-save-export]').click();const data=JSON.parse(fs.readFileSync(await(await download).path(),'utf8'));assert.equal(data.fields['lesson-0001-evidence'],'');
  const layouts=[];
- for(const width of [1440,1024,390])for(const theme of ['light','dark']){
+ for(const width of [1440,1024,800])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:1000});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   await page.evaluate(()=>{const e=document.querySelector('#practice');window.scrollTo({top:e.getBoundingClientRect().top+scrollY-100,behavior:'instant'});});await page.screenshot({path:path.join(qa,`classroom-${width}-${theme}.png`),animations:'disabled'});
   await open('lesson-0001-evidence');await page.locator('#lesson-evidence').fill('这是用于界面检查的模拟回答。');

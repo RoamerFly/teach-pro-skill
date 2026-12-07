@@ -169,3 +169,7 @@ circle.lab-series-b { fill: var(--success); stroke: var(--surface); stroke-dasha
 .matrix-input-grid .matrix-source { border-block-end:3px solid var(--ink-primary); background:var(--accent-soft); }
 .matrix-editor summary { cursor:pointer; margin-block:.5em; color:var(--muted); }
 [data-interactive="matrix"][aria-invalid="true"] [data-matrix-result] { visibility:hidden; }
+
+.learning-lab [data-trace-state] { border-inline-start:2px dashed var(--rule); padding-inline-start:.85rem; }
+.learning-lab [data-trace-state="past"] { border-inline-start-style:solid; border-color:var(--ink-reference); }
+.learning-lab [data-trace-state="current"] { border-inline-start:4px solid var(--ink-primary); }

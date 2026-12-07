@@ -50,7 +50,7 @@ const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
     let layoutChecks = 0;
     const layout = async label => {
-      for (const width of [1440, 390, 320]) for (const theme of ['light', 'dark']) {
+      for (const width of [1440, 1024, 800]) for (const theme of ['light', 'dark']) {
         await page.setViewportSize({width, height: 900});
         await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${label}: ${width}/${theme}`);

@@ -53,6 +53,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     matches = lookup(args.tags)
     for entry in matches:
-        print(entry["id"], entry["entry"], " + ".join(entry["combine"]))
+        print(entry["id"], entry["entry"], entry.get("composition", ""), entry.get("preview", ""), " + ".join(entry["combine"]))
     if not matches:
         print("Invent: template-library/extension/author.md")

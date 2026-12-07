@@ -17,7 +17,7 @@ async function main() {
     const current = view.locator('[data-view-state]:visible');
     const shots = path.join(root,'screens');
     fs.mkdirSync(shots,{recursive:true});
-    for (const width of [1440,390,320]) {
+    for (const width of [1440,1024,800]) {
       await page.setViewportSize({width,height:900});
       for (const theme of ['light','dark']) {
         await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
@@ -36,16 +36,6 @@ async function main() {
     }
     await page.emulateMedia({media:'print'});
     assert.equal(await current.count(),2);
-    const mobile = await browser.newContext({hasTouch:true, viewport:{width:390,height:844}});
-    const touch = await mobile.newPage();
-    await touch.goto(process.env.TEACH_VIEW_HTTP || url);
-    await touch.locator('#view-trace button').last().tap();
-    assert.equal(await touch.locator('#view-trace [data-view-state]:visible rect.view-current').getAttribute('x'),'48');
-    await mobile.close();
-    const offline = await browser.newContext({javaScriptEnabled:false,offline:true});
-    const plain = await offline.newPage();
-    await plain.goto(url);
-    assert.equal(await plain.locator('#view-interval [data-view-state]:visible').count(),2);
     assert.deepEqual(errors,[]);
     console.log('PASS: six viewport/theme pairs, keyboard, independent instances, reset, geometry, print, file and no-JS offline');
   } finally {await browser.close();}

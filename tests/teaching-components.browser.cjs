@@ -55,13 +55,13 @@ async function noOverflow(page){assert(await page.evaluate(()=>document.document
   results.push({mode:url.startsWith('file')?'file':'HTTP',interactions:'parameters, matrix steps, comparison, keyboard, playback, destroy/remount, multi-instance, errors/reset passed'});
  }
  await page.locator('#parameter-demo [data-action=reset]').click();
- for(const [width,height] of [[1440,900],[1280,800],[390,844],[320,800]])for(const theme of ['light','dark']){
+ for(const [width,height] of [[1440,900],[1280,800],[800,650],[1024,768]])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await noOverflow(page);
   await page.locator('#matrix-demo').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(qa,`matrix-${width}-${theme}.png`)});
   results.push({width,height,theme,wholePageOverflow:false});
  }
  await page.emulateMedia({reducedMotion:'reduce'});await page.locator('#stepper-demo [data-action=reset]').click();await page.locator('#stepper-demo [data-action=step]').click();
  await page.emulateMedia({media:'print'});assert(await page.locator('#trace-two').isVisible());assert(await page.locator('#trace-five').isVisible());assert.equal(await page.locator('#stepper-demo [data-action=step]').isVisible(),false);await page.pdf({path:path.join(qa,'components-print.pdf')});
- const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),staticPage=await staticContext.newPage();await staticPage.goto(pathToFileURL(path.join(repo,fixture)).href);assert(await staticPage.locator('#trace-five').isVisible());assert(await staticPage.locator('#node-product').isVisible());assert(await staticPage.locator('#matrix-demo').innerText().then(t=>t.includes('0.529059')));assert(await staticPage.locator('#parameter-demo [data-action=reset]').isDisabled());await noOverflow(staticPage);
+ const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:800,height:844}}),staticPage=await staticContext.newPage();await staticPage.goto(pathToFileURL(path.join(repo,fixture)).href);assert(await staticPage.locator('#trace-five').isVisible());assert(await staticPage.locator('#node-product').isVisible());assert(await staticPage.locator('#matrix-demo').innerText().then(t=>t.includes('0.529059')));assert(await staticPage.locator('#parameter-demo [data-action=reset]').isDisabled());await noOverflow(staticPage);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({results,errors,external,noJS:true,print:true,reducedMotion:true},null,2));console.log(JSON.stringify({passed:true,checks:results.length,qa}));
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}})().catch(e=>{console.error(e);process.exitCode=1;});

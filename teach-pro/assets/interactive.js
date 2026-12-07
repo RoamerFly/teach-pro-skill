@@ -510,7 +510,10 @@
     let index = Math.max(0, steps.findIndex(step => step.id === c.restored?.step)), timer = null;
     const stop = () => { scope.clearInterval(timer); timer = null; const play = c.find('[data-action="play"]'); if (play) { play.textContent = '播放'; play.setAttribute('aria-pressed', 'false'); } };
     const draw = () => {
-      steps.forEach((step, i) => step.classList.toggle('is-current', i === index));
+      steps.forEach((step, i) => {
+        step.classList.toggle('is-current', i === index);
+        step.dataset.traceState = i < index ? 'past' : i === index ? 'current' : 'pending';
+      });
       choices.forEach(button => { const active = button.dataset.stepGo === steps[index].id; button.setAttribute('aria-current', active ? 'step' : 'false'); button.setAttribute('aria-controls', button.dataset.stepGo); });
       root.querySelectorAll('[data-state-for]').forEach(node => node.classList.toggle('is-current', node.dataset.stateFor === steps[index].id));
       const lines = (steps[index].dataset.lines || '').split(/[ ,]+/);
@@ -528,7 +531,7 @@
     c.on('[data-action="reset"]', 'click', () => { stop(); select(0); });
     c.on('[data-action="play"]', 'click', () => { if (timer) return stop(); if (index === steps.length - 1) select(0); const play = c.find('[data-action="play"]'); play.textContent = '暂停'; play.setAttribute('aria-pressed', 'true'); timer = scope.setInterval(c.safely(() => select(index + 1)), 1800); });
     c.listen(doc, 'visibilitychange', () => { if (doc.hidden) stop(); });
-    c.cleanup(() => { stop(); root.querySelectorAll('.is-current').forEach(node => node.classList.remove('is-current')); }); draw();
+    c.cleanup(() => { stop(); steps.forEach(step => delete step.dataset.traceState); root.querySelectorAll('.is-current').forEach(node => node.classList.remove('is-current')); }); draw();
   });
   register('dependency', (root, c) => {
     const buttons = [...root.querySelectorAll('[data-node]')], panels = [...root.querySelectorAll('[data-node-panel]')];
@@ -558,6 +561,11 @@
       select(active ? button : null);
     });
     c.on('[data-action="reset"]', 'click', () => select(null));
+    c.cleanup(() => {
+      for (const note of notes) note.hidden = false;
+      for (const button of buttons) button.removeAttribute('aria-pressed');
+      if (fallback) { fallback.hidden = false; fallback.textContent = initial; }
+    });
     select(null);
   });
 })(typeof window === 'object' ? window : globalThis);

@@ -201,7 +201,7 @@ test('Tutor modal, configuration, retries and local history work through the run
     assert.equal(calls.length, beforeIme);
     await page.locator('#tutor-message').press('Shift+Enter'); assert.ok((await page.locator('#tutor-message').inputValue()).includes('\n'));
     await page.locator('#tutor-message').fill('');
-    for (const [name, width, height, theme, visual] of [ ['04-chat-dark', 1440, 900, 'dark', 'systems'], ['05-chat-medium', 1280, 720, 'light', 'studio'], ['06-chat-mobile', 390, 844, 'dark', 'nature'] ]) {
+    for (const [name, width, height, theme, visual] of [ ['04-chat-dark', 1440, 900, 'dark', 'systems'], ['05-chat-medium', 1280, 720, 'light', 'studio'], ['06-chat-split', 800, 650, 'dark', 'nature'] ]) {
       await page.setViewportSize({ width, height }); await page.evaluate(({ theme, visual }) => { document.documentElement.dataset.theme = theme; document.documentElement.dataset.visualTheme = visual; }, { theme, visual });
       await checkComposer();
       await page.screenshot({ path: path.join(qa, name + '.png'), animations: 'disabled' });
@@ -236,10 +236,10 @@ test('Tutor modal, configuration, retries and local history work through the run
     await wait(page, () => document.querySelector('[data-tutor-model]').textContent === 'demo-second');
     await ask('使用切换后的模型继续答疑');
     assert.equal(calls.filter(call => call.kind === 'chat').at(-1).payload.model, 'demo-second');
-    await another.setViewportSize({ width: 390, height: 844 });
+    await another.setViewportSize({ width: 800, height: 844 });
     await another.reload(); await wait(another, () => !document.querySelector('[data-key-toggle]').disabled);
     await another.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await another.screenshot({ path: path.join(qa, '07-settings-mobile-dark.png'), fullPage: true, animations: 'disabled' });
+    await another.screenshot({ path: path.join(qa, '07-settings-split-dark.png'), fullPage: true, animations: 'disabled' });
     await checkSettingsRow(another);
     assert.ok(await another.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('[data-tutor-close]').click();

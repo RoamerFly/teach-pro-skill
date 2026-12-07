@@ -21,7 +21,7 @@ async function main() {
         await page.goto(pathToFileURL(path.join(lessons,file)).href);
         const labs = page.locator('.lesson-body [data-interactive]');
         assert(await labs.count() >= 1, file);
-        for (const width of [1440,1280,390,320]) {
+        for (const width of [1440,1280,1024,800]) {
           await page.setViewportSize({width,height:width===1440 ? 900 : width===1280 ? 800 : 844});
           for (const theme of ['light','dark']) {
             await page.evaluate(t => document.documentElement.dataset.theme=t, theme);

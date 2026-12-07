@@ -1722,3 +1722,14 @@ html[data-theme="dark"] th { background: var(--surface-2); }
 .figure-aside { padding-inline-start:1em; border-inline-start:2px solid var(--ink-primary); color:var(--muted); }
 .teaching-timeline { padding-inline-start:1.4em; border-inline-start:1px solid var(--rule); }
 .teaching-timeline > li { padding-block:.35em; }
+
+/* At high magnification an explicitly expanded outline needs its own line. */
+@media screen and (max-width: 36rem) {
+  .has-course-js .page-shell:not(.is-sidebar-collapsed) { display:block; }
+  .has-course-js .page-shell:not(.is-sidebar-collapsed) .sidebar {
+    position:relative; width:100%; height:min(18rem, 45dvh); padding-inline-end:2.3rem;
+  }
+  .has-course-js .page-shell:not(.is-sidebar-collapsed) .sidebar-collapse {
+    position:absolute; inset-inline-start:auto; inset-inline-end:.3rem; top:50%;
+  }
+}

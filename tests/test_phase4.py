@@ -69,6 +69,15 @@ class PhaseFour(unittest.TestCase):
             compile_scene("large",dict(scene(),views=[dict(size=[100,100],label="grid",
                           shapes=[dict(grid, columns=32, rows=32)]*6)]))
 
+    def test_compound_visibility_is_inherited(self):
+        primitives = [dict(shape="arrow", x1=0,y1=0,x2=10,y2=2,when="child"),
+                      dict(shape="grid", x=0,y=0,width=2,height=2,columns=1,rows=1)]
+        shapes = list(expand_shapes([dict(shape="group",when="parent",children=primitives)]))
+        for parent,child in ((0,0),(1,0),(0,1),(1,1)):
+            values = dict(parent=parent,child=child)
+            visibility = [evaluate(s["when"],values) for s in shapes]
+            self.assertEqual(visibility, [parent and child]*2 + [parent]*4)
+
     def test_scene_composition_and_ids(self):
         data = scene()
         for layout in ("annotated","figure","inline","paired"):

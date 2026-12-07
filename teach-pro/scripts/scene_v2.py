@@ -119,7 +119,11 @@ def expand_shapes(items, depth=0):
         tag = item["shape"]
         role = item.get("role", "context")
         if tag == "group":
-            yield from expand_shapes(item["children"], depth + 1)
+            for child in expand_shapes(item["children"], depth + 1):
+                child = dict(child)
+                if "when" in item:
+                    child["when"] = ["if", item["when"], child.get("when", 1), 0]
+                yield child
         elif tag == "arrow":
             # The triangular head follows the same endpoint and orientation as the shaft.
             x, y, ex, ey = (item[k] for k in ("x1", "y1", "x2", "y2"))
@@ -127,8 +131,9 @@ def expand_shapes(items, depth=0):
             length = ["sqrt", ["+", ["*", dx, dx], ["*", dy, dy]]]
             unit_x, unit_y = ["/", dx, ["max", length, 1e-9]], ["/", dy, ["max", length, 1e-9]]
             back_x, back_y = ["-", ex, ["*", 7, unit_x]], ["-", ey, ["*", 7, unit_y]]
-            yield dict(shape="line", role=role, x1=x, y1=y, x2=ex, y2=ey)
-            yield dict(shape="polygon", role=role, points=[[ex, ey],
+            condition = {"when": item["when"]} if "when" in item else {}
+            yield dict(shape="line", role=role, x1=x, y1=y, x2=ex, y2=ey, **condition)
+            yield dict(shape="polygon", role=role, **condition, points=[[ex, ey],
                        [["-", back_x, ["*", 3, unit_y]], ["+", back_y, ["*", 3, unit_x]]],
                        [["+", back_x, ["*", 3, unit_y]], ["-", back_y, ["*", 3, unit_x]]]])
         elif tag == "grid":
@@ -136,12 +141,13 @@ def expand_shapes(items, depth=0):
             cols, rows = item["columns"], item["rows"]
             require(type(cols) is int and type(rows) is int and 1 <= cols <= 32 and 1 <= rows <= 32
                     and width > 0 and height > 0, "Invalid grid extent or subdivisions")
+            condition = {"when": item["when"]} if "when" in item else {}
             for i in range(cols + 1):
                 at = x + width * i / cols
-                yield dict(shape="line", role=role, x1=at, x2=at, y1=y, y2=y+height)
+                yield dict(shape="line", role=role, x1=at, x2=at, y1=y, y2=y+height, **condition)
             for i in range(rows + 1):
                 at = y + height * i / rows
-                yield dict(shape="line", role=role, y1=at, y2=at, x1=x, x2=x+width)
+                yield dict(shape="line", role=role, y1=at, y2=at, x1=x, x2=x+width, **condition)
         else:
             yield item
 
