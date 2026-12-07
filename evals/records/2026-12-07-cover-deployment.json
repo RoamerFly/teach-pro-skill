@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "source_revision": "bcf6dce112cc129797669b600459ee5307b5a096",
+  "actions": {
+    "id": 47740681823,
+    "head_sha": "bcf6dce112cc129797669b600459ee5307b5a096",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/47740681823"
+  },
+  "verification": {
+    "status": "pass",
+    "images": [
+      {
+        "file": "cover-1.2.2.jpg",
+        "sha256": "f92f304749251ecb8572948d9e9be9363d54f2b9012655016c680ceb81121777",
+        "liveMatchesSource": true
+      },
+      {
+        "file": "cover.jpg",
+        "sha256": "f92f304749251ecb8572948d9e9be9363d54f2b9012655016c680ceb81121777",
+        "liveMatchesSource": true
+      }
+    ],
+    "githubReadmeImageMatchesSource": true,
+    "coverHtmlUsesCurrentScreenshot": true,
+    "dimensions": {
+      "width": 2880,
+      "height": 1620
+    }
+  }
+}
