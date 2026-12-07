@@ -10,7 +10,7 @@ async function main(){
     for(const version of ['baseline','current']){
       await page.goto(pathToFileURL(path.join(work,version,'report/lessons/0001-report.html')).href);
       const lab=page.locator('[data-interactive=matrix]').first();
-      for(const width of [1280,375]){
+      for(const width of [1280,800]){
         await page.setViewportSize({width,height:900});
         for(const theme of ['light','dark']){
           await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);

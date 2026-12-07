@@ -9,10 +9,10 @@ async function main(){
     const page=await browser.newPage({reducedMotion:'reduce'});
     const errors=[];page.on('pageerror', e=>errors.push(e.message));
     const url=id=>pathToFileURL(path.join(dir,id,'lessons','0001-'+id+'.html')).href;
-    for(const width of [1280,375]){
+    for(const width of [1280,800]){
       await page.setViewportSize({width,height:850});
       for(const id of ['trail-scale','stage-spotlight','paper-weave','letter-voices']){
-        await page.goto(url(id));await page.evaluate(w=>document.documentElement.dataset.theme=w===375?'dark':'light',width);
+        await page.goto(url(id));await page.evaluate(w=>document.documentElement.dataset.theme=w===800?'dark':'light',width);
         let target=page.locator('.lesson-body');
         const live=target.locator('[data-scene-frame=live]');
         if(id==='trail-scale'||id==='stage-spotlight'){

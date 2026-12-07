@@ -115,6 +115,15 @@ class PhaseFour(unittest.TestCase):
             for invalid in (body+body,"<!-- component: ../local-test first -->"):
                 with self.assertRaises(ValueError):
                     assemble(invalid,files.__getitem__,tmp)
+            fragment = "components/local-test/fragment.html"
+            files[fragment] = files[fragment].replace("示范", '<span id="label">示范</span>')
+            pair = body + body.replace("first", "second")
+            with self.assertRaisesRegex(ValueError, "prefix local IDs"):
+                assemble(pair, files.__getitem__, tmp)
+            files[fragment] = files[fragment].replace('id="label"', 'id="{{instance}}-label"')
+            page, _, _ = assemble(pair, files.__getitem__, tmp)
+            self.assertIn('id="first-label"', page)
+            self.assertIn('id="second-label"', page)
             files["components/local-test/component.json"]=json.dumps(dict(meta,assets=["../secret.js"]))
             with self.assertRaises(ValueError):
                 assemble(body,files.__getitem__,tmp)

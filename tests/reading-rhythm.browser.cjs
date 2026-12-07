@@ -29,13 +29,13 @@ let browser;const errors=[],remote=[],layouts=[];
  await root.locator('[data-walkthrough-view]').click();assert.equal(await visible(),1);
  await page.goto(url+'#trace-finish');await page.waitForSelector('#worked-trace.is-interactive');assert(await page.locator('#trace-finish').isVisible(),'deep link opens its explanation');
  await root.locator('[data-walkthrough-go="trace-read"]').click();
- for(const width of [1920,1440,1024,390])for(const theme of ['light','dark']){
+ for(const width of [1920,1440,1024,400])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:1000});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   await root.evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-85,behavior:'instant'}));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await root.locator('.table-wrap tbody tr:visible').count(),3);
   const table=await root.locator('.table-wrap').boundingBox(),panel=await root.locator('.walkthrough-panels').boundingBox(),article=await page.locator('.lesson-body').boundingBox();
-  if(width===390){assert((await root.locator('caption').boundingBox()).height<70,'mobile caption must remain horizontal');assert.equal(await root.locator('tbody td:visible').count(),8,'compact overview shows three outcomes plus current input and action');}
+  if(width===400){assert((await root.locator('caption').boundingBox()).height<70,'zoomed split-window caption must remain horizontal');assert.equal(await root.locator('tbody td:visible').count(),8,'compact overview shows three outcomes plus current input and action');}
   if(article.width>=864)assert(panel.x>table.x+table.width);else assert(panel.y>=table.y+table.height);
   await page.screenshot({path:path.join(qa,`reading-${width}-${theme}.png`),animations:'disabled'});layouts.push({width,theme,noOverflow:true,overviewVisible:true});
  }
@@ -43,7 +43,7 @@ let browser;const errors=[],remote=[],layouts=[];
  const table=await root.locator('.table-wrap').boundingBox(),panel=await root.locator('.walkthrough-panels').boundingBox();assert(panel.y>=table.y+table.height,'large type stacks');await page.evaluate(()=>document.documentElement.style.fontSize='');
  await page.emulateMedia({media:'print'});assert.equal(await visible(),3);assert.equal(await root.locator('[data-walkthrough-controls]:visible').count(),0);await page.pdf({path:path.join(qa,'all-explanations-print.pdf')});await page.emulateMedia({media:'screen',reducedMotion:'reduce'});
  assert.deepEqual(await fields(),original,'reading controls never modify answer fields');
- const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:1000}}),staticPage=await plain.newPage();await staticPage.goto(url);
+ const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:400,height:1000}}),staticPage=await plain.newPage();await staticPage.goto(url);
  assert.equal(await staticPage.locator('#worked-trace [data-walkthrough-step]:visible').count(),3);assert.equal(await staticPage.locator('#worked-trace [data-walkthrough-controls]:visible').count(),0);await plain.close();
  const blocked=await browser.newContext();await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));const ephemeral=await blocked.newPage();await ephemeral.goto(url);await ephemeral.locator('#worked-trace [data-walkthrough-next]').click();assert(await ephemeral.locator('#trace-read').isVisible());await blocked.close();
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);

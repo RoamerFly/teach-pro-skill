@@ -19,7 +19,7 @@ const event = (content,finish=null,extra={}) => 'data: '+JSON.stringify({id:'moc
   const upstream=http.createServer((req,res)=>{
     req.on('error',()=>{});res.on('error',()=>{});
     let body='';req.on('data',d=>body+=d);req.on('end',()=>{
-      const payload=JSON.parse(body),q=payload.messages.at(-1).content;calls.push(payload);
+      const payload=JSON.parse(body),q=payload.messages.at(-1).content.split('\n[')[0];calls.push(payload);
       res.setHeader('Connection','close');
       if(q==='json-fallback'){
         res.setHeader('Content-Type','application/json');

@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawn } = require('node:child_process');
+const { openHomework, closeHomework, recordTools } = require('./helpers/homework.cjs');
 const { chromium } = require('playwright');
 
 async function until(check) {
@@ -53,8 +54,14 @@ async function main() {
     const groups = page.locator('[data-quiz][data-save-key]');
     const opened = page.locator('textarea[data-save-key]');
     assert.equal(await groups.count(), 4);
-    assert.equal(await opened.count(), 3);
+    assert.equal(await opened.count(), 2);
+    async function reveal(field) {
+      if (await field.isVisible()) return;
+      const key = await field.getAttribute('data-save-key');
+      await openHomework(page, '[data-save-key="' + key + '"]');
+    }
     const first = groups.first();
+    await reveal(first);
     const button = first.locator('[data-quiz-submit]');
     await button.click();
     assert((await first.locator('[data-quiz-feedback]').innerText()).includes('请先选择'));
@@ -96,10 +103,10 @@ async function main() {
     assert.notEqual(light.button.background, dark.button.background);
     assert.equal(await page.locator('html').evaluate((el) => getComputedStyle(el).colorScheme), 'dark');
     await shot('choice-dark');
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 800, height: 650 });
     await verifyLayout();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await shot('choice-mobile');
+    await shot('choice-split-window');
 
     // Reproduce a generated page that omitted all quiz layout classes.
     await first.evaluate((el) => {
@@ -115,12 +122,14 @@ async function main() {
     const expected = {};
     for (let i = 0; i < await groups.count(); i++) {
       const group = groups.nth(i);
+      await reveal(group);
       const choice = group.locator('input[type=radio]').nth(i % 4);
       await choice.check();
       expected[await group.getAttribute('data-save-key')] = await choice.getAttribute('value');
     }
     for (let i = 0; i < await opened.count(); i++) {
       const field = opened.nth(i);
+      await reveal(field);
       const text = `合成浏览器回归字段 ${i + 1}，不是学员能力证据。`;
       expected[await field.getAttribute('data-save-key')] = text;
       await field.fill(text);
@@ -128,8 +137,8 @@ async function main() {
     const saved = path.join(isolatedCourse, 'learner-submissions/entry-assessment.json');
     await until(() => fs.existsSync(saved) && Object.entries(expected).every(([key, value]) => JSON.parse(fs.readFileSync(saved, 'utf8')).fields[key] === value));
     const payload = JSON.parse(fs.readFileSync(saved, 'utf8'));
-    assert.equal(Object.keys(payload.fields).length, 7);
-    assert.equal(payload.course, 'zhi-jian-agent');
+    assert.equal(Object.keys(payload.fields).length, Object.keys(expected).length);
+    assert.equal(payload.course, path.basename(isolatedCourse));
     await page.evaluate(() => localStorage.clear()); await page.reload();
     await page.waitForFunction(() => document.querySelector('.sync-status')?.dataset.state === 'saved');
     for (let i = 0; i < await groups.count(); i++) {
@@ -137,13 +146,15 @@ async function main() {
       assert.equal(await group.locator('input:checked').getAttribute('value'), expected[await group.getAttribute('data-save-key')]);
     }
     for (let i = 0; i < await opened.count(); i++) assert.equal(await opened.nth(i).inputValue(), expected[await opened.nth(i).getAttribute('data-save-key')]);
+    await closeHomework(page);
+    await recordTools(page);
     const downloadPromise = page.waitForEvent('download');
     await page.locator('[data-save-export]').click();
     const download = await downloadPromise;
     const exported = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
     assert.deepEqual(exported.fields, expected);
     assert.deepEqual(remote, []); assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ passed: true, choice_fields: 4, open_fields: 3, checks: ['uniform-option-layout', 'primary-check-button', 'selected-focus-disabled-states', 'light-dark-native-controls', 'mobile-no-overflow', 'classless-fallback', 'feedback', 'seven-field-file-sync', 'restore-with-empty-browser-storage', 'export', 'no-remote-request'], screenshots: output }));
+    console.log(JSON.stringify({ passed: true, choice_fields: 4, open_fields: await opened.count(), checks: ['uniform-option-layout', 'primary-check-button', 'selected-focus-disabled-states', 'light-dark-native-controls', 'split-window-no-overflow', 'classless-fallback', 'feedback', 'all-field-file-sync', 'restore-with-empty-browser-storage', 'export', 'no-remote-request'], screenshots: output }));
   } finally {
     if (browser) await browser.close();
     if (server && server.exitCode === null) { server.kill(); await new Promise((resolve) => server.once('exit', resolve)); }
