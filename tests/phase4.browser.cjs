@@ -28,7 +28,7 @@ async function main() {
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     for(const [name,[button,expected]] of Object.entries(cases)) {
-      for(const [width,theme] of [[1280,'light'],[375,'dark'],[375,'light'],[1280,'dark']]) {
+      for(const [width,theme] of [[1280,'light'],[800,'dark'],[800,'light'],[1280,'dark']]) {
         await page.setViewportSize({width,height:860});
         const file=gallery+name+'.html';
         await page.goto(width===1280?pathToFileURL(path.join(skill,file)).href:'http://127.0.0.1:'+server.address().port+'/'+file);
@@ -44,7 +44,7 @@ async function main() {
         assert((await frame.innerText()).includes(expected),name+' '+expected);
         assert.notDeepEqual(await frame.locator('svg').evaluateAll(nodes=>nodes.map(n=>n.outerHTML)),before);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+name);
-        if(width===375&&theme==='dark'||name==='lever') await root.screenshot({path:base+'-changed.png'});
+        if(width===800&&theme==='dark'||name==='lever') await root.screenshot({path:base+'-changed.png'});
         if (name==='lever') {
           assert.equal(await frame.locator('svg').nth(1).locator('rect').last().getAttribute('width'),'120');
           await root.locator('input[type=range]').focus(); await page.keyboard.press('ArrowRight');

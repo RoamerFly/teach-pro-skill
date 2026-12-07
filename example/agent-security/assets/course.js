@@ -12,38 +12,6 @@
     for (const note of readingMain.querySelectorAll(':scope > .lesson-details, :scope > .lesson-meta, :scope > .lesson-kind-label')) note.remove();
   }
   const sidebar = document.getElementById('course-sidebar');
-  const navToggle = document.querySelector('.nav-toggle');
-
-  const closeSidebar = () => {
-    if (!sidebar || !navToggle) return;
-    sidebar.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  };
-
-  if (sidebar && navToggle) {
-    const closeButton = document.createElement('button');
-    closeButton.type = 'button';
-    closeButton.className = 'sidebar-close';
-    closeButton.textContent = '×';
-    closeButton.setAttribute('aria-label', '关闭课程导航');
-    closeButton.addEventListener('click', () => { closeSidebar(); navToggle.focus(); });
-    sidebar.prepend(closeButton);
-    navToggle.addEventListener('click', () => {
-      const open = sidebar.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    sidebar.addEventListener('click', (event) => {
-      if (event.target.closest('a') && window.matchMedia('(max-width: 900px)').matches) {
-        closeSidebar();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeSidebar();
-    });
-  }
-
   let storage;
   try { storage = window.localStorage; } catch { storage = null; }
   let savedTheme = null;
@@ -67,11 +35,11 @@
       collapseButton.title = collapsed ? '展开左侧导航' : '收起左侧导航';
     };
     if (collapseButton.parentElement !== sidebar) sidebar.prepend(collapseButton);
-    let savedCollapse = false;
-    if (storage) { try { savedCollapse = storage.getItem(collapseKey) === '1'; } catch {} }
+    let savedCollapse = window.matchMedia?.('(max-width: 900px)')?.matches ?? false;
+    if (storage) { try { const saved = storage.getItem(collapseKey); if (saved !== null) savedCollapse = saved === '1'; } catch {} }
     updateCollapse(savedCollapse);
     window.addEventListener?.('pageshow', event => {
-      if (event.persisted && storage) { try { updateCollapse(storage.getItem(collapseKey) === '1'); } catch {} }
+      if (event.persisted && storage) { try { const saved = storage.getItem(collapseKey); if (saved !== null) updateCollapse(saved === '1'); } catch {} }
     });
     collapseButton.addEventListener('click', () => {
       const collapsed = !shell.classList.contains('is-sidebar-collapsed');
@@ -88,7 +56,7 @@
     scroll.setAttribute('role', 'region');
     scroll.setAttribute('aria-label', '课程导航滚动区域');
     [...sidebar.children].forEach((child) => {
-      if (!child.classList.contains('sidebar-collapse') && !child.classList.contains('sidebar-close') && !child.classList.contains('sidebar-settings-return') && !child.classList.contains('sidebar-actions')) scroll.appendChild(child);
+      if (!child.classList.contains('sidebar-collapse') && !child.classList.contains('sidebar-settings-return') && !child.classList.contains('sidebar-actions')) scroll.appendChild(child);
     });
     sidebar.appendChild(scroll);
     sidebar.classList.add('has-theme-control');
@@ -232,7 +200,6 @@
     const pageBack = sidebar.querySelector('.sidebar-back') || document.createElement('button'); pageBack.type = 'button'; pageBack.className = 'sidebar-back';
     pageBack.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
     actions.appendChild(pageBack);
-    const close = sidebar.querySelector('.sidebar-close'); if (close) actions.appendChild(close);
 
     // A tab-local page stack skips anchor changes and consumes entries on Back.
     // History entry IDs also reconcile native browser back/forward and bfcache.

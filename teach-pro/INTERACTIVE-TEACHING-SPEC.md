@@ -83,7 +83,7 @@ TeachInteractive.register('lesson-specific-name', (root, context) => {
 | --- | --- | --- |
 | parameter | x、a、b，选择 linear 或 quadratic | 同步调整滑块和数值框，比较图、代入式、结果与临界状态 |
 | comparison | statistics 基准数列与替换末值 | 在同一尺度比较两列数据，并读出均值和中位数的变化 |
-| matrix | JSON 数组 A、B 与运算；支持转置、外积、乘法、行归一化、异流配对及逐元素平方根投影 | 过程表、维度、数值代入与选中单元格 |
+| matrix | 逐格输入 A、B 或展开原始数组；选择结果格核对来源与代入式；支持转置、外积、乘法、行归一化、异流配对及逐元素平方根投影 | 过程表、维度、数值代入与选中单元格 |
 | stepper | data-step 声明已验证的轨迹、变量和代码行 | 逐步、回退、跳转、播放或暂停；静态段落保留完整过程 |
 | dependency | data-node 按钮对应 data-node-panel 的稳定 id | 键盘选节点，观察输入、处理、输出及前置关系 |
 

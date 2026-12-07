@@ -110,5 +110,6 @@
         "extra": 1
       }
     }
-  ]
+  ],
+  "composition": "inline"
 }

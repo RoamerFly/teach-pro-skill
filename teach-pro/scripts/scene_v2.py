@@ -170,6 +170,7 @@ def shape_html(item, values):
         for p in parts:
             require(isinstance(p,list) and p, "Expected coordinate list")
             if tag == "path":
+                require(isinstance(parts[0],list) and parts[0] and parts[0][0] == "M", "Path must start with a move")
                 require(p[0] in ("M","L","Q","C","Z") and len(p)-1 == {"M":2,"L":2,"Q":4,"C":6,"Z":0}[p[0]], "Invalid path command")
                 chunks.append(p[0]+" "+" ".join(fmt(number(n)) for n in p[1:]))
             else:
@@ -196,6 +197,9 @@ def compile_scene(key, s):
 
 
 def _compile(key, s):
+    require(isinstance(key, str) and re.fullmatch(r"[a-z][a-z0-9-]{0,79}", key), "Invalid scene ID")
+    layout = s.get("composition", "paired" if len(s["views"]) > 1 else "figure")
+    require(layout in ("figure", "paired", "annotated", "inline"), "Unknown scene composition")
     inputs, derived = s["inputs"], s.get("derived", {})
     require(isinstance(inputs, dict) and 1 <= len(inputs) <= 12, "Expected 1–12 inputs")
     require(all(NAME.fullmatch(k) for k in (*inputs, *derived)), "Invalid variable ID")
@@ -245,6 +249,6 @@ def _compile(key, s):
     attrs = attribute("data-model", json.dumps(model, ensure_ascii=False,separators=(",",":")))
     if s.get("remember"):
         attrs += ' data-remember="true"'
-    return (f'<figure class="learning-view" data-view-kind="scene" data-interactive="scene" id="view-{key}"{attrs}>'
+    return (f'<figure class="learning-view" data-view-kind="scene" data-composition="{layout}" data-interactive="scene" id="view-{key}"{attrs}>'
             + f'<figcaption>{safe_text(s["goal"])}</figcaption>' + "".join(states)
             + f'<p class="scene-takeaway">{safe_text(s["fallback"])}</p><p data-interactive-error hidden></p></figure>')

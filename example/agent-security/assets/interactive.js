@@ -385,6 +385,65 @@
   register('matrix', (root, c) => {
     const resultNode = c.find('[data-matrix-result]');
     if (!resultNode) throw new Error('矩阵组件需要 data-matrix-result 输出区。');
+    // The original fields remain the source for persistence, reset and older lessons.
+    if (!c.find('[data-output="substitution"]')) {
+      const formula = doc.createElement('p');
+      formula.dataset.output = 'substitution'; formula.className = 'formula-step';
+      resultNode.after(formula); c.cleanup(() => formula.remove());
+    }
+    const editors = new Map();
+    for (const field of root.querySelectorAll('[data-input="matrix-a"], [data-input="matrix-b"]')) {
+      const name = field.dataset.input.endsWith('a') ? 'A' : 'B';
+      const described = field.labels?.[0]?.textContent.trim();
+      const holder = doc.createElement('fieldset'), legend = doc.createElement('legend');
+      legend.textContent = described && !described.includes('JSON') ? described : '矩阵 ' + name;
+      const grid = doc.createElement('div'); grid.className = 'matrix-input-grid';
+      const raw = doc.createElement('details'), summary = doc.createElement('summary');
+      summary.textContent = '编辑 ' + name + ' 的原始数组';
+      const anchor = field.closest('label') || field;
+      const separate = field.labels?.[0];
+      if (separate && separate !== anchor) { const hidden = separate.hidden; separate.hidden = true; c.cleanup(() => separate.hidden = hidden); }
+      anchor.before(holder); raw.append(summary, anchor); holder.append(legend, grid, raw);
+      holder.className = 'matrix-editor';
+      editors.set(name, {field, grid});
+      c.cleanup(() => { holder.before(anchor); holder.remove(); });
+      c.listen(grid, 'input', c.safely(event => {
+        const cell = event.target;
+        if (!cell.matches('input')) return;
+        const cells = [...grid.querySelectorAll('input')];
+        if (cells.some(input => !Number.isFinite(input.valueAsNumber))) {
+          throw new Error('请在每个矩阵格填入有限数字，再查看结果。');
+        }
+        const values = [];
+        for (const input of cells) {
+          const row = Number(input.dataset.row);
+          (values[row] ||= []).push(input.valueAsNumber);
+        }
+        field.value = JSON.stringify(values);
+        field.dispatchEvent(new Event('input', {bubbles: true}));
+        // The shared input handler already owns any validation feedback.
+        if (root.getAttribute('aria-invalid') === 'true') throw new Error(c.find('[data-interactive-error]')?.textContent || '请检查矩阵维度与运算条件。');
+      }));
+    }
+    function syncGrid(name, values) {
+      if (!values || !editors.has(name)) return;
+      const rows = matrix(values), grid = editors.get(name).grid;
+      const shape = rows.length + 'x' + rows[0].length;
+      if (grid.dataset.shape !== shape) {
+        grid.replaceChildren(); grid.dataset.shape = shape;
+        grid.style.gridTemplateColumns = 'repeat(' + rows[0].length + ', minmax(3.6em, 1fr))';
+        rows.forEach((row, i) => row.forEach((_, j) => {
+          const cell = doc.createElement('input'); cell.type = 'number'; cell.step = 'any';
+          cell.dataset.row = i; cell.dataset.col = j;
+          cell.setAttribute('aria-label', name + ' 第 ' + (i+1) + ' 行第 ' + (j+1) + ' 列');
+          grid.append(cell);
+        }));
+      }
+      for (const cell of grid.children) {
+        const value = rows[cell.dataset.row][cell.dataset.col];
+        if (cell.valueAsNumber !== value) cell.value = value;
+      }
+    }
     const original = resultNode.innerHTML;
     c.cleanup(() => { resultNode.innerHTML = original; });
     const draw = () => {
@@ -392,6 +451,7 @@
       try { left = JSON.parse(c.find('[data-input="matrix-a"]').value); const value = c.find('[data-input="matrix-b"]')?.value; if (value?.trim()) right = JSON.parse(value); }
       catch { throw new Error('请输入合法 JSON 矩阵，例如 [[1,0],[0,1]]。'); }
       const operation = c.find('[data-input="operation"]')?.value || root.dataset.operation || 'transpose';
+      syncGrid('A', left); syncGrid('B', right);
       const calculated = matrixCalculation(operation, left, right);
       resultNode.replaceChildren();
       const stages = [...calculated.stages, { label: '运算结果', value: calculated.result }];
@@ -409,13 +469,36 @@
       const activate = td => {
         resultNode.querySelectorAll('td').forEach(cell => cell.classList.toggle('is-current', cell === td));
         const [i, j] = td.dataset.cell.split(',').map(Number);
+        if (td.closest('.lab-matrix-wrap') === resultNode.lastElementChild) explain(i, j);
         c.output('cell', `当前：第 ${i + 1} 行第 ${j + 1} 列 = ${td.textContent}；${td.closest('table').caption.textContent}。`);
       };
       resultNode.querySelectorAll('td').forEach(td => { td.addEventListener('focus', () => activate(td)); td.addEventListener('click', () => activate(td)); });
       c.output('dimensions', calculated.dimensions); c.output('calculation', calculated.rule); c.output('sum', number(calculated.sum)); c.output('interpretation', calculated.interpretation);
-      const example = calculated.result[0][0];
-      const detail = operation === 'multiply' ? left[0].map((v, k) => `${number(v)}×${number(right[k][0])}`).join(' + ') : operation === 'projection' ? right[0].map((v, k) => `${number(v)}×√${number(left[k][0])}`).join(' + ') : operation === 'outer' ? `${number(left[0][0])}×${number(right[0][0])}` : operation === 'normalize' ? `${number(left[0][0])} ÷ ${number(left[0].reduce((s, v) => s + v, 0))}（零行保留零）` : operation === 'transpose' ? '原第1行第1列移到新第1行第1列' : `(${number(calculated.stages[1].value[0][0])} − ${number(calculated.stages[2].value[0][0])}) ÷ ${left.length * (left.length - 1)}`;
-      c.output('substitution', `结果[1,1]：${detail} = ${number(example)}`);
+      explain(0, 0);
+      function explain(i, j) {
+        const inputs = [];
+        const take = (name, r, col, value) => { inputs.push([name,r,col]); return number(value); };
+        let detail;
+        if (operation === 'multiply') {
+          detail = left[i].map((v,k) => take('A',i,k,v)+'×'+take('B',k,j,right[k][j])).join(' + ');
+        } else if (operation === 'outer') {
+          detail = take('A',0,i,left[0][i])+'×'+take('B',0,j,right[0][j]);
+        } else if (operation === 'transpose') {
+          detail = 'A['+(j+1)+','+(i+1)+'] = '+take('A',j,i,left[j][i]);
+        } else if (operation === 'projection') {
+          detail = right[0].map((v,k) => take('B',0,k,v)+'×√'+take('A',k,j,left[k][j])).join(' + ');
+        } else if (operation === 'normalize') {
+          const sum = left[i].reduce((a,v)=>a+Number(v),0);
+          left[i].forEach((v,k)=>take('A',i,k,v));
+          detail = sum ? number(left[i][j])+' ÷ '+number(sum) : '零行按约定保留零';
+        } else {
+          detail = '('+number(calculated.stages[1].value[i][j])+' − '+number(calculated.stages[2].value[i][j])+') ÷ '+(left.length*(left.length-1));
+        }
+        for (const [name,{grid}] of editors) for (const cell of grid.children) {
+          cell.classList.toggle('matrix-source', inputs.some(([key,r,col])=>key===name && r===Number(cell.dataset.row) && col===Number(cell.dataset.col)));
+        }
+        c.output('substitution', '结果['+(i+1)+','+(j+1)+']：'+detail+' = '+number(calculated.result[i][j]));
+      }
       c.output('cell', '用 Tab 或点击查看矩阵格的行列位置。');
     };
     connectInputs(root, c, draw);

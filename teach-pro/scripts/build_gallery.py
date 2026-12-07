@@ -13,7 +13,7 @@ def build():
     scripts = ''.join(f'<script src="../../assets/{name}.js"></script>' for name in ('interactive','learning-view'))
     cards = []
     def page(title, content):
-        return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        return ('<!doctype html><html lang="zh-CN" data-theme="auto"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<title>{escape(title)}</title>{css}</head><body><main class="reference-gallery">'
                 + content + '</main>'+scripts+'</body></html>')

@@ -59,6 +59,30 @@
         },
         {
           "shape": "rect",
+          "role": "guide",
+          "x": [
+            "+",
+            35,
+            [
+              "*",
+              28,
+              [
+                "max",
+                2,
+                "start"
+              ]
+            ]
+          ],
+          "y": 36,
+          "width": [
+            "*",
+            28,
+            "overlap"
+          ],
+          "height": 12
+        },
+        {
+          "shape": "rect",
           "x": 91,
           "y": 17,
           "width": 112,
@@ -179,5 +203,6 @@
         "start": 7
       }
     }
-  ]
+  ],
+  "composition": "figure"
 }

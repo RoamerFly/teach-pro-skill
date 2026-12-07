@@ -69,7 +69,7 @@ if (window.TeachInteractive) TeachInteractive.register("scene", (root, c) => {
   const controls = [];
   function stop() {
     clearInterval(playing); playing = null;
-    if (playButton) playButton.textContent = "播放步骤";
+    if (playButton) { playButton.textContent = "播放步骤"; playButton.setAttribute("aria-pressed","false"); }
   }
   function render(save = true) {
     const values = {...inputs};
@@ -142,6 +142,9 @@ if (window.TeachInteractive) TeachInteractive.register("scene", (root, c) => {
       const field=document.createElement("input"); field.type="number";
       for(const input of [el,field]) for(const attr of ["min","max","step"]) input[attr]=cfg[attr];
       field.setAttribute("aria-label",label.textContent+"，数值"); row.append(field);
+      const bounds=document.createElement("small");
+      bounds.textContent=cfg.min+" – "+cfg.max+(cfg.unit ? " "+cfg.unit : "");
+      row.append(bounds);
       widgets.get(k).push(field);
       c.listen(field,"change",()=>{if(field.value==="") render(); else setInput(k,field.valueAsNumber);});
     } else if(cfg.kind==="toggle") el.type="checkbox";
@@ -159,7 +162,7 @@ if (window.TeachInteractive) TeachInteractive.register("scene", (root, c) => {
         if (playing) return stop();
         if (active===presets.length-1) choose(0);
         playing=setInterval(()=>{choose(active+1);if(active===presets.length-1) stop();},1800);
-        playButton.textContent="暂停";
+        playButton.textContent="暂停"; playButton.setAttribute("aria-pressed","true");
       });
     }
   }

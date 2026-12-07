@@ -69,6 +69,19 @@ class PhaseFour(unittest.TestCase):
             compile_scene("large",dict(scene(),views=[dict(size=[100,100],label="grid",
                           shapes=[dict(grid, columns=32, rows=32)]*6)]))
 
+    def test_scene_composition_and_ids(self):
+        data = scene()
+        for layout in ("annotated","figure","inline","paired"):
+            self.assertIn(f'data-composition="{layout}"', compile_scene("new",dict(data,composition=layout)))
+            self.assertTrue(lookup([layout]))
+        with self.assertRaises(ValueError):
+            compile_scene("new", dict(data,composition="unknown"))
+        with self.assertRaises(ValueError):
+            compile_scene("", data)
+        data["views"][0]["shapes"] = [dict(shape="path",commands=[["L", 1, 2]])]
+        with self.assertRaises(ValueError):
+            compile_scene("new", data)
+
     def test_text_and_paths(self):
         data=scene()
         data["goal"]="<script>alert(1)</script>"

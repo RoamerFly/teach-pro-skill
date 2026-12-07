@@ -159,3 +159,13 @@ circle.lab-series-b { fill: var(--success); stroke: var(--surface); stroke-dasha
 .lab-matrix-wrap th { font-size:.85em; font-weight:600; background:var(--surface-2); text-align:center; padding:.4rem .6rem; }
 .lab-matrix-wrap td.is-current { font-weight:700; text-decoration:underline; }
 @media(max-width:760px) { .lab-controls { border-inline-start:0; padding-inline-start:0; } }
+
+.matrix-editor { min-inline-size:0; margin:.65rem 0; padding:.6rem; border:1px solid var(--rule); }
+.matrix-editor legend { font-weight:700; }
+.matrix-input-grid { display:grid; gap:.3rem; overflow-x:auto; padding:.25rem; }
+.matrix-input-grid input { width:100%; min-width:0; text-align:center; font:inherit;
+  font-variant-numeric:tabular-nums; border:1px solid var(--rule); border-radius:.25rem;
+  color:var(--text); background:var(--paper); min-height:2.3em; }
+.matrix-input-grid .matrix-source { border-block-end:3px solid var(--ink-primary); background:var(--accent-soft); }
+.matrix-editor summary { cursor:pointer; margin-block:.5em; color:var(--muted); }
+[data-interactive="matrix"][aria-invalid="true"] [data-matrix-result] { visibility:hidden; }

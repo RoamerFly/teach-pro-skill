@@ -41,7 +41,7 @@ def catalog(root=LIBRARY):
 
 def lookup(tags):
     wanted = {tag.casefold() for tag in tags}
-    scored = [(len(wanted.intersection(entry["tags"])), key, entry) for key, entry in catalog().items()
+    scored = [(len(wanted.intersection([*entry["tags"], entry.get("composition", "")])), key, entry) for key, entry in catalog().items()
               if entry.get("status", "ready") == "ready"]
     return [entry for score, _, entry in sorted(scored, key=lambda row: (-row[0], row[1]))
             if score or not wanted]

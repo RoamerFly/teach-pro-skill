@@ -24,7 +24,8 @@
       "constraints": "配套说明见条目",
       "affordances": [
         "过程回放"
-      ]
+      ],
+      "composition": "figure"
     },
     {
       "id": "aligned-comparison",
@@ -49,7 +50,8 @@
       "constraints": "配套说明见条目",
       "affordances": [
         "同尺度对照"
-      ]
+      ],
+      "composition": "inline"
     },
     {
       "id": "parameter-study",
@@ -73,7 +75,8 @@
       "constraints": "配套说明见条目",
       "affordances": [
         "参数与边界"
-      ]
+      ],
+      "composition": "paired"
     },
     {
       "id": "source-annotation",
@@ -122,7 +125,8 @@
       "preview": "showcases/sentence.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "inline"
     },
     {
       "id": "workflow",
@@ -147,7 +151,8 @@
       "preview": "showcases/route.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "figure"
     },
     {
       "id": "causal-link",
@@ -172,7 +177,8 @@
       "preview": "showcases/lever.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "paired"
     },
     {
       "id": "formula-chain",
@@ -197,7 +203,8 @@
       "preview": "showcases/mean.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "annotated"
     },
     {
       "id": "spatial-control",
@@ -222,7 +229,8 @@
       "preview": "showcases/bend.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "figure"
     },
     {
       "id": "dependency",
@@ -247,7 +255,8 @@
       "preview": "showcases/route.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "figure"
     },
     {
       "id": "interval-time",
@@ -272,7 +281,8 @@
       "preview": "showcases/overlap.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "figure"
     },
     {
       "id": "observations",
@@ -297,7 +307,8 @@
       "preview": "showcases/mean.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "annotated"
     },
     {
       "id": "diagnose",
@@ -322,7 +333,8 @@
       "preview": "showcases/cut.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "inline"
     },
     {
       "id": "scenario",
@@ -347,7 +359,8 @@
       "preview": "showcases/bundle.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "annotated"
     },
     {
       "id": "limit-case",
@@ -372,7 +385,8 @@
       "preview": "showcases/bundle.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "annotated"
     },
     {
       "id": "scale-detail",
@@ -397,7 +411,8 @@
       "preview": "showcases/sentence.html",
       "dependencies": [],
       "license": "Repository-authored teaching example",
-      "fallback": "初始示范、边界和结论可离线阅读"
+      "fallback": "初始示范、边界和结论可离线阅读",
+      "composition": "inline"
     }
   ]
 }

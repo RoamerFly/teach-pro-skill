@@ -73,10 +73,12 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('.page-shell').classList.contains('is-immersive'));
     assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());const edge=await page.locator('.sidebar-collapse').boundingBox();assert(edge.x>=0&&Math.abs(edge.y+edge.height/2-450)<2);
     await page.screenshot({path:path.join(qa,`${protocol}-immersive.png`)});await page.locator('.sidebar-collapse').click();await page.locator('.lesson-toolbar-toggle').click();
-    for(const width of [390,320]){
-      await page.setViewportSize({width,height:844});await page.locator('.nav-toggle').click();
-      assert(await page.locator('.sidebar-back').isVisible());assert(await page.locator('.sidebar-home').isVisible());assert(await page.locator('.sidebar-collapse').isHidden());
-      assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await page.locator('.sidebar-close').click();
+    for(const width of [800,1024]){
+      await page.setViewportSize({width,height:650});
+      const edge=page.locator('.sidebar-collapse');
+      await edge.click(); assert.equal(await edge.getAttribute('aria-expanded'),'false');
+      await edge.click(); assert(await page.locator('.sidebar-back').isVisible());
+      assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));
     }
     await page.setViewportSize({width:1440,height:900});
     await page.locator('.sidebar-back').focus();await page.keyboard.press('Tab');assert(await page.locator('.sidebar-home').evaluate(el=>el===document.activeElement));
@@ -105,9 +107,9 @@ const server=http.createServer((req,res)=>{
     await isolated.reload();assert(await isolated.locator('.sidebar-back').isDisabled());
     const blocked=await browser.newContext({viewport:{width:1440,height:900}});await blocked.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}}));
     const fallback=await blocked.newPage();fallback.on('pageerror',e=>errors.push(e.message));await fallback.goto(base+first);await fallback.locator('.sidebar-back').click();await fallback.waitForURL(base+'index.html');assert(await fallback.locator('.sidebar-back').isDisabled());await blocked.close();
-    checks.push({protocol,backgroundFreeSidebarAcrossPages:true,backgroundFreeToolbarAcrossLessons:true,backForwardAndCachedPreferences:true,homeLink:true,homeKeyboard:true,homeFromNestedPages:true,homePreservesBack:true,actionStyles,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,mobile:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
+    checks.push({protocol,backgroundFreeSidebarAcrossPages:true,backgroundFreeToolbarAcrossLessons:true,backForwardAndCachedPreferences:true,homeLink:true,homeKeyboard:true,homeFromNestedPages:true,homePreservesBack:true,actionStyles,stackBack:true,reloadAndAnchors:true,scrollRestore:true,branch:true,nativeBackForward:true,edgePosition:true,immersive:true,splitWindow:true,standaloneFallback:true,invalidHistory:true,blockedStorage:true});
     await context.close();
   }
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,checks,errors,remote},null,2));
-  console.log('PASS: file/HTTP page stacks, consecutive Back, anchors/reload, branch, native back/forward, scroll, centered edge handle, immersion, mobile and fallback.');
+  console.log('PASS: file/HTTP page stacks, consecutive Back, anchors/reload, branch, native back/forward, scroll, centered edge handle, immersion, split window and fallback.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

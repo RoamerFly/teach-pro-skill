@@ -94,16 +94,14 @@ const {chromium} = require('playwright');
   await page.goto(base+'settings.html');
   await page.evaluate(()=>document.documentElement.dataset.theme='dark');
   await page.screenshot({path:path.join(output,'settings-dark.png')});
-  for(const width of [390,320]) {
-   await page.setViewportSize({width,height:844});await page.locator('.nav-toggle').click();
-   const rect=await back.boundingBox();assert(rect.x>=0&&rect.x+rect.width<=width,'mobile return fits');
-   const close=await page.locator('.sidebar-close').boundingBox();
-   assert(Math.abs(rect.y-close.y)<1 && Math.abs(rect.height-close.height)<1,'mobile close and return align');
+  for(const width of [800,1024]) {
+   await page.setViewportSize({width,height:844});if(await page.locator('.sidebar-collapse').getAttribute('aria-expanded')==='false')await page.locator('.sidebar-collapse').click();
+   const rect=await back.boundingBox();assert(rect.x>=0&&rect.x+rect.width<=width,'split-window return fits');
    const home=await page.locator('.sidebar-home').boundingBox(),settings=await page.locator('.sidebar-settings').boundingBox();
-   assert(home.x>close.x&&settings.x>home.x&&settings.x+settings.width<=width,'mobile action icons fit in order');
+   assert(home.x>rect.x&&settings.x>home.x&&settings.x+settings.width<=width,'split-window action icons fit in order');
    await page.screenshot({path:path.join(output,`settings-${width}px.png`)});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await page.locator('.sidebar-close').click();
+   await page.locator('.sidebar-collapse').click();
   }
   const fresh=await context.newPage();await fresh.goto(base+'settings.html');
   assert((await fresh.locator('.sidebar-back').getAttribute('aria-label')).includes('课程首页'),'fresh tab falls back to home');
@@ -120,7 +118,7 @@ const {chromium} = require('playwright');
   await filePage.locator('.sidebar-back').click();await filePage.waitForURL(pathToFileURL(path.join(root,lesson)).href);
   await fileContext.close();
   assert.deepEqual(errors,[]);assert.equal(remote,0);
-  const report={passed:true,checks:['cross-lesson-scroll-anchor','reload','settings-scroll-isolation','single-page-back','settings-right-of-home','matching-action-sizes','duplicate-returns-and-continue-card-removed','action-row-keyboard-order','action-row-fixed-outside-scroll','settings-collapse-expand','mobile-action-row-alignment','explicit-tutor-return','four-visual-themes-light-dark-auto','390-320px','fresh-tab-home','foreign-return-rejected','blocked-session-storage','file-mode-return'],external_requests:remote,page_errors:errors};
+  const report={passed:true,checks:['cross-lesson-scroll-anchor','reload','settings-scroll-isolation','single-page-back','settings-right-of-home','matching-action-sizes','duplicate-returns-and-continue-card-removed','action-row-keyboard-order','action-row-fixed-outside-scroll','settings-collapse-expand','split-window-action-row-alignment','explicit-tutor-return','four-visual-themes-light-dark-auto','800-1024px','fresh-tab-home','foreign-return-rejected','blocked-session-storage','file-mode-return'],external_requests:remote,page_errors:errors};
   await fs.writeFile(path.join(output,'checks.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

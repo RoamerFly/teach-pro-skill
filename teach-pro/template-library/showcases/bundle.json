@@ -108,6 +108,62 @@
           "y": 93,
           "text": "8",
           "role": "label"
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 57,
+          "x2": 57,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 89,
+          "x2": 89,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 121,
+          "x2": 121,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 153,
+          "x2": 153,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 185,
+          "x2": 185,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 217,
+          "x2": 217,
+          "y1": 29,
+          "y2": 63
+        },
+        {
+          "shape": "line",
+          "role": "guide",
+          "x1": 249,
+          "x2": 249,
+          "y1": 29,
+          "y2": 63
         }
       ],
       "size": [
@@ -131,5 +187,6 @@
         "need": 5
       }
     }
-  ]
+  ],
+  "composition": "annotated"
 }

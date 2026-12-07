@@ -201,5 +201,6 @@
         "arm": 4
       }
     }
-  ]
+  ],
+  "composition": "paired"
 }

@@ -23,7 +23,7 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
     const bar = page.locator('.lesson-toolbar'), toggle = page.locator('.lesson-toolbar-toggle'), shell = page.locator('.page-shell');
     const immersive = async () => /\bis-immersive\b/.test(await shell.getAttribute('class'));
     const open = async () => {await page.goto(file); await page.waitForSelector('.lesson-toolbar-toggle:not([hidden])');};
-    for (const width of [2560, 1440, 1024, 390, 320]) for (const theme of ['light', 'dark']) {
+    for (const width of [2560, 1440, 1024, 800]) for (const theme of ['light', 'dark']) {
       await page.setViewportSize({width, height: 1000});
       await open();
       await page.evaluate(t => {localStorage.clear(); document.documentElement.dataset.theme = t;}, theme);
@@ -65,10 +65,10 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
       await page.evaluate(()=>scrollTo({top:700,behavior:'instant'}));
       assert(await toggle.evaluate(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<10&&document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.lesson-toolbar-toggle')===e;}));
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
-      if ([1440, 390].includes(width)) await page.screenshot({path: path.join(qa, `immersive-${width}-${theme}.png`)});
+      if ([1440, 800].includes(width)) await page.screenshot({path: path.join(qa, `immersive-${width}-${theme}.png`)});
       await page.reload(); await page.waitForSelector('.lesson-toolbar-toggle');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false'); assert(await immersive());
-      if (width > 900) {
+      {
         await page.locator('.sidebar-collapse').click();
         await page.waitForFunction(() => !document.querySelector('.page-shell').classList.contains('is-immersive'));
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
@@ -76,16 +76,11 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
         const navTutor = page.locator('[data-toc] a[href="#lesson-tutor"]');
         await navTutor.click(); assert(await page.locator('#tutor-dialog').evaluate(d => d.open));
         await page.keyboard.press('Escape'); assert(await navTutor.evaluate(e => e === document.activeElement));
-      } else {
-        await page.locator('.nav-toggle').click();
-        await page.waitForFunction(() => !document.querySelector('.page-shell').classList.contains('is-immersive'));
-        await page.keyboard.press('Escape');
-        await page.waitForFunction(() => document.querySelector('.page-shell').classList.contains('is-immersive'));
       }
       await toggle.click(); assert.equal(await toggle.getAttribute('aria-expanded'), 'true'); assert(!await immersive());
       await page.locator('.tutor-open').click(); assert(await page.locator('#tutor-dialog').evaluate(d => d.open));
       await page.keyboard.press('Escape'); assert(await page.locator('.tutor-open').evaluate(e => e === document.activeElement));
-      if ([1440, 390].includes(width)) await page.screenshot({path: path.join(qa, `expanded-${width}-${theme}.png`)});
+      if ([1440, 800].includes(width)) await page.screenshot({path: path.join(qa, `expanded-${width}-${theme}.png`)});
       layouts.push({width, theme, palette: true, centered: true, independentRestore: true, persisted: true, tutor: true});
     }
     await page.setViewportSize({width: 1440, height: 1000});

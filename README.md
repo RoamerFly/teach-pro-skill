@@ -1,5 +1,7 @@
 # 学途智伴 · Teach Pro
 
+完整本地课程支持 Windows、Linux 和 macOS 桌面浏览器，可分屏、缩放和键盘操作。分别运行课程目录中的 `start-course.cmd`、`start-course.sh`、`start-course.command`。静态 HTML 也可直接阅读。手机和平板仅可尝试静态查看，不列入正式支持。
+
 从零学一个主题时，学途智伴按前置知识串起讲解、算例和可操作的教材。长期跟学时，它再依据本地作答与疑难安排下一节正式课以及需要的补充课。当前开发版的生成方式见 [课程构建与验收](./teach-pro/AUTHORING.md)。
 
 学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。

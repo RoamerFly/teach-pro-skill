@@ -30,6 +30,11 @@ async function noOverflow(page){assert(await page.evaluate(()=>document.document
   await page.locator('#parameter-demo [data-action=reset]').click();assert.equal(await page.locator('#parameter-demo [data-output=result]').innerText(),'5');
   await input(page,'#comparison-tail','700');assert.equal(await page.locator('#comparison-demo [data-output=mean]').innerText(),'156');assert.equal(await page.locator('#comparison-demo [data-output=median-shift]').innerText(),'0');
   const bounds=await page.locator('#comparison-demo svg').evaluate(svg=>[...svg.querySelectorAll('circle')].map(n=>Number(n.getAttribute('cy'))));assert(bounds.every(y=>y>=29&&y<=211));
+  const editor=page.locator('#matrix-demo .matrix-editor').first();
+  await editor.getByRole('spinbutton').first().fill('2');
+  assert.equal(await page.locator('#matrix-demo [data-matrix-result] td').first().innerText(),'22');
+  await page.locator('#matrix-demo [data-action=reset]').click();
+  for (const summary of await page.locator('#matrix-demo .matrix-editor summary').all()) await summary.click();
   await input(page,'#matrix-a','[[1,0,0],[0,1,0],[0,0,1]]');await page.locator('#matrix-operation').selectOption('cooccurrence');assert.equal(await page.locator('#matrix-demo [data-output=sum]').innerText(),'1');
   assert.equal(await page.locator('#matrix-demo table').count(),5);assert.equal(await page.locator('#matrix-demo table').last().locator('td').nth(1).innerText(),'0.166667');
   await page.locator('#matrix-demo table').last().locator('td').nth(1).focus();assert((await page.locator('#matrix-demo [data-output=cell]').innerText()).includes('第 1 行第 2 列'));

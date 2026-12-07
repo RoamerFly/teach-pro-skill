@@ -111,22 +111,11 @@ async function main() {
     await go('settings.html'); await verifyFooter();
     assert.equal(await control.count(), 1);
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('.nav-toggle').click(); await verifyFooter();
-    assert.equal(await page.locator('.nav-toggle').isVisible(), false, 'floating button does not cover theme footer');
-    assert.equal(await page.locator('.sidebar-close').isVisible(), true);
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await current.click();
-    let mobile = await geometry();
-    assert(mobile.popup.left >= 0 && mobile.popup.right <= 390 && mobile.popup.top >= 0);
-    await shot('mobile-dark');
-    await page.keyboard.press('Escape');
-    assert.equal(await control.getAttribute('open'), null);
-    assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'), 'true', 'Escape closes popup before drawer');
-    await page.locator('.sidebar-close').click();
-    assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'), 'false');
-    assert.equal(await page.locator('.nav-toggle').isVisible(), true);
-    await page.locator('.nav-toggle').click();
+    await page.setViewportSize({width:800,height:650}); await verifyFooter();
+    await current.click(); const split=await geometry();
+    assert(split.popup.left>=0 && split.popup.right<=800 && split.popup.top>=0);
+    await shot('split-dark'); await page.keyboard.press('Escape');
+    assert.equal(await control.getAttribute('open'),null);
     await page.setViewportSize({ width: 900, height: 480 });
     await verifyFooter(); await current.click();
     assert((await geometry()).popup.top >= 0, 'short landscape viewport');
@@ -134,7 +123,7 @@ async function main() {
     assert.equal(await control.isVisible(), false);
     assert.deepEqual(errors, []);
     assert.deepEqual(remote, []);
-    console.log(JSON.stringify({ passed: true, course, checks: ['footer-short-and-long-nav', 'upward-popup', 'keyboard-and-focus', 'light-dark-auto', 'visual-theme-palette', 'restore', 'collapse', 'assessment-and-settings', 'mobile-and-landscape', 'print', 'no-remote-requests', 'no-page-errors'], screenshots: output }));
+    console.log(JSON.stringify({ passed: true, course, checks: ['footer-short-and-long-nav', 'upward-popup', 'keyboard-and-focus', 'light-dark-auto', 'visual-theme-palette', 'restore', 'collapse', 'assessment-and-settings', 'desktop-split-and-short', 'print', 'no-remote-requests', 'no-page-errors'], screenshots: output }));
   } finally {
     await browser.close();
   }

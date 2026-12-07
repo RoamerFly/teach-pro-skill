@@ -44,7 +44,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(entry);
   measure(); window.addEventListener('resize', measure);
   // Keep reading controls independent: either rail can be restored on its own.
-  const shell = main.closest('.page-shell'), sidebar = document.getElementById('course-sidebar');
+  const shell = main.closest('.page-shell');
   const toolbarToggle = entry.querySelector('.lesson-toolbar-toggle') || document.createElement('button');
   toolbarToggle.type = 'button'; toolbarToggle.className = 'lesson-toolbar-toggle'; toolbarToggle.hidden = false;
   if (!actions.id) actions.id = 'lesson-toolbar-actions';
@@ -55,10 +55,9 @@
   let readingStorage;
   try { readingStorage = window.localStorage; } catch {}
   const toolbarKey = 'course-toolbar-collapsed:' + (document.body.dataset.courseKey || new URL('../', location.href).pathname);
-  const mobileNavigation = window.matchMedia('(max-width: 900px)');
   const updateImmersion = () => {
     if (!shell) return;
-    const navigationHidden = mobileNavigation.matches ? !sidebar?.classList.contains('is-open') : shell.classList.contains('is-sidebar-collapsed');
+    const navigationHidden = shell.classList.contains('is-sidebar-collapsed');
     const immersive = entry.classList.contains('is-collapsed') && navigationHidden;
     if (shell.classList.contains('is-immersive') !== immersive) shell.classList.toggle('is-immersive', immersive);
     measure();
@@ -84,9 +83,7 @@
   if ('MutationObserver' in window && shell) {
     const observer = new MutationObserver(updateImmersion);
     observer.observe(shell, { attributes: true, attributeFilter: ['class'] });
-    if (sidebar) observer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
   }
-  mobileNavigation.addEventListener('change', updateImmersion);
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+({copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',edit:'<path d="m15 4 5 5M4 20l4-1L21 6l-5-5L3 14Z"/>',retry:'<path d="M20 8a8 8 0 1 0 0 8M20 2v6h-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',attach:'<path d="M8 12v5a4 4 0 0 0 8 0V6a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V7"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',send:'<path d="m6 11 6-6 6 6M12 5v15"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',file:'<path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16h6"/>'}[name]||'')+'</svg>';
   const dialog=document.createElement('dialog');dialog.id='tutor-dialog';dialog.className='tutor-dialog';dialog.setAttribute('aria-labelledby','tutor-title');
   dialog.innerHTML=`<header class="tutor-header"><div class="tutor-heading"><span class="tutor-eyebrow">本课的学习对话</span><h2 id="tutor-title">课内答疑</h2></div><span class="tutor-connection" data-tutor-model></span><details class="tutor-more"><summary aria-label="更多操作">···</summary><div class="tutor-menu"><a data-tutor-settings>课程设置</a><button type="button" data-tutor-connect hidden>重新连接</button><button type="button" data-tutor-export>导出聊天记录</button><button type="button" data-tutor-clear>清空本课聊天</button></div></details><button type="button" class="tutor-icon" data-tutor-close aria-label="关闭答疑">×</button></header>

@@ -10,15 +10,15 @@
   overflow-wrap: anywhere;
 }
 .learning-view figcaption {font-size: 1.15em; font-weight: 700}
-.learning-view svg {display:block; width:min(100%, 18rem); max-height:14rem; margin:auto}
-.learning-view svg * {stroke:currentColor; vector-effect:non-scaling-stroke; stroke-width:2}
+.learning-view:not([data-model]) svg {display:block; width:min(100%, 18rem); max-height:14rem; margin:auto}
+.learning-view:not([data-model]) svg * {stroke:currentColor; vector-effect:non-scaling-stroke; stroke-width:2}
 .learning-view .view-current {color:var(--view-current); fill:currentColor}
 .learning-view .view-context {color:var(--view-context); fill:none; stroke-dasharray:4 3}
 .learning-view .view-result {color:var(--view-result); fill:none; stroke-width:3}
 .learning-view .view-controls {display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0}
 .learning-view button {font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.4rem; padding:.45em .8em; min-height:44px}
 .learning-view button[aria-pressed=true] {border-color:var(--view-current); box-shadow:inset 0 -3px var(--view-current); font-weight:700}
-.learning-view button:focus-visible {outline:3px solid var(--view-current); outline-offset:2px}
+.learning-view button:focus-visible {outline:var(--focus-ring,2px solid currentColor); outline-offset:2px}
 @media print {.learning-view .view-controls {display:none} .learning-view [data-view-state][hidden] {display:block!important}}
 
 .learning-view [data-view-state] {margin-block:var(--view-gap); min-width:0}
@@ -39,8 +39,8 @@
 .scene-panels { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
 .scene-panel { min-width:0; padding:.75rem; background:var(--paper-inset,var(--surface-2)); border-radius:.5rem; }
 .scene-panel > p { font-size:.88rem; font-weight:650; margin:.1em 0 .6em; }
-.learning-view[data-model] svg { width:100%; height:auto; max-height:17rem; overflow:visible; }
-.learning-view[data-model] svg * { vector-effect:non-scaling-stroke; stroke-width:2px; }
+.learning-view[data-model] svg { width:100%; height:auto; max-height:none; overflow:visible; }
+.learning-view[data-model] svg * { vector-effect:non-scaling-stroke; stroke-width:var(--figure-line,2px); }
 .learning-view .ink-current { stroke:var(--ink-primary,var(--accent)); fill:var(--ink-primary,var(--accent)); }
 .learning-view .ink-result { stroke:var(--ink-alternate,var(--text)); fill:var(--ink-alternate,var(--text)); }
 .learning-view .ink-guide { fill:none; stroke:var(--muted); stroke-dasharray:4 4; }
@@ -69,3 +69,25 @@
 .reference-gallery > ol { padding-inline-start:1.7rem; }
 .reference-gallery > ol li { margin-block:.8rem; border-bottom:1px solid var(--border); }
 .reference-gallery > ol a { font-weight:650; }
+
+/* Placement follows the relationship the reader is inspecting. */
+.learning-view[data-composition] {
+  border: 0; border-block: 1px solid var(--rule); border-radius: 0;
+  background: var(--paper); padding: clamp(1rem, 2.5vw, 2rem);
+}
+.scene-panel { border-radius: 0; background: transparent; }
+.scene-panel > p { color: var(--ink-reference); }
+.scene-input small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.scene-reading { border-inline-start: .2rem solid var(--ink-primary); padding-inline-start: .8rem; }
+.learning-view[data-composition="inline"] { background: transparent; padding-inline: 0; }
+.learning-view[data-composition="inline"] .scene-panel { padding-inline: 0; }
+.learning-view[data-composition="figure"] .scene-panel svg { max-inline-size: 36rem; }
+.learning-view[data-composition="paired"] .scene-panel { background: var(--paper-inset); }
+@container (min-width: 38rem) {
+  .learning-view[data-composition="annotated"] [data-scene-frame]:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr);
+    column-gap: var(--teaching-gap); align-items: center;
+  }
+  .learning-view[data-composition="annotated"] h4 { grid-column: 1 / -1; }
+  .learning-view[data-composition="inline"] .scene-panels { max-inline-size: 34rem; }
+}
