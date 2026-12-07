@@ -88,3 +88,5 @@ TeachInteractive.register('lesson-specific-name', (root, context) => {
 | dependency | data-node 按钮对应 data-node-panel 的稳定 id | 键盘选节点，观察输入、处理、输出及前置关系 |
 
 动态插入实例后调用 TeachInteractive.mount(root)，移除前调用 TeachInteractive.destroy(root)。探索状态可按实例记住；只有明确提交的字段进入作答记录。
+
+比较多个离散状态时，可以让一个选择同时驱动图形与解释。将每个状态的共同参数绑定到图元坐标与文字读数，再核对边界与静态替代，详见[图解原语](template-library/INDEX.md)。

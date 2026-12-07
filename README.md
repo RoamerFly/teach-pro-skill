@@ -208,3 +208,5 @@ python scripts/build_release.py dist --ref HEAD --extract
 - [更新记录](./teach-pro/CHANGELOG.md)
 
 由 [RoamerFly](https://github.com/RoamerFly) 维护。问题反馈与改进建议请提交 [Issue](https://github.com/RoamerFly/teach-pro-skill/issues)。
+
+**教学视觉决策。** 新课、精读和续课先确定需要看见的对象、变化与不变量，再决定使用正文、静态示范或互动。按需查阅[开放式设计索引](teach-pro/template-library/INDEX.md)，可复用、改造、组合或直接创作课程局部图解。用可核算的状态检查图、读数与解释，正文保留完整推理。

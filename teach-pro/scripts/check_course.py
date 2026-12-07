@@ -229,6 +229,12 @@ def check_course(root, strict_plans=False):
             warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in page.issues:
             issue(relative, line, code, message)
+        for view in (n for n in page.nodes if n.attrs.get('data-view-kind')):
+            if not any('data-view-state' in n.attrs for n in view.descendants()):
+                issue(relative, view.line, 'VIEW_STATE', 'Missing static state explanation')
+            for tag, attr, asset in [('link','href','learning-view.css'), ('script','src','learning-view.js')]:
+                if not any(n.tag == tag and n.attrs.get(attr) == '../assets/' + asset for n in page.nodes):
+                    issue(relative, view.line, 'VIEW_ASSET', 'Missing view dependency: ' + asset)
         interactive = [n for n in page.nodes if n.attrs.get('data-interactive')]
         if interactive:
             scripts = {n.attrs.get('src', '').split('/')[-1] for n in page.nodes if n.tag == 'script'}

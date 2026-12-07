@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "patterns": [
+    {
+      "id": "state-trace",
+      "name": "过程回放",
+      "version": 1,
+      "tags": [
+        "sequence",
+        "condition"
+      ],
+      "goal": "理解某个条件何时改变系统状态",
+      "entry": "patterns/state-trace.md",
+      "example": "showcases/hinge.json",
+      "combine": [
+        "aligned-comparison"
+      ]
+    },
+    {
+      "id": "aligned-comparison",
+      "name": "同尺度对照",
+      "version": 1,
+      "tags": [
+        "contrast",
+        "boundary"
+      ],
+      "goal": "分辨相似条件导致的不同结果",
+      "entry": "patterns/aligned-comparison.md",
+      "example": "showcases/hinge.json",
+      "combine": [
+        "state-trace"
+      ]
+    },
+    {
+      "id": "parameter-study",
+      "name": "参数与边界",
+      "tags": [
+        "variable"
+      ],
+      "version": 1,
+      "goal": "参数与边界",
+      "entry": "patterns/parameter-study.md",
+      "example": "../references/examples/interactive/gradient.html",
+      "combine": [
+        "aligned-comparison"
+      ]
+    },
+    {
+      "id": "source-annotation",
+      "name": "原文与旁注",
+      "tags": [
+        "interpretation"
+      ],
+      "version": 1,
+      "goal": "原文与旁注",
+      "entry": "patterns/source-annotation.md",
+      "example": "../references/examples/interactive/reading.html",
+      "combine": [
+        "aligned-comparison"
+      ]
+    }
+  ]
+}

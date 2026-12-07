@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "patterns": [
+    "state-trace",
+    "aligned-comparison"
+  ],
+  "goal": "观察翻页时哪个点保持原位",
+  "states": [
+    {
+      "name": "平放",
+      "geometry": [
+        {
+          "shape": "line",
+          "role": "result",
+          "x1": 20,
+          "y1": 80,
+          "x2": 80,
+          "y2": 80,
+          "label": "页边"
+        },
+        {
+          "shape": "circle",
+          "role": "current",
+          "cx": 20,
+          "cy": 80,
+          "r": 3,
+          "label": "固定支点"
+        }
+      ],
+      "explanation": "页边向右，末端离支点 60 个图形单位。"
+    },
+    {
+      "name": "竖起",
+      "geometry": [
+        {
+          "shape": "line",
+          "role": "result",
+          "x1": 20,
+          "y1": 80,
+          "x2": 20,
+          "y2": 20,
+          "label": "页边"
+        },
+        {
+          "shape": "circle",
+          "role": "current",
+          "cx": 20,
+          "cy": 80,
+          "r": 3,
+          "label": "固定支点"
+        }
+      ],
+      "explanation": "支点不动，页边转过直角。末端向上，距支点仍为 60 个单位。"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ import tempfile
 
 from build_example import SKILL, install_runtime, render
 from check_course import check_course
+from learning_views import compile_views
+import shutil
 
 
 def plain(value):
@@ -112,14 +114,20 @@ def render_course(source, target):
                           LESSON_TITLE=plain(module['title']), LESSON_DESCRIPTION=plain(module['summary']),
                           TEACHING_PLAN_ATTRIBUTE=' data-teaching-plan="1.0"',
                           ORIENTATION_AND_OBJECTIVES_HTML='<p>'+'；'.join(map(plain, plan['goals']))+'。</p>',
-                          LESSON_CONTENT_HTML=read('bodies/'+key+'.html'), COURSE_NAVIGATION=nav('./'),
+                          LESSON_CONTENT_HTML=compile_views(read('bodies/'+key+'.html'), key, read), COURSE_NAVIGATION=nav('./'),
                           CURRENT_PAGE_NAV=''.join(toc), MENTAL_MODEL_HTML='<p>'+plain(module['takeaway'])+'</p>',
                           REVIEW_PLAN_HTML='<p>'+plain(module['review'])+'</p>')
             if i:
                 values['PREVIOUS_LESSON_LINK'] = f'<a href="./{ids[i-1]}.html">{labels[ids[i-1]]}</a>'
             if i+1 < len(ids):
                 values['NEXT_LESSON_LINK_IF_GENERATED'] = f'<a href="./{ids[i+1]}.html">{labels[ids[i+1]]}</a>'
-            write(course / 'lessons' / (key+'.html'), without_entry('lesson.html', values))
+            page = without_entry('lesson.html', values)
+            if '<figure class="learning-view"' in values['LESSON_CONTENT_HTML']:
+                for asset in ('learning-view.css', 'learning-view.js'):
+                    shutil.copyfile(SKILL / 'assets' / asset, course / 'assets' / asset)
+                page = page.replace('</head>', '<link rel="stylesheet" href="../assets/learning-view.css">\n</head>')
+                page = page.replace('</body>', '<script src="../assets/learning-view.js"></script>\n</body>')
+            write(course / 'lessons' / (key+'.html'), page)
             write(course / 'lesson-plans' / (key+'.json'), plan_text)
         write(course / 'COURSE.md', '# '+manifest['title']+'\n\n'+manifest['description']+'\n')
         write(course / 'MISSION.md', manifest['description']+'\n')

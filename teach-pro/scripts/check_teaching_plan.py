@@ -410,7 +410,7 @@ def check_teaching_plans(course, strict=False):
             if isinstance(value, str):
                 parsed = urlsplit(value)
                 matches = pages.get(parsed.path or page_name, page).ids.get(parsed.fragment, [])
-                if matches and (parsed.fragment != key or matches[0][4].get('data-interactive') != interaction.get('type')):
+                if matches and (parsed.fragment != key or (matches[0][4].get('data-interactive') or matches[0][4].get('data-view-kind')) != interaction.get('type')):
                     error(loc, 'PLAN_INTERACTION', 'interaction_id、HTML id、type 与 data-interactive 必须一致')
             anchor(interaction.get('static_anchor'), loc + '.static_anchor', static=True)
             for cid in strings(interaction.get('concept_ids'), loc + '.concept_ids', True):
@@ -426,7 +426,7 @@ def check_teaching_plans(course, strict=False):
                     error(loc + '.assets', 'PLAN_ASSET', '互动资产须为课程内已有 assets/ 文件：' + asset)
                 elif not any((root / page_name).parent.joinpath(unquote(urlsplit(link).path)).resolve() == target for link in page.links if not urlsplit(link).scheme):
                     error(loc + '.assets', 'PLAN_ASSET_REFERENCE', '计划声明的共享资产未在当前 HTML 引用：' + asset)
-        actual_interactions = {key for key, nodes in page.ids.items() if nodes[0][4].get('data-interactive')}
+        actual_interactions = {key for key, nodes in page.ids.items() if nodes[0][4].get('data-interactive') or nodes[0][4].get('data-view-kind')}
         for key in actual_interactions - interactions.keys():
             error('$.interactions', 'PLAN_INTERACTION_COVERAGE', 'HTML 教学互动未纳入计划：' + key)
         budget = plan.get('budget')

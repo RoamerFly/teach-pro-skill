@@ -1,7 +1,7 @@
 # Version
 
 - Version: 1.2.2
-- Release: Unreleased teaching, planning, interactive textbook and unified-package improvements after 1.2.2; latest published version is 1.2.2
+- Release: Unreleased open design library, declarative learning views, teaching, planning, interactive textbook and unified-package improvements after 1.2.2; latest published version is 1.2.2
 - Edition: Unified Skill · continuous reading · interactive lessons · persistent navigation
 - Invocation: explicit only (`agents/openai.yaml` sets `allow_implicit_invocation: false`)
 - Primary output: learner-facing HTML

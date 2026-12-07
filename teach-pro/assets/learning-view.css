@@ -1,0 +1,33 @@
+.learning-view {
+  --view-current: var(--accent, #08786b);
+  --view-context: var(--muted, #657681);
+  --view-result: var(--text, currentColor);
+  --view-gap: clamp(.75rem, 2vw, 1.5rem);
+  container-type: inline-size;
+  margin: 2rem auto; padding: clamp(.8rem, 3vw, 2rem);
+  border-inline-start: .22rem solid var(--view-current);
+  background: var(--surface, Canvas); color: var(--text, CanvasText);
+  overflow-wrap: anywhere;
+}
+.learning-view figcaption {font-size: 1.15em; font-weight: 700}
+.learning-view svg {display:block; width:min(100%, 18rem); max-height:14rem; margin:auto}
+.learning-view svg * {stroke:currentColor; vector-effect:non-scaling-stroke; stroke-width:2}
+.learning-view .view-current {color:var(--view-current); fill:currentColor}
+.learning-view .view-context {color:var(--view-context); fill:none; stroke-dasharray:4 3}
+.learning-view .view-result {color:var(--view-result); fill:none; stroke-width:3}
+.learning-view .view-controls {display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0}
+.learning-view button {font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.4rem; padding:.45em .8em; min-height:44px}
+.learning-view button[aria-pressed=true] {border-color:var(--view-current); box-shadow:inset 0 -3px var(--view-current); font-weight:700}
+.learning-view button:focus-visible {outline:3px solid var(--view-current); outline-offset:2px}
+@media print {.learning-view .view-controls {display:none} .learning-view [data-view-state][hidden] {display:block!important}}
+
+.learning-view [data-view-state] {margin-block:var(--view-gap); min-width:0}
+.learning-view [data-view-state] p {max-inline-size:55ch; margin-block:.5em; line-height:1.7}
+.learning-view button:hover {background:var(--accent-soft, Canvas)}
+@container (min-width: 38rem) {
+  .learning-view [data-view-state]:has(svg):not([hidden]) {
+    display:grid; grid-template-columns:minmax(12rem, 1fr) minmax(16rem, 1.5fr);
+    align-items:center; column-gap:var(--view-gap);
+  }
+  .learning-view [data-view-state] h4 {grid-column:1 / -1}
+}

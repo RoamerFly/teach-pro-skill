@@ -23,3 +23,5 @@ python scripts/check_course.py ../kitchen-course --strict-plans --json
 ## 验收
 
 按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。最后运行结构检查，实际打开桌面与窄屏页面，确认无脚本时也可读完核心过程。
+
+作者可以在正文的知识锚点插入局部图解标记，并在 views/课节ID/ 中提供同名数据文件。渲染器将状态编译为可离线阅读的图文，仅在有图解的页面引用增强脚本。文件格式、示例及计划字段见[作者接入说明](template-library/INDEX.md)。
