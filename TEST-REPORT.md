@@ -36,3 +36,7 @@ Windows、Python 3.11、Node Playwright 和 Microsoft Edge 158.0.4370.45。所�
 作者会话完成四课生成及严格检查后达到宿主用量上限。维护者独立执行 tests/phase4-transfer.browser.cjs，实测四个页面、两种宽度、输入、双实例隔离和静态可读性。本次只有一个生成宿主。未测第二宿主、真实班级成效、实体手机及 Safari/Firefox。
 
 最终源码回归：python -m unittest discover -s tests -v 共 209 项，200 项通过；9 项 Windows 原生凭据库专项因当前 Python 没有可用 keyring 而跳过。Node 单测 50 项通过，流式响应专项 40 项通过。自适应路径另用 adaptive-example.browser.cjs 检查原键保存、独立补充课和正式课、浏览器重启恢复，30 个布局检查均通过。未使用真实密钥。
+
+## 安装包验收
+
+安装包对应源码提交 832e8b7，包含 160 个文件，492826 字节，SHA-256 为 `9bfee2dd5af78757763a05449f4746c185674fa7791c4885e987b9c682741332`。构建命令为 `python scripts/build_release.py OUT --extract`。从解包目录运行 scripts/render_planned_course.py，对 evals/phase4-authors 下的每个作者目录逐个新建课程，再用同一解包目录的 scripts/check_course.py 运行 --strict-plans --json，四门课程各为 0 issues。最后运行 `node tests/phase4-transfer.browser.cjs COURSES evals/artifacts/phase4`，四门实页的桌面及窄屏测试通过，截图保存于本仓库。统一分发位置中的 ZIP 与构建产物摘要一致，解压目录逐文件校对了全部 160 个成员。
