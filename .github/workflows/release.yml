@@ -47,7 +47,7 @@ jobs:
         run: node --test tests/assessment-save.test.cjs tests/visual-ui.test.cjs tests/tutor-defaults.test.cjs tests/course-demo-integrity.test.cjs tests/capture-response.test.cjs tests/interactive-models.test.cjs tests/agent-loop-model.test.cjs tests/interface-model.test.cjs
 
   build:
-    name: Build verified Skill packages
+    name: Build verified unified Skill package
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Build normal and competition Skill packages
+      - name: Build unified Skill package
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |

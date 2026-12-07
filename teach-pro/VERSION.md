@@ -1,8 +1,8 @@
 # Version
 
 - Version: 1.2.2
-- Release: Unreleased guidance improvements after 1.2.2; latest published version is 1.2.2
-- Edition: Continuous reading · interactive lessons · persistent learning navigation
+- Release: Unreleased unified-package improvements after 1.2.2; latest published version is 1.2.2
+- Edition: Unified Skill · continuous reading · interactive lessons · persistent navigation
 - Invocation: explicit only (`agents/openai.yaml` sets `allow_implicit_invocation: false`)
 - Primary output: learner-facing HTML
 - Internal state: Markdown

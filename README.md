@@ -8,7 +8,7 @@
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 **1.2.2 的21份教学规则文档**，逐段语义对照、按正文字符量加权估算：**约68%新增、27%实质改写、5%语义保留**，翻译和同义改写计入保留。运行层另新增 **13份源码、5,420行**，与教学正文分别统计。我们扩展了教学决策与证据协议，并实现交互组件、作答同步、课内答疑和完整的阅读导航运行层。统计范围、逐条对应及复算方法见[1.2.2内容对照记录](./evals/records/2026-12-04-upstream-content-comparison.md)。
 
-最新正式版：[**1.2.2**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.2)。本次更新整合连续单栏阅读、图文混排、统一编号目录、跨页返回栈和独立沉浸控件；导航与顶部收起后释放背景和占位，返回与换课保持状态。详见 [1.2.2 更新说明](./docs/releases/1.2.2.md)。
+当前统一维护一个 **teach-pro Skill 包**：[下载统一包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)。中文名称、教学规则、课程模板与答疑功能集中在同一目录，适用于课程学习、备考与项目技能提升。最新正式发布仍为 [**1.2.2**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.2)，当前统一包包含其后的开发改进。历史更新见 [1.2.2 更新说明](./docs/releases/1.2.2.md)。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
@@ -50,14 +50,14 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [最新稳定版](https://github.com/RoamerFly/teach-pro-skill/releases/latest)，或下载本仓库，将完整的 `teach-pro/` 目录导入 TeleAgent 等支持 Skill 的 Agent 环境，或放入该环境的技能目录。安装后启用“学途智伴”。
+下载 [统一 Skill 包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，或下载本仓库，将完整的 `teach-pro/` 目录导入 TeleAgent 等支持 Skill 的 Agent 环境，或放入该环境的技能目录。安装后启用“学途智伴”。所有使用场景采用同一份包，已有课程继续使用原课文、作答及聊天。
 
 **快速安装**
 
 在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的 Agent 环境中，安装 Node.js 22.20+ 后运行：
 
 ```sh
-npx skills add RoamerFly/teach-pro-skill@v1.2.2 --skill teach-pro
+npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 ```
 
 按提示选择目标 Agent，默认安装到当前项目。
@@ -67,7 +67,7 @@ npx skills add RoamerFly/teach-pro-skill@v1.2.2 --skill teach-pro
 也可以向具备文件操作与命令执行能力的 AI 发送：
 
 ```text
-帮我安装“学途智伴”Skill 的 1.2.2 正式版，仓库地址是 https://github.com/RoamerFly/teach-pro-skill，版本标签是 v1.2.2，技能目录是 teach-pro/。请安装到当前 Agent 的技能目录，并确认可以识别和调用 teach-pro。
+帮我安装“学途智伴”Skill 的当前统一版，仓库地址是 https://github.com/RoamerFly/teach-pro-skill，技能目录是 teach-pro/。请安装到当前 Agent 的技能目录，并确认可以识别和调用 teach-pro。
 ```
 
 ### 创建课程
@@ -184,13 +184,13 @@ tests/         运行、页面与发布回归检查
 
 ## 构建与发布
 
-从当前 Git 提交构建日常版与赛事版 Skill 包：
+从当前 Git 提交构建唯一的统一 Skill 包：
 
 ```sh
-python scripts/build_release.py dist --ref v1.2.2 --tag v1.2.2
+python scripts/build_release.py dist --ref HEAD --extract
 ```
 
-输出两个 Skill ZIP、`SHA256SUMS` 与来源清单；两个包共享教学与运行代码，赛事版调整中文元数据及目录布局。打包会检查引用、运行代码一致性和启动器权限。
+输出一个 `teach-pro.zip`、`SHA256SUMS` 与 `release-manifest.json`；加 `--extract` 可同时获得完整 `teach-pro/` 安装目录。包与源码使用相同路径和字节，中文名称与简介保存在标准元数据中。打包会检查引用、私密文件排除和启动器权限。已授权的正式发布传入对应 `--ref vX.Y.Z --tag vX.Y.Z`，仍只生成一个带版本号的 ZIP。
 
 [Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建检查产物。普通更新只提交代码，不创建新版本。
 

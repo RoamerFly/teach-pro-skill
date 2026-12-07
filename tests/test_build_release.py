@@ -1,4 +1,4 @@
-"""Release ZIPs, stable version checks, extraction boundaries and checksums."""
+"""Single Skill ZIP, stable version checks, extraction boundaries and checksums."""
 import hashlib
 import importlib.util
 import json
@@ -22,23 +22,25 @@ class BuildReleaseTests(unittest.TestCase):
         cls.version = next(line.split(':', 1)[1].strip() for line in
                            cls.files['teach-pro/VERSION.md'][1].decode().splitlines() if line.startswith('- Version:'))
 
-    def test_packages_have_same_runtime_licenses_modes_and_verifiable_checksums(self):
+    def test_single_package_preserves_source_licenses_modes_and_checksums(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / 'release'
             manifest = release.build_files(self.files, output, 'test-source', 'v'+self.version, extract=True)
             self.assertEqual(manifest['version'], self.version)
-            for entry in manifest['archives']:
-                archive_path = output / entry['file']
-                self.assertEqual(entry['sha256'], hashlib.sha256(archive_path.read_bytes()).hexdigest())
-                with ZipFile(archive_path) as archive:
-                    self.assertIsNone(archive.testzip())
-                    self.assertEqual(archive.read('teach-pro/UPSTREAM-LICENSE'), self.files['teach-pro/UPSTREAM-LICENSE'][1])
-                    for name in ['serve_course.py','tutor_chat.py','credential_store.py','start-course.cmd','start-course.sh','start-course.command']:
-                        member = 'teach-pro/assets/' + name
-                        self.assertEqual(archive.read(member), self.files[member][1])
-                        if name.endswith(('.sh','.command')):
-                            self.assertEqual((archive.getinfo(member).external_attr >> 16) & 0o777, 0o755)
-                self.assertTrue((output / entry['profile'] / 'teach-pro/SKILL.md').is_file())
+            self.assertEqual(manifest['layout'], 'unified')
+            self.assertEqual(manifest['channel'], 'stable')
+            entry = manifest['archive']
+            self.assertEqual([p.name for p in output.glob('*.zip')], [f'teach-pro-{self.version}.zip'])
+            archive_path = output / entry['file']
+            self.assertEqual(entry['sha256'], hashlib.sha256(archive_path.read_bytes()).hexdigest())
+            with ZipFile(archive_path) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertEqual(set(archive.namelist()), set(self.files))
+                for name, (_, source) in self.files.items():
+                    self.assertEqual(archive.read(name), source, name)
+                    if name.endswith(('.sh', '.command')):
+                        self.assertEqual((archive.getinfo(name).external_attr >> 16) & 0o777, 0o755)
+            self.assertTrue((output / 'teach-pro/SKILL.md').is_file())
             for line in (output/'SHA256SUMS').read_text().splitlines():
                 sha, name = line.split('  ',1)
                 self.assertEqual(sha, hashlib.sha256((output/name).read_bytes()).hexdigest())
@@ -48,6 +50,8 @@ class BuildReleaseTests(unittest.TestCase):
             first = release.build_files(self.files, Path(temporary)/'a', 'source')
             second = release.build_files(self.files, Path(temporary)/'b', 'source')
             self.assertEqual(first,second)
+            self.assertEqual(first['archive']['file'], 'teach-pro.zip')
+            self.assertEqual(first['channel'], 'development')
 
     def test_tag_mismatch_is_rejected_before_writing(self):
         with tempfile.TemporaryDirectory() as temporary:

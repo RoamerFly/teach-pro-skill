@@ -2,6 +2,8 @@
 
 面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版为 **1.2.2**。先评估基础与目标，再逐课生成网页教程，依据本地作答与疑难安排后续正式课和独立补充课。
 
+当前统一维护一个完整的 `teach-pro/` 技能目录，适用于日常学习与赛事演示；课程模板、中文名称、教学规则及运行功能共用同一份包。统一包包含1.2.2之后的开发改进，正式发布记录见更新说明。
+
 本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按1.2.2教学正文字符量加权估算，约68%新增、27%实质改写、5%语义保留；13份运行源码、5,420行另行统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.2/evals/records/2026-12-04-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
 
 围绕知识选择学习方式：改变参数看规律、逐步运行看过程、对照结果找条件，或在原文中标注证据。必要讲解与示范完整保留；课堂保留题干和作答按钮，回答与反馈集中在作业大弹窗。设计与扩展见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)，可运行的四类样例见 [交互示例](./references/examples/interactive/README.md)。

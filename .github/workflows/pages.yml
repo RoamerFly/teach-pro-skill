@@ -8,7 +8,6 @@ on:
       - 'teach-pro/**'
       - 'scripts/build_public_demo.py'
       - 'scripts/build_release.py'
-      - 'scripts/release_profiles.py'
       - 'tests/test_public_demo.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:

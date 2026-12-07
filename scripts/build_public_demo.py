@@ -100,12 +100,12 @@ def build(output, ref='HEAD'):
                 package.write_member(archive, name.removeprefix(DEMO), data, info)
         public['downloads/zhijian-agent-course.zip'] = raw.getvalue()
     skill = {n: pair for n, pair in source.items() if n.startswith('teach-pro/')}
-    adapted, _ = package.profile_files(skill, 'normal_use')
-    for name, (_, data) in adapted.items():
+    package.validate_skill_files(skill)
+    for name, (_, data) in skill.items():
         check_public(name, data)
     with io.BytesIO() as raw:
-        with ZipFile(raw, 'w', ZIP_DEFLATED) as archive:
-            for name, (info, data) in adapted.items():
+        with ZipFile(raw, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
+            for name, (info, data) in sorted(skill.items()):
                 package.write_member(archive, name, data, info)
         public['downloads/teach-pro.zip'] = raw.getvalue()
     # The existing reproducible synthetic fixture is built with frozen Skill resources.

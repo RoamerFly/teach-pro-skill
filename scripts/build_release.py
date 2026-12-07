@@ -1,7 +1,6 @@
-"""Build reproducible Skill ZIPs from a committed Git revision using the standard library."""
+"""Build one reproducible Skill package from a committed Git revision."""
 import argparse
 import hashlib
-import importlib.util
 import io
 import json
 from pathlib import Path, PurePosixPath
@@ -10,12 +9,7 @@ import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('teach_release_profiles', ROOT / 'scripts/release_profiles.py')
-profiles = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(profiles)
-profile_files = profiles.profile_files
-validate_profile = profiles.validate_profile
-PROFILES = profiles.PROFILES
+MD_LINK = re.compile(r"(\[[^\]\n]*\]\()([^\s)]+)(\))")
 FORBIDDEN = {'learner-submissions', 'learner-chats', 'learner-attachments', '.teach-runtime',
              '.teach-portable', '.teach-asset-backups', '.tutor-settings.json', '__pycache__', '.git', 'node_modules'}
 SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
@@ -23,6 +17,25 @@ SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RS
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def validate_skill_files(files):
+    """Keep the source layout, metadata and relative references intact."""
+    import posixpath
+    header = files['teach-pro/SKILL.md'][1].decode('utf-8').split('\n---\n', 1)[0]
+    for field in ('name', 'description'):
+        if not re.search(r'^' + field + r': \S', header, re.M):
+            raise ValueError('Missing Skill field: ' + field)
+    for name, (_, data) in files.items():
+        if not name.startswith('teach-pro/') or not name.endswith('.md'):
+            continue
+        for match in MD_LINK.finditer(data.decode('utf-8')):
+            target = match[2].split('#', 1)[0]
+            if not target or ':' in target or target.startswith('/') or '*' in target:
+                continue
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
+            if resolved not in files:
+                raise ValueError('Broken package Markdown link: ' + name + ' -> ' + target)
 
 
 def check_member(name, data):
@@ -91,31 +104,26 @@ def build_files(files, output, revision, tag=None, extract=False):
         raise ValueError('Output must be outside the Skill directory')
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise FileExistsError('Use a new or empty output directory')
-    prepared = []
-    for profile, suffix in [('normal_use', ''), ('competition_submit', '-competition')]:
-        adapted, mapping = profile_files(files, profile)
-        for name, (_, data) in files.items():
-            if name.startswith('teach-pro/assets/') or name.endswith('/check_course.py'):
-                if adapted[mapping.get(name, name)][1] != data:
-                    raise ValueError('Runtime differs between release profiles: ' + name)
-        prepared.append((profile, f'teach-pro-{version}{suffix}.zip', adapted))
+    validate_skill_files(files)
     output.mkdir(parents=True, exist_ok=True)
-    manifest = {'version': version, 'source_revision': revision, 'minimum_python': '3.10', 'archives': []}
-    for profile, filename, adapted in prepared:
-        archive_path = output / filename
-        with ZipFile(archive_path, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
-            for name, (info, data) in sorted(adapted.items()):
-                write_member(archive, name, data, info)
-        with ZipFile(archive_path) as archive:
-            if archive.testzip() is not None:
-                raise ValueError('ZIP integrity check failed: ' + filename)
-        manifest['archives'].append({'file': filename, 'profile': profile, 'bytes': archive_path.stat().st_size,
-            'sha256': digest(archive_path.read_bytes()), 'members': len(adapted), 'runtime_byte_parity': True})
-        if extract:
-            extract_archive(archive_path, output / profile)
+    filename = f'teach-pro-{version}.zip' if tag else 'teach-pro.zip'
+    archive_path = output / filename
+    with ZipFile(archive_path, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
+        for name, (info, data) in sorted(files.items()):
+            write_member(archive, name, data, info)
+    with ZipFile(archive_path) as archive:
+        if archive.testzip() is not None:
+            raise ValueError('ZIP integrity check failed: ' + filename)
+    manifest = {'version': version, 'channel': 'stable' if tag else 'development',
+                'layout': 'unified', 'source_revision': revision, 'minimum_python': '3.10',
+                'archive': {'file': filename, 'bytes': archive_path.stat().st_size,
+                            'sha256': digest(archive_path.read_bytes()), 'members': len(files),
+                            'source_byte_parity': True}}
+    if extract:
+        extract_archive(archive_path, output)
     manifest_path = output / 'release-manifest.json'
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    sums = {entry['file']: entry['sha256'] for entry in manifest['archives']}
+    sums = {filename: manifest['archive']['sha256']}
     sums[manifest_path.name] = digest(manifest_path.read_bytes())
     (output / 'SHA256SUMS').write_text(''.join(f'{sha}  {name}\n' for name, sha in sorted(sums.items())), encoding='utf-8')
     return manifest
