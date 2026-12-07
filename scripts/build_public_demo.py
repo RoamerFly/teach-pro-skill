@@ -57,11 +57,26 @@ def load_package_module():
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     return module
 
+def validate_cover(source):
+    record = source.get(SHOWCASE + 'assets/cover-source.json')
+    if not record:
+        return  # Earlier snapshots did not track composite-cover inputs.
+    data = json.loads(record[1])
+    for field in ('source', 'embedded_image', 'output', 'legacy_output'):
+        name = SHOWCASE + data[field]
+        raw = source[name][1] if name in source else None
+        if raw is not None and name.endswith('.html'):
+            raw = raw.replace(b'\r\n', b'\n')
+        if raw is None or sha256(raw).hexdigest() != data[field + '_sha256']:
+            raise ValueError('Stale composite cover; run scripts/render_showcase_cover.cjs: ' + name)
+
+
 def build(output, ref='HEAD'):
     output = Path(output).resolve()
     if output.exists() or output.is_relative_to(SOURCE.resolve()):
         raise ValueError('Use a new output directory outside the source folder')
     revision, source = snapshot(ref)
+    validate_cover(source)
     package = load_package_module()
     public = {}
     for name, (_, data) in source.items():

@@ -1,0 +1,16 @@
+{
+  "version": "1.2.2",
+  "source": "cover.html",
+  "source_sha256": "3f8ec307dae5fff00ac470b29f1ccb8f0a85dc2d1605152865e9863bdf47969f",
+  "embedded_image": "assets/course-preview.png",
+  "embedded_image_sha256": "b2e3002864055973525f5027210a6816615b85c4cbc047f0c3526ca275700d5b",
+  "output": "assets/cover-1.2.2.jpg",
+  "output_sha256": "f92f304749251ecb8572948d9e9be9363d54f2b9012655016c680ceb81121777",
+  "legacy_output": "assets/cover.jpg",
+  "legacy_output_sha256": "f92f304749251ecb8572948d9e9be9363d54f2b9012655016c680ceb81121777",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "deviceScaleFactor": 2
+}

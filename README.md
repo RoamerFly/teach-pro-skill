@@ -12,7 +12,7 @@
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
-[![学途智伴：自适应教学 Skill 技能包，连接学习目标、课程与本地学习记录](./example/showcase/assets/cover.jpg)](https://roamerfly.github.io/teach-pro-skill/)
+[![学途智伴：自适应教学 Skill 技能包，连接学习目标、课程与本地学习记录](./example/showcase/assets/cover-1.2.2.jpg)](https://roamerfly.github.io/teach-pro-skill/)
 
 ## 用途与价值
 
