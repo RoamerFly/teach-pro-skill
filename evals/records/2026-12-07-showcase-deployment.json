@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-07",
+  "version": "1.2.2",
+  "stage": "deployed-and-live-verified",
+  "source_revision": "1a2fea1d962b3bb2fa79046352b9a3831e3df7f3",
+  "pages_url": "https://roamerfly.github.io/teach-pro-skill/",
+  "actions": {
+    "id": 47739848454,
+    "head_sha": "1a2fea1d962b3bb2fa79046352b9a3831e3df7f3",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/RoamerFly/teach-pro-skill/actions/runs/47739848454"
+  },
+  "captures": {
+    "version": "1.2.2",
+    "sourceRevision": "5bdc5f65b4a1f99ff3f8942ed1cf30b021010617",
+    "pageErrors": [],
+    "providerChatRequests": 2,
+    "captures": [
+      {
+        "file": "course-preview.png",
+        "width": 1600,
+        "height": 1000,
+        "description": "Current numbered navigation, centered reading frame and lesson diagram"
+      },
+      {
+        "file": "homework-preview.png",
+        "width": 1600,
+        "height": 1000,
+        "description": "Full question and sample student answer in the homework dialog"
+      },
+      {
+        "file": "settings-preview.png",
+        "width": 1600,
+        "height": 1000,
+        "description": "Live local settings and context controls; no key displayed or stored on device"
+      },
+      {
+        "file": "tutor-preview.png",
+        "width": 1600,
+        "height": 1400,
+        "description": "Two actual DeepSeek answers in the current tutor UI, with copy/edit and model/effort controls"
+      }
+    ],
+    "model": "deepseek-flash",
+    "questionSource": "Synthetic student questions; actual live provider responses (saved record reopened for final capture)",
+    "credentials": "process memory only; screenshot input empty"
+  },
+  "checks": {
+    "readme_and_public_build_tests": 14,
+    "public_files": 136,
+    "local_browser": {
+      "mode": "local",
+      "pageErrors": [],
+      "layouts": [
+        {
+          "width": 1440,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 320,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        }
+      ],
+      "images": [
+        {
+          "file": "course-preview.png",
+          "sha256": "b2e3002864055973525f5027210a6816615b85c4cbc047f0c3526ca275700d5b",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "homework-preview.png",
+          "sha256": "0a6e0868bb9a17c58028f93a2db1737afab537d424ffa784ef696edf5e2513e8",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "tutor-preview.png",
+          "sha256": "0117c88a26c8ff59e2bf6110a36a2921fee8be849fbb656888e93422423709a7",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "settings-preview.png",
+          "sha256": "600a21d8aa523699cfcc4e1638cd97e30f2fda551f54d54faeff6efe331f43b8",
+          "sourceBytesMatch": true
+        }
+      ],
+      "courseAdapters": "updated screenshots loaded",
+      "status": "pass"
+    },
+    "live_browser": {
+      "mode": "live",
+      "pageErrors": [],
+      "layouts": [
+        {
+          "width": 1440,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 320,
+          "galleryImagesLoaded": 4,
+          "horizontalOverflow": false
+        }
+      ],
+      "images": [
+        {
+          "file": "course-preview.png",
+          "sha256": "b2e3002864055973525f5027210a6816615b85c4cbc047f0c3526ca275700d5b",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "homework-preview.png",
+          "sha256": "0a6e0868bb9a17c58028f93a2db1737afab537d424ffa784ef696edf5e2513e8",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "tutor-preview.png",
+          "sha256": "0117c88a26c8ff59e2bf6110a36a2921fee8be849fbb656888e93422423709a7",
+          "sourceBytesMatch": true
+        },
+        {
+          "file": "settings-preview.png",
+          "sha256": "600a21d8aa523699cfcc4e1638cd97e30f2fda551f54d54faeff6efe331f43b8",
+          "sourceBytesMatch": true
+        }
+      ],
+      "courseAdapters": "updated screenshots loaded",
+      "status": "pass"
+    }
+  },
+  "scope": "README and showcase assets only; stable release packages unchanged; original learner data preserved"
+}
