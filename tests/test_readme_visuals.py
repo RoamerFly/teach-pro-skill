@@ -12,9 +12,9 @@ class ReadmeVisualTests(unittest.TestCase):
             if ':' not in target and not target.startswith('#'):
                 self.assertTrue((ROOT / target.split('#', 1)[0]).exists(), target)
 
-    def test_five_existing_images_have_descriptive_alt_text(self):
+    def test_six_showcase_images_have_descriptive_alt_text(self):
         images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', README)
-        self.assertEqual(len(images), 5)
+        self.assertEqual(len(images), 6)
         for alt, path in images:
             self.assertGreater(len(alt), 12)
             self.assertTrue((ROOT / path).is_file())
@@ -25,7 +25,7 @@ class ReadmeVisualTests(unittest.TestCase):
 
     def test_model_settings_preview_is_collapsed(self):
         self.assertIn('<summary>查看统一模型与上下文设置界面</summary>', README)
-        details = README.split('<details>', 1)[1].split('</details>', 1)[0]
+        details = next(block for block in README.split('<details>')[1:] if '<summary>查看统一模型与上下文设置界面</summary>' in block).split('</details>', 1)[0]
         self.assertIn('settings-preview.png', details)
 
     def test_showcase_keeps_skill_identity_and_actual_capture_label(self):
