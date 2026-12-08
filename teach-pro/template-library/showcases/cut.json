@@ -36,7 +36,7 @@
   },
   "views": [
     {
-      "label": "书脊基准线 · 十厘米",
+      "label": "书脊全长 10 厘米，每格 1 厘米",
       "shapes": [
         {
           "shape": "rect",
@@ -45,6 +45,16 @@
           "width": 180,
           "height": 42,
           "role": "guide"
+        },
+        {
+          "shape": "grid",
+          "role": "guide",
+          "x": 22,
+          "y": 30,
+          "width": 180,
+          "height": 42,
+          "columns": 10,
+          "rows": 1
         },
         {
           "shape": "rect",
@@ -88,7 +98,8 @@
       "size": [
         320,
         120
-      ]
+      ],
+      "description": "基准总长 10 厘米，两段各 {width} 厘米，余量 {gap} 厘米。"
     }
   ],
   "feedback": "2 × {width} = {total} 厘米；剩余 10 − {total} = {gap} 厘米。",

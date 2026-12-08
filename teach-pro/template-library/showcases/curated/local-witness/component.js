@@ -1,8 +1,11 @@
 TeachInteractive.register('local-witness', (root, c) => {
-  const facts = { '甲': [true, true], '乙': [false, true], '丙': [true, false], '丁': [false, false] };
-  const labels = ['领钥匙', '登记'], records = [...root.querySelectorAll('[data-record]')];
+  const labels = [root.dataset.condition, root.dataset.promise];
+  const records = [...root.querySelectorAll('[data-record]')];
+  const facts = Object.fromEntries(records.map(button => [button.dataset.record,
+    [...button.dataset.facts].map(bit => bit === '1')]));
   const tools = c.find('[data-tools]'), choice = c.find('select');
-  let selected = '乙';
+  const start = records.find(button => button.dataset.facts === '01') || records[0];
+  let selected = start.dataset.record;
   function draw() {
     const first = choice.value === 'forward' ? 0 : 1, second = 1 - first;
     const [condition, promise] = [facts[selected][first], facts[selected][second]];
@@ -15,7 +18,7 @@ TeachInteractive.register('local-witness', (root, c) => {
     c.find('[data-reading]').textContent = selected + '：' + labels[first] + (condition ? ' ✓' : ' ×') +
       '，' + labels[second] + (promise ? ' ✓' : ' ×') + '。' + finding;
   }
-  function reset() { choice.value = 'forward'; selected = '乙'; draw(); }
+  function reset() { choice.value = 'forward'; selected = start.dataset.record; draw(); }
   tools.hidden = false;
   c.listen(choice, 'change', draw);
   for (const button of records) c.listen(button, 'click', () => { selected = button.dataset.record; draw(); });

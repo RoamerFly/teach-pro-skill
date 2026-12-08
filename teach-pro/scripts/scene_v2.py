@@ -244,7 +244,18 @@ def _compile(key, s):
             title = safe_text(v["label"])
             size = " ".join(map(fmt,v["size"]))
             graphics = "".join(shape_html(shape, values) for shape in shapes)
-            drawings.append(f'<div class="scene-panel"><p>{title}</p><svg role="img" aria-label="{title}" viewBox="0 0 {size}">{graphics}</svg></div>')
+            template = v.get("description")
+            if template is None:
+                labels = [interpolate(shape["text"], values) for shape in shapes if shape["shape"] == "text"
+                          and ("when" not in shape or evaluate(shape["when"], values))]
+                description = " · ".join(dict.fromkeys(labels)) or interpolate(feedback, values)
+                binding = ""
+            else:
+                safe_text(template)
+                description = interpolate(template, values)
+                binding = attribute("data-description", template)
+            drawings.append(f'<div class="scene-panel"><p>{title}</p><svg role="img" aria-label="{title}" viewBox="0 0 {size}">'
+                            f'<desc{binding}>{escape(description)}</desc>{graphics}</svg></div>')
         kind = "live" if first else "example"
         return (f'<section data-view-state data-scene-frame="{kind}"><h4>{safe_text(name)}</h4><div class="scene-panels">'
                 + "".join(drawings) + '</div><p class="scene-reading" aria-live="polite"'

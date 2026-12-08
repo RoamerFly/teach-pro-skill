@@ -101,6 +101,17 @@ if (window.TeachInteractive) TeachInteractive.register("scene", (root, c) => {
       }
       const out = live.querySelector("[data-template]");
       out.textContent = describe(out.dataset.template,values);
+      for (const svg of live.querySelectorAll("svg")) {
+        let desc = svg.querySelector("desc");
+        if (!desc) {
+          desc = document.createElementNS("http://www.w3.org/2000/svg", "desc");
+          svg.prepend(desc);
+        }
+        const labels = [...svg.querySelectorAll("text")].filter(node => node.getAttribute("visibility") !== "hidden");
+        desc.textContent = desc.hasAttribute("data-description")
+          ? describe(desc.dataset.description, values)
+          : [...new Set(labels.map(node => node.textContent))].join(" · ") || out.textContent;
+      }
       live.hidden = false;
       c.find("[data-interactive-error]").hidden = true;
       if (save) c.remember(inputs);

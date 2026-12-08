@@ -185,7 +185,8 @@
       "size": [
         320,
         120
-      ]
+      ],
+      "description": "甲组从 2 时到 6 时。乙组从 {start} 时到 {end} 时，交集长 {overlap} 小时。"
     }
   ],
   "feedback": "甲组 2–6 时；乙组 {start}–{end} 时。共同使用 {overlap} 小时。",

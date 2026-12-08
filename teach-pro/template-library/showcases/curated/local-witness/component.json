@@ -8,8 +8,22 @@
   "outputs": "被命题排除的格子、所选记录的判断和理由",
   "initial": "观察已登记、未领钥匙的记录",
   "checks": [
-    "正向命题与乙相容、与丙冲突",
-    "逆向命题与乙冲突，两者都与丁相容"
+    {
+      "input": "正向、乙",
+      "expected": "相容"
+    },
+    {
+      "input": "正向、丙",
+      "expected": "反例"
+    },
+    {
+      "input": "逆向、乙",
+      "expected": "反例"
+    },
+    {
+      "input": "逆向、丁",
+      "expected": "相容"
+    }
   ],
   "fallback": "若领钥匙就已登记。甲两项都是，乙只登记，丙只领钥匙，丁两项都没有。丙是原话的反例；交换条件和结论，反例变成乙。",
   "assets": [
@@ -19,5 +33,7 @@
   "pattern": "limit-case",
   "transfer": "核对语法规则的例句；核对材料分类中的必要条件。替换对象后，务必重算四种可能情况。",
   "design": "把四种记录固定在同一张二维表里，切换命题后直接看反例落到哪一格。材料不足或规则有例外时，应回到原文限定范围。",
-  "license": "Original teaching text, graphics and code created for Teach Pro. No third-party assets."
+  "license": "Original teaching text, graphics and code created for Teach Pro. No third-party assets.",
+  "prerequisite": "区分一条记录里的两项独立事实。",
+  "misconception": "把必要条件误当成充分条件，或把相容记录当成证明。"
 }

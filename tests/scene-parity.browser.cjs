@@ -43,7 +43,7 @@ async function main(){
         const expected=new DOMParser().parseFromString(markup,'text/html');
         const state=node=>{
           const live=node.querySelector('[data-scene-frame=live]');
-          return {reading:live.querySelector('[data-template]').textContent,
+          return {descriptions:[...live.querySelectorAll("svg desc")].map(n=>n.textContent),reading:live.querySelector('[data-template]').textContent,
             drawing:[...live.querySelectorAll('[data-draw]')].map(shape=>[shape.textContent,...[...shape.attributes].filter(a=>a.name!=='data-draw').map(a=>[a.name,a.value])])};
         };
         return [state(document),state(expected)];

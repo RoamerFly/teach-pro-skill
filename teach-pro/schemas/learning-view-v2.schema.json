@@ -274,6 +274,10 @@
             },
             "minItems": 1,
             "maxItems": 160
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [

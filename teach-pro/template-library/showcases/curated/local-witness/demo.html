@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一条记录能推翻哪句话</title><link rel="stylesheet" href="../../../../assets/style.css"><link rel="stylesheet" href="../../../../assets/interactive.css"><link rel="stylesheet" href="../../../../assets/learning-view.css"><link rel="stylesheet" href="component.css"></head><body><main class="reference-gallery"><a href="../../index.html">全部图解</a><figure class="teaching-plate" id="reference" data-interactive="local-witness">
+<!doctype html><html lang="zh-CN" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一条记录能推翻哪句话</title><link rel="stylesheet" href="../../../../assets/style.css"><link rel="stylesheet" href="../../../../assets/interactive.css"><link rel="stylesheet" href="../../../../assets/learning-view.css"><link rel="stylesheet" href="component.css"></head><body><main class="reference-gallery"><a href="../../index.html">全部图解</a><figure class="teaching-plate" id="reference" data-interactive="local-witness" data-condition="领钥匙" data-promise="登记">
   <figcaption><strong>检验一句门卫记录规则</strong></figcaption>
   <p>把“如果”后面那件事当成条件，把“就”后面那件事当成必须兑现的承诺。只有条件发生而承诺落空，才能凭这条记录推翻原话。</p>
   <div data-tools="" hidden><label>待检验的说法 <select><option value="forward">若领钥匙，就已登记</option><option value="reverse">若已登记，就领钥匙</option></select></label> <button type="button" data-reset="">复位</button></div>
   <table><caption>选择一份记录，核对其能否推翻这句话</caption><thead><tr><th scope="col">钥匙情况</th><th scope="col">已登记</th><th scope="col">未登记</th></tr></thead>
-    <tbody><tr><th scope="row">已领</th><td><button type="button" disabled data-record="甲">甲</button></td><td><button type="button" disabled data-record="丙">丙</button></td></tr>
-    <tr><th scope="row">未领</th><td><button type="button" disabled data-record="乙">乙</button></td><td><button type="button" disabled data-record="丁">丁</button></td></tr></tbody></table>
+    <tbody><tr><th scope="row">已领</th><td><button type="button" disabled data-record="甲" data-facts="11">甲</button></td><td><button type="button" disabled data-record="丙" data-facts="10">丙</button></td></tr>
+    <tr><th scope="row">未领</th><td><button type="button" disabled data-record="乙" data-facts="01">乙</button></td><td><button type="button" disabled data-record="丁" data-facts="00">丁</button></td></tr></tbody></table>
   <p data-reading="" aria-live="polite">乙仅登记，没有领钥匙。原话的条件未发生，这条记录与原话相容。</p>
   <p>原话只排除丙。甲与原话相容；乙和丁都没领钥匙，也不违反这条规则。把原话反过来，乙才是反例。即便看见许多相容记录，也只能说这些记录里还没找到反例。</p>
 </figure>

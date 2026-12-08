@@ -15,3 +15,5 @@
 声明可选 remember: true，以课程、页面和实例 ID 恢复有效探索输入。它只写探索专用存储，复位从初始值重新开始。
 
 原创作者源示例：[拖动挡板](../showcases/curated/local-shadow/component.json)、[合并队列](../showcases/curated/local-merge/component.json)、[反例记录](../showcases/curated/local-witness/component.json)。在对应目录直接读 fragment.html 和 component.js；demo.html 由同一片段生成，样式用共享 teaching-plate 和根内局部 CSS。
+
+图中需要辨认总量、空位或先后位置时，先画出固定参照，再叠加变化部分。用初态、全空或相切的一帧检查学习者还能否找到整体和单位。同一幅图切换状态时，用视图的可选 description 描述当前对象与关系，以 {变量} 带入当前值；未填写时由实际可见标注、或该幕解释生成 SVG 描述，静态与运行时同步。
