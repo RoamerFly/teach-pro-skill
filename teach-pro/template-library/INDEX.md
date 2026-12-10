@@ -41,4 +41,4 @@
 
 [离线精品图解](showcases/index.html) · [读图与改造说明](showcases/README.md) · [声明与原创组件](extension/author.md) · [错误尺度前后对照](anti-patterns/scale.html)。
 
-先确定观察对象，按知识关系检索，例如 `python scripts/design_patterns.py interval boundary`。只读取命中的一两个条目。需要改几何或生命周期时再看对应源码。宽图、正文栏、图旁注、公式推导、时间轴、同尺度并列使用 style.css 中的 wide-stage、prose-column、figure-note、formula-step、teaching-timeline、figure-pair；旧实验控件与读数沿用 interactive.css。图形颜色用 ink-primary、ink-result、ink-alternate；文本标签、虚实线或形状同时传达状态。没有合适模式时直接按作者协议设计。
+先确定观察对象，按知识关系检索，例如 `python scripts/design_patterns.py interval boundary`。只读取命中的一两个条目。需要改几何或生命周期时再看对应源码。宽图、正文栏、图旁注、公式推导、时间轴、同尺度并列使用 style.css 中的 wide-stage、prose-column、figure-note、formula-step、teaching-timeline、figure-pair；段落内的来源和链接使用普通段落；figure-note 用于两项能独立排布的图文内容。旧实验控件与读数沿用 interactive.css。图形颜色用 ink-primary、ink-result、ink-alternate；文本标签、虚实线或形状同时传达状态。没有合适模式时直接按作者协议设计。

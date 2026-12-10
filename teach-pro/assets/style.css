@@ -1724,7 +1724,7 @@ html[data-theme="dark"] th { background: var(--surface-2); }
 }
 .teaching-article .prose-column { max-inline-size:var(--measure-prose); margin-inline:auto; }
 .teaching-article .wide-stage { max-inline-size:100%; margin-inline:auto; }
-.figure-pair, .figure-note { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:var(--teaching-gap); align-items:start; }
+.figure-pair, .figure-note:not(p) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:var(--teaching-gap); align-items:start; }
 .formula-step { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4em 1em; padding:.55em 0; border-block-end:1px solid var(--rule); font-variant-numeric:tabular-nums; }
 .figure-aside { padding-inline-start:1em; border-inline-start:2px solid var(--ink-primary); color:var(--muted); }
 .teaching-timeline { padding-inline-start:1.4em; border-inline-start:1px solid var(--rule); }

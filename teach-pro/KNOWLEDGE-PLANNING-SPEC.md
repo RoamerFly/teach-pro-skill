@@ -9,7 +9,7 @@
 3. 为核心概念规划解释、必要术语、机制、中间步骤、完整示范、条件变化与实际用途。先写完整正文。
 4. 选择能说明特定关系的图或探索互动，记录模型、输入、状态、输出及无 JS 静态替代。
 5. 正文完成后编少量题目，逐项反查所需概念、操作和解题示范。优先补前置或示范，仍无法覆盖时删题或简化。
-6. 运行结构检查，再实际通读、独立求解、验算、渲染并记录语义审核。参见 [教学质量门禁](./TEACHING-QUALITY-GATES.md)。
+6. 按[作者入口](./AUTHORING.md)构建并取得严格结构报告，再实际通读、独立求解、验算并记录语义审核。参见[教学质量门禁](./TEACHING-QUALITY-GATES.md)。
 
 ## 文件及版本
 
@@ -53,9 +53,6 @@
 
 ## 命令
 
-```console
-python teach-pro/scripts/check_teaching_plan.py <course> --json
-python teach-pro/scripts/check_course.py <course> --strict-plans --json
-```
+新课的 [作者构建命令](./AUTHORING.md) 已验证计划和课程结构。手工生成或修改已有页面时，使用[结构门禁命令](./TEACHING-QUALITY-GATES.md#结构门禁)复查。单独诊断计划可调用 `python teach-pro/scripts/check_teaching_plan.py <course> --json`。
 
 旧课无计划时仅 `PLAN_MISSING` 兼容警告；新页标记或严格模式缺计划为错误。现有计划无论页是否标记都检查，不能通过删标记隐藏坏计划。输出给出文件、JSON 字段位置、错误码和修复动作；退出码 0 代表结构通过、1 代表检测到错误、2 代表无法读取公开课程。`semantic_review` 始终为 `not_performed`，独立审核使用下述量规另记证据。
