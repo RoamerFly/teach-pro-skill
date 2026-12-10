@@ -25,15 +25,16 @@ async function verify(page, id, root, capture) {
     await page.mouse.down(); await page.mouse.move(handle.x + handle.width / 2 + svg.width / 4,handle.y + handle.height / 2,{steps:8}); await page.mouse.up();
     assert(Number(await range.inputValue()) > 0);
   } else if (id === 'merge') {
-    const next = root.locator('[data-next]'), output = root.locator('[data-sequence]');
+    const next = root.locator('[data-next]'), output = root.locator('[data-output-cards] > li');
     await note(/第 0\/4 步/, 'initial');
     await next.click(); await root.locator('select').selectOption('right');
-    assert.equal(await output.innerText(),'2C');
+    assert.deepEqual(await output.allTextContents(), ['2C']);
+    assert.equal(await root.locator('[data-trace-board]').getAttribute('data-last-lane'), 'right');
     await note(/取右队/, 'changed');
     await next.click(); await next.click(); await next.click();
-    assert.equal(await output.innerText(),'2C → 2A → 3D → 5B');
+    assert.deepEqual(await output.allTextContents(), ['2C', '2A', '3D', '5B']);
     assert(await next.isDisabled()); await note(/另一队已经取空/, 'boundary');
-    await root.locator('[data-back]').click(); assert.equal(await output.innerText(),'2C → 2A → 3D');
+    await root.locator('[data-back]').click(); assert.deepEqual(await output.allTextContents(), ['2C', '2A', '3D']);
   } else {
     await note(/条件未发生/, 'initial');
     const witness = root.locator('[data-record="丙"]');

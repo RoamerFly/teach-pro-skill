@@ -460,10 +460,25 @@
       }
 
       const isCorrect = selected.dataset.correct === 'true';
-      const correctText = quiz.dataset.correctAnswer || '请查看解析中的正确答案';
-      const explanation = selected.dataset.feedback || quiz.dataset.explanation || '';
+      const radios = [...quiz.querySelectorAll('input[type="radio"]')];
+      const correct = radios.find((radio) => radio.dataset.correct === 'true');
+      const authoredAnswer = quiz.dataset.correctAnswer?.trim();
+      const label = [...(correct?.labels || [])].find((item) => quiz.contains(item));
+      const answer = (authoredAnswer && !radios.some((radio) => radio.value === authoredAnswer)
+        ? authoredAnswer : label?.textContent.trim()) || '请查看解析中的正确答案';
+      const explanation = selected.dataset.feedback?.trim() || selected.dataset.explanation?.trim()
+        || quiz.dataset.explanation?.trim();
       feedback.className = `quiz-feedback is-visible ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-      feedback.innerHTML = `<strong>${isCorrect ? '回答正确' : '还需要调整'}</strong><p>正确答案：${correctText}</p><p>${explanation}</p>`;
+      const status = document.createElement('strong');
+      status.textContent = isCorrect ? '回答正确' : '还需要调整';
+      const summary = document.createElement('p');
+      summary.textContent = `正确答案：${answer}`;
+      feedback.replaceChildren(status, summary);
+      if (explanation) {
+        const reason = document.createElement('p');
+        reason.textContent = explanation;
+        feedback.append(reason);
+      }
     });
   });
 

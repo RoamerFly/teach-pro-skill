@@ -21,7 +21,7 @@
 
 ## 结构门禁
 
-运行 `scripts/check_course.py <course> --json`；对整个新课程加 `--strict-plans`。该命令接入 `check_teaching_plan.py`，输出 `teaching_plan`。它检查 schema 关键字段、重复 ID/JSON 字段、未知引用、概念/章节环、实际锚点顺序、未教必考/隐藏选读依赖、核心示范引用、作答区覆盖、互动实例/资产引用、可见静态替代及预算。它不读取 learner-submissions、聊天、密钥或远端资源。详细契约见 [知识规划规范](./KNOWLEDGE-PLANNING-SPEC.md)。
+新课直接使用 `render_planned_course.py <author> <course> --json` 返回的严格报告；后续改动或手工装配时运行 `scripts/check_course.py <course> --json`，对整个新课程加 `--strict-plans`。该命令接入 `check_teaching_plan.py`，输出 `teaching_plan`。它检查 schema 关键字段、重复 ID/JSON 字段、未知引用、概念/章节环、实际锚点顺序、未教必考/隐藏选读依赖、核心示范引用、作答区覆盖、互动实例/资产引用、可见静态替代及预算。它不读取 learner-submissions、聊天、密钥或远端资源。详细契约见 [知识规划规范](./KNOWLEDGE-PLANNING-SPEC.md)。
 
 修复所有 issues 才能称“结构检查通过”。warnings 和 budget_exceptions 逐条审查并记录理由；不能把退出码 0 写成“教学质量通过”。旧课缺计划仅警告，新课标记或严格模式缺计划报错。旧课测试仍覆盖原保存键、正式/补充关联、T​​utor、同步和安全路径。
 

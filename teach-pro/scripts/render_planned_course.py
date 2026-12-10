@@ -32,6 +32,11 @@ def without_entry(template, values):
 
 
 def render_course(source, target):
+    course, _ = render_with_report(source, target)
+    return course
+
+
+def render_with_report(source, target):
     source = Path(source).resolve()
     target = Path(target).absolute()
     if target.exists() or target.is_symlink():
@@ -104,6 +109,7 @@ def render_course(source, target):
             write(destination, without_entry('reference.html', values))
         if (source / 'BUILD-RECORD.md').is_file():
             write(course / 'BUILD-RECORD.md', read('BUILD-RECORD.md'))
+        view_runtime_installed = False
         for i, (key, module) in enumerate(zip(ids, modules)):
             plan_text = read('lesson-plans/'+key+'.json')
             plan = json.loads(plan_text)
@@ -127,8 +133,10 @@ def render_course(source, target):
                 values['NEXT_LESSON_LINK_IF_GENERATED'] = f'<a href="./{ids[i+1]}.html">{labels[ids[i+1]]}</a>'
             page = without_entry('lesson.html', values)
             if '<figure class="learning-view"' in values['LESSON_CONTENT_HTML']:
-                for asset in ('learning-view.css', 'learning-view.js'):
-                    shutil.copyfile(SKILL / 'assets' / asset, course / 'assets' / asset)
+                if not view_runtime_installed:
+                    for asset in ('learning-view.css', 'learning-view.js'):
+                        shutil.copyfile(SKILL / 'assets' / asset, course / 'assets' / asset)
+                    view_runtime_installed = True
                 page = page.replace('</head>', '<link rel="stylesheet" href="../assets/learning-view.css">\n</head>')
                 page = page.replace('</body>', '<script src="../assets/learning-view.js"></script>\n</body>')
             page = page.replace('</head>', styles + '\n</head>').replace('</body>', scripts + '\n</body>')
@@ -147,15 +155,17 @@ def render_course(source, target):
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
         course.rename(target)
-    return target
+    return target, result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
     args = parser.parse_args()
     try:
-        print(render_course(args.source, args.output))
+        course, report = render_with_report(args.source, args.output)
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f'{type(error).__name__}: {error}\n')

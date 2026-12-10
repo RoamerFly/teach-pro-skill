@@ -34,6 +34,13 @@ class Node:
     line: int
     parent: Node | None = None
     children: list = field(default_factory=list)
+    text: list = field(default_factory=list)
+
+    def ancestors(self):
+        parent = self.parent
+        while parent is not None:
+            yield parent
+            parent = parent.parent
 
     def descendants(self):
         for child in self.children:
@@ -44,7 +51,7 @@ class Node:
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.nodes, self.stack, self.issues = [], [], []
+        self.nodes, self.stack, self.issues, self.authoring_warnings = [], [], [], []
         self.feed(text)
         self.close()
         if re.search(r'\{\{[A-Z][A-Z0-9_]*\}\}', text):
@@ -65,6 +72,11 @@ class Page(HTMLParser):
         self.nodes.append(node)
         if tag not in VOID:
             self.stack.append(node)
+
+    def handle_data(self, data):
+        for node in self.stack:
+            if node.tag in {'h2', 'h3', 'h4', 'a'}:
+                node.text.append(data)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -142,9 +154,50 @@ def inspect_html(text):
             page.issues.append((node.line, 'QUIZ_OPTIONS', '单选组需共用 name，且选项 value 非空、唯一'))
         if sum(child.attrs.get('data-correct') == 'true' for child in radios) != 1:
             page.issues.append((node.line, 'QUIZ_ANSWER', '单选题需恰好一个正确选项'))
+        answer = (node.attrs.get('data-correct-answer') or '').strip()
+        if answer and answer in values:
+            page.authoring_warnings.append((node.line, 'QUIZ_ANSWER_LABEL',
+                'data-correct-answer 应写可读答案；此处是内部选项值，运行时尝试读正确选项标签'))
+        for radio in radios:
+            if 'data-explanation' in radio.attrs:
+                page.authoring_warnings.append((radio.line, 'QUIZ_FEEDBACK_ATTRIBUTE',
+                    '单选项的错因使用 data-feedback；data-explanation 仅作为旧写法兼容'))
+            if radio.attrs.get('data-correct') != 'true' and not (
+                (radio.attrs.get('data-feedback') or '').strip()
+                or (radio.attrs.get('data-explanation') or '').strip()
+            ):
+                page.authoring_warnings.append((radio.line, 'QUIZ_WRONG_REASON',
+                    '为本选项提供具体错因；核对共用解析是否足以解释此选项'))
         if not any('data-quiz-submit' in child.attrs for child in children) or not any('data-quiz-feedback' in child.attrs for child in children):
             page.issues.append((node.line, 'QUIZ_STRUCTURE', '提交按钮和反馈区须在测验容器内'))
+    page.authoring_warnings.extend(outline_warnings(page))
     return page
+
+
+# Match an explicit heading marker, leaving years, version names and measurements alone.
+HEADING_PREFIX = re.compile(r'^(?:0[1-9][0-9]*[\s、．.)：:]|[1-9][0-9]?[、．)]|'
+                            r'[1-9][0-9]?\.[ 　]+|第[一二三四五六七八九十百0-9]+[章节][\s：:])')
+
+
+def outline_warnings(page):
+    by_id = {node.attrs['id']: node for node in page.nodes if node.attrs.get('id')}
+    warned_lines = set()
+    for link in page.nodes:
+        href = link.attrs.get('href') or ''
+        if link.tag != 'a' or not href.startswith('#') or href == '#lesson-tutor':
+            continue
+        if not any('data-toc' in parent.attrs for parent in link.ancestors()):
+            continue
+        target = by_id.get(unquote(href[1:]))
+        if target is None:
+            continue
+        heading = next((node for node in [target, *target.descendants()]
+                        if node.tag in {'h2', 'h3', 'h4'}), None)
+        for node in (link, heading):
+            if node is not None and node.line not in warned_lines and HEADING_PREFIX.match(''.join(node.text).strip()):
+                warned_lines.add(node.line)
+                yield (node.line, 'OUTLINE_NUMBER_PREFIX',
+                       '本目录或标题疑似手写章节号；页面会自动编号，请在浏览器复核')
 
 
 def visual_warnings(root, file, page, text):
@@ -225,6 +278,8 @@ def check_course(root, strict_plans=False):
         texts[relative] = text
         page = inspect_html(text)
         pages[file.resolve()] = page
+        for line, code, message in page.authoring_warnings:
+            teaching_warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in visual_warnings(root, file, page, text):
             warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in page.issues:

@@ -1,9 +1,20 @@
 <!doctype html><html lang="zh-CN" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相同号码，谁先出来</title><link rel="stylesheet" href="../../../../assets/style.css"><link rel="stylesheet" href="../../../../assets/interactive.css"><link rel="stylesheet" href="../../../../assets/learning-view.css"><link rel="stylesheet" href="component.css"></head><body><main class="reference-gallery"><a href="../../index.html">全部图解</a><figure class="teaching-plate" id="reference" data-interactive="local-merge">
   <figcaption><strong>两队各自有序，合成一队</strong></figcaption>
   <p>数字是号码，字母标识原来的那张卡片。拆队前的身份顺序是 A、B、C、D；相同号码中，A 本来排在 C 前。</p>
-  <div data-lane="left"><b>左队</b><span data-card="A">2<small>A</small></span><span data-card="B">5<small>B</small></span></div>
-  <div data-lane="right"><b>右队</b><span data-card="C">2<small>C</small></span><span data-card="D">3<small>D</small></span></div>
-  <div data-lane=""><b>已合并</b><output data-sequence="">空</output></div>
+  <div data-trace-board="">
+    <div data-input-lanes="">
+      <div data-lane="left"><b>左队</b><span data-card="A">2<small>A</small></span><span data-card="B">5<small>B</small></span></div>
+      <div data-lane="right"><b>右队</b><span data-card="C">2<small>C</small></span><span data-card="D">3<small>D</small></span></div>
+    </div>
+    <div data-merge-edge="" aria-hidden="true">
+      <svg viewBox="0 0 72 70" width="72" height="70" fill="none" focusable="false">
+        <path data-branch="left" d="M2 13 H20 Q32 13 37 24 L42 35"/>
+        <path data-branch="right" d="M2 57 H20 Q32 57 37 46 L42 35"/>
+        <path data-branch="output" d="M42 35 H69 M62 29 L69 35 L62 41"/>
+      </svg>
+    </div>
+    <div data-lane="result"><b>已合并</b><ol data-output-cards="" aria-label="合并顺序"></ol><span data-empty="">空</span></div>
+  </div>
   <div data-tools="" hidden><label>号码相同 <select><option value="left">先取左队</option><option value="right">先取右队</option></select></label>
     <button data-back="" type="button">上一步</button> <button data-next="" type="button">取下一张</button> <button data-reset="" type="button">复位</button></div>
   <p aria-live="polite" data-reading="">两边队首都是 2，先看相等时的约定。</p>

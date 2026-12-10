@@ -33,7 +33,7 @@
 | 要观察的关系 | 可运行的作者材料 | 换领域时重建什么 |
 |---|---|---|
 | 水平位置改变投影长度 | [点光源与挡板](curated/local-shadow/demo.html) · [作者参数与三态](curated/local-shadow/component.json) | 地形视线遮挡要更换地面剖面；透视画图要重新定义投影面。 |
-| 两个有序来源逐步合流 | [两队归并](curated/local-merge/demo.html) · [作者参数与三态](curated/local-merge/component.json) | 时间日志要规定同刻事件顺序；工单排队要规定同优先级规则。 |
+| 两个有序来源逐步合流 | [两队归并](curated/local-merge/demo.html) · [作者参数与三态](curated/local-merge/component.json) | 比较两张队首卡，再看刚移入的同名卡及命中的合流边；完成时核对右队已空。时间日志须规定同刻顺序，工单须定义同优先级规则。两来源无序时先讲排序或改用另一种表示。 |
 | 交换条件和结论以后反例改变 | [记录与条件句](curated/local-witness/demo.html) · [作者参数与三态](curated/local-witness/component.json) | 语法例句和材料分类都须定义可观察的两项性质，重写四种记录与解释。 |
 | 改变一项输入，比较两种表示 | [杠杆](lever.html) | 单价与数量对应总价、匀速与时间对应路程；另定单位、有效范围及固定条件。 |
 | 两段在同一基准上的公共部分 | [两个时间段](overlap.html) | 调度窗口与空间区间都可用交集；边界接触须与正长度交集区分。 |

@@ -80,7 +80,8 @@
   background: var(--paper); padding: clamp(1rem, 2.5vw, 2rem);
 }
 .scene-panel { border-radius: 0; background: transparent; }
-.scene-panel > p { color: var(--ink-reference); }
+.scene-panel > p { color: var(--text); }
+.scene-panel > h4 { font-size: .92rem; }
 .scene-input small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .scene-reading { border-inline-start: .2rem solid var(--ink-primary); padding-inline-start: .8rem; }
 .learning-view[data-composition="inline"] { background: transparent; padding-inline: 0; }
