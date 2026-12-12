@@ -7,6 +7,15 @@ ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
 
 class ReadmeVisualTests(unittest.TestCase):
+    def test_upstream_credit_and_comparison_are_visible_in_intro(self):
+        intro = README.partition('\n## ')[0]
+        visible = re.sub(r'<details\b[^>]*>.*?(?:</details>|\Z)', '', intro, flags=re.I | re.S)
+        self.assertIn('github.com/mattpocock/skills/', visible)
+        self.assertIn('/skills/productivity/teach', visible)
+        self.assertIn('upstream-content-comparison.md', visible)
+        for category in ('新增', '实质改写', '语义保留'):
+            self.assertRegex(visible, rf'\d+(?:\.\d+)?%\s*{category}')
+
     def test_all_local_links_and_images_exist(self):
         for target in re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)\)', README):
             if ':' not in target and not target.startswith('#'):
