@@ -1,6 +1,6 @@
 # 学途智伴 · Teach Pro
 
-**1.2.3 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.3/Teach-Pro-1.2.3-skill.zip) · [更新说明与发布记录](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.3) · [已有课程升级](#已有课程升级)
+**1.3.0 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.0/Teach-Pro-1.3.0-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.0) · [已有课程升级](#已有课程升级)
 
 从零学一个主题时，学途智伴按前置知识串起讲解、算例和可操作的教材。长期跟学时，它再依据本地作答与疑难安排下一节正式课以及需要的补充课。教学设计与生成流程见 [课程构建与验收](./teach-pro/AUTHORING.md)。
 
@@ -10,7 +10,7 @@
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 **1.2.2 的21份教学规则文档**，逐段语义对照、按正文字符量加权估算：**约68%新增、27%实质改写、5%语义保留**，翻译和同义改写计入保留。运行层另新增 **13份源码、5,420行**，与教学正文分别统计。我们扩展了教学决策与证据协议，并实现交互组件、作答同步、课内答疑和完整的阅读导航运行层。统计范围、逐条对应及复算方法见[1.2.2内容对照记录](./evals/records/2026-12-04-upstream-content-comparison.md)。
 
-**1.2.3 更新要点**　按学习需求选择系统精讲、原文深读或专项答疑。图解可以跟着参数和步骤变化，练习支持逐题核对和重做。修复桌面分屏时的侧栏遮挡、交互算例边界错误，以及开放题打印时题干和书写区容易分离的问题。详见[完整更新记录](./teach-pro/CHANGELOG.md)。
+**六种学习方式，一个安装包。** 从零系统学习、逐章精读文档、长期跟课、解决具体疑问、备考训练和项目实践都可以直接用自然语言发起。课程把图解、参数实验、练习和课内答疑放在一起，下一次学习可以接着本地记录继续。
 
 目标平台为 Windows、Linux 和 macOS 桌面。本轮在 Windows Chrome 验证交互和 PDF 输出，在 Windows 与 WSL2 运行回归。原生 Linux 与 macOS 桌面交互、TeleAgent 导入、在线答疑、系统密钥环及实体打印机尚未在本轮完成实测。
 
@@ -54,7 +54,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [1.2.3 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.3/Teach-Pro-1.2.3-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
+下载 [1.3.0 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.0/Teach-Pro-1.3.0-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
 
 **快速安装**
 
@@ -198,12 +198,12 @@ python scripts/build_release.py dist --ref HEAD --extract
 
 [Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建检查产物。普通更新只提交代码，不创建新版本。
 
-正式发布需项目负责人授权。确认版本、回归结果和安装包摘要后，再通过 GitHub Release 上传核验过的附件，或手动运行发布工作流并显式启用 publish。推送代码或标签不会自动发布。
+正式发布需项目负责人授权。确认版本、回归结果和安装包摘要后，GitHub Release 只上传核验过的 Skill ZIP，或手动运行发布工作流并显式启用 publish。推送代码或标签不会自动发布。
 
 ## 文档与反馈
 
 - [Skill 使用说明](./teach-pro/README.md)
-- [1.2.3 发布说明](./docs/releases/1.2.3.md) · [1.2.2 历史说明](./docs/releases/1.2.2.md)
+- [1.3.0 全部功能与用法](./docs/releases/1.3.0.md)
 - [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
 - [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
 - [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)

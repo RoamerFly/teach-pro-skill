@@ -1,6 +1,6 @@
 # Version
 
-- Version: 1.2.3
+- Version: 1.3.0
 - Package: Stable
 - Release date: 2026-12-12
 - Edition: Unified Skill · continuous reading · interactive lessons · persistent navigation
@@ -19,4 +19,4 @@
 - Generation cadence: one formal lesson per continuation, plus one supplementary lesson when needed; evidence informs both without a blanket supplementary-completion gate
 - Learner input: browser autosave plus workspace-local sync; JSON export remains a fallback
 
-1.2.3 支持 v1 声明直接构建。v2 声明与课程局部组件按页装配。
+1.3.0 支持 v1 声明直接构建。v2 声明与课程局部组件按页装配。

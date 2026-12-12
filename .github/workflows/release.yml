@@ -96,9 +96,11 @@ jobs:
         run: |
           VERSION="${RELEASE_TAG#v}"
           NOTES="docs/releases/${VERSION}.md"
+          PACKAGE="dist/Teach-Pro-${VERSION}-skill.zip"
+          test -f "$PACKAGE"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" dist/* --clobber
+            gh release upload "$RELEASE_TAG" "$PACKAGE" --clobber
             gh release edit "$RELEASE_TAG" --title "学途智伴 ${VERSION}" --notes-file "$NOTES" --latest
           else
-            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "学途智伴 ${VERSION}" --notes-file "$NOTES" --latest
+            gh release create "$RELEASE_TAG" "$PACKAGE" --verify-tag --title "学途智伴 ${VERSION}" --notes-file "$NOTES" --latest
           fi
