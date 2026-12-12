@@ -12,12 +12,35 @@ class ReadmeVisualTests(unittest.TestCase):
             if ':' not in target and not target.startswith('#'):
                 self.assertTrue((ROOT / target.split('#', 1)[0]).exists(), target)
 
-    def test_six_showcase_images_have_descriptive_alt_text(self):
+    def test_showcase_images_have_descriptive_alt_text(self):
         images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', README)
-        self.assertEqual(len(images), 6)
+        legacy = {'workflow.png', 'course-preview.png', 'homework-preview.png',
+                  'tutor-preview.png', 'settings-preview.png'}
+        self.assertTrue(legacy.issubset({Path(path).name for _, path in images}))
         for alt, path in images:
             self.assertGreater(len(alt), 12)
             self.assertTrue((ROOT / path).is_file())
+
+    def test_handbook_previews_open_the_matching_experiments(self):
+        base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
+        previews = {
+            'home.png': '',
+            'spring.gif': 'lessons/0011-motion.html#lab-motion',
+            'liquid.gif': 'lessons/0012-liquid.html#lab-liquid',
+            'glass.png': 'lessons/0004-material.html#lab-material',
+            'approval.png': 'lessons/0017-agent.html#lab-agent',
+        }
+        for name, target in previews.items():
+            self.assertRegex(README, r'\[!\[[^\]]+\]\(' + re.escape('./docs/handbook/' + name)
+                             + r'\)\]\(' + re.escape(base + target) + r'\)')
+        for page in ('atlas', 'gallery', 'briefs'):
+            self.assertIn(base + 'reference/' + page + '.html', README)
+        course = ROOT / 'example/showcase/modern-ui-ux-handbook'
+        for url in set(re.findall(r'\]\((' + re.escape(base) + r'[^)]*)\)', README)):
+            path, _, anchor = url[len(base):].partition('#')
+            html = (course / (path or 'index.html')).read_text(encoding='utf-8')
+            if anchor:
+                self.assertIn('id="' + anchor + '"', html, url)
 
     def test_online_course_and_video_links_are_present(self):
         for suffix in ('/', '/#video', '/#experience'):

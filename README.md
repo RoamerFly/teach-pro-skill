@@ -2,23 +2,37 @@
 
 **1.3.0 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.0/Teach-Pro-1.3.0-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.0) · [已有课程升级](#已有课程升级)
 
-从零学一个主题时，学途智伴按前置知识串起讲解、算例和可操作的教材。长期跟学时，它再依据本地作答与疑难安排下一节正式课以及需要的补充课。教学设计与生成流程见 [课程构建与验收](./teach-pro/AUTHORING.md)。
+学途智伴是一套自适应教学 Skill。说出想学的主题，教学 Agent 会根据你的基础设计路线，生成带图解和实验的网页教材。下次继续时，它会读取本地作答和疑难记录，安排新课或补讲。
 
-学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。
+## 在线体验 · 现代 UI/UX 界面设计全书
 
-我们进一步实现了可复用的连续单栏图文模板、统一编号导航与沉浸控件、题旁打开作业弹窗、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查、跨平台验证与授权发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
+**[打开《现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**
 
-对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 **1.2.2 的21份教学规则文档**，逐段语义对照、按正文字符量加权估算：**约68%新增、27%实质改写、5%语义保留**，翻译和同义改写计入保留。运行层另新增 **13份源码、5,420行**，与教学正文分别统计。我们扩展了教学决策与证据协议，并实现交互组件、作答同步、课内答疑和完整的阅读导航运行层。统计范围、逐条对应及复算方法见[1.2.2内容对照记录](./evals/records/2026-12-04-upstream-content-comparison.md)。
+跟着「潮汐」项目，从一枚按钮做到一座 AI 工作台。18 章里，你可以给按钮换形状，逐帧看弹簧回弹，试试关窗后怎样保留任务，再把调好的参数复制成开发规格。
+
+[浏览 18 个交互实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/gallery.html) · [检索 143 个术语](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/atlas.html) · [打开 AI 开发描述库](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/briefs.html) · [查看课程源码](./example/showcase/modern-ui-ux-handbook/)
+
+[![现代 UI/UX 界面设计全书在线首页，含潮汐项目、交互演示与学习入口](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+
+### 点击画面，直接进入实验
+
+| [第 11 章 · 弹簧与缓出](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-motion.html#lab-motion) | [第 12 章 · 液态滑块](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0012-liquid.html#lab-liquid) |
+| --- | --- |
+| [![逐帧拖动时间轴，对照弹簧和缓出在同一时刻的位置](./docs/handbook/spring.gif)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-motion.html#lab-motion) | [![左右拖动液态滑块，观察尾部黏连、形变和松手后的回收](./docs/handbook/liquid.gif)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0012-liquid.html#lab-liquid) |
+| 把时间轴停在 **300 毫秒**，再把阻尼从 10 调到 20。蓝点还会越过终点吗？ | 先慢拖，再快速来回拖。关掉黏连与形变，比较轮廓和读数各有什么变化。 |
+| **[第 4 章 · 毛玻璃材质](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0004-material.html#lab-material)** | **[第 17 章 · 流式任务与审批](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0017-agent.html#lab-agent)** |
+| [![毛玻璃摘要面板叠在彩色背景上，可调整底色、模糊和背景位置](./docs/handbook/glass.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0004-material.html#lab-material) | [![流式任务进入待审，左右核对当前成果和拟写入摘要](./docs/handbook/approval.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0017-agent.html#lab-agent) |
+| 拖动面板背后的色块，再把模糊降到零。哪些变化来自透明度，哪些来自模糊？ | 第一次生成到一半就停止，第二次等到待审再拒绝。对照两栏，哪些内容保留了下来？ |
+
+想从头动手，可以先做[按钮实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0002-shape.html#lab-shape)，再试[关窗与托盘恢复](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0014-desktop.html#lab-desktop)，最后完成[工作台综合实战](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0018-brief.html#lab-brief)。
+
+以上截图和动图均采自 Chrome 实际运行画面。动图按操作过程采样，实际节奏以在线实验为准。用桌面浏览器即可体验，工作台的生成、审批与托盘行为均在网页内模拟。
+
+## 用途与价值
 
 **六种学习方式，一个安装包。** 从零系统学习、逐章精读文档、长期跟课、解决具体疑问、备考训练和项目实践都可以直接用自然语言发起。课程把图解、参数实验、练习和课内答疑放在一起，下一次学习可以接着本地记录继续。
 
 目标平台为 Windows、Linux 和 macOS 桌面。本轮在 Windows Chrome 验证交互和 PDF 输出，在 Windows 与 WSL2 运行回归。原生 Linux 与 macOS 桌面交互、TeleAgent 导入、在线答疑、系统密钥环及实体打印机尚未在本轮完成实测。
-
-[在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
-
-[![学途智伴：自适应教学 Skill 技能包，连接学习目标、课程与本地学习记录](./example/showcase/assets/cover-1.2.2.jpg)](https://roamerfly.github.io/teach-pro-skill/)
-
-## 用途与价值
 
 系统学习需要持续回答：已经能够完成什么、哪些问题尚未解决、下一步应该学什么。课程、笔记、练习与 AI 对话分散时，学习者还需自行整理进度、重建上下文和安排课程。
 
@@ -98,7 +112,9 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 启动后，作答和聊天会保存到课程目录。直接打开 `index.html` 可静态阅读；自动文件保存与 AI 答疑需要本地服务。
 
-## 课程示例
+## 更多课程示例
+
+[在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [课程构建与验收](./teach-pro/AUTHORING.md)
 
 [校园消费统计自适应案例](./teach-pro/references/examples/statistics-adaptive/README.md)展示同一首课的两组模拟作答，以及对应的支持调整与正式／补充交付。在 Skill 根目录运行 `python scripts/build_adaptive_example.py <新目录>`，即可查看完整图解、练习、资源导学和决策依据；这是可复现教学案例，不是模型现场生成。
 
@@ -115,7 +131,7 @@ cd teach-pro-skill/example/agent-security
 
 [交互设计课程示例](./teach-pro/references/examples/interface-design/README.md)围绕目标、操作、状态、反馈与恢复建立分析框架，配有本地搜索原型、表单保存带读与跨场景比较。学习路线覆盖交互原理、常见模式、任务组织与案例分析。
 
-## 界面预览
+## 智鉴 Agent · 历史界面预览
 
 ### 图解与练习
 
@@ -175,11 +191,22 @@ python scripts/upgrade_assets.py <课程目录> --apply
 
 更新后重启课程服务并刷新页面。课程专属原型与讲解由教学 Agent 结合当前课程补充。
 
+<details>
+<summary>项目基座、主要贡献与历史版本对照</summary>
+
+学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。
+
+我们进一步实现了可复用的连续单栏图文模板、统一编号导航与沉浸控件、题旁打开作业弹窗、疑难记录及本地自动同步，让教学 Agent 在学员请求继续时直接读取学习记录，接续安排课程。课程网页内新增独立的 **AI 答疑运行层**，集成模型配置与发现、当前课及整门教材上下文、即时作答快照、多轮流式排版、消息修改与分支切换、图片和文本附件，以及系统凭据存储；聊天按课保存，供后续教学参考。配套 Python 3.10+ 本地服务、三端启动器、课程结构检查、跨平台验证与授权发布，将教学规则连接成**可交互、可保存、可恢复的持续学习流程**。上游版权与 MIT 许可见 [UPSTREAM-LICENSE](./teach-pro/UPSTREAM-LICENSE)。
+
+对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 **1.2.2 的21份教学规则文档**，逐段语义对照、按正文字符量加权估算：**约68%新增、27%实质改写、5%语义保留**，翻译和同义改写计入保留。运行层另新增 **13份源码、5,420行**，与教学正文分别统计。我们扩展了教学决策与证据协议，并实现交互组件、作答同步、课内答疑和完整的阅读导航运行层。统计范围、逐条对应及复算方法见[1.2.2内容对照记录](./evals/records/2026-12-04-upstream-content-comparison.md)。
+
+</details>
+
 ## 项目结构
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       智鉴 Agent、高等数学课程与在线展示
+example/       现代 UI/UX 界面设计全书、智鉴 Agent、高等数学与在线展示
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查
