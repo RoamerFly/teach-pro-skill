@@ -34,6 +34,7 @@ class ReadmeVisualTests(unittest.TestCase):
         base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
         previews = {
             'home.png': '',
+            'compose.png': '#group-11',
             'spring.gif': 'lessons/0011-motion.html#lab-motion',
             'liquid.gif': 'lessons/0012-liquid.html#lab-liquid',
             'glass.png': 'lessons/0004-material.html#lab-material',
@@ -50,6 +51,22 @@ class ReadmeVisualTests(unittest.TestCase):
             html = (course / (path or 'index.html')).read_text(encoding='utf-8')
             if anchor:
                 self.assertIn('id="' + anchor + '"', html, url)
+
+    def test_ui_field_guide(self):
+        course = ROOT / 'example/showcase/modern-ui-ux-handbook'
+        html = (course / 'index.html').read_text(encoding='utf-8')
+        groups = re.findall(r'<section id="group-([0-9]+)" class="group">(.*?)</section>', html, re.S)
+        self.assertEqual([n for n, _ in groups], [str(n) for n in range(1, 17)])
+        ids = set()
+        for _, group in groups:
+            cards = re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', group, re.S)
+            self.assertEqual(len(cards), 10)
+            for key, content in cards:
+                self.assertNotIn(key, ids)
+                ids.add(key)
+                for token in ('class="sample"', '<small lang="en">', '<p>', '复制提示词', '加入需求'):
+                    self.assertIn(token, content)
+        self.assertTrue((course / 'handbook.html').is_file())
 
     def test_online_course_and_video_links_are_present(self):
         for suffix in ('/', '/#video', '/#experience'):

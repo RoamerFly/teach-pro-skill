@@ -8,21 +8,36 @@
 
 **改写规模**　将 1.3.0 的 24 份教学规则文档与基座逐段对照，按正文字符量加权估算，**74.7% 新增、22.2% 实质改写、3.1% 语义保留**。翻译和同义改述计入保留。另有 15 份运行层源码，共 6,259 行，单独统计。[逐项对照与复算方法](./evals/records/2026-12-12-upstream-content-comparison.md) · [1.2.2 历史对照](./evals/records/2026-12-04-upstream-content-comparison.md) · [上游 MIT 许可](./teach-pro/UPSTREAM-LICENSE)
 
-## 在线体验 · 现代 UI/UX 界面设计全书
+## 在线体验 · 认识 UI 组件
 
-**[打开《现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**
+**[打开《认识 UI 组件》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　16 组、160 个例子。每张卡片展示界面小样、中英文名称和一句能交给 AI 的开发需求。点「看图认名」可以先遮住答案。
 
-跟着「潮汐」项目，从一枚按钮做到一座 AI 工作台。18 章里，你可以给按钮换形状，逐帧看弹簧回弹，试试关窗后怎样保留任务，再把调好的参数复制成开发规格。
+| 你想做的效果 | 可以告诉 AI 的术语 |
+| --- | --- |
+| 点保存直接保存，点旁边的小箭头才出现更多选项 | [分裂按钮 · Split Button](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#split-button) |
+| 点一行成员资料，从右边滑出编辑面板 | [抽屉 · Drawer](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#drawer) |
+| 关掉窗口继续下载，点托盘图标回来查看进度 | [关闭到托盘 · Close to Tray](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#close-to-tray) |
+
+[![认识 UI 组件首页，对照保存、导出和收藏三个按钮的外观及开发提示词](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+
+**从想法到开发需求**　搜「关掉窗口还在跑」，找到[桌面窗口与托盘](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#group-11)。点「加入需求」收集多个条目，再打开「组合提示词」。空选时可以直接试用桌面下载器和 AI 对话框两组示例。
+
+[![桌面下载器示例，把托盘菜单、关闭选择和后台任务组合成一段开发需求](./docs/handbook/compose.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#group-11)
 
 [浏览 18 组交互实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/gallery.html) · [检索 143 个术语](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/atlas.html) · [打开 AI 开发描述库](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/briefs.html) · [查看课程源码](./example/showcase/modern-ui-ux-handbook/)
 
-[![现代 UI/UX 界面设计全书在线首页，含潮汐项目、交互演示与学习入口](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+<details>
+<summary>原理选读 · 现代 UI/UX 界面设计全书（18 章）</summary>
+
+[打开《现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/handbook.html)
 
 **带着一个问题读一节**　[为什么内外圆角一样大，边距看起来却不齐？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0002-shape.html#trace) · [窗口没变窄，卡片为什么换行？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0005-layout.html#trace) · [放大白板，怎样让指针下的字留在原位？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
 
 [![第 13 章实测画面，沿绿色竖线观察放大前后文字如何偏离指针，再通过平移恢复对齐](./docs/handbook/zoom-anchor.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
 
 **[试读第 7 章 · 从项目列表到批量操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html)**　用四份素材走完五节讲解。从[列表、卡片和表格的选择](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-layouts)开始，追踪排序后的勾选，再用[十万行虚拟列表实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-window)观察屏幕实际绘制的范围。
+
+</details>
 
 ### 点击画面，直接进入实验
 
