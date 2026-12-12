@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 15 课 · 把“动起来”换成具体的动效名 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="按压反馈、悬停反馈与淡入淡出">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">按下和切换</a></li><li><a href="#more">连续变化与形变</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0015" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 15 课 · 把“动起来”换成具体的动效名</h1>
+          <p class="lead">按压反馈、悬停反馈与淡入淡出</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认按压反馈、悬停反馈与淡入淡出等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">讲动效可以从一句话开始。哪个对象因什么动作开始移动，最终停在哪里。再说它是平稳停下、越过一次再回来，还是在原处短暂变形。响应用来让人确认操作，夸张程度由任务决定。</p><p id="demo"><strong>跟着看　</strong>打开收藏开关，小圆点从左移向右。缓出是越靠近终点越慢，弹簧回弹会在合适的参数下越过终点再回来。若终点代表准确刻度，越过它可能让人误读，就改用平稳停靠。快速切两次要回到原状态，开启减弱动态效果时可直接呈现结果。</p><div class="scene-box" id="try-motionlab" data-interactive="local-motionlab"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>按播放，观察圆点如何抵达右侧竖线。切换动效、暂停或拖动时间条。阻尼越高，回弹越快平息。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>按下和切换</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-15-1" id="word-1"><div class="mock"><div><span class="edged">播放</span> → <span class="filled">播放</span></div></div>
+<div class="desc"><div class="name"><strong>按压反馈</strong> <span lang="en">Press Feedback</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按下时短促回应，松手恢复。</div><p id="ex-word-1">按下播放键时轻微缩小，松手后复原；移出取消时也恢复大小。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-2" id="word-2"><div class="mock"><div>文件　→　<span class="filled">文件 ⋯</span></div></div>
+<div class="desc"><div class="name"><strong>悬停反馈</strong> <span lang="en">Hover State</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">光标刚移到对象上就有反应。</div><p id="ex-word-2">指针进入文件行时显示更多按钮，键盘聚焦同样能找到它。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-3" id="word-3"><div class="mock"><div>•　◎　◯</div></div>
+<div class="desc"><div class="name"><strong>波纹反馈</strong> <span lang="en">Ripple</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从点下去的地方向外扩散。</div><p id="ex-word-3">点选时从接触位置扩散一圈淡色波纹，结束后回到正常底色。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-4" id="word-4"><div class="mock"><div>●━━━ ━━ ━ ·│</div></div>
+<div class="desc"><div class="name"><strong>缓出</strong> <span lang="en">Ease Out</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">起步快，最后慢慢停下。</div><p id="ex-word-4">侧栏快速离开起点，靠近展开位置时减速，停在边线上。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-5" id="word-5"><div class="mock"><div>● ━━━ │ › ↶</div></div>
+<div class="desc"><div class="name"><strong>弹簧回弹</strong> <span lang="en">Spring Motion</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">像被弹簧拉向目标，可能越过后再回稳。</div><p id="ex-word-5">收藏圆点到达右端后轻微越过再回落，可调整阻尼缩短晃动。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>连续变化与形变</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-15-6" id="word-6"><div class="mock"><div>░　▒　▓　█</div></div>
+<div class="desc"><div class="name"><strong>淡入淡出</strong> <span lang="en">Fade</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">只改变可见程度，几何位置可以不动。</div><p id="ex-word-6">提示文字逐渐出现再淡出，布局位置始终固定。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-7" id="word-7"><div class="mock"><div>● → ▰ → ■</div></div>
+<div class="desc"><div class="name"><strong>形状变换</strong> <span lang="en">Morphing</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一个轮廓连续变成另一个轮廓。</div><p id="ex-word-7">录音开始时把圆形录音图标连续变成停止方块，结束时恢复。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-8" id="word-8"><div class="mock"><div>●　　　</div><div>　●　　</div><div>　　●</div></div>
+<div class="desc"><div class="name"><strong>交错动效</strong> <span lang="en">Stagger</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">多个元素按先后次序启动。</div><p id="ex-word-8">首次进入时列表项依次轻微浮现，快速滚动时直接展示内容。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-9" id="word-9"><div class="mock"><div>●━●　→　●　●</div></div>
+<div class="desc"><div class="name"><strong>黏连效果</strong> <span lang="en">Gooey Effect</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">两个运动表面之间出现可拉伸的连接。</div><p id="ex-word-9">拖动滑块时把滑块与拖尾连成细颈，松手后拖尾追上并收回。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-15-10" id="word-10"><div class="mock"><div>●　⬮　●</div></div>
+<div class="desc"><div class="name"><strong>果冻形变</strong> <span lang="en">Squash and Stretch</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">拉长和压扁交替出现，像有弹性的软物体。</div><p id="ex-word-10">开关圆点移动时沿运动方向拉长，到位时轻压后回圆，轨道长度不变。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>收藏开关切换时轻微回弹，连续点击以最后一次状态为准。减弱动态效果时直接换位，保持文字同步。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>进度指针必须准确停在 80%，喜欢轻快的感觉但不想看到超过 80%。</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-motionlab-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>用缓出，让指针先快后慢到达标线。回弹适合允许越过终点的装饰反馈。减弱动效时直接显示 80%。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" rel="noopener noreferrer" target="_blank">MDN · 减弱动态效果</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>把对象、起点、落点和运动方式说清楚，越过终点是否合适取决于对象。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到按压反馈时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0015-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-motionlab/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

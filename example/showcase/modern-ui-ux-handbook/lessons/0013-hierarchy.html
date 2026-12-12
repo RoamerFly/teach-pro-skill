@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 13 课 · 把形状、颜色和文字说准确 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="胶囊形、圆角矩形与视觉层级">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">从轮廓认用途</a></li><li><a href="#more">从对比读顺序</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0013" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 13 课 · 把形状、颜色和文字说准确</h1>
+          <p class="lead">胶囊形、圆角矩形与视觉层级</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认胶囊形、圆角矩形与视觉层级等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">想让用户第一眼看见“发送”，先把它放在相关内容附近，再给它更高的视觉权重。权重是一个东西比周围更容易被看见的程度。面积、深浅、粗细、留白都能改变它。</p><p id="demo"><strong>跟着看　</strong>把“存草稿”和“发送”放在一行，两者都填亮色，眼睛很难确定主次。保留发送的实心底色，把草稿改为描边，两个动作依然能点。再把删除隔远一点，避免误碰。若删除本来就是当前唯一目标，则可以突出它，同时写清删除对象。</p><div class="scene-box" id="try-hierarchy" data-interactive="local-hierarchy"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>拖动间距，观察删除与常用操作之间的关系。再改变发送的轮廓和底色。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>从轮廓认用途</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-13-1" id="word-1"><div class="mock"><div><span class="filled">　进行中　</span>　<span class="edged">　待办　</span></div></div>
+<div class="desc"><div class="name"><strong>胶囊形</strong> <span lang="en">Pill</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">长条两端呈半圆，常用于短标签。</div><p id="ex-word-1">把筛选项做成两头半圆的胶囊形，选中时加勾和填充色。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-2" id="word-2"><div class="mock"><div><span class="edged"> 保存草稿 </span></div></div>
+<div class="desc"><div class="name"><strong>圆角矩形</strong> <span lang="en">Rounded Rectangle</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">四角柔和，仍保留直边。</div><p id="ex-word-2">把操作按钮做成保留直边的小圆角矩形，与胶囊标签区分。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-3" id="word-3"><div class="mock"><div>●　⊕　⊙</div></div>
+<div class="desc"><div class="name"><strong>圆形图标容器</strong> <span lang="en">Circular Icon Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用正圆围住单个符号，常见于播放和新建。</div><p id="ex-word-3">把播放做成独立圆形按钮，中间放三角图标，并标注播放名称。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-4" id="word-4"><div class="mock"><div><span class="edged">取消</span>　<span class="filled">确定</span></div></div>
+<div class="desc"><div class="name"><strong>描边样式</strong> <span lang="en">Outline</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">边框勾画范围，内部留出背景。</div><p id="ex-word-4">次要操作使用可辨识的轮廓线，内部与背景同色，保留足够文字对比。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-5" id="word-5"><div class="mock"><div>返回　保存　　　　　移除</div></div>
+<div class="desc"><div class="name"><strong>负空间</strong> <span lang="en">Negative Space</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">元素之间的空隙也能表示哪些是一组。</div><p id="ex-word-5">把危险操作和常用操作之间的留白拉大，让用户容易看出分组。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>从对比读顺序</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-13-6" id="word-6"><div class="mock"><div><span class="filled">本周计划</span></div><div>更新时间　周五</div></div>
+<div class="desc"><div class="name"><strong>视觉层级</strong> <span lang="en">Visual Hierarchy</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">通过强弱对比安排第一眼和第二眼看什么。</div><p id="ex-word-6">项目名最醒目，更新日期用次级文字，让眼睛先看到任务主体。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-7" id="word-7"><div class="mock"><div>普通　<span class="filled">重点</span>　普通</div></div>
+<div class="desc"><div class="name"><strong>字重</strong> <span lang="en">Font Weight</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同样大小的字，粗细也能标出重点。</div><p id="ex-word-7">用较粗字重突出当前分类，选中状态在黑白模式下也可辨认。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-8" id="word-8"><div class="mock"><div>✓ 完成　! 失败</div></div>
+<div class="desc"><div class="name"><strong>语义色</strong> <span lang="en">Semantic Color</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">颜色具有稳定含义，常配合文字与图标。</div><p id="ex-word-8">成功和错误使用不同颜色并附文字和图标，用户不靠猜颜色识别。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-9" id="word-9"><div class="mock"><div><span class="edged">↓ 下载</span>　<span class="edged">↗ 分享</span></div></div>
+<div class="desc"><div class="name"><strong>图标加文字</strong> <span lang="en">Icon with Label</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">图形帮助定位，文字帮忙消除歧义。</div><p id="ex-word-9">给容易混淆的两个箭头分别加上下载和分享文字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-13-10" id="word-10"><div class="mock"><div>09:59　→　10:00</div></div>
+<div class="desc"><div class="name"><strong>等宽数字</strong> <span lang="en">Tabular Figures</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一列数字变动时每个位数占用同样宽度。</div><p id="ex-word-10">让倒计时各位数字占用相同宽度，秒数变化时冒号保持对齐。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>发布用实心按钮，保存草稿用描边。把删除移到另一端，写清删除的对象，并保留可见焦点框。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>设计“提交、存草稿、删除”一排操作，用什么说法让主次一眼可辨？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-hierarchy-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>提交用实心主按钮，草稿用描边，删除与两者拉开距离并明确写出删除对象。只换颜色会漏掉位置和文字两条线索。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://fluent2.microsoft.design/design-principles" rel="noopener noreferrer" target="_blank">Fluent 2 · 设计原则</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>用形状区分角色，用距离表达归属，用颜色和文字共同提示结果。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到胶囊形时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0013-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-hierarchy/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

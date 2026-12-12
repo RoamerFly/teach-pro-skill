@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 课 · 提示、浮层和必须回答的弹窗 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="工具提示、弹出卡片与模态对话框">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">说明和就近操作</a></li><li><a href="#more">保留上下文或暂停任务</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0006" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 6 课 · 提示、浮层和必须回答的弹窗</h1>
+          <p class="lead">工具提示、弹出卡片与模态对话框</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认工具提示、弹出卡片与模态对话框等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">文件旁有个小小的删除图标。用户可能只想知道它的用途，也可能需要选择操作，或要确认一个难以撤回的动作。先判断是否需要操作浮层里的内容，再判断能否同时操作原页面。</p><p id="demo"><strong>跟着看　</strong>光标停在图标上，出现“移到回收站”，移开就消失。这类说明交给工具提示。点开后要选移动位置，改用能放控件的气泡卡片。到了永久清空回收站这一步，选择后果更重，模态框会暂时接管焦点，取消后把操作位置交还给原按钮。</p><div class="scene-box" id="try-overlays" data-interactive="local-overlays"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>聚焦图标读提示，点更多查看文件操作，再打开清空确认框。试试 Esc 和取消后的焦点。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>说明和就近操作</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-6-1" id="word-1"><div class="mock"><div><span class="edged"> ⓘ </span></div><div><span class="filled">移到回收站</span></div></div>
+<div class="desc"><div class="name"><strong>工具提示</strong> <span lang="en">Tooltip</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">短暂解释指向的对象，不用点进提示里操作。</div><p id="ex-word-1">鼠标悬停或键盘聚焦时显示图标含义，移开后关闭，提示里只放文字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-2" id="word-2"><div class="mock"><div>分享 ▴</div><div><span class="edged">仅团队　⌄</span> <span class="filled">复制</span></div></div>
+<div class="desc"><div class="name"><strong>弹出卡片</strong> <span lang="en">Popover</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">靠近触发点，里面还能放按钮和选项。</div><p id="ex-word-2">点击分享打开贴近按钮的小面板，可调权限和复制链接，关闭后回到分享按钮。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-3" id="word-3"><div class="mock"><div>文件.jpg │ <span class="edged">重命名</span></div><div>　　　　│ <span class="edged">移动到</span></div></div>
+<div class="desc"><div class="name"><strong>上下文菜单</strong> <span lang="en">Context Menu</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">可用命令随被操作的对象改变。</div><p id="ex-word-3">右键单个文件出现与该文件有关的操作，也提供可聚焦的更多按钮。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-4" id="word-4"><div class="mock"><div><span class="filled">打开</span> <span class="edged">⋯</span></div><div>打印　复制链接</div></div>
+<div class="desc"><div class="name"><strong>溢出菜单</strong> <span lang="en">Overflow Menu</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">装下工具栏里放不下或低频的命令。</div><p id="ex-word-4">把低频命令收在三个点里，高频的打开操作始终可见。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-5" id="word-5"><div class="mock"><div>移除标签？</div><div><span class="edged">保留</span> <span class="filled">移除</span></div></div>
+<div class="desc"><div class="name"><strong>气泡确认</strong> <span lang="en">Popconfirm</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">贴近原按钮，就地问一次要不要继续。</div><p id="ex-word-5">点击标签的叉后在旁边确认只移除这个标签，取消保持原状。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>保留上下文或暂停任务</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-6-6" id="word-6"><div class="mock"><div>▧　永久清空？</div><div><span class="edged">取消</span> <span class="filled">清空</span></div></div>
+<div class="desc"><div class="name"><strong>模态对话框</strong> <span lang="en">Modal Dialog</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">先处理当前决定，背景暂时不可操作。</div><p id="ex-word-6">清空回收站前把焦点放进确认框，默认聚焦取消，关闭后回到触发按钮。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-7" id="word-7"><div class="mock"><div><span class="edged">查找下一个</span>　│　正文</div></div>
+<div class="desc"><div class="name"><strong>非模态窗口</strong> <span lang="en">Modeless Dialog</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">小窗口与主页面之间可以来回操作。</div><p id="ex-word-7">文档查找窗口打开时仍允许编辑正文，切换段落保留关键词。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-8" id="word-8"><div class="mock"><div>成员列表　│　编辑成员 ×</div><div>　　　　　│　<span class="filled">保存</span></div></div>
+<div class="desc"><div class="name"><strong>抽屉</strong> <span lang="en">Drawer</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从边缘滑出较大的区域，保留原列表作参照。</div><p id="ex-word-8">点成员后从右侧滑出编辑面板，关闭抽屉回到原列表位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-9" id="word-9"><div class="mock"><div>地图</div><div><span class="edged">━━　附近的餐厅 ↑</span></div></div>
+<div class="desc"><div class="name"><strong>底部面板</strong> <span lang="en">Bottom Sheet</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">以底边为起点，用不同高度显示不同详略。</div><p id="ex-word-9">从地图底部拉出地点摘要，允许展开详情，收起后仍保持地图中心。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-6-10" id="word-10"><div class="mock"><div><span class="edged">⌕ 输入命令…</span></div><div><span class="filled">新建分支</span>　切换项目</div></div>
+<div class="desc"><div class="name"><strong>命令面板</strong> <span lang="en">Command Palette</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按名字找命令，省去逐层翻菜单。</div><p id="ex-word-10">按快捷键打开可搜索的命令列表，回车执行高亮项，按退出键回到编辑区。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>把文件的低频命令放进更多菜单。清空相册前弹模态确认，初始焦点在取消，按 Esc 保留文件并回到清空入口。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>预览不同批注时要不断改正文。批注窗口适合一直锁住编辑区吗？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-overlays-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>用非模态窗口，让批注和正文都能操作。若只需解释某个标志的意思，直接用工具提示。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" rel="noopener noreferrer" target="_blank">W3C APG · 模态对话框</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>提示负责说明，浮层可以承载操作，模态框要求先处理当前决定。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到工具提示时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0006-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-overlays/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

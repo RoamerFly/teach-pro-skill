@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 9 课 · 把说不清的搜索需求拆开 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="搜索框、搜索建议与分面筛选">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">输入时怎样帮忙</a></li><li><a href="#more">结果怎么收窄和恢复</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0009" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 9 课 · 把说不清的搜索需求拆开</h1>
+          <p class="lead">搜索框、搜索建议与分面筛选</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认搜索框、搜索建议与分面筛选等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">搜“海报”是在给关键词，选“本周”是在给条件，按修改时间排列是在决定先看谁。区分三者有个简单方法，观察结果的成员和顺序分别发生了什么变化。</p><p id="demo"><strong>跟着看　</strong>素材库有海报、照片和文案。先搜海报，再限定已发布，两项条件都满足才留下。切到最新优先时，留下来的海报只是重新排队。若结果变成零，给每条条件一个可单独移除的入口，比让用户重新输入更省事。</p><div class="scene-box" id="try-finding" data-interactive="local-finding"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>输入“海报”，再勾选已发布。试着先排大小，再移除条件。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>输入时怎样帮忙</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-9-1" id="word-1"><div class="mock"><div><span class="edged">⌕ 海报　　 ×</span></div></div>
+<div class="desc"><div class="name"><strong>搜索框</strong> <span lang="en">Search Field</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用关键词表达想找的东西。</div><p id="ex-word-1">顶部放搜索框，回车查标题，点叉只清空关键词。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-2" id="word-2"><div class="mock"><div><span class="edged">湖</span></div><div>湖面　湖畔　湖光</div></div>
+<div class="desc"><div class="name"><strong>搜索建议</strong> <span lang="en">Search Suggestions</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">列出接下来可能想输入的词。</div><p id="ex-word-2">输入半个词时列出候选短语，上下键移动，回车采用建议。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-3" id="word-3"><div class="mock"><div><span class="edged">海</span> → 12 份</div><div><span class="edged">海报</span> → 3 份</div></div>
+<div class="desc"><div class="name"><strong>即时搜索</strong> <span lang="en">Instant Search</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">不用等待确认，输入变化就刷新结果。</div><p id="ex-word-3">输入期间更新匹配列表，保留输入位置，晚到的旧结果不覆盖新词。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-4" id="word-4"><div class="mock"><div>最近　<span class="edged">海报 ×</span> <span class="edged">春季 ×</span></div></div>
+<div class="desc"><div class="name"><strong>最近搜索</strong> <span lang="en">Recent Searches</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">重用自己查过的词，不依赖新输入。</div><p id="ex-word-4">空搜索框获得焦点时列出最近用词，点击复用，可逐条删除。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-5" id="word-5"><div class="mock"><div>春季<span class="filled">海报</span>定稿</div></div>
+<div class="desc"><div class="name"><strong>高亮匹配</strong> <span lang="en">Highlighted Match</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在原句中直接标出为什么匹配。</div><p id="ex-word-5">在结果摘要里突出命中部分，保留两侧文字帮助判断语境。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>结果怎么收窄和恢复</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-9-6" id="word-6"><div class="mock"><div>类型　☑ 图片 12</div><div>状态　☐ 已发布 6</div></div>
+<div class="desc"><div class="name"><strong>分面筛选</strong> <span lang="en">Faceted Search</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从几个独立维度一起限定结果。</div><p id="ex-word-6">让用户按类型和状态逐步缩小范围，每个选项旁显示匹配数量。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-7" id="word-7"><div class="mock"><div><span class="edged">本周 ×</span> <span class="edged">已发布 ×</span></div></div>
+<div class="desc"><div class="name"><strong>筛选标签</strong> <span lang="en">Filter Chip</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">每个小块都代表一个正在生效的条件。</div><p id="ex-word-7">在列表上方列出已生效条件，移除一项时保留其他条件和关键词。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-8" id="word-8"><div class="mock"><div><span class="filled">时间 ↓</span>　大小　名称</div></div>
+<div class="desc"><div class="name"><strong>排序</strong> <span lang="en">Sort</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一批结果只改变先后。</div><p id="ex-word-8">按修改时间重新排队，点击同一表头反转顺序，不改变入选项。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-9" id="word-9"><div class="mock"><div><span class="filled">我的待审</span>　团队全部</div></div>
+<div class="desc"><div class="name"><strong>已保存视图</strong> <span lang="en">Saved View</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">记住查找方式，下次打开仍能看到新数据。</div><p id="ex-word-9">允许把当前筛选、排序和列设置命名保存，下次使用时重新读取最新记录。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-9-10" id="word-10"><div class="mock"><div>0 条匹配</div><div><span class="edged">移除本周</span>　<span class="edged">清除条件</span></div></div>
+<div class="desc"><div class="name"><strong>无结果状态</strong> <span lang="en">No Results</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">有数据但本次条件没有命中，重点是帮用户改条件。</div><p id="ex-word-10">找不到结果时展示正在使用的条件，提供放宽条件的快捷操作。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>素材库输入即搜索，筛选条件显示成可移除的小标签。按大小排序时只改变顺序，结果为零时允许单独撤销条件。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>只想先看最大的图片，点完发现小图都没了。需求该怎样改？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-finding-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>指定按大小降序排序并保持结果数量。筛掉小图会改变成员，只有明确设置大小门槛才该减少结果。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件目录</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>关键词找内容，筛选改变范围，排序改变顺序。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到搜索框时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0009-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-finding/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

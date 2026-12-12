@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 18 课 · 聊天框里容易漏掉的十个动作 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="多行编辑区、附件预览与重新生成">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">提问到接收回答</a></li><li><a href="#more">修改、比较和继续</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0018" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 18 课 · 聊天框里容易漏掉的十个动作</h1>
+          <p class="lead">多行编辑区、附件预览与重新生成</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认多行编辑区、附件预览与重新生成等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">和 AI 合作修改一份方案时，分清输入、生成中的回答、已完成的版本和即将执行的操作。用户想停止生成，并不代表想删掉已经看见的内容。编辑旧问题也不等于重试旧回答。</p><p id="demo"><strong>跟着看　</strong>例如先问“给我三个标题”，再补问“第二个短一点”。修改第一问为“只给一个标题”时，原来的第二问已经失去指代。把新问题作为分支，保留老路；新回答只沿当前路径继续。若问题本身没变，只是想多看一种答案，用重新生成更准确。</p><div class="scene-box" id="try-assistant-ui" data-interactive="local-assistant-ui"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>试着停止生成，再修改首问。用左右箭头按钮切回原对话，观察旧追问是否仍在。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>提问到接收回答</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-18-1" id="word-1"><div class="mock"><div><span class="edged">输入需求…　　　</span> <span class="filled">发送</span></div></div>
+<div class="desc"><div class="name"><strong>多行编辑区</strong> <span lang="en">Composer</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把输入文字、附件和发送组织到一个区域。</div><p id="ex-word-1">回车发送，Shift 加回车换行，中文选词期间回车只确认候选词。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-2" id="word-2"><div class="mock"><div><span class="edged">图 1 ×</span> <span class="edged">文档 ×</span></div></div>
+<div class="desc"><div class="name"><strong>附件预览</strong> <span lang="en">Attachment Preview</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">提交前就能确认将发出哪些文件。</div><p id="ex-word-2">发送前显示附件缩略图和上传状态，失败项可单独移除或重传。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-3" id="word-3"><div class="mock"><div><span class="edged">快速模型　⌄</span></div></div>
+<div class="desc"><div class="name"><strong>模型选择器</strong> <span lang="en">Model Picker</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">明确下一次请求会交给哪个模型。</div><p id="ex-word-3">在发送区显示当前模型，切换时标明它是否支持本次附件。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-4" id="word-4"><div class="mock"><div>正在撰写第 2 段 ▌</div></div>
+<div class="desc"><div class="name"><strong>流式输出</strong> <span lang="en">Streaming Response</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">内容在生成过程中分段到达。</div><p id="ex-word-4">回答逐步出现，用户向上阅读时暂停自动跟随，提供回到底部入口。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-5" id="word-5"><div class="mock"><div>回答前半段　<span class="filled">■ 停止</span></div></div>
+<div class="desc"><div class="name"><strong>停止生成</strong> <span lang="en">Stop Generating</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">中断当前输出，通常保留已读部分。</div><p id="ex-word-5">生成时把发送换成停止，点后中断并保留收到的文字，标注已停止。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>修改、比较和继续</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-18-6" id="word-6"><div class="mock"><div>回答 A　<span class="edged">↻ 再试</span></div></div>
+<div class="desc"><div class="name"><strong>重新生成</strong> <span lang="en">Regenerate</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一个问题尝试另一个答案。</div><p id="ex-word-6">保持当前问题不变，重新生成一个可切换的回答版本。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-7" id="word-7"><div class="mock"><div>原问题 ┳ A　→ 追问</div><div>　　　┗ B　→ 新答</div></div>
+<div class="desc"><div class="name"><strong>对话分支</strong> <span lang="en">Conversation Branching</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从旧消息处分出不同的后续路径。</div><p id="ex-word-7">修改旧问题时创建新分支，只把当前路径交给模型，原追问仍留在旧分支。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-8" id="word-8"><div class="mock"><div><span class="edged">‹</span>　2 / 3　<span class="edged">›</span></div></div>
+<div class="desc"><div class="name"><strong>版本切换器</strong> <span lang="en">Version Switcher</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在已经存在的版本之间浏览，不触发新生成。</div><p id="ex-word-8">在消息旁显示当前版本和总数，点击左右箭头后同步切换对应后续消息。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-9" id="word-9"><div class="mock"><div>− 自动删除</div><div>＋ 移到回收站</div></div>
+<div class="desc"><div class="name"><strong>差异预览</strong> <span lang="en">Diff View</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用前后对照指出究竟改了哪些地方。</div><p id="ex-word-9">改文档前对照显示删去和新增的句子，每处修改可单独采纳。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-18-10" id="word-10"><div class="mock"><div>将改动 3 个文件</div><div><span class="edged">拒绝</span> <span class="filled">允许本次</span></div></div>
+<div class="desc"><div class="name"><strong>操作审批</strong> <span lang="en">Approval Prompt</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">执行前说明影响范围，把决定权交给用户。</div><p id="ex-word-10">写文件前列出影响对象，让用户审阅后决定允许或拒绝，拒绝时保留原文件。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>修改首问时建立新分支，保留旧追问。切换版本时一起切换后续消息，停止生成后保留已返回文字。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>用户想把第一次提问改成英文，又能回到之前的中文对话。怎么实现交互？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-assistant-ui-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>编辑首问时创建分支，再用版本切换器回到中文分支。仅仅把旧消息文本改掉会使旧回答和新问题对不上。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/" rel="noopener noreferrer" target="_blank">W3C APG · 界面模式</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>改问题会改变后续对话的来路，换回答仍围绕原问题。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到多行编辑区时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0018-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-assistant-ui/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

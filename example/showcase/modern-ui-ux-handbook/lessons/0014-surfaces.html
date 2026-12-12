@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 14 课 · 看到一种风格，如何说出它的特征 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="扁平化、拟物化与渐变">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">从外观说出风格</a></li><li><a href="#more">把材质和特效放在合适的位置</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0014" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 14 课 · 看到一种风格，如何说出它的特征</h1>
+          <p class="lead">扁平化、拟物化与渐变</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认扁平化、拟物化与渐变等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">给 AI 一张参考图时，先找三个线索。背景能否透出来，边缘是靠线条还是靠阴影，材质是否跟着操作变化。风格名能缩小方向，这三个细节才决定画面像不像。</p><p id="demo"><strong>跟着看　</strong>音乐播放器的歌词面板后面有彩色封面。想看见色块又读得清歌词，可以用带模糊的半透明面板，字下再加一层较实的底。只有透明度时，背景上的字会与歌词叠在一起。拿一张纯黑和一张高亮封面轮流测试，若字消失就加深底层，或换成实色。</p><div class="scene-box" id="try-surfaces" data-interactive="local-surfaces"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>先换材质，再换明暗背景。观察封面文字透过面板时，歌词是否仍清楚。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>从外观说出风格</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-14-1" id="word-1"><div class="mock"><div>播放　<span class="filled">暂停</span>　下一首</div></div>
+<div class="desc"><div class="name"><strong>扁平化</strong> <span lang="en">Flat Design</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用清楚的色块和线条表达功能。</div><p id="ex-word-1">播放控制用纯色图形和清晰轮廓，去掉仿真凸起与纹理。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-2" id="word-2"><div class="mock"><div>◉　音量旋钮　◉</div></div>
+<div class="desc"><div class="name"><strong>拟物化</strong> <span lang="en">Skeuomorphism</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">借用现实物体的外观和操作线索。</div><p id="ex-word-2">为复古收音机画带刻度的实体旋钮，旋转时指针跟随音量。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-3" id="word-3"><div class="mock"><div>◯　柔和凸起</div></div>
+<div class="desc"><div class="name"><strong>新拟态</strong> <span lang="en">Neumorphism</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一明一暗的柔和阴影像从底面压出来。</div><p id="ex-word-3">把试听键做成同色表面上的浅浮雕，按下变内凹，额外保留边界线。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-4" id="word-4"><div class="mock"><div>♫　歌词浮层　♫</div></div>
+<div class="desc"><div class="name"><strong>毛玻璃</strong> <span lang="en">Glassmorphism</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">能透过面板看到模糊色块，后方轮廓被柔化。</div><p id="ex-word-4">密集封面上叠半透明模糊面板，文字区增加底色，关闭透明效果时使用实色。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-5" id="word-5"><div class="mock"><div><span class="filled">新歌首发</span> ▄</div></div>
+<div class="desc"><div class="name"><strong>新粗野主义</strong> <span lang="en">Neubrutalism</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">粗轮廓和硬阴影有明显的印刷海报感。</div><p id="ex-word-5">活动海报使用粗黑边、高饱和底色和硬偏移阴影，按钮按下向阴影方向移动。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>把材质和特效放在合适的位置</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-14-6" id="word-6"><div class="mock"><div>晚霞 → 夜空</div></div>
+<div class="desc"><div class="name"><strong>渐变</strong> <span lang="en">Gradient</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">颜色在一段距离内连续过渡。</div><p id="ex-word-6">封面从珊瑚色平滑过渡到深蓝，文字放在较暗的一端。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-7" id="word-7"><div class="mock"><div>· ∙ · ∙ · ∙ · ∙</div></div>
+<div class="desc"><div class="name"><strong>噪点纹理</strong> <span lang="en">Grain</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用细小的明暗颗粒增加表面质感。</div><p id="ex-word-7">给背景叠细微颗粒，歌词和图标保持干净，避免把噪点盖在文字上。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-8" id="word-8"><div class="mock"><div><span class="filled">浮动播放器</span>　▂</div></div>
+<div class="desc"><div class="name"><strong>投影</strong> <span lang="en">Elevation Shadow</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">看阴影偏移和软硬，判断谁浮在上面。</div><p id="ex-word-8">让浮动播放器下方出现柔和投影，区分悬浮面板和底层曲目。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-9" id="word-9"><div class="mock"><div>●　正在播放</div></div>
+<div class="desc"><div class="name"><strong>辉光</strong> <span lang="en">Glow</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">边缘外侧出现向周围扩散的光。</div><p id="ex-word-9">只给播放中的状态灯加柔和光晕，同时写明当前曲目。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-14-10" id="word-10"><div class="mock"><div>◉　流动高光　◉</div></div>
+<div class="desc"><div class="name"><strong>液态玻璃</strong> <span lang="en">Liquid Glass</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">流动的边缘高光与透亮材质组合，具体视觉因平台而异。</div><p id="ex-word-10">给切换中的选项做透亮边缘和移动高光，停稳后文字保持清晰，减弱动效时直接换色。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>歌词面板用毛玻璃效果，让封面色块透出。亮色背景下加深文字底色，关闭透明效果后用实色替代。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>歌词叠在封面上，换一张亮图就读不清。给 AI 补充什么验收要求？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-surfaces-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>保留毛玻璃的模糊背景，文字背后加稳定底色。分别用亮图和暗图检验歌词，透明效果关闭时切换实色。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" rel="noopener noreferrer" target="_blank">MDN · 背景滤镜</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>描述材质时同时交代透光、边缘、明暗背景和可读性。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到扁平化时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0014-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-surfaces/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

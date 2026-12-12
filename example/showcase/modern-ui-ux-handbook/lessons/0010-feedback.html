@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 10 课 · 同一句提示该出现在哪里 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="轻提示、操作反馈条与进度条">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">需要停留多久</a></li><li><a href="#more">还在等还是已经结束</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0010" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 10 课 · 同一句提示该出现在哪里</h1>
+          <p class="lead">轻提示、操作反馈条与进度条</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认轻提示、操作反馈条与进度条等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">先判断用户下一步要做什么。复制成功后可以继续手里的事；移错文件时想赶紧撤销；保存失败时必须知道怎么恢复。相同的一行字，停留多久、能否点、离出错位置多远都会改变使用体验。</p><p id="demo"><strong>跟着看　</strong>移动一张照片后，在页底给一条附撤销的消息。撤销会把照片送回原相册，数量也随之恢复。如果操作根本没有成功，仍把照片留在原处，给出持续的原因和重试。单纯把绿色消息换成红色再自动消失，容易让人错过解决办法。</p><div class="scene-box" id="try-feedback" data-interactive="local-feedback"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>先复制链接，再移动照片并撤销。模拟离线后再点移动，看失败时照片留在哪里。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>需要停留多久</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-10-1" id="word-1"><div class="mock"><div><span class="filled">✓ 链接已复制</span></div></div>
+<div class="desc"><div class="name"><strong>轻提示</strong> <span lang="en">Toast</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">短暂告知已完成的事，不要求回应。</div><p id="ex-word-1">复制成功后角落短暂显示结果，不打断正在输入的文字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-2" id="word-2"><div class="mock"><div>已归档　<span class="filled">撤销</span></div></div>
+<div class="desc"><div class="name"><strong>操作反馈条</strong> <span lang="en">Snackbar</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">简短反馈旁还有一个可立即执行的动作。</div><p id="ex-word-2">归档文件后在底部显示撤销入口，撤销恢复原文件和列表位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-3" id="word-3"><div class="mock"><div>! 正在离线工作　<span class="edged">重连</span></div></div>
+<div class="desc"><div class="name"><strong>横幅</strong> <span lang="en">Banner</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在页面大范围持续显示共同状态。</div><p id="ex-word-3">网络中断时在工作区顶部持续标明离线状态，恢复连接后撤下。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-4" id="word-4"><div class="mock"><div>文件名已存在</div><div><span class="edged">保留两份</span></div></div>
+<div class="desc"><div class="name"><strong>行内警告</strong> <span lang="en">Inline Alert</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把原因和处理入口放在受影响对象旁。</div><p id="ex-word-4">在文件名旁说明重名，保留用户输入并提供自动改名选项。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-5" id="word-5"><div class="mock"><div>收件箱 <span class="filled">8</span>　通知 <span class="filled">●</span></div></div>
+<div class="desc"><div class="name"><strong>徽标</strong> <span lang="en">Badge</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">贴在原入口上的小点或数字，提示待处理量。</div><p id="ex-word-5">收件箱显示未读数，标记已读后同步减少，为零时隐藏数字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>还在等还是已经结束</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-10-6" id="word-6"><div class="mock"><div><span class="filled">━━━━</span>───　60%</div></div>
+<div class="desc"><div class="name"><strong>进度条</strong> <span lang="en">Progress Bar</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">已知总量，用填充长度表示完成比例。</div><p id="ex-word-6">已知文件总量时显示实际百分比和已传大小，服务确认后再写完成。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-7" id="word-7"><div class="mock"><div>◌　正在连接…</div></div>
+<div class="desc"><div class="name"><strong>加载指示器</strong> <span lang="en">Spinner</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">知道还在等，但暂时不知道还要等多久。</div><p id="ex-word-7">等待时间未知时显示正在连接和取消入口，收到结果就停止转动。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-8" id="word-8"><div class="mock"><div>▧　━━━━━━</div><div>　　 ━━━</div></div>
+<div class="desc"><div class="name"><strong>骨架屏</strong> <span lang="en">Skeleton Screen</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">先露出即将出现的内容轮廓。</div><p id="ex-word-8">首次加载列表时用灰块预留封面与标题位置，数据回来后逐行替换。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-9" id="word-9"><div class="mock"><div>还没有相册</div><div><span class="filled">创建第一个相册</span></div></div>
+<div class="desc"><div class="name"><strong>空白状态</strong> <span lang="en">Empty State</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">当前确实还没有内容，适合引导第一次创建。</div><p id="ex-word-9">全新账号没有内容时解释这里可以存什么，并提供创建入口。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-10-10" id="word-10"><div class="mock"><div>! 读取失败　<span class="filled">重新加载</span></div></div>
+<div class="desc"><div class="name"><strong>错误状态</strong> <span lang="en">Error State</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">这次操作没有成功，需要给出恢复途径。</div><p id="ex-word-10">列表加载失败时说明请求未完成，保留筛选条件并提供重试。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>归档成功显示可撤销的反馈条。离线失败时在原地持续提示，恢复连接后允许重试，列表保留原照片。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>网络异常时列表一片空，用户以为数据没了。该如何改？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-feedback-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>显示加载错误和重试，保持原查询。只有请求成功并确认确实没有记录时，才用首次创建的空白状态。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/" rel="noopener noreferrer" target="_blank">W3C APG · 界面模式</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>按用户还要不要做事，决定消息停留多久、能不能操作。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到轻提示时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0010-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-feedback/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

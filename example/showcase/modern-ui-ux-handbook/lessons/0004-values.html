@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 课 · 选数值、日期和文件 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="滑块、双端滑块与日期选择器">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">连续量和离散量</a></li><li><a href="#more">挑时间和本地素材</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0004" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 4 课 · 选数值、日期和文件</h1>
+          <p class="lead">滑块、双端滑块与日期选择器</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认滑块、双端滑块与日期选择器等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">先看任务对精度的要求。试听音量时，手指拖一段距离能迅速比较大小。报销金额却要精确到分，直接键入更省事。位置能表达大致多少，数字能帮你复查具体多少。</p><p id="demo"><strong>跟着看　</strong>给封面图片设置缩放。先用滑块从 100% 拖向右侧，观察画面变大。接近 150% 后用加减键微调，两个入口共同显示一个值。到了上限，增加操作变灰，减少仍可用。若用户要保留一段视频的开头和结尾，就要两个端点，单个值说不清范围。</p><div class="scene-box" id="try-values" data-interactive="local-values"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>拖动缩放条，试着在上限继续增加。看百分比、图片和加减键怎样一起变化。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>连续量和离散量</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-4-1" id="word-1"><div class="mock"><div>━━━●────　40%</div></div>
+<div class="desc"><div class="name"><strong>滑块</strong> <span lang="en">Slider</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用一个位置表示一个连续数值。</div><p id="ex-word-1">播放器允许拖动音量滑块，拖动中同步更新音量百分比和静音标志。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-2" id="word-2"><div class="mock"><div>─●━━━━●──</div><div>20 元　　　 80 元</div></div>
+<div class="desc"><div class="name"><strong>双端滑块</strong> <span lang="en">Range Slider</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一轨道上两枚手柄圈出一个区间。</div><p id="ex-word-2">价格筛选支持拖动最低价和最高价，两个端点相遇时阻止越过。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-3" id="word-3"><div class="mock"><div><span class="edged">−</span>　3 份　<span class="edged">＋</span></div></div>
+<div class="desc"><div class="name"><strong>步进器</strong> <span lang="en">Stepper</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">点一次按固定幅度增减。</div><p id="ex-word-3">打印份数每次增减一份，最少一份，达到下限后停用减号。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-4" id="word-4"><div class="mock"><div><span class="edged"> 1280　↕ </span> px</div></div>
+<div class="desc"><div class="name"><strong>数字输入框</strong> <span lang="en">Number Input</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">知道精确目标时直接键入。</div><p id="ex-word-4">导出宽度可直接输入像素值，空值时提示填写，保留用户正在输入的数字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-5" id="word-5"><div class="mock"><div><span class="filled">★★★</span> ☆☆　3 分</div></div>
+<div class="desc"><div class="name"><strong>评分控件</strong> <span lang="en">Rating</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用一排有序符号表达满意程度。</div><p id="ex-word-5">悬停时预览评分，点选后固定星数，同时显示文字分值。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>挑时间和本地素材</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-4-6" id="word-6"><div class="mock"><div><span class="edged">12 月 12 日　▦</span></div><div>11　<span class="filled">12</span>　13</div></div>
+<div class="desc"><div class="name"><strong>日期选择器</strong> <span lang="en">Date Picker</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在日历中找一个具体日期。</div><p id="ex-word-6">点日期框打开月历，高亮今天和选中日，并允许键盘输入。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-7" id="word-7"><div class="mock"><div><span class="filled">12 日</span> ━━━━━ <span class="filled">16 日</span></div></div>
+<div class="desc"><div class="name"><strong>日期范围选择</strong> <span lang="en">Date Range Picker</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">依次确定起点和终点，中间的日子连成片。</div><p id="ex-word-7">选择入住和离店日期，选第二个日期前预览区间，完成后显示晚数。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-8" id="word-8"><div class="mock"><div><span class="edged">08 ↕</span>　<span class="edged">30 ↕</span></div></div>
+<div class="desc"><div class="name"><strong>时间选择器</strong> <span lang="en">Time Picker</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从时、分选项中确定一个时刻。</div><p id="ex-word-8">预约时分开选小时与分钟，分钟按十五分钟一档，已约满的时间标出原因。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-9" id="word-9"><div class="mock"><div><span class="edged">选择图片</span>　封面.jpg</div></div>
+<div class="desc"><div class="name"><strong>文件选择器</strong> <span lang="en">File Picker</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">点击后调用设备的文件选择界面。</div><p id="ex-word-9">允许选择本地图片，确认后显示文件名和缩略图，上传前可替换。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-4-10" id="word-10"><div class="mock"><div><span class="edged">⇧ 拖到此处或浏览</span></div></div>
+<div class="desc"><div class="name"><strong>拖放上传</strong> <span lang="en">Dropzone</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把本地文件拖入指定范围就能加入队列。</div><p id="ex-word-10">把文件拖到上传区时突出边界，松手后列出待传文件，保留点击选取入口。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>预览区下方放缩放滑块及加减按钮，共用一个百分比。拖动实时预览，每次微调 1%，到上限后仍可以缩小。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>给裁剪视频的工具设计选择片段和微调终点的入口。</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-values-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>两个滑块端点圈出片段，终点另配步进器逐帧增减。到片尾后停用增加，起点保持不变。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" rel="noopener noreferrer" target="_blank">W3C APG · 滑块</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>先用拖动找到大致范围，再用数字入口核对和微调。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到滑块时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0004-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0003-fields.html">第 3 课 · 从会填到填对</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-values/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

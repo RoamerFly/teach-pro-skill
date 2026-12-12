@@ -8,50 +8,24 @@
 
 **改写规模**　将 1.3.0 的 24 份教学规则文档与基座逐段对照，按正文字符量加权估算，**74.7% 新增、22.2% 实质改写、3.1% 语义保留**。翻译和同义改述计入保留。另有 15 份运行层源码，共 6,259 行，单独统计。[逐项对照与复算方法](./evals/records/2026-12-12-upstream-content-comparison.md) · [1.2.2 历史对照](./evals/records/2026-12-04-upstream-content-comparison.md) · [上游 MIT 许可](./teach-pro/UPSTREAM-LICENSE)
 
-## 在线体验 · 认识 UI 组件
+## 在线体验 · 认识 UI 组件与交互设计
 
-**[打开《认识 UI 组件》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　16 组、160 个例子。每张卡片展示界面小样、中英文名称和一句能交给 AI 的开发需求。点「看图认名」可以先遮住答案。
+**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节场景课，190 个中英文术语和例子。先看一个操作怎样改变界面，再看图认名，把选中的例子组合成一段 AI 开发需求。
 
-| 你想做的效果 | 可以告诉 AI 的术语 |
+[![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+
+**保存和下载旁边都有箭头，点左边有什么不同？** [第 1 课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)用分裂按钮和菜单按钮讲清这个差别。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
+
+[![第一课的分裂按钮、菜单按钮和图标按钮，配有用途和开发例句](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
+
+| [第 11 课 · 关闭到托盘](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 动效与形变](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
 | --- | --- |
-| 点保存直接保存，点旁边的小箭头才出现更多选项 | [分裂按钮 · Split Button](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#split-button) |
-| 点一行成员资料，从右边滑出编辑面板 | [抽屉 · Drawer](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#drawer) |
-| 关掉窗口继续下载，点托盘图标回来查看进度 | [关闭到托盘 · Close to Tray](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#close-to-tray) |
+| [![模拟关窗，选择隐藏、退出或取消，比较下载进度](./docs/handbook/studio-scene11.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [![在时间轴上对比缓出和弹簧回弹，观察圆点是否越过终点](./docs/handbook/studio-scene15.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
+| 选择隐藏，模拟经过一秒，再从托盘恢复。 | 拖动时间轴，比较哪种效果适合精确刻度。 |
 
-[![认识 UI 组件首页，对照保存、导出和收藏三个按钮的外观及开发提示词](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+还可以试试[抽屉与模态框](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0006-overlays.html#more)、[对话分支与停止生成](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0018-assistant-ui.html#try-assistant-ui)和[批量改名与部分失败重试](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0019-handoff.html#try-handoff)。
 
-**从想法到开发需求**　搜「关掉窗口还在跑」，找到[桌面窗口与托盘](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#group-11)。点「加入需求」收集多个条目，再打开「组合提示词」。空选时可以直接试用桌面下载器和 AI 对话框两组示例。
-
-[![桌面下载器示例，把托盘菜单、关闭选择和后台任务组合成一段开发需求](./docs/handbook/compose.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/#group-11)
-
-[浏览 18 组交互实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/gallery.html) · [检索 143 个术语](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/atlas.html) · [打开 AI 开发描述库](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/briefs.html) · [查看课程源码](./example/showcase/modern-ui-ux-handbook/)
-
-<details>
-<summary>原理选读 · 现代 UI/UX 界面设计全书（18 章）</summary>
-
-[打开《现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/handbook.html)
-
-**带着一个问题读一节**　[为什么内外圆角一样大，边距看起来却不齐？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0002-shape.html#trace) · [窗口没变窄，卡片为什么换行？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0005-layout.html#trace) · [放大白板，怎样让指针下的字留在原位？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
-
-[![第 13 章实测画面，沿绿色竖线观察放大前后文字如何偏离指针，再通过平移恢复对齐](./docs/handbook/zoom-anchor.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
-
-**[试读第 7 章 · 从项目列表到批量操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html)**　用四份素材走完五节讲解。从[列表、卡片和表格的选择](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-layouts)开始，追踪排序后的勾选，再用[十万行虚拟列表实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-window)观察屏幕实际绘制的范围。
-
-</details>
-
-### 点击画面，直接进入实验
-
-| [第 11 章 · 弹簧与缓出](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-motion.html#lab-motion) | [第 12 章 · 液态滑块](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0012-liquid.html#lab-liquid) |
-| --- | --- |
-| [![逐帧拖动时间轴，对照弹簧和缓出在同一时刻的位置](./docs/handbook/spring.gif)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-motion.html#lab-motion) | [![左右拖动液态滑块，观察尾部黏连、形变和松手后的回收](./docs/handbook/liquid.gif)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0012-liquid.html#lab-liquid) |
-| 把时间轴停在 **300 毫秒**，再把阻尼从 10 调到 20。蓝点还会越过终点吗？ | 先慢拖，再快速来回拖。关掉黏连与形变，比较轮廓和读数各有什么变化。 |
-| **[第 4 章 · 毛玻璃材质](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0004-material.html#lab-material)** | **[第 17 章 · 流式任务与审批](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0017-agent.html#lab-agent)** |
-| [![毛玻璃摘要面板叠在彩色背景上，可调整底色、模糊和背景位置](./docs/handbook/glass.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0004-material.html#lab-material) | [![流式任务进入待审，左右核对当前成果和拟写入摘要](./docs/handbook/approval.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0017-agent.html#lab-agent) |
-| 拖动面板背后的色块，再把模糊降到零。哪些变化来自透明度，哪些来自模糊？ | 第一次生成到一半就停止，第二次等到待审再拒绝。对照两栏，哪些内容保留了下来？ |
-
-想从头动手，可以先做[按钮实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0002-shape.html#lab-shape)，再试[关窗与托盘恢复](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0014-desktop.html#lab-desktop)，最后完成[工作台综合实战](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0018-brief.html#lab-brief)。
-
-以上截图和动图均采自 Chrome 实际运行画面。动图按操作过程采样，实际节奏以在线实验为准。用桌面浏览器即可体验，工作台的生成、审批与托盘行为均在网页内模拟。
+截图来自 Chrome 实际运行页面。操作在网页内模拟，示例不会修改你的文件。在线版支持浏览器作答和组合需求，离线课程包另有本地同步与可选课内答疑。[查看展示源码](./example/showcase/modern-ui-ux-handbook/)
 
 ## 用途与价值
 
@@ -79,7 +53,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ## 核心特性
 
-例如，给表格排序后，勾选标记跑到了另一条记录上。学员发现了问题，却没说清原因。续课时，教学 Agent 可以安排一节补充课，用另一组数据演示行号与记录标识的区别。下一节正式课则接着讲批量操作。[试读这个例子](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-data)
+例如，学员能说出“托盘菜单”，却把“隐藏窗口”和“退出应用”混为一谈。续课时可以用[下载器关窗演示](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing)核对任务进度，再进入暂停、重试和断点续传。
 
 - **自适应教学**：建立学员画像与学习路线，依据学习证据选择下一课。
 - **主线与补充**：每次推进一节正式课，按需同时提供补充课，分别展示与保存。
@@ -223,7 +197,7 @@ python scripts/upgrade_assets.py <课程目录> --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       现代 UI/UX 界面设计全书、智鉴 Agent、高等数学与在线展示
+example/       认识 UI 组件与交互设计、智鉴 Agent、高等数学与在线展示
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查

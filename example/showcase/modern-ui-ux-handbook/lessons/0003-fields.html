@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 课 · 从会填到填对 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="单行输入框、多行文本框与浮动标签">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">输入区和内容类型</a></li><li><a href="#more">让错误在原处可修</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0003" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 3 课 · 从会填到填对</h1>
+          <p class="lead">单行输入框、多行文本框与浮动标签</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认单行输入框、多行文本框与浮动标签等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">看一张新建项目表单，名字、简介、成员都能打字，但最后交付的值不同。名字是一行文字，简介可以分段，成员要对应真实账号。先把期待的结果说清，AI 才知道做哪种输入。</p><p id="demo"><strong>跟着看　</strong>把“周”填进成员框，浮出周晴和周舟。选择周晴后生成可删除的小标签，继续输入仍能补人。若只保留一个字符串“周”，同事就不知道你选了谁。换到项目名，同样输入一个“周”就已经是有效文字，强制从候选中选反而妨碍创建。</p><div class="scene-box" id="try-fields" data-interactive="local-fields"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>在成员栏输入“周”，选中一人，再删除标签。试一个找不到的名字。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>输入区和内容类型</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-3-1" id="word-1"><div class="mock"><div>项目名</div><div><span class="edged">春季调研　　　　　</span></div></div>
+<div class="desc"><div class="name"><strong>单行输入框</strong> <span lang="en">Text Field</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">适合名字等一段短文字。</div><p id="ex-word-1">项目名只留一行，按回车确认，旁边显示可用长度。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-2" id="word-2"><div class="mock"><div>(调研目标　　　　　</div><div>第一站是图书馆。　)</div></div>
+<div class="desc"><div class="name"><strong>多行文本框</strong> <span lang="en">Text Area</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">允许换行，适合描述和留言。</div><p id="ex-word-2">简介允许分段输入，内容增多时向下增高，超过六行后内部滚动。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-3" id="word-3"><div class="mock"><div><span class="edged">••••••••　显示</span></div></div>
+<div class="desc"><div class="name"><strong>密码输入框</strong> <span lang="en">Password Field</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">隐藏字符，可留出临时核对入口。</div><p id="ex-word-3">密码默认遮住，点击显示可核对，再次点击重新隐藏，保留光标位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-4" id="word-4"><div class="mock"><div><span class="edged">3</span><span class="edged">7</span><span class="edged">4</span><span class="edged">　</span><span class="edged">　</span><span class="edged">　</span></div></div>
+<div class="desc"><div class="name"><strong>验证码输入</strong> <span lang="en">OTP Input</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">常按字符分格，输入连续的一串短码。</div><p id="ex-word-4">验证码可整串粘贴，分成六格显示，退格时回到上一格。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-5" id="word-5"><div class="mock"><div><span class="edged">周晴 ×</span> <span class="edged">林北 ×</span> ＋</div></div>
+<div class="desc"><div class="name"><strong>标签输入</strong> <span lang="en">Tag Input</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">每个值都能单独移除或重新编辑。</div><p id="ex-word-5">每次确认成员后生成一个带移除按钮的标签，同一人只添加一次。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>让错误在原处可修</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-3-6" id="word-6"><div class="mock"><div>邮箱</div><div><span class="edged">lin@example.org</span></div></div>
+<div class="desc"><div class="name"><strong>浮动标签</strong> <span lang="en">Floating Label</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">输入后字段名移到边缘，仍能看见。</div><p id="ex-word-6">开始输入时把“邮箱”缩到输入框上沿，让用户填完仍知道字段含义。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-7" id="word-7"><div class="mock"><div><span class="edged">2026 / 12 / __</span></div></div>
+<div class="desc"><div class="name"><strong>输入掩码</strong> <span lang="en">Input Mask</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按固定格式安排字符位置，格式正确还需检查值。</div><p id="ex-word-7">填写日期时自动显示分隔符，提交前再检查日期是否真实存在。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-8" id="word-8"><div class="mock"><div>¥ <span class="edged"> 120 </span> 元／月</div></div>
+<div class="desc"><div class="name"><strong>输入前后缀</strong> <span lang="en">Input Affix</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">单位或币种贴着输入区，用户只改中间的值。</div><p id="ex-word-8">价格字段外固定显示币种和周期，编辑时只用处理金额。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-9" id="word-9"><div class="mock"><div><span class="edged">春季调研</span>　4 / 20</div></div>
+<div class="desc"><div class="name"><strong>字数计数器</strong> <span lang="en">Character Counter</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">输入时就能看到还剩多少空间。</div><p id="ex-word-9">标题下实时显示已用和可用字数，超过上限保留内容并提示修改。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-3-10" id="word-10"><div class="mock"><div><span class="edged">lin@　　</span></div><div>! 请补全邮箱域名</div></div>
+<div class="desc"><div class="name"><strong>行内校验</strong> <span lang="en">Inline Validation</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在出错字段旁告诉用户要修哪里。</div><p id="ex-word-10">离开邮箱输入框后在原处说明缺少的部分，修正后自动移除提示。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>项目名自由填写，成员用可搜索的候选列表。选中后变成可移除的标签，同名用户旁显示部门。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>邀请同事时要避免同名选错，同时能取消其中一人。怎样描述？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-fields-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>输入名字后列候选并附部门，确认后用标签保存每位成员。点标签的删除按钮只移除该人，其他选择保持原样。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/" rel="noopener noreferrer" target="_blank">W3C APG · 界面模式</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>先看最终要保存的是自由文字还是明确对象。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到单行输入框时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0003-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-fields/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

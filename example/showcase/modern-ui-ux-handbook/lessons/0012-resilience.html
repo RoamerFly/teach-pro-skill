@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 12 课 · 任务停了，怎样接着做 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="任务中心、任务队列与断点续传">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">任务进行到哪里</a></li><li><a href="#more">保存成果与恢复</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0012" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 12 课 · 任务停了，怎样接着做</h1>
+          <p class="lead">任务中心、任务队列与断点续传</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认任务中心、任务队列与断点续传等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">一份大文件从“排队”走到“完成”，中间可能暂停、失败或被取消。区分它们最有效的方法是看下一次按钮写什么，以及哪些成果还在。</p><p id="demo"><strong>跟着看　</strong>上传到四成时主动暂停，按钮换成继续。断网失败则显示原因和重试。能否从四成接着传，还取决于服务是否接受之前保存的部分。若只支持重传，明确写“从头重传”。关闭进度面板只是换个地方查看，任务中心里仍能找到这一项。</p><div class="scene-box" id="try-resilience" data-interactive="local-resilience"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>模拟上传中断。保留断点和不保留断点各试一次，对比重试后从哪里开始。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>任务进行到哪里</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-12-1" id="word-1"><div class="mock"><div>传输中 2　等待 3　完成 8</div></div>
+<div class="desc"><div class="name"><strong>任务中心</strong> <span lang="en">Task Center</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把分散在不同页面的任务放到同一处查看。</div><p id="ex-word-1">在统一面板汇总后台任务，关闭面板仍可运行，重新打开显示最新进度。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-2" id="word-2"><div class="mock"><div>1 海报　进行中</div><div>2 画册　排队中</div></div>
+<div class="desc"><div class="name"><strong>任务队列</strong> <span lang="en">Task Queue</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">展示哪些在执行，哪些还在等。</div><p id="ex-word-2">按添加顺序执行上传，等待中的条目可以调序或取消。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-3" id="word-3"><div class="mock"><div>40% <span class="edged">暂停</span> → 40% <span class="filled">继续</span></div></div>
+<div class="desc"><div class="name"><strong>暂停与继续</strong> <span lang="en">Pause and Resume</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">暂时挂起并保留回来的位置。</div><p id="ex-word-3">暂停时冻结进度并保留当前文件，继续后从暂停点传输。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-4" id="word-4"><div class="mock"><div>传输中　<span class="edged">取消任务</span></div></div>
+<div class="desc"><div class="name"><strong>取消任务</strong> <span lang="en">Cancel Task</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">明确终止当前任务，不再等待自动继续。</div><p id="ex-word-4">主动取消后退出等待队列，显示已取消并告知临时文件的处理结果。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-5" id="word-5"><div class="mock"><div>连接中断　<span class="filled">再试一次</span></div></div>
+<div class="desc"><div class="name"><strong>重试</strong> <span lang="en">Retry</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">对失败的动作再试一次，可能从头开始。</div><p id="ex-word-5">失败后保留原输入和失败原因，重试只重新执行失败项。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>保存成果与恢复</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-12-6" id="word-6"><div class="mock"><div>已保存 40 MB → 继续传输</div></div>
+<div class="desc"><div class="name"><strong>断点续传</strong> <span lang="en">Resumable Upload</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">确认上次已有成果，只传剩下的部分。</div><p id="ex-word-6">重启后检查已上传部分，服务确认可用就从已有进度继续，否则说明需要重传。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-7" id="word-7"><div class="mock"><div>正在保存… → 已保存 16:08</div></div>
+<div class="desc"><div class="name"><strong>自动保存</strong> <span lang="en">Autosave</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">修改后由系统代为保存，反馈是否真正成功。</div><p id="ex-word-7">编辑停止片刻后自动存草稿，只有收到确认才更新时间。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-8" id="word-8"><div class="mock"><div><span class="edged">↶ 撤销</span> <span class="edged">↷ 重做</span></div></div>
+<div class="desc"><div class="name"><strong>撤销与重做</strong> <span lang="en">Undo and Redo</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">沿近期编辑步骤后退，必要时再往前。</div><p id="ex-word-8">撤销最近一次改名，重做时恢复新名称，边界处对应按钮变灰。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-9" id="word-9"><div class="mock"><div>当前　v3</div><div>周二　v2 <span class="edged">查看</span></div></div>
+<div class="desc"><div class="name"><strong>版本历史</strong> <span lang="en">Version History</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从不同时间的记录里选择要查看或恢复的版本。</div><p id="ex-word-9">列出文档版本，恢复之前先预览差异，恢复后仍能找回原版。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-12-10" id="word-10"><div class="mock"><div><span class="edged">我的修改</span> │ <span class="edged">云端修改</span></div></div>
+<div class="desc"><div class="name"><strong>冲突解决</strong> <span lang="en">Conflict Resolution</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">两份改动相遇，留给用户核对和取舍。</div><p id="ex-word-10">检测到其他设备改动时并排展示两个版本，允许保留两份后再合并。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>任务中心列出进度、暂停和继续。重连后核对已上传的文件部分，确认可用再从断点恢复，否则显示从头重传。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>重新打开软件，昨天传到一半的任务还在，但点击后从零开始。缺了什么？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-resilience-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>任务中心只说明任务可找到。还需要断点续传，验证之前的片段能继续使用，再从确认的位置恢复。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件目录</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>暂停保留进度，重试重新执行，断点续传要先确认哪些成果还有效。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到任务中心时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0012-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-resilience/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

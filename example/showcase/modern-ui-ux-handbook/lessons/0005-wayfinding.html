@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 课 · 在哪一页，怎样回来 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="侧边导航、导航轨道与标签页">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">识别去向和层级</a></li><li><a href="#more">换视图与连续阅读</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0005" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 5 课 · 在哪一页，怎样回来</h1>
+          <p class="lead">侧边导航、导航轨道与标签页</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认侧边导航、导航轨道与标签页等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">在文件管理器里找到“春季展览”后，有三种不同的走法。去另一个工作区是换目的地；从展览回到图片库是往上一级；从详情回到刚才的搜索结果是回到来路。看起来都像向左的箭头，结果却不同。</p><p id="demo"><strong>跟着看　</strong>假如从全局搜索进入“照片库／展览／海报”。面包屑写的是海报所在位置，点展览就去同目录。点返回则应回到搜索结果，保留关键词和刚才那一行。要是从通知直接打开海报，未必有站内来路，此时提供明确的照片库入口。</p><div class="scene-box" id="try-wayfinding" data-interactive="local-wayfinding"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>从搜索打开海报，再选返回或点上一级。重来一次，试另一条路。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>识别去向和层级</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-5-1" id="word-1"><div class="mock"><div><span class="filled">收件箱</span>　│　消息 8</div><div>　收藏　│　项目 3</div></div>
+<div class="desc"><div class="name"><strong>侧边导航</strong> <span lang="en">Sidebar Navigation</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">常驻侧边，适合需要来回切换的工作区。</div><p id="ex-word-1">左侧常驻工作区入口，用底色和文字粗细标出当前区域。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-2" id="word-2"><div class="mock"><div><span class="filled">⌂</span> 　│　主页</div><div><span class="edged">☆</span> 　│　内容</div></div>
+<div class="desc"><div class="name"><strong>导航轨道</strong> <span lang="en">Navigation Rail</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">保留较窄的图标列，给正文让出空间。</div><p id="ex-word-2">窄窗口把侧栏收成图标列，聚焦时显示名称，可展开完整标签。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-3" id="word-3"><div class="mock"><div>首页　<span class="filled">素材库</span>　团队</div></div>
+<div class="desc"><div class="name"><strong>顶部导航</strong> <span lang="en">Top Navigation</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把少量全局目的地横向铺开。</div><p id="ex-word-3">把最常用的三个全局页面放在顶部，进入详情后仍标出所属栏目。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-4" id="word-4"><div class="mock"><div>照片库 › 展览 › <span class="filled">海报</span></div></div>
+<div class="desc"><div class="name"><strong>面包屑</strong> <span lang="en">Breadcrumb</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从当前位置向上看，一层一个可访问的父级。</div><p id="ex-word-4">把当前文件的目录层级放到标题上面，点击任一父级都能跳转。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-5" id="word-5"><div class="mock"><div><span class="edged">← 搜索结果</span>　海报</div></div>
+<div class="desc"><div class="name"><strong>返回栈</strong> <span lang="en">Back Stack</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按实际访问先后，逐步回到刚才的页面。</div><p id="ex-word-5">从搜索打开详情后，返回恢复之前的关键字、筛选和列表位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>换视图与连续阅读</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-5-6" id="word-6"><div class="mock"><div><span class="filled">简介</span>  成员  动态</div><div>项目背景与目标</div></div>
+<div class="desc"><div class="name"><strong>标签页</strong> <span lang="en">Tabs</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一上下文下，切换一块内容。</div><p id="ex-word-6">同一项目下按标签切换简介、成员和动态，每次只显示一个面板。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-7" id="word-7"><div class="mock"><div>01 摘要　<span class="filled">02 案例</span>　03 练习</div></div>
+<div class="desc"><div class="name"><strong>锚点目录</strong> <span lang="en">Table of Contents</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在同一篇长文中按标题跳转。</div><p id="ex-word-7">长文章旁显示章节目录，滚动时标记当前小节，点击跳到对应标题。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-8" id="word-8"><div class="mock"><div>✓ 资料 ━ <span class="filled">2 确认</span> ─ 3 完成</div></div>
+<div class="desc"><div class="name"><strong>步骤导航</strong> <span lang="en">Steps</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">告诉用户已经走到流程的哪一步。</div><p id="ex-word-8">在申请流程顶部标出当前步和已完成步骤，允许返回修改已填项。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-9" id="word-9"><div class="mock"><div>‹　1　<span class="filled">2</span>　3　…　18　›</div></div>
+<div class="desc"><div class="name"><strong>分页</strong> <span lang="en">Pagination</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">有稳定页码，便于回到某一段记录。</div><p id="ex-word-9">记录表支持按页定位，返回列表时保留页码和排序。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-5-10" id="word-10"><div class="mock"><div>已展示 20 条</div><div><span class="edged">再显示 20 条</span></div></div>
+<div class="desc"><div class="name"><strong>加载更多</strong> <span lang="en">Load More</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">保留已有内容，按需向下追加。</div><p id="ex-word-10">列表底部按需追加下一批记录，加载完保留当前阅读位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>文件详情同时保留返回和面包屑。从搜索点进来，再返回要复原查询；点父目录则打开同级文件列表。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>从收藏夹打开深层文件，想回收藏夹或打开该文件的父目录，分别用什么？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-wayfinding-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>返回栈回到收藏夹，面包屑的上一级进入父目录。只有来路正好是父目录时，两者才会抵达同一页。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" rel="noopener noreferrer" target="_blank">W3C APG · 标签页</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>返回追溯来路，面包屑展示当前位置。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到侧边导航时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0005-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-wayfinding/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

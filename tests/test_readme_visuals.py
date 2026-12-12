@@ -33,18 +33,16 @@ class ReadmeVisualTests(unittest.TestCase):
     def test_handbook_previews_open_the_matching_experiments(self):
         base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
         previews = {
-            'home.png': '',
-            'compose.png': '#group-11',
-            'spring.gif': 'lessons/0011-motion.html#lab-motion',
-            'liquid.gif': 'lessons/0012-liquid.html#lab-liquid',
-            'glass.png': 'lessons/0004-material.html#lab-material',
-            'approval.png': 'lessons/0017-agent.html#lab-agent',
+            'studio-home.png': '',
+            'studio-words.png': 'lessons/0001-actions.html#basics',
+            'studio-scene11.png': 'lessons/0011-windowing.html#try-windowing',
+            'studio-scene15.png': 'lessons/0015-motionlab.html#try-motionlab',
         }
         for name, target in previews.items():
             self.assertRegex(README, r'\[!\[[^\]]+\]\(' + re.escape('./docs/handbook/' + name)
                              + r'\)\]\(' + re.escape(base + target) + r'\)')
         for page in ('atlas', 'gallery', 'briefs'):
-            self.assertIn(base + 'reference/' + page + '.html', README)
+            self.assertNotIn(base + 'reference/' + page + '.html', README)
         course = ROOT / 'example/showcase/modern-ui-ux-handbook'
         for url in set(re.findall(r'\]\((' + re.escape(base) + r'[^)]*)\)', README)):
             path, _, anchor = url[len(base):].partition('#')
@@ -52,21 +50,25 @@ class ReadmeVisualTests(unittest.TestCase):
             if anchor:
                 self.assertIn('id="' + anchor + '"', html, url)
 
-    def test_ui_field_guide(self):
+    def test_ui_course_lessons_and_examples(self):
         course = ROOT / 'example/showcase/modern-ui-ux-handbook'
-        html = (course / 'index.html').read_text(encoding='utf-8')
-        groups = re.findall(r'<section id="group-([0-9]+)" class="group">(.*?)</section>', html, re.S)
-        self.assertEqual([n for n, _ in groups], [str(n) for n in range(1, 17)])
-        ids = set()
-        for _, group in groups:
-            cards = re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', group, re.S)
-            self.assertEqual(len(cards), 10)
-            for key, content in cards:
-                self.assertNotIn(key, ids)
-                ids.add(key)
-                for token in ('class="sample"', '<small lang="en">', '<p>', '复制提示词', '加入需求'):
-                    self.assertIn(token, content)
-        self.assertTrue((course / 'handbook.html').is_file())
+        pages = sorted((course / 'lessons').glob('*.html'))
+        self.assertEqual(len(pages), 19)
+        self.assertFalse((course / 'handbook.html').exists())
+        self.assertFalse((course / 'reference').exists())
+        self.assertFalse((course / 'lessons/0002-shape.html').exists())
+        index = (course / 'index.html').read_text(encoding='utf-8')
+        names = set()
+        for page in pages:
+            self.assertIn('./lessons/' + page.name, index)
+            text = page.read_text(encoding='utf-8')
+            self.assertIn('data-teaching-plan="1.0"', text)
+            self.assertIn('data-interactive="local-', text)
+            self.assertIn('data-homework-question', text)
+            for token in ('class="mock"', 'class="clue"', 'data-copy', 'data-add'):
+                self.assertEqual(text.count(token), 10, page.name)
+            names.update(re.findall(r'<span lang="en">([^<]+)</span>', text))
+        self.assertEqual(len(names), 190)
 
     def test_online_course_and_video_links_are_present(self):
         for suffix in ('/', '/#video', '/#experience'):

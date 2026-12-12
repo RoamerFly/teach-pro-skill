@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 课 · 关了窗口，任务去哪儿了 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="关闭行为选择、最小化与记住选择">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">关闭后的三条去路</a></li><li><a href="#more">再次使用与偏好</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0011" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 11 课 · 关了窗口，任务去哪儿了</h1>
+          <p class="lead">关闭行为选择、最小化与记住选择</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认关闭行为选择、最小化与记住选择等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">桌面软件里要分开看窗口、应用和任务。窗口可以藏起来，应用仍在运行；下载也可能只是暂停。提出需求时同时交代窗口去向、任务处理和恢复入口，用户才知道该从哪里回来。</p><p id="demo"><strong>跟着看　</strong>假设下载到一半点叉。先提供隐藏、退出和取消。选隐藏，任务继续，点系统托盘里的应用图标回到进度页。选取消，当前页面原样保留。若选退出，则说明未完成的任务如何处理。设备没有可用托盘时，改用任务栏最小化，给用户一个找得到的入口。</p><div class="scene-box" id="try-windowing" data-interactive="local-windowing"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>模拟下载器。点叉后选择隐藏，观察窗口和任务，再从托盘恢复。也试一次真正退出。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>关闭后的三条去路</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-11-1" id="word-1"><div class="mock"><div>关闭主窗口？</div><div><span class="filled">隐藏到托盘</span> <span class="edged">退出</span> 取消</div></div>
+<div class="desc"><div class="name"><strong>关闭行为选择</strong> <span lang="en">Close Behavior</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">点击关闭先让用户决定接下来发生什么。</div><p id="ex-word-1">点叉询问关闭后的行为，明确写出每个选项对下载的影响。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-2" id="word-2"><div class="mock"><div>主窗口 ↓ <span class="filled">任务栏图标</span></div></div>
+<div class="desc"><div class="name"><strong>最小化</strong> <span lang="en">Minimize</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">窗口暂时离开桌面，一般还能从任务栏找回。</div><p id="ex-word-2">最小化后让用户能从任务栏恢复原窗口，下载继续。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-3" id="word-3"><div class="mock"><div>窗口 × → 托盘 ◆</div><div>仍在下载　48%</div></div>
+<div class="desc"><div class="name"><strong>关闭到托盘</strong> <span lang="en">Close to Tray</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">关掉主窗口但保留应用和通知区入口。</div><p id="ex-word-3">关闭时隐藏主窗口并继续下载，单击托盘图标恢复到当前进度。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-4" id="word-4"><div class="mock"><div>◆　<span class="edged">显示窗口</span></div><div>　　暂停全部　退出</div></div>
+<div class="desc"><div class="name"><strong>托盘菜单</strong> <span lang="en">Tray Menu</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">从托盘图标直接控制后台任务。</div><p id="ex-word-4">右键托盘图标可打开窗口、暂停任务或退出，菜单反映当前状态。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-5" id="word-5"><div class="mock"><div>仍有 2 项下载</div><div><span class="edged">取消</span> <span class="filled">暂停并退出</span></div></div>
+<div class="desc"><div class="name"><strong>退出应用</strong> <span lang="en">Quit Application</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">结束应用本身，还要说清未完成任务的去向。</div><p id="ex-word-5">真正退出前明确列出未完成任务，确认后保存可恢复进度并停止应用。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>再次使用与偏好</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-11-6" id="word-6"><div class="mock"><div>☑ 记住本次选择</div></div>
+<div class="desc"><div class="name"><strong>记住选择</strong> <span lang="en">Remember My Choice</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把这次确认保存为偏好，下次少走一步。</div><p id="ex-word-6">关闭询问框加入记住选项，只保存已确认的决定，设置里可恢复每次询问。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-7" id="word-7"><div class="mock"><div><span class="filled">◆ 置顶</span>　笔记窗</div></div>
+<div class="desc"><div class="name"><strong>窗口置顶</strong> <span lang="en">Always on Top</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">其他普通窗口被激活后它仍能留在上层。</div><p id="ex-word-7">给浮动笔记加置顶开关，取消后恢复普通窗口层级。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-8" id="word-8"><div class="mock"><div>上次　右侧 1/2　→　恢复</div></div>
+<div class="desc"><div class="name"><strong>窗口状态恢复</strong> <span lang="en">Window State Restoration</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">重新打开时延续上一次窗口的位置和尺寸。</div><p id="ex-word-8">下次打开恢复窗口大小和位置，外接屏移走后移回当前可见区域。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-9" id="word-9"><div class="mock"><div>启动两次 → <span class="filled">一个主窗口</span></div></div>
+<div class="desc"><div class="name"><strong>单实例应用</strong> <span lang="en">Single Instance</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">再点一次启动图标复用已有进程或窗口。</div><p id="ex-word-9">再次启动时激活已有窗口，将新文件交给它打开，保留原任务。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-11-10" id="word-10"><div class="mock"><div>有修改　<span class="filled">保存</span> <span class="edged">放弃</span> 取消</div></div>
+<div class="desc"><div class="name"><strong>未保存更改提示</strong> <span lang="en">Unsaved Changes Prompt</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">离开前明确是保存、放弃还是留在原地。</div><p id="ex-word-10">离开未保存文档前提供保存、放弃和取消，保存失败继续保留编辑内容。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>点叉时询问隐藏到托盘、暂停并退出或取消。隐藏后继续下载，托盘可恢复到最新进度。设置里能取消已记住的选择。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>用户希望点叉后任务继续，也能从右下角暂停，后来想改回每次询问。要哪些功能？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-windowing-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>关闭到托盘维持后台任务，托盘菜单提供暂停。记住选择需配套设置入口，允许恢复每次询问。取消关窗时不保存偏好。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.electronjs.org/docs/latest/api/tray" rel="noopener noreferrer" target="_blank">Electron · 托盘图标和菜单</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>分开说明窗口是否可见、任务是否继续、从哪里恢复。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到关闭行为选择时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0011-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-windowing/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

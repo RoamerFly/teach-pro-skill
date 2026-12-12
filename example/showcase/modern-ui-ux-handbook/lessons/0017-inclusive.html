@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 17 课 · 让不同屏幕和操作方式都好用 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="设计令牌、组件变体与焦点环">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">跨页面保持一致</a></li><li><a href="#more">从键盘和阅读体验检查</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0017" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 17 课 · 让不同屏幕和操作方式都好用</h1>
+          <p class="lead">设计令牌、组件变体与焦点环</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认设计令牌、组件变体与焦点环等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">同一套界面的主按钮在十个页面上出现。想让它们一致，可以先约定一组可复用的颜色、距离和字号，再给组件规定正常、聚焦、停用等状态。这样换成深色时，所有页面仍在使用同一套含义。</p><p id="demo"><strong>跟着看　</strong>给弹窗做一次键盘走查。按 Tab 找到打开按钮，观察焦点轮廓。用回车打开，再沿着弹窗里的控件移动，关闭后回到原按钮。若焦点能移动却看不见，补轮廓；若先跳到页尾，修正顺序。两个问题看起来都像“键盘不好用”，解决目标不同。</p><div class="scene-box" id="try-inclusive" data-interactive="local-inclusive"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>用 Tab 走过三个按钮，观察焦点框。切换强调色和密度，三个入口一起变化。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>跨页面保持一致</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-17-1" id="word-1"><div class="mock"><div>强调色　<span class="filled">海蓝</span>　间距 12</div></div>
+<div class="desc"><div class="name"><strong>设计令牌</strong> <span lang="en">Design Token</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">给反复使用的设计值一个共同名字。</div><p id="ex-word-1">给强调色和常用间距起统一名字，同类操作共享这些值。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-2" id="word-2"><div class="mock"><div><span class="edged">默认</span> <span class="filled">主要</span> <span class="edged">危险</span></div></div>
+<div class="desc"><div class="name"><strong>组件变体</strong> <span lang="en">Component Variant</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一家族的不同用途共用基本结构。</div><p id="ex-word-2">同一按钮提供普通、主要和危险三种用途，保持高度与焦点表现一致。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-3" id="word-3"><div class="mock"><div>☀ 浅色　<span class="filled">☾ 深色</span></div></div>
+<div class="desc"><div class="name"><strong>深色模式</strong> <span lang="en">Dark Mode</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把表面、文字与分隔线统一换到较暗环境。</div><p id="ex-word-3">深色模式同步切换页面、弹层和输入区的背景与文字，对话框仍要清晰。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-4" id="word-4"><div class="mock"><div>▥ ▥ ▥　→　▤</div></div>
+<div class="desc"><div class="name"><strong>响应式布局</strong> <span lang="en">Responsive Layout</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">可用宽度变化时重新组织内容。</div><p id="ex-word-4">窗口变窄时把三列卡片逐步收成一列，顺序和已选项目保持不变。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-5" id="word-5"><div class="mock"><div><span class="filled">舒适</span>　紧凑</div></div>
+<div class="desc"><div class="name"><strong>密度切换</strong> <span lang="en">Density Toggle</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在浏览舒适和一屏多看几行之间切换。</div><p id="ex-word-5">资料表提供两档行距，切到紧凑时仍给常用操作留出点击空间。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>从键盘和阅读体验检查</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-17-6" id="word-6"><div class="mock"><div>◎ <span class="edged">保存</span>　取消</div></div>
+<div class="desc"><div class="name"><strong>焦点环</strong> <span lang="en">Focus Ring</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">可见外框标出此刻接收键盘操作的对象。</div><p id="ex-word-6">用 Tab 移动时给当前按钮画清晰外框，按下回车只执行被框住的动作。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-7" id="word-7"><div class="mock"><div>1 姓名 → 2 邮箱 → 3 提交</div></div>
+<div class="desc"><div class="name"><strong>焦点顺序</strong> <span lang="en">Focus Order</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按 Tab 时控件被依次访问的路线。</div><p id="ex-word-7">让键盘沿表单阅读顺序前进，反向移动时按相反顺序返回。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-8" id="word-8"><div class="mock"><div><span class="edged">跳到正文</span> → 标题</div></div>
+<div class="desc"><div class="name"><strong>跳过导航</strong> <span lang="en">Skip Link</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">让键盘用户直接越过重复的页面导航。</div><p id="ex-word-8">页面第一次按 Tab 时显示跳到正文入口，激活后把焦点放到主体。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-9" id="word-9"><div class="mock"><div>×　关闭预览</div></div>
+<div class="desc"><div class="name"><strong>无障碍名称</strong> <span lang="en">Accessible Name</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">辅助技术用它说明一个控件是什么、能做什么。</div><p id="ex-word-9">只显示叉号的按钮向读屏软件提供“关闭预览”这一明确名称。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-17-10" id="word-10"><div class="mock"><div><span class="filled">静态切换</span>　✓</div></div>
+<div class="desc"><div class="name"><strong>减弱动态效果</strong> <span lang="en">Reduced Motion</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">响应用户偏好，保留反馈并减少大幅移动。</div><p id="ex-word-10">尊重系统减弱动态效果偏好，省去大幅位移，保留文字状态变化。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>工具栏共用强调色和焦点框。切换密度只改变间距，Tab 仍按视觉顺序移动，回车只激活当前按钮。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>十个页面都能按 Tab，当前按钮却看不出来。如何一次讲清需求？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-inclusive-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>在共享按钮里定义高对比的焦点环，用统一的语义颜色，分别在深浅模式走查。此时改变焦点顺序并不能补上视觉提示。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/" rel="noopener noreferrer" target="_blank">W3C APG · 界面模式</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>共享外观规则，也共享操作规则。焦点在哪、下一步去哪都要能看明白。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到设计令牌时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0017-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-inclusive/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

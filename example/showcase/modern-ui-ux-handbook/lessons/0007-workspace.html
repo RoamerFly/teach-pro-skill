@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 课 · 一个窗口里怎么放多个区域 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="主从视图、可调分栏与卡片网格">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">工作区如何分配</a></li><li><a href="#more">内容多时怎样收纳</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0007" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 7 课 · 一个窗口里怎么放多个区域</h1>
+          <p class="lead">主从视图、可调分栏与卡片网格</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认主从视图、可调分栏与卡片网格等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">把素材管理器画成几个区域。用户挑照片时需要不断对照缩略图和大图，编辑描述时又需要更多横向空间。布局选择取决于哪些信息要一起看，哪些只是偶尔打开。</p><p id="demo"><strong>跟着看　</strong>左边列文件，右边显示所选图片，这是主从关系。拖动两侧之间的分隔线，只改变空间分配，还是同一张图。若关闭右侧再打开，保留选中项能避免重新找图。换成大量浏览封面，图片本身才是主角，用网格更容易扫视。</p><div class="scene-box" id="try-workspace" data-interactive="local-workspace"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>选择文件，再拖动宽度滑块。改变预览宽度会换掉选中的文件吗？</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>工作区如何分配</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-7-1" id="word-1"><div class="mock"><div><span class="filled">照片 A</span> │ 湖边日落</div><div>　照片 B │ 详情 2 MB</div></div>
+<div class="desc"><div class="name"><strong>主从视图</strong> <span lang="en">Master–Detail</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">选中左边一项，另一块显示同一项的详情。</div><p id="ex-word-1">左侧点照片，右侧替换预览，列表保留原来的滚动位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-2" id="word-2"><div class="mock"><div>文件　│↔│　预览</div></div>
+<div class="desc"><div class="name"><strong>可调分栏</strong> <span lang="en">Split Pane</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">可移动的分隔线决定两侧各占多少空间。</div><p id="ex-word-2">允许拖动中间分隔条调整两栏比例，给每栏设置可用的最小宽度。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-3" id="word-3"><div class="mock"><div>　　　　│ 透明度 80%</div><div>　图层　│ 旋转 15°</div></div>
+<div class="desc"><div class="name"><strong>检查器面板</strong> <span lang="en">Inspector Panel</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">始终显示当前选中对象的属性。</div><p id="ex-word-3">选中画布对象后，在右侧属性面板编辑尺寸和颜色，修改同步到画布。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-4" id="word-4"><div class="mock"><div><span class="edged">↶</span><span class="edged">↷</span> │ <span class="edged">B</span><span class="edged">I</span> │ <span class="edged">⋯</span></div></div>
+<div class="desc"><div class="name"><strong>工具栏</strong> <span lang="en">Toolbar</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">相近的命令排成一条，便于连续操作。</div><p id="ex-word-4">把撤销、重做和文字格式按用途分组，空间不足先收起低频项。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-5" id="word-5"><div class="mock"><div><span class="filled">项目　　日期　　状态</span></div><div>记录 21　　记录 22</div></div>
+<div class="desc"><div class="name"><strong>吸顶栏</strong> <span lang="en">Sticky Header</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">内容滚动时标题暂时留在视口边界。</div><p id="ex-word-5">下滚表格时让列名停在容器顶端，滚出表格后随表格移走。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>内容多时怎样收纳</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-7-6" id="word-6"><div class="mock"><div><span class="edged">春天</span> <span class="edged">夏天</span></div><div><span class="edged">秋天</span> <span class="edged">冬天</span></div></div>
+<div class="desc"><div class="name"><strong>卡片网格</strong> <span lang="en">Card Grid</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">行列边界对齐，方便逐格扫视。</div><p id="ex-word-6">用同尺寸封面平铺相册，标题和操作在各卡片同一位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-7" id="word-7"><div class="mock"><div>▇　▂　▆</div><div>▃　▇　▂</div></div>
+<div class="desc"><div class="name"><strong>瀑布流</strong> <span lang="en">Masonry</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">图片各自保留高度，各列向下错落排列。</div><p id="ex-word-7">按图片原比例排列，每张补进较短的一列，避免裁掉竖版作品。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-8" id="word-8"><div class="mock"><div><span class="filled">本周趋势　　　　</span> <span class="edged">8</span></div><div><span class="edged">消息</span> <span class="edged">待办</span> <span class="edged">1</span></div></div>
+<div class="desc"><div class="name"><strong>便当盒布局</strong> <span lang="en">Bento Grid</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">不同尺寸的矩形占用规则网格，面积表达主次。</div><p id="ex-word-8">首页用跨列大块展示核心趋势，旁边用小块显示待办数量。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-9" id="word-9"><div class="mock"><div>⌄ 文件信息</div><div>大小 2 MB　　› 历史</div></div>
+<div class="desc"><div class="name"><strong>手风琴</strong> <span lang="en">Accordion</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一组标题控制各自的内容区，可约定只展开一项。</div><p id="ex-word-9">属性页按组展开，打开版本历史时自动收起文件信息。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-7-10" id="word-10"><div class="mock"><div>› 更多属性 → ⌄ 更多属性</div></div>
+<div class="desc"><div class="name"><strong>可折叠区</strong> <span lang="en">Disclosure</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">单个入口显示或收起一段补充内容。</div><p id="ex-word-10">只把低频元数据收起，展开时保持其他区域的状态。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>文件管理器使用主从视图，左侧列表和右侧预览之间加可拖动的分隔条，调整宽度时保持原选中项。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>编辑器要同时看原文和译文，还希望自己分配宽度。该选什么？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-workspace-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>可调分栏。拖动分隔线只改变宽度，原文、译文和选择都应保留。两栏都是正文，无须把一栏做成详情。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件目录</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>先确定要同时看什么，再决定哪些区域可以调节和收起。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到主从视图时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0007-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-workspace/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

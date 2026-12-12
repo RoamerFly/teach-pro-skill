@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 8 课 · 列表、表格、看板怎么选 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="列表、数据表格与固定列">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#basics">看单条还是看关系</a></li><li><a href="#more">操作一条或很多条</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0008" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 8 课 · 列表、表格、看板怎么选</h1>
+          <p class="lead">列表、数据表格与固定列</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认列表、数据表格与固定列等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section id="start"><h2>先看一次操作</h2><p id="explain">同一批任务，可以找一条、比较多个值、查看进度分布。先问你最常扫视的是标题、对齐的数字，还是某个阶段下的任务。排列方式会改变用户找答案时眼睛走的路线。</p><p id="demo"><strong>跟着看　</strong>设计组有待办、制作中和完成三个阶段。用看板时，把海报从待办移到制作中，任务没增加，只是归属变了。要找哪个文件最大时，阶段反而挡住比较，换成表格让大小排齐，再按大小降序排列。切换视图时保持相同的筛选条件。</p><div class="scene-box" id="try-collections" data-interactive="local-collections"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>把海报移到下一列，切到表格看同一批任务。再移动一次核对状态。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div>
+</section>
+<section id="basics"><h2>看单条还是看关系</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-8-1" id="word-1"><div class="mock"><div>○ 修改标题　今天</div><div>○ 更新封面　明天</div></div>
+<div class="desc"><div class="name"><strong>列表</strong> <span lang="en">List</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">纵向读一条记录，常从标题开始。</div><p id="ex-word-1">任务按标题逐行展示，每行右侧留截止日，点行打开详情。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-2" id="word-2"><div class="mock"><div>名称　大小 ↓　日期</div><div>海报　8 MB　周二</div></div>
+<div class="desc"><div class="name"><strong>数据表格</strong> <span lang="en">Data Table</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一列对齐相同属性，便于横向核对。</div><p id="ex-word-2">文件大小单独成列并按数值排序，表头标明升降方向。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-3" id="word-3"><div class="mock"><div>⌄ 团队</div><div>　├ 设计　└ 运营</div></div>
+<div class="desc"><div class="name"><strong>树形视图</strong> <span lang="en">Tree View</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">每个分支下面还可以有子分支。</div><p id="ex-word-3">按文件夹层级显示目录，展开子树不改变当前已选文件。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-4" id="word-4"><div class="mock"><div>待办　　进行中　　完成</div><div><span class="edged">海报</span> → <span class="edged">剪辑</span>　<span class="edged">拍摄</span></div></div>
+<div class="desc"><div class="name"><strong>看板</strong> <span lang="en">Kanban Board</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">列代表阶段，卡片换列代表任务变化。</div><p id="ex-word-4">任务按状态分列，拖动卡片或用菜单换列时更新任务状态与列计数。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-5" id="word-5"><div class="mock"><div>● 10:00 上传</div><div>│　● 11:20 审核</div></div>
+<div class="desc"><div class="name"><strong>时间线</strong> <span lang="en">Timeline</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">沿时间先后追踪事件和来源。</div><p id="ex-word-5">在文件详情按时间排列版本事件，每项标明作者和操作。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="more"><h2>操作一条或很多条</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-8-6" id="word-6"><div class="mock"><div><span class="filled">姓名</span> │ ← 月份 →</div></div>
+<div class="desc"><div class="name"><strong>固定列</strong> <span lang="en">Pinned Column</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">向侧面滚动时仍能认出每行是谁。</div><p id="ex-word-6">横向滚动月报时固定最左姓名列，方便对应远处的金额。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-7" id="word-7"><div class="mock"><div>⌄ 订单 28　¥60</div><div>　运费 ¥5　商品 ¥55</div></div>
+<div class="desc"><div class="name"><strong>可展开行</strong> <span lang="en">Expandable Row</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在选中行的下方临时补充细节。</div><p id="ex-word-7">点击行首箭头在下面显示订单明细，收起后保持排序。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-8" id="word-8"><div class="mock"><div>负责人　<span class="edged">林北　✓</span></div></div>
+<div class="desc"><div class="name"><strong>单元格编辑</strong> <span lang="en">Cell Editing</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在值原来的位置直接改，不跳到整张表单。</div><p id="ex-word-8">双击负责人单元格直接修改，回车保存，按 Esc 恢复之前的值。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-9" id="word-9"><div class="mock"><div>☑ 已选 3 项　<span class="filled">移动</span></div></div>
+<div class="desc"><div class="name"><strong>批量操作</strong> <span lang="en">Bulk Actions</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">对多个已选对象执行一次共同命令。</div><p id="ex-word-9">勾选记录后显示批量工具条，执行前列出影响范围，失败项仍选中。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-8-10" id="word-10"><div class="mock"><div>⋮ 记录 5021 至 5030 ⋮</div></div>
+<div class="desc"><div class="name"><strong>虚拟列表</strong> <span lang="en">Virtualized List</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">看起来能一直滚，离屏元素按需绘制，单凭外观难以确定。</div><p id="ex-word-10">长列表只绘制视口附近的行，快速滚回时保留选择和定位。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="worked"><b>把这一课说给 AI</b><p>项目任务可切换看板和表格。在看板移列后，表格同一行同步改变状态，两个视图保留相同的筛选条件。</p><button hidden class="copy-case">复制完整例句</button></div>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>项目会上主要看各阶段有几件事，财务要比较工时。给同一批任务两种入口。</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="studio-collections-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>会上用按阶段分列的看板，列头显示数量。财务用可排序表格，把工时放同一列。改动一条任务后两个视图同步更新。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件目录</a>。本课情境、示意图和开发例句为教学示例。</p>
+
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>标题用列表扫读，数字用表格比较，阶段用看板组织。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>下次看到列表时，先说出它的英文名，再用自己的项目举例。</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0008-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-collections/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

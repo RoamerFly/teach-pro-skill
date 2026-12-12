@@ -15,7 +15,7 @@
   let storage;
   try { storage = window.localStorage; } catch { storage = null; }
   let savedTheme = null;
-  if (storage) { try { savedTheme = storage.getItem('modern-ui-ux-handbook:course-theme'); } catch {} }
+  if (storage) { try { savedTheme = storage.getItem('course-theme'); } catch {} }
   const themes = [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']];
   const validTheme = (value) => themes.some(([theme]) => theme === value);
   root.dataset.theme = validTheme(savedTheme) ? savedTheme : validTheme(root.dataset.theme) ? root.dataset.theme : 'auto';
@@ -90,7 +90,7 @@
       button.textContent = name;
       button.addEventListener('click', () => {
         root.dataset.theme = value;
-        if (storage) { try { storage.setItem('modern-ui-ux-handbook:course-theme', value); } catch {} }
+        if (storage) { try { storage.setItem('course-theme', value); } catch {} }
         updateTheme();
         control.open = false;
         current.focus();
@@ -316,7 +316,7 @@
     pageSettings.href = new URL('settings.html', courseRoot).href; pageSettings.title = '课程设置'; pageSettings.setAttribute('aria-label', '课程设置');
     pageSettings.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.3-2 .9L4.8 5.6 2.3 9.9 4 11.6v.8l-1.7 1.7 2.5 4.3 2.1-.6 2 .9.6 2.3h5l.6-2.3 2-.9 2.1.6 2.5-4.3-1.7-1.7v-.8l1.7-1.7-2.5-4.3-2.1.6-2-.9L14.5 3Z"/><circle cx="12" cy="12" r="3"/></svg>';
     if (isSettings) pageSettings.setAttribute('aria-current', 'page'); else pageSettings.removeAttribute('aria-current');
-    settingsNav.appendChild(pageSettings); actions.appendChild(settingsNav);
+    settingsNav.remove();
     const scroll = sidebar.querySelector('.sidebar-scroll') || sidebar;
     const scrollKey = `course-nav-scroll:${courseScope}:${isSettings ? 'settings' : 'reader'}`;
     const saveScroll = () => {
