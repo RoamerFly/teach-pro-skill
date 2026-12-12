@@ -112,6 +112,68 @@ class TeachingPlanTests(unittest.TestCase):
         self.assertTrue(result['valid'])
         self.assertEqual(len(result['budget_exceptions']), 1)
 
+    def depth_rows(self):
+        report = self.check()
+        self.assertTrue(report['valid'], report['issues'])
+        self.assertEqual(report['semantic_review'], 'not_performed')
+        return report['depth_review'].get(self.plan['page'], [])
+
+    def test_depth_flags_sparse_explanation_despite_large_budget(self):
+        self.plan['budget']['teaching_minutes'] = 90
+        row, = self.depth_rows()
+        self.assertTrue(row['review'])
+        self.assertEqual(row['blocks'], 1)
+        self.assertIn('PLAN_DEPTH_REVIEW', {w['code'] for w in self.check()['warnings']})
+
+    def test_excludes_boilerplate_hidden_controls_and_repeated_text(self):
+        self.page.write_text('<main><section id="teach"><h2>Heading</h2>'
+                             '<p>Rate</p><p><b>Rate</b></p><p hidden>Hidden</p>'
+                             '<script>const x=1</script><p id="example"><button>Undo</button></p>'
+                             '<div id="task" data-exercise="open"><p>Try</p></div>'
+                             '</section></main>', encoding='utf-8')
+        row, = self.depth_rows()
+        self.assertEqual(row['blocks'], 1)
+        self.assertTrue(any('控件' in x for x in row['review']))
+
+    def test_transfer_requires_a_distinct_readable_variation_for_review(self):
+        self.page.write_text('<main><section id="teach"><p>Compare equal units.</p>'
+                             '<p id="example">Split 12 in half to get 6.</p>'
+                             '<p id="new">Split 12 into thirds to get 4.</p></section>'
+                             '<div id="task" data-exercise="open">Try</div></main>', encoding='utf-8')
+        self.plan['concepts'][0]['depth'] = 4
+        chapter = self.plan['chapters'][0]
+        chapter['reasoning_chain'] = ['Identify the total', 'Divide equally']
+        self.assertTrue(self.depth_rows()[0]['review'])
+        chapter['variation_anchor'] = '#example'
+        self.assertTrue(self.depth_rows()[0]['review'])
+        chapter['variation_anchor'] = '#new'
+        self.assertEqual(self.depth_rows()[0]['review'], [])
+        chapter['variation_anchor'] = '#task'
+        self.assertIn('PLAN_ANSWER_TEACHING', self.codes())
+        chapter['variation_anchor'] = '#missing'
+        self.assertIn('PLAN_ANCHOR', self.codes())
+
+    def test_variation_cannot_borrow_future_or_hidden_content(self):
+        path = self.course / 'lessons/0003-future.html'
+        path.write_text('<main><p id="later">Compare another case.</p></main>', encoding='utf-8')
+        self.plan['chapters'][0]['variation_anchor'] = 'lessons/0003-future.html#later'
+        self.assertIn('PLAN_ORDER', self.codes())
+        self.page.write_text(self.page.read_text(encoding='utf-8').replace(
+            '</main>', '<details><p id="later">Try again</p></details></main>'), encoding='utf-8')
+        self.plan['chapters'][0]['variation_anchor'] = '#later'
+        self.assertIn('PLAN_STATIC', self.codes())
+
+    def test_shared_example_and_short_answer_scope(self):
+        self.plan['concepts'].append(dict(self.plan['concepts'][0], concept_id='scale'))
+        self.plan['chapters'][0]['concept_ids'].append('scale')
+        self.assertTrue(any('多个核心操作' in x for x in self.depth_rows()[0]['review']))
+        self.plan['mode'] = 'qa'
+        self.assertFalse(self.depth_rows())
+        self.plan['mode'] = 'systematic'
+        for concept in self.plan['concepts']:
+            concept['importance'] = 'supporting'
+        self.assertFalse(self.depth_rows())
+
     def test_legacy_warning_required_and_strict_errors(self):
         self.page.write_text('<main>Legacy course</main>', encoding='utf-8')
         result = check_teaching_plans(self.course)

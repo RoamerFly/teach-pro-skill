@@ -37,7 +37,7 @@
       "chapter_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"}, "question": {"$ref": "#/$defs/text"},
       "depends_on": {"$ref": "#/$defs/strings"}, "concept_ids": {"$ref": "#/$defs/nonemptyStrings"},
       "reasoning_chain": {"$ref": "#/$defs/strings"}, "worked_example_anchors": {"$ref": "#/$defs/anchors"},
-      "boundaries": {"$ref": "#/$defs/text"}, "transition": {"$ref": "#/$defs/text"}
+      "variation_anchor": {"$ref": "#/$defs/anchor"}, "boundaries": {"$ref": "#/$defs/text"}, "transition": {"$ref": "#/$defs/text"}
     }}},
     "exercises": {"type": "array", "items": {"type": "object", "required": ["exercise_id", "anchor", "required_concepts", "required_depth", "operations", "teaching_evidence", "answer_example_anchors", "transfer", "required", "minutes", "kind"], "properties": {
       "exercise_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"},

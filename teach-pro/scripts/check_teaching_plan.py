@@ -27,6 +27,8 @@ class Anchors(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.stack, self.exercises, self.links = {}, [], [], set()
+        self.blocks = {}
+        self.block_number = 0
         self.required = False
         self.kind = None
         self.feed(text)
@@ -34,7 +36,7 @@ class Anchors(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         hidden = ('hidden' in attrs or attrs.get('aria-hidden') == 'true'
-                  or bool(re.search(r'display\s*:\s*none', attrs.get('style', ''), re.I))
+                  or bool(re.search(r'display\s*:\s*none', attrs.get('style') or '', re.I))
                   or any(item[1] for item in self.stack))
         # A closed disclosure is readable on demand but is not a static fallback.
         hidden = hidden or (tag == 'details' and 'open' not in attrs)
@@ -50,7 +52,30 @@ class Anchors(HTMLParser):
         if tag in ('script', 'link'):
             self.links.add(attrs.get('src' if tag == 'script' else 'href', ''))
         if tag not in VOID:
-            self.stack.append((tag, hidden, answer))
+            # Count distinct, readable teaching blocks. Keep UI labels, answers,
+            # headings and hidden fallbacks out of both the count and the report.
+            excluded = (hidden or answer or 'data-interactive' in attrs
+                        or tag in ('script', 'style', 'template', 'nav', 'button', 'select',
+                                   'textarea', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6')
+                        or (bool(self.stack) and self.stack[-1][3]))
+            if tag in ('p', 'li', 'pre', 'figcaption', 'blockquote', 'dt', 'dd', 'tr', 'math', 'div', 'section'):
+                self.block_number += 1
+                block = self.block_number
+            else:
+                block = self.stack[-1][5] if self.stack else 0
+            self.stack.append((tag, hidden, answer, bool(excluded), attrs.get('id'), block))
+
+    def handle_data(self, data):
+        if not self.stack or self.stack[-1][3] or not data.strip():
+            return
+        for frame in self.stack:
+            if frame[4]:
+                blocks = self.blocks.setdefault(frame[4], {})
+                blocks.setdefault(self.stack[-1][5], []).append(data)
+
+    def passages(self, reference):
+        fragment = unquote(urlsplit(reference).fragment)
+        return {re.sub(r'\s+', '', ''.join(parts)) for parts in self.blocks.get(fragment, {}).values()}
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -62,6 +87,53 @@ class Anchors(HTMLParser):
             if self.stack[index][0] == tag:
                 del self.stack[index:]
                 return
+
+
+def review_depth(plan, page, concepts, chapters):
+    """Flag review candidates, never grade understanding from length or metadata."""
+    if plan['mode'] not in ('systematic', 'long-term', 'project', 'deep-reading'):
+        return []
+
+    def local(ref):
+        return urlsplit(ref).path in ('', plan['page'])
+
+    results = []
+    for key, chapter in chapters.items():
+        core = [concepts[c] for c in dict.fromkeys(chapter['concept_ids'])
+                if concepts[c]['importance'] == 'core' and concepts[c]['depth'] >= 3
+                and concepts[c]['status'] in ('explained', 'practiced')
+                and local(concepts[c]['teaching_anchor'])]
+        if not core or not local(chapter['anchor']):
+            continue
+        body = page.passages(chapter['anchor'])
+        # A lab revisiting an earlier concept isn't a second first explanation.
+        attrs = page.ids[unquote(urlsplit(chapter['anchor']).fragment)][0][4]
+        if ('data-interactive' in attrs or 'data-view-kind' in attrs) and all(
+                c['teaching_anchor'] != chapter['anchor'] for c in core):
+            continue
+        examples = chapter['worked_example_anchors'] or list(dict.fromkeys(
+            ref for c in core for ref in c['examples']))
+        passages = {ref: page.passages(ref) for ref in examples if local(ref)}
+        samples = set().union(*passages.values())
+        variation = chapter.get('variation_anchor')
+        signals = []
+        if len(set(chapter['reasoning_chain'])) < 2 or len(body) < 3:
+            signals.append('复核从起点到结果的中间步骤、完整示范与条件变化。图表或合段讲解可直接核读')
+        if not examples or any(not excerpt for excerpt in passages.values()):
+            signals.append('定位可离线读到的完整示范，检查锚点是否只含标题或控件')
+        elif any(not body.intersection(excerpt) for excerpt in passages.values()):
+            signals.append('示范在本节容器以外，核对示范与目标的对应关系')
+        distinct = {frozenset(v) for v in passages.values() if v}
+        if 1 < len(core) and len(distinct) < len(core) and all(local(ref) for ref in examples):
+            signals.append('多个核心操作共用少量示范，逐项走通。独立决策按先修拆开讲')
+        if variation:
+            if variation in examples or (local(variation) and not (page.passages(variation) - samples)):
+                signals.append('变式缺少独立于原例的可读内容，说明条件改变后的判断与结果')
+        elif any(c['depth'] >= 4 for c in core):
+            signals.append('独立应用或迁移目标需定位不同条件下的决策，补充 variation_anchor 便于核读')
+        results.append(dict(chapter=key, anchor=chapter['anchor'], core=[c['concept_id'] for c in core],
+                            blocks=len(body), worked=examples, variation=variation, review=signals))
+    return results
 
 
 def schema_errors(value, schema, document, location='$'):
@@ -111,6 +183,7 @@ def check_teaching_plans(course, strict=False):
         raise ValueError('课程目录不存在')
     issues, warnings, checked, exceptions = [], [], [], []
     pages = {}
+    depth_review = {}
     for folder in ('lessons', 'practice', 'reference'):
         directory = root / folder
         if directory.resolve().is_relative_to(root) and directory.is_dir():
@@ -173,6 +246,8 @@ def check_teaching_plans(course, strict=False):
         found.add(page_name)
         checked.append(file)
         page = pages[page_name]
+
+        errors_before = len(issues)
 
         def precedes(first, second):
             if first[0] == second[0]:
@@ -344,6 +419,11 @@ def check_teaching_plans(course, strict=False):
                 if value not in concepts:
                     error(loc + '.concept_ids', 'PLAN_REFERENCE', '讲授概念不存在：' + value)
                 taught.add(value)
+            if 'variation_anchor' in chapter:
+                variation = anchor(chapter['variation_anchor'], loc + '.variation_anchor',
+                                   teaching=True, static=True)
+                if variation and variation[0] != page_name and not precedes(variation, (page_name, 0)):
+                    error(loc + '.variation_anchor', 'PLAN_ORDER', '变式须来自本页或先前正式课')
             text(chapter.get('boundaries'), loc + '.boundaries')
             text(chapter.get('transition'), loc + '.transition')
         for key, chapter in chapters.items():
@@ -456,11 +536,19 @@ def check_teaching_plans(course, strict=False):
                 count = sum(item.get('kind') == 'formal' for item in exercises.values())
                 if plan.get('mode') != 'exam' and not reason and (assessment / total > .15 or count > (8 if plan.get('delivery') == 'multi-chapter' else 3)):
                     emit(file, '$.budget', 'PLAN_BUDGET_REVIEW', '教学型模式正式作答超过 15% 或推荐题量；精简重复任务，必要例外须写明理由', True)
+        if len(issues) == errors_before:
+            rows = review_depth(plan, page, concepts, chapters)
+            if rows:
+                depth_review[page_name] = rows
+            for row in rows:
+                if row['review']:
+                    emit(file, '$.chapters.' + row['chapter'], 'PLAN_DEPTH_REVIEW',
+                         row['anchor'] + ' · ' + '。'.join(row['review']), True)
     for name, page in lessons.items():
         if name not in found:
             emit(name, 'main', 'PLAN_MISSING', '新课须先建立 lesson-plans/' + Path(name).stem + '.json；旧课可继续使用，补计划后再做语义审查', not (strict or page.required))
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
-            'warnings': warnings, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
+            'warnings': warnings, 'depth_review': depth_review, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
             'limits': '仅校验公开计划、引用和顺序；不读取答案/聊天/密钥，不证明解释正确、证据可靠或教学讲透。'}
 
 

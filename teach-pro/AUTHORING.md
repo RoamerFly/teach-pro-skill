@@ -9,7 +9,7 @@ python -B -X utf8 scripts/render_planned_course.py "<作者目录>" "<新课程�
 python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 ```
 
-构建已包含严格结构检查。预览命令读取成品，列出入口、课页路径及实际互动和作答实例。若普通浏览器足够，直接打开报告所列课页并进行相称验证。需要可复用截图和操作记录时，使用下文的[浏览器记录](#浏览器记录)。续课沿用[续课协议](./LESSON-DELIVERY-POLICY.md)。
+构建已包含严格结构检查。阅读 JSON 中的 `teaching_plan.depth_review` 与 `plan_warnings`，按[深度复核](KNOWLEDGE-PLANNING-SPEC.md#核读教学深度)核实示范是否切题。普通命令将深度提示写入标准错误流。预览命令读取成品，列出入口、课页路径及实际互动和作答实例。若普通浏览器足够，直接打开报告所列课页并进行相称验证。需要可复用截图和操作记录时，使用下文的[浏览器记录](#浏览器记录)。续课沿用[续课协议](./LESSON-DELIVERY-POLICY.md)。
 
 ## 视觉决策
 

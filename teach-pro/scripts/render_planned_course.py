@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import tempfile
+import sys
 
 from build_example import SKILL, install_runtime, render
 from check_course import check_course
@@ -166,6 +167,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         course, report = render_with_report(args.source, args.output)
+        if not args.json:
+            for warning in report['plan_warnings']:
+                if warning['code'] == 'PLAN_DEPTH_REVIEW':
+                    print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f'{type(error).__name__}: {error}\n')

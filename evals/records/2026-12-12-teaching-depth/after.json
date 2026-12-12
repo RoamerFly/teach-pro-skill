@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0007-data",
+  "page": "lessons/0007-data.html",
+  "mode": "systematic",
+  "goals": [
+    "为同一批素材选择视图，追踪排序和筛选后的选择，算出绘制范围，核对批量操作结果"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "使用过文件夹、搜索框与复选框，愿意用四份文件核对每步操作"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [
+    {
+      "source_id": "ref-13",
+      "version": "ARIA APG · 2026-12-12",
+      "anchor": "#source-13"
+    },
+    {
+      "source_id": "ref-14",
+      "version": "Carbon Design System · 2026-12-12",
+      "anchor": "#source-14"
+    },
+    {
+      "source_id": "tree",
+      "version": "WAI APG Tree View · 2026-12-12",
+      "anchor": "#source-tree"
+    },
+    {
+      "source_id": "window",
+      "version": "web.dev · 2026-12-12",
+      "anchor": "#source-window"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "name": "按任务选择列表、卡片或表格",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#s1",
+      "source_ids": [
+        "ref-13",
+        "ref-14"
+      ],
+      "examples": [
+        "#ex-layout"
+      ]
+    },
+    {
+      "concept_id": "folder",
+      "name": "把文件的归属和展开状态分开",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "c1"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#folders",
+      "source_ids": [
+        "tree"
+      ],
+      "examples": [
+        "#ex-tree"
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "name": "排序后，勾选为什么会跑到另一行",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "c1"
+      ],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#s2",
+      "source_ids": [
+        "ref-14"
+      ],
+      "examples": [
+        "#worked1"
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "name": "十万条记录，屏幕上要画几行",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "c2"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#s3",
+      "source_ids": [
+        "window"
+      ],
+      "examples": [
+        "#ex-window"
+      ]
+    },
+    {
+      "concept_id": "check",
+      "name": "把批量归档做成可核对的操作",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "folder",
+        "c2",
+        "c3"
+      ],
+      "depth": 5,
+      "status": "explained",
+      "teaching_anchor": "#handoff",
+      "source_ids": [
+        "ref-14",
+        "tree"
+      ],
+      "examples": [
+        "#ex-check"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "s1",
+      "anchor": "#s1",
+      "question": "按任务选择列表、卡片或表格",
+      "depends_on": [],
+      "concept_ids": [
+        "c1"
+      ],
+      "reasoning_chain": [
+        "按名字定位",
+        "按大小与状态取交集",
+        "按封面辨认"
+      ],
+      "worked_example_anchors": [
+        "#ex-layout"
+      ],
+      "variation_anchor": "#p1-2",
+      "boundaries": "颜色检索需要预览",
+      "transition": "从平级记录进入目录"
+    },
+    {
+      "chapter_id": "folders",
+      "anchor": "#folders",
+      "question": "把文件的归属和展开状态分开",
+      "depends_on": [
+        "s1"
+      ],
+      "concept_ids": [
+        "folder"
+      ],
+      "reasoning_chain": [
+        "找到父子路径",
+        "分清焦点移动和展开",
+        "折叠后安置焦点"
+      ],
+      "worked_example_anchors": [
+        "#ex-tree"
+      ],
+      "variation_anchor": "#var-tree",
+      "boundaries": "展开备注没有产生独立文件",
+      "transition": "从焦点转到勾选"
+    },
+    {
+      "chapter_id": "s2",
+      "anchor": "#s2",
+      "question": "排序后，勾选为什么会跑到另一行",
+      "depends_on": [
+        "folders"
+      ],
+      "concept_ids": [
+        "c2"
+      ],
+      "reasoning_chain": [
+        "记录标识",
+        "重排后逐行匹配",
+        "按策略求交集"
+      ],
+      "worked_example_anchors": [
+        "#worked1"
+      ],
+      "variation_anchor": "#var-sort",
+      "boundaries": "跨页保留需标明隐藏数量",
+      "transition": "从可见集合转到绘制范围"
+    },
+    {
+      "chapter_id": "s3",
+      "anchor": "#s3",
+      "question": "十万条记录，屏幕上要画几行",
+      "depends_on": [
+        "s2"
+      ],
+      "concept_ids": [
+        "c3"
+      ],
+      "reasoning_chain": [
+        "确定可见起止",
+        "加入缓冲",
+        "将端点限制在数据范围内"
+      ],
+      "worked_example_anchors": [
+        "#ex-window"
+      ],
+      "variation_anchor": "#p3-2",
+      "boundaries": "固定行高且按整行移动",
+      "transition": "综合设计一次归档"
+    },
+    {
+      "chapter_id": "handoff",
+      "anchor": "#handoff",
+      "question": "把批量归档做成可核对的操作",
+      "depends_on": [
+        "s3"
+      ],
+      "concept_ids": [
+        "check"
+      ],
+      "reasoning_chain": [
+        "确认作用范围",
+        "逐项执行并核对数量",
+        "失败项保留重试"
+      ],
+      "worked_example_anchors": [
+        "#ex-check"
+      ],
+      "variation_anchor": "#var-check",
+      "boundaries": "跨目录导出需复查清单",
+      "transition": "用选课收藏检验跨页保留策略"
+    }
+  ],
+  "exercises": [],
+  "interactions": [
+    {
+      "interaction_id": "lab-data",
+      "anchor": "#lab-data",
+      "type": "local-data",
+      "concept_ids": [
+        "c2"
+      ],
+      "inputs": [
+        "数据",
+        "表格",
+        "搜索",
+        "排序",
+        "筛选",
+        "批量"
+      ],
+      "model": "四份工作文件分别有稳定的编号。",
+      "states": [
+        "四份工作文件分别有稳定的编号。",
+        "排序保留同一项，筛选移除隐藏项的选择；归档只改变选中的行。"
+      ],
+      "expected_output": "排序保留同一项，筛选移除隐藏项的选择；归档只改变选中的行。",
+      "static_anchor": "#worked1",
+      "assets": [
+        "assets/components/local-data/component.js",
+        "assets/components/local-data/component.css"
+      ],
+      "design": {
+        "strategy": "Invent",
+        "observation": "勾选访谈后倒序，再缩小筛选范围，试试批量归档。",
+        "invariant": "记录用稳定标识认领操作，屏幕行号会随排序变化"
+      }
+    },
+    {
+      "interaction_id": "lab-layouts",
+      "anchor": "#lab-layouts",
+      "type": "local-layouts",
+      "concept_ids": [
+        "c1"
+      ],
+      "inputs": [
+        "依次找出访谈、蓝色条纹封面、小于 6 MB 且仍在编辑的素材。切换视图时，留意哪条线索消失了。"
+      ],
+      "model": "四份素材依次是访谈、校园、排版和片尾。",
+      "states": [
+        "四份素材依次是访谈、校园、排版和片尾。",
+        "片尾是蓝色条纹，5 MB，编辑中。"
+      ],
+      "expected_output": "片尾是蓝色条纹，5 MB，编辑中。",
+      "static_anchor": "#ex-layout",
+      "assets": [
+        "assets/components/local-layouts/component.js",
+        "assets/components/local-layouts/component.css"
+      ],
+      "design": {
+        "strategy": "Invent",
+        "observation": "依次找出访谈、蓝色条纹封面、小于 6 MB 且仍在编辑的素材。切换视图时，留意哪条线索消失了。",
+        "invariant": "片尾是蓝色条纹，5 MB，编辑中。"
+      }
+    },
+    {
+      "interaction_id": "lab-window",
+      "anchor": "#lab-window",
+      "type": "local-window",
+      "concept_ids": [
+        "c3"
+      ],
+      "inputs": [
+        "拖动起点或用首尾按钮定位，再改变缓冲行数。观察哪些行在视口内，哪些只是提前准备。"
+      ],
+      "model": "可见 4001 至 4005，前后各预留两行。",
+      "states": [
+        "可见 4001 至 4005，前后各预留两行。",
+        "中段共画九行，首尾各画七行。"
+      ],
+      "expected_output": "中段共画九行，首尾各画七行。",
+      "static_anchor": "#ex-window",
+      "assets": [
+        "assets/components/local-window/component.js",
+        "assets/components/local-window/component.css"
+      ],
+      "design": {
+        "strategy": "Invent",
+        "observation": "拖动起点或用首尾按钮定位，再改变缓冲行数。观察哪些行在视口内，哪些只是提前准备。",
+        "invariant": "中段共画九行，首尾各画七行。"
+      }
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 31,
+    "exploration_minutes": 11,
+    "assessment_minutes": 0
+  }
+}

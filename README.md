@@ -10,9 +10,11 @@
 
 跟着「潮汐」项目，从一枚按钮做到一座 AI 工作台。18 章里，你可以给按钮换形状，逐帧看弹簧回弹，试试关窗后怎样保留任务，再把调好的参数复制成开发规格。
 
-[浏览 18 个交互实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/gallery.html) · [检索 143 个术语](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/atlas.html) · [打开 AI 开发描述库](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/briefs.html) · [查看课程源码](./example/showcase/modern-ui-ux-handbook/)
+[浏览 18 组交互实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/gallery.html) · [检索 143 个术语](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/atlas.html) · [打开 AI 开发描述库](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/reference/briefs.html) · [查看课程源码](./example/showcase/modern-ui-ux-handbook/)
 
 [![现代 UI/UX 界面设计全书在线首页，含潮汐项目、交互演示与学习入口](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
+
+**[试读第 7 章 · 从项目列表到批量操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html)**　用四份素材走完五节讲解。从[列表、卡片和表格的选择](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-layouts)开始，追踪排序后的勾选，再用[十万行虚拟列表实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-window)观察屏幕实际绘制的范围。
 
 ### 点击画面，直接进入实验
 

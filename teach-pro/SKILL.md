@@ -23,13 +23,15 @@ metadata:
 | 考试训练 | 按指定范围和考试要求练习，解释错因并给变式 | [练习预算及反馈](EXERCISE-FORMAT.md)；建课时加共用入口 |
 | 项目实践 | 先示范最小闭环，再练习实际操作和检验成果 | 新课共用入口；需要实践时明确环境、前提与可检验产物 |
 
-**新课共用入口**　先读[作者入口](AUTHORING.md#新课入口)和[知识规划](KNOWLEDGE-PLANNING-SPEC.md)，交付前按[教学门禁](TEACHING-QUALITY-GATES.md)实读、实算、实操作。编题时读取[练习格式](EXERCISE-FORMAT.md)，需要手写页面或调整组件时查阅[HTML 契约](HTML-OUTPUT-SPEC.md)对应部分。只在涉及互动实现时读[交互契约](INTERACTIVE-TEACHING-SPEC.md)，选取[设计索引](template-library/INDEX.md)中一两个相关条目。需要原创作者代码时读[局部组件协议](template-library/extension/author.md)。安装、图库构建及全包回归见 [README](./README.md)，用于维护 Skill。备查：[版本记录](./CHANGELOG.md)、[附带依赖来源](./assets/vendor/README.md)、[统计学最小示例](./references/examples/statistics/README.md)。
+**新课共用入口**　正式课先核对[课节容量与讲解深度](DAILY-LESSON-FORMAT.md#正式课的容量与讲解深度)，再读[作者入口](AUTHORING.md#新课入口)和[知识规划](KNOWLEDGE-PLANNING-SPEC.md)，交付前按[教学门禁](TEACHING-QUALITY-GATES.md)实读、实算、实操作。编题时读取[练习格式](EXERCISE-FORMAT.md)，需要手写页面或调整组件时查阅[HTML 契约](HTML-OUTPUT-SPEC.md)对应部分。只在涉及互动实现时读[交互契约](INTERACTIVE-TEACHING-SPEC.md)，选取[设计索引](template-library/INDEX.md)中一两个相关条目。需要原创作者代码时读[局部组件协议](template-library/extension/author.md)。安装、图库构建及全包回归见 [README](./README.md)，用于维护 Skill。备查：[版本记录](./CHANGELOG.md)、[附带依赖来源](./assets/vendor/README.md)、[统计学最小示例](./references/examples/statistics/README.md)。
 
 ## 选择相称的工程路径
 
 交付模式保持上述六种；内部按范围、来源复杂度和实现风险选路径。轻量：一个明确概念、专项答疑或仅复核记录，直接充分解释并带做完整例子；未要求新教材时无需建工作区。标准：普通正式课和续课，使用现有计划、正文与必要互动。深度：长篇多来源、完整项目或高风险原创组件，先冻结覆盖和依赖，再分章核验。出现复杂先修或实现风险时升级；用户要求从零系统精讲时保留完整范围与深度。所有新课仍走共用入口、标准构建和 A–H 门禁；验证范围见[门禁](TEACHING-QUALITY-GATES.md#按实现风险验证)。路径选择无需学习者填写表单。
 
 ## 讲授与示范
+
+系统学习先把目录当作范围清单。对每个模块问，学完要独立做出哪些不同判断？将依赖不同先修、需要不同完整示范的判断拆成顺序课或可单独定位的小节。先写最复杂的一节校准深度，再按同一标准逐节完成。长期跟课仍只交付当前合适的一课，记录后续目标。
 
 用一个明确目标组织正式课。先给可观察的现象，定义术语、单位和条件，展开决定结果的中间步骤，再用完整例子走到结果。做一次关键反例，核对同一结论在正文、图、总结、题目与反馈中的适用边界。知识理解依赖完整支架，练习随熟练度逐渐撤除支架。实际作品、操作与现实判断需要相应的实践和证据。
 
@@ -48,6 +50,8 @@ metadata:
 不同熟练程度分别检查解释、应用、迁移和延迟提取。阶段复盘看反复误区及现实实践证据。只把会改变教学决策的信息写入[学习记录](LEARNING-RECORD-FORMAT.md)；[术语表](GLOSSARY-FORMAT.md)只收已验证掌握的术语。持久偏好留在 NOTES.md。延伸材料承担明确作用时，按[资源选择](RESOURCE-SELECTION-POLICY.md)核验来源并同步资源表。
 
 ## 构建与交付
+
+交付前对照构建报告的 `teaching_plan.depth_review` 核读原文。遮住实验、术语表和答案，从初学者起点走完示范，再改变一项条件解释结果。遇到跳步就补出判断依据或拆课。抽查无提示的章节，尤其是综合应用。
 
 新建课程一次规划、按章写完，使用[作者入口](AUTHORING.md#新课入口)的一次标准构建取得严格报告。完成后可用同处的 `preview_course.py` 直接定位课页和实际互动实例。需要操作或截图证据时，使用当前浏览器或[可复用预览](AUTHORING.md#浏览器记录)。现有课程增量更新后检查实际工作区。按风险实际打开新课，验证教学推导、边界、桌面交互及分屏；静态内容保持可读。依照[本地同步](LOCAL-SYNC-SPEC.md)区分浏览器保存、导出备份与服务同步。离线教材用标准渲染器，直接打开可读、可操作和浏览器保存。需完全离线写盘时用课程启动器的 `--session-only` 选项。默认保留未配置的设置和可选答疑，只有明确要求移除答疑入口时才为本课调整。手工部署、升级或排查才查[答疑契约](LOCAL-TUTOR-SPEC.md)。正常答疑由学员配置后点击发送，仅解释当前课。
 

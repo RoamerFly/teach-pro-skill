@@ -11,6 +11,16 @@
 5. 正文完成后编少量题目，逐项反查所需概念、操作和解题示范。优先补前置或示范，仍无法覆盖时删题或简化。
 6. 按[作者入口](./AUTHORING.md)构建并取得严格结构报告，再实际通读、独立求解、验算并记录语义审核。参见[教学质量门禁](./TEACHING-QUALITY-GATES.md)。
 
+## 先定课的边界
+
+对每个新目标写下学习者的起点、一个可观察结果，以及从起点到结果最容易卡住的决定。若下一步引入新的先修、成功标准或另一套独立操作，就把它列为下一课或单独的小节，给出对应示范与承接问题。共享同一机制的术语放在一次操作中解释。先完成代表性的难点，再估算读解、操作和尝试时间。每节按实际目标定深度与预算，目录项数、固定分钟数和字数都不能替代讲解。
+
+- 识别与解释（1–2）给相似对象和区分依据，让读者能辨别边界。
+- 跟做（3）展示初始条件、为什么这样选、关键中间状态和可核对的结果。换一个条件说明原做法在哪里失效。
+- 独立应用与迁移（4–5）让学习者在不同约束下作决定，讲清哪些依据沿用、哪些步骤改变，交代如何核实结果。可安排无评分的观察或设计任务，避免追加同型测验。
+
+例如“理解比例并用比例分配”可先用两份不同总量的配方讲清比较基准。再把一份总量按给定比例分给两人，算出每份并核对总和。只换配方数字仍属同类示范。改成有最低份额的分配需要先讲清约束，再演示如何调整。
+
 ## 文件及版本
 
 每页使用 `lesson-plans/<lesson-id>.json`，例如 `lesson-plans/0001-statistics.json` 对应 `lessons/0001-statistics.html`。稳定 ID、正式/补充编号和原保存键继续有效。新页的 `main` 标记 `data-teaching-plan="1.0"`；旧页不强制迁移。对一个新工作区使用 `--strict-plans`，防止生成者漏标记。无需新增数据库或依赖库。
@@ -24,7 +34,7 @@
 | `starting_point` | `assumptions` 初学假设、`self_report` 用户自述、`verified` 有证据的先修分别存放；未知保留未知 |
 | `sources` | 每项 `source_id`、`version`、课程内来源说明 `anchor`；说明中列原文章节/页/公式/图表及来源与教学示意的边界 |
 | `concepts` | `concept_id`、`name`、`aliases` 中英文名称/别名、`importance`、`prerequisites`、`depth`、`status`、`teaching_anchor`、`source_ids`、`examples`、`visualization` |
-| `chapters` | `chapter_id`、`anchor`、`question` 本章问题、`depends_on`、`concept_ids`、`reasoning_chain`、`worked_example_anchors`、`boundaries`、`transition` |
+| `chapters` | `chapter_id`、`anchor`、`question` 本章问题、`depends_on`、`concept_ids`、`reasoning_chain`、`worked_example_anchors`、可选 `variation_anchor`（变式或条件变化的可见正文）、`boundaries`、`transition` |
 | `exercises` | `exercise_id`、`anchor`、`required_concepts`、`required_depth`、`operations`、`teaching_evidence`、`answer_example_anchors`、`transfer`、`required`、`minutes`、`kind` |
 | `interactions` | `interaction_id`、`anchor`、`concept_ids`、`type`、`inputs`、`model`、`states`、`expected_output`、`static_anchor`、`assets` |
 | `budget` | `teaching_minutes`、`exploration_minutes`、`assessment_minutes`；必要时 `exception_reason`，必须说明用户要求或教学依据 |
@@ -42,6 +52,12 @@
 每个先修均声明为概念节点；当前课不重讲的节点可标为 supporting。系统精讲拆页时，允许引用已生成的更早正式课讲解，状态仍为 explained，不升级为已掌握；机器按稳定四位正式课编号确认先后，同编号补充页不推断先后。未来课、未生成课及没有可确认顺序的跨页引用须修复；有可靠先前掌握证据时可使用 verified。`concepts`、`chapters` 的数组用于表达计划，同页最终顺序以 HTML 锚点位置为准。概念和章节依赖各自校验 DAG。
 
 `kind` 分为 `formal` 正式作答、`diagnostic` 可跳过诊断、`exploration` 可选探究。只有后两类同时 `required:false` 时允许探索未知前置，且页面要提供支架、明确用途、不计达标。所有作答任务耗时合并计入 assessment，不能靠改名规避预算。HTML 中每个 `data-quiz` 或 `data-exercise="open"` 区须有稳定 id 并映射到计划。带做示范不加作答标记。
+
+### 核读教学深度
+
+新写的完整示范指向具体带做段落。需要读者独立应用或迁移时，在对应章节用 `"variation_anchor": "#changed"` 定位改变条件后的讲解，保留原例供对照。引用的变式来自本页或先前正式课，在初始页面可读，位于作答区外。旧计划可沿用原字段。
+
+构建报告的 `teaching_plan.depth_review` 按课页列出本地讲授的核心操作、正文块、示范、变式及复核原因。系统精讲、精读、私教和项目中的深度 3–5 已讲或已练内容进入检查。推导少于两种表述、节内可读正文不足三个不同块、锚点只含控件、多个决策共用单个示范、迁移缺少变式定位等会触发 `PLAN_DEPTH_REVIEW`。短图解、跨节带读或多步合段也可能触发。逐项对照实际问题和中间过程，充分时记录对应证据，欠缺时补讲或拆分后重建。拆段、复制、降低深度或填报时间都无法证明学会。
 
 ## 互动与预算
 

@@ -1,0 +1,5 @@
+[data-interactive="local-window"] .band{font-variant-numeric:tabular-nums;max-width:34rem;margin:18px auto;border-radius:12px;overflow:hidden}
+[data-interactive="local-window"] .band div{padding:4px 8%;font-size:16px;border-bottom:1px solid #81939d44}
+[data-interactive="local-window"] .seen{background:#10665b;color:white}
+[data-interactive="local-window"] .spare{background:#e1e9f3;color:#374b65}
+[data-interactive="local-window"] input[type=range]{width:100%}

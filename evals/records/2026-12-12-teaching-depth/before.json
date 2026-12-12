@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0007-data",
+  "page": "lessons/0007-data.html",
+  "mode": "systematic",
+  "goals": [
+    "辨认数据结构并验证隐藏行的处理方式"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "先说出一次操作改变什么，再定角色、强调、形状和反馈"
+    ],
+    "self_report": [],
+    "verified": []
+  },
+  "sources": [
+    {
+      "source_id": "ref-13",
+      "version": "ARIA APG · 2026-12-12",
+      "anchor": "#source-13"
+    },
+    {
+      "source_id": "ref-14",
+      "version": "Carbon Design System · 2026-12-12",
+      "anchor": "#source-14"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "name": "先看对象之间的关系",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#s1",
+      "source_ids": [
+        "ref-13",
+        "ref-14"
+      ],
+      "examples": [
+        "#p1-2"
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "name": "排序改变位置，筛选改变范围",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "c1"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#s2",
+      "source_ids": [
+        "ref-13",
+        "ref-14"
+      ],
+      "examples": [
+        "#worked1"
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "name": "从几十条到十万条",
+      "aliases": [],
+      "importance": "core",
+      "prerequisites": [
+        "c2"
+      ],
+      "depth": 3,
+      "status": "explained",
+      "teaching_anchor": "#s3",
+      "source_ids": [
+        "ref-13",
+        "ref-14"
+      ],
+      "examples": [
+        "#p3-2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "s1",
+      "anchor": "#s1",
+      "question": "先看对象之间的关系",
+      "depends_on": [],
+      "concept_ids": [
+        "c1"
+      ],
+      "reasoning_chain": [
+        "平级项目用列表（List），目录带父子层级才需要树（Tree View）",
+        "单个可展开说明叫披露控件（Disclosure），一组折叠面板构成手风琴（Accordion）",
+        "记录用稳定标识认领操作，屏幕行号会随排序变化"
+      ],
+      "worked_example_anchors": [
+        "#p1-2"
+      ],
+      "boundaries": "轮播（Carousel）轮换同一位置上的内容，重要告警若只在第三帧出现就很容易错过",
+      "transition": "排序改变位置，筛选改变范围"
+    },
+    {
+      "chapter_id": "s2",
+      "anchor": "#s2",
+      "question": "排序改变位置，筛选改变范围",
+      "depends_on": [
+        "s1"
+      ],
+      "concept_ids": [
+        "c2"
+      ],
+      "reasoning_chain": [
+        "筛选栏（Filter Bar）先从原始数据取得满足条件的记录，搜索结果（Search Results）再按约定排序",
+        "先选“访谈”，按大小重新排列",
+        "记录用稳定标识认领操作，屏幕行号会随排序变化"
+      ],
+      "worked_example_anchors": [
+        "#worked1"
+      ],
+      "boundaries": "另一种合理策略是保留跨页选择并明确显示隐藏项数量",
+      "transition": "从几十条到十万条"
+    },
+    {
+      "chapter_id": "s3",
+      "anchor": "#s3",
+      "question": "从几十条到十万条",
+      "depends_on": [
+        "s2"
+      ],
+      "concept_ids": [
+        "c3"
+      ],
+      "reasoning_chain": [
+        "分页（Pagination）有明确页码，适合需要返回固定位置的核查",
+        "日期选择器（Date Picker）要说明起止是否含当天；文件选择器（File Picker）允许从系统选择来源；拖放区（Drag-and-drop Zone）也应保留普通选择按钮",
+        "记录用稳定标识认领操作，屏幕行号会随排序变化"
+      ],
+      "worked_example_anchors": [
+        "#p3-2"
+      ],
+      "boundaries": "大量命令可用命令面板（Command Palette）按词查找，结果旁标注选中对象，避免把“移动项目”误用成“移动文件”",
+      "transition": "先勾选一项再排序，核对勾选落在哪个名字上"
+    }
+  ],
+  "exercises": [],
+  "interactions": [
+    {
+      "interaction_id": "lab-data",
+      "anchor": "#lab-data",
+      "type": "local-data",
+      "concept_ids": [
+        "c2"
+      ],
+      "inputs": [
+        "数据",
+        "表格",
+        "搜索",
+        "排序",
+        "筛选",
+        "批量"
+      ],
+      "model": "四份工作文件分别有稳定的编号。",
+      "states": [
+        "四份工作文件分别有稳定的编号。",
+        "排序保留同一项，筛选移除隐藏项的选择；归档只改变选中的行。"
+      ],
+      "expected_output": "排序保留同一项，筛选移除隐藏项的选择；归档只改变选中的行。",
+      "static_anchor": "#worked1",
+      "assets": [
+        "assets/components/local-data/component.js",
+        "assets/components/local-data/component.css"
+      ],
+      "design": {
+        "strategy": "Invent",
+        "observation": "勾选访谈后倒序，再缩小筛选范围，试试批量归档。",
+        "invariant": "记录用稳定标识认领操作，屏幕行号会随排序变化"
+      }
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 18,
+    "exploration_minutes": 6,
+    "assessment_minutes": 0
+  }
+}
