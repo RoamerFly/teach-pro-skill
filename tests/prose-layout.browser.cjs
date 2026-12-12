@@ -5,6 +5,15 @@ const repo=path.resolve(__dirname,'..'),temp=fs.mkdtempSync(path.join(os.tmpdir(
 const qa=path.resolve(process.env.PROSE_QA_DIR||'../competition-work/prose-layout-browser');
 const python=process.env.TEACH_PRO_PYTHON||'python',errors=[],requests=[],layouts=[];let browser;
 const rects=selector=>Array.from(document.querySelector(selector).children,e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,right:r.right,bottom:r.bottom};});
+async function checkParagraphEdges(page) {
+  const gaps = await page.locator('#task-and-gap > p, #task-and-gap > .prose-flow > p').evaluateAll(nodes =>
+    nodes.map(node => {
+      const box = node.getBoundingClientRect();
+      const section = node.closest('section').getBoundingClientRect();
+      return Math.max(Math.abs(box.left - section.left), Math.abs(box.right - section.right));
+    }));
+  assert(gaps.length > 0 && gaps.every(gap => gap < 2), 'paragraphs must fill the reading column: ' + gaps);
+}
 (async()=>{try{
  fs.mkdirSync(qa,{recursive:true});
  for(const [builder,out] of [['build_deep_example.py','agent'],['build_interactive_example.py','interactive']])
@@ -25,6 +34,7 @@ const rects=selector=>Array.from(document.querySelector(selector).children,e=>{c
   const reading=await page.locator('#task-and-gap').boundingBox();
   assert(Math.abs(reading.x-content.x)<2,'continuous sections align with content');
   assert(Math.abs(reading.width-content.width)<2,'continuous sections use available width');
+  await checkParagraphEdges(page);
   const flow=page.locator('#task-and-gap .prose-flow');assert.equal(await flow.count(),1);assert.equal(await flow.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/\s+/).length.toString()),'1');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert(await page.locator('#runtime-code pre').evaluate(e=>{const range=document.createRange();range.setStart(e.querySelector('code').firstChild,0);range.setEnd(e.querySelector('code').firstChild,1);return range.getBoundingClientRect().top>=e.querySelector('.copy-code').getBoundingClientRect().bottom;}),'copy button must not cover the first code line');
@@ -61,6 +71,7 @@ const rects=selector=>Array.from(document.querySelector(selector).children,e=>{c
  await page.pdf({path:path.join(qa,'reading-print.pdf')});await page.emulateMedia({media:'screen'});
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:2118,height:1100}}),staticPage=await nojs.newPage();
  await staticPage.goto(agent);assert.equal(await staticPage.locator('#agent-loop-answer').count(),1);
+ await checkParagraphEdges(staticPage);
  const staticPair=await staticPage.evaluate(rects,'#failure-and-stop .prose-grid');assert(staticPair[1].y>=staticPair[0].bottom);
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,layouts,formulaLayouts:4,sidebarCollapse:true,largeText:true,longInlineTokens:true,print:true,noJavaScript:true,errors,networkRequests:requests},null,2));

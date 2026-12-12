@@ -1505,14 +1505,18 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
 .reading-inset svg, .reading-inset img { display: block; width: 100%; height: auto; }
 .reading-inset figcaption { margin-top: .5rem; font-size: .85em; line-height: 1.6; color: var(--muted); }
 @container lesson-reading (max-width: 43rem) { .reading-inset { float: none; width: min(100%, 24rem); margin: 1rem auto; } }
-/* Align prose and figures at the same edge while giving long figures room. */
+/* The reading frame already limits line length. Keep plain and grouped paragraphs aligned with headings. */
 .lesson-body > section { max-width: 100%; margin-inline: 0; }
 .lesson-page .content-section > p, .lesson-body > section > p { margin-inline: 0; }
-.lesson-page .lesson-body :where(section > p, section > blockquote, section > figure:not(.visual-figure--wide):has(> blockquote):not(:has(img, svg, canvas, video)), .prose-flow > p) {
+.lesson-page .lesson-body :where(section > p, .prose-flow > p) {
+  max-inline-size: none;
+  overflow-wrap: break-word;
+}
+.lesson-page .lesson-body :where(section > blockquote, section > figure:not(.visual-figure--wide):has(> blockquote):not(:has(img, svg, canvas, video))) {
   max-inline-size: var(--measure-prose);
   overflow-wrap: break-word;
 }
-.lesson-body :where(section > p, section > blockquote, section > figure:not(.visual-figure--wide):has(> blockquote):not(:has(img, svg, canvas, video)), .prose-flow > p):lang(zh) {
+.lesson-body :where(section > blockquote, section > figure:not(.visual-figure--wide):has(> blockquote):not(:has(img, svg, canvas, video))):lang(zh) {
   max-inline-size: 39ic;
 }
 .prose-flow { display: block; margin-block: 1rem 1.35rem; }
