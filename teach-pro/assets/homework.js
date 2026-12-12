@@ -14,7 +14,7 @@
   const dialog = main.querySelector('[data-homework-dialog]') || doc.createElement('dialog');
   dialog.className = 'homework-dialog'; dialog.dataset.homeworkDialog = '';
   dialog.setAttribute('aria-labelledby', 'homework-title');
-  dialog.innerHTML = `<header class="homework-header"><div><p class="homework-course"></p><h2 id="homework-title">本课作业</h2></div><button type="button" class="homework-close" aria-label="关闭作业"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="homework-workspace"><nav class="homework-list" aria-label="作业题目"></nav><div class="homework-panels"></div></div><footer class="homework-footer"><div><button type="button" data-homework-previous>上一题</button><button type="button" data-homework-next>下一题</button></div><p data-homework-error role="status" hidden></p><button type="button" class="homework-finish">完成并返回课堂</button></footer>`;
+  dialog.innerHTML = `<header class="homework-header"><div><p class="homework-course"></p><h2 id="homework-title">本课作业</h2></div><button type="button" class="homework-close" aria-label="关闭作业"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="homework-workspace"><nav class="homework-list" aria-label="作业题目"></nav><div class="homework-panels"></div></div><footer class="homework-footer"><div><button type="button" data-homework-previous>上一题</button><button type="button" data-homework-next>下一题</button> <button type="button" data-homework-reset>重置本题</button></div><p data-homework-error role="status" hidden></p><button type="button" class="homework-finish">完成并返回课堂</button></footer>`;
   if (!dialog.isConnected) main.append(dialog);
   dialog.querySelector('.homework-course').textContent = main.querySelector('h1')?.textContent || doc.title;
   const list = dialog.querySelector('.homework-list'), panels = dialog.querySelector('.homework-panels');
@@ -27,6 +27,7 @@
     dialog.querySelector('[data-homework-previous]').disabled = index === 0;
     dialog.querySelector('[data-homework-next]').disabled = index === tasks.length - 1;
     dialog.querySelector('[data-homework-error]').hidden = true;
+    dialog.querySelector('[data-homework-reset]').hidden = tasks[index].note || tasks[index].record;
     dialog.querySelector('.homework-finish').textContent = tasks[index].record || tasks[index].note ? '返回课堂' : '完成并返回课堂';
     dialog.querySelector('.homework-panels').scrollTop = 0;
   };
@@ -39,19 +40,30 @@
   });
   let questionSequence = 0;
   const hasQuestion = node => Boolean(node.textContent.trim() || node.matches('img,svg,math,picture') || node.querySelector('img,svg,math,picture'));
-  const preview = owner => {
+  const preview = (owner, paper = false) => {
     const copy = owner.cloneNode(true);
     copy.querySelectorAll('button[data-annotation]').forEach(button => {
       const text = doc.createElement('span'); text.append(...button.childNodes); button.replaceWith(text);
     });
-    copy.querySelectorAll('script, style, label, textarea, input, select, button, details, [data-content-panel], .content-dialog, .answer, [data-answer], .quiz-options, .quiz-feedback, [data-quiz-feedback], [data-homework-response]').forEach(n => n.remove());
+    copy.querySelectorAll('script, style, noscript, template, textarea, input, select, button, details, [data-content-panel], .content-dialog, .answer, [data-answer], [data-homework-feedback], .quiz-feedback, [data-quiz-feedback]').forEach(n => n.remove());
+    if (!paper) copy.querySelectorAll('label, .quiz-options, [data-homework-response]:not(:has([data-homework-question]))').forEach(n => n.remove());
+    if (paper) for (const label of copy.querySelectorAll('label')) {
+      const option = doc.createElement('div');
+      option.className = 'homework-paper-option';
+      option.append(...label.childNodes);
+      label.replaceWith(option);
+    }
     const nodes = [copy, ...copy.querySelectorAll('*')], ids = new Map(), prefix = `homework-question-${++questionSequence}-`;
     // SVG definitions and accessible MathML descriptions must resolve inside this
     // copy, without duplicating or depending on the classroom's original IDs.
     for (const node of nodes) if (node.id) { const fresh = prefix + ids.size; ids.set(node.id, fresh); node.id = fresh; }
     for (const node of nodes) {
-      for (const attr of ['data-save-key', 'data-quiz', 'data-interactive', 'data-homework', 'data-exercise']) node.removeAttribute(attr);
+      for (const attr of ['data-save-key', 'data-quiz', 'data-interactive', 'data-homework', 'data-exercise', 'data-homework-response', 'data-homework-question', 'data-correct-answer', 'data-correct', 'data-feedback']) node.removeAttribute(attr);
       for (const attr of [...node.attributes]) {
+        if (attr.name.startsWith('on') || ['tabindex', 'autofocus', 'contenteditable'].includes(attr.name)) {
+          node.removeAttribute(attr.name);
+          continue;
+        }
         let next = attr.value;
         if (['href', 'xlink:href'].includes(attr.name) && next.startsWith('#') && ids.has(next.slice(1))) next = '#' + ids.get(next.slice(1));
         if (['aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-details', 'aria-activedescendant', 'aria-errormessage', 'headers', 'for'].includes(attr.name))
@@ -96,7 +108,9 @@
     const first = fields[0], label = first.id ? main.querySelector(`label[for="${CSS.escape(first.id)}"]`) : null;
     const footer = first.closest('#learning-input');
     const note = Boolean(footer) && (/questions?$/.test(first.dataset.saveKey) || /疑难|追问|讨论/.test(label?.textContent || '') || footer.querySelectorAll('[data-save-key]').length === 1);
-    const rawTitle = owner.dataset.homeworkTitle || owner.querySelector('h2,h3,h4,legend')?.textContent || (owner.matches('[data-quiz]') ? owner.querySelector('p')?.textContent : '') || label?.textContent || '学习检查';
+    const headingText = [...owner.querySelectorAll('h2,h3,h4,legend')].find(node =>
+      !node.closest('details, [data-content-panel], [data-answer], .answer, [data-homework-feedback], [data-quiz-feedback], [data-homework-response]'))?.textContent;
+    const rawTitle = owner.dataset.homeworkTitle || headingText || label?.textContent || '学习检查';
     const title = note ? '本课疑难记录' : owner.hasAttribute('data-homework-optional') && !owner.dataset.homeworkTitle ? '探索前预测（选填）' : rawTitle.trim().slice(0, 100);
     const question = questionFor(owner, first, label, title);
     const task = { title, fields, note, optional: owner.hasAttribute('data-homework-optional'), record: fields.every(f => f.hasAttribute('data-experiment-record')) };
@@ -112,6 +126,25 @@
     else {
       if (!owner.querySelector('h2,h3,h4,p,legend') && !owner.getAttribute('aria-describedby')) { const text = doc.createElement('span'); text.textContent = title; entry.append(text); }
       owner.append(entry);
+    }
+    if (!note && !task.record) {
+      const paper = doc.createElement('div');
+      paper.className = 'homework-paper';
+      // A legacy answer wrapper may also contain its prompt. Preserve that part at the original position.
+      const wrappedPrompts = [...owner.querySelectorAll('[data-homework-response] [data-homework-question]')];
+      for (const prompt of wrappedPrompts) {
+        if (!prompt.closest('[data-quiz]') && !prompt.parentElement.closest('[data-homework-question]')) paper.append(preview(prompt, true));
+      }
+      for (const quiz of fields.filter(field => field.matches('[data-quiz]'))) {
+        const copy = preview(quiz, true);
+        copy.removeAttribute('aria-describedby'); // External prompts remain in their original print position.
+        paper.append(copy);
+      }
+      if (fields.some(field => !field.matches('[data-quiz]'))) {
+        const blank = doc.createElement('div'); blank.className = 'homework-paper-blank';
+        paper.append(blank);
+      }
+      entry.after(paper);
     }
     const button = doc.createElement('button'); button.type = 'button'; button.className = 'homework-open'; button.dataset.homeworkOpen = '';
     button.dataset.homeworkKey = first.dataset.saveKey; button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', 'course-homework'); entry.append(button);
@@ -185,6 +218,21 @@
   dialog.querySelector('.homework-close').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-homework-previous]').addEventListener('click', () => { show(current - 1); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
   dialog.querySelector('[data-homework-next]').addEventListener('click', () => { show(current + 1); doc.dispatchEvent(new CustomEvent('teach:answers-restored')); });
+  dialog.querySelector('[data-homework-reset]').addEventListener('click', () => {
+    const task = tasks[current];
+    task.panel.querySelectorAll('details[open]').forEach(section => { section.open = false; });
+    for (const field of task.fields) {
+      if (field.matches('[data-quiz]')) {
+        field.querySelectorAll('input[type="radio"]').forEach(radio => { radio.checked = false; });
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      } else if (!field.readOnly) {
+        field.value = '';
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    dialog.querySelector('[data-homework-error]').hidden = true;
+    refresh();
+  });
   dialog.querySelector('.homework-finish').addEventListener('click', () => {
     const task = tasks[current];
     if (!task.record && !task.note && !task.optional && !complete(task)) {

@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from check_course import inspect_html
+from check_course import exercise_warnings, inspect_html
 from render_planned_course import render_with_report
 from build_example import SKILL
 
@@ -35,6 +35,33 @@ class AuthoringFeedbackTests(unittest.TestCase):
         self.assertEqual([(line, code) for line, code, _ in page.authoring_warnings], [
             (3, "OUTLINE_NUMBER_PREFIX"), (7, "OUTLINE_NUMBER_PREFIX"),
         ])
+
+    def test_formal_questions_require_scoped_folded_feedback(self):
+        page = inspect_html("""
+          <section>
+            <section data-exercise="open"><p data-homework-question>First prompt</p>
+              <div class="answer">Visible answer</div>
+            </section>
+            <section data-exercise="open" aria-describedby="missing"><p>Second prompt</p></section>
+            <details class="answer"><summary>Both answers</summary>Shared</details>
+          </section>
+        """)
+        codes = [code for _, code, _ in exercise_warnings(page)]
+        self.assertCountEqual(codes, ["EXERCISE_STATIC_FEEDBACK", "EXERCISE_STATIC_FEEDBACK",
+                                    "EXERCISE_QUESTION", "EXERCISE_FEEDBACK_EXPOSED",
+                                    "EXERCISE_SHARED_FEEDBACK"])
+
+    def test_explicit_and_external_questions_keep_independent_fallback(self):
+        page = inspect_html("""
+          <p id="diagram">Read the diagram.</p>
+          <section data-exercise="open" aria-describedby="diagram">
+            <details data-homework-feedback><summary>Check question 1</summary>First answer</details>
+          </section>
+          <section data-exercise="open"><p data-homework-question>Second prompt</p>
+            <details class="answer"><summary>Check question 2</summary>Second answer</details>
+          </section>
+        """)
+        self.assertEqual(list(exercise_warnings(page)), [])
 
     def test_renderer_returns_the_strict_report(self):
         with tempfile.TemporaryDirectory() as scratch:

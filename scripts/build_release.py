@@ -108,7 +108,7 @@ def build_files(files, output, revision, tag=None, extract=False):
         raise FileExistsError('Use a new or empty output directory')
     validate_skill_files(files)
     output.mkdir(parents=True, exist_ok=True)
-    filename = f'teach-pro-{version}.zip' if tag else 'teach-pro.zip'
+    filename = f'Teach-Pro-{version}-skill.zip' if tag else 'teach-pro.zip'
     archive_path = output / filename
     with ZipFile(archive_path, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
         for name, (info, data) in sorted(files.items()):

@@ -1,10 +1,12 @@
 # 学途智伴 · Teach Pro Skill
 
-完整本地课程支持 Windows、Linux 和 macOS 桌面浏览器，可分屏、缩放和键盘操作。分别运行课程目录中的 `start-course.cmd`、`start-course.sh`、`start-course.command`。静态 HTML 也可直接阅读。手机和平板仅可尝试静态查看，不列入正式支持。
+完整本地课程面向 Windows、Linux 和 macOS 桌面浏览器，可分屏、缩放和键盘操作。分别运行课程目录中的 `start-course.cmd`、`start-course.sh`、`start-course.command`。静态 HTML 也可直接阅读。手机和平板仅可尝试静态查看，不列入正式支持。
 
-面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版为 **1.2.2**。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
+面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.2.3**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
 
-当前统一维护一个完整的 `teach-pro/` 技能目录，适用于日常学习与赛事演示；课程模板、中文名称、教学规则及运行功能共用同一份包。统一包包含1.2.2之后的开发改进，正式发布记录见更新说明。
+如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。本地课程服务需要 Python 3.10 或更高版本。
+
+本版基于已验收的功能源码发布。桌面交互和 PDF 验证使用 Windows Chrome，自动化回归覆盖 Windows 与 WSL2。原生 Linux 和 macOS 桌面交互、TeleAgent、在线 AI、系统密钥环及实体打印机未在本轮完整验证。旧式开放题若缺少独立作答容器，请先检查打印预览。详见[发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.3)。
 
 本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按1.2.2教学正文字符量加权估算，约68%新增、27%实质改写、5%语义保留；13份运行源码、5,420行另行统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.2/evals/records/2026-12-04-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
 
@@ -57,7 +59,7 @@
 | Linux 桌面 | 运行 `sh start-course.sh`；有执行权限时也可用 `./start-course.sh` |
 | macOS | 双击 `start-course.command`；若系统阻止打开，可在终端运行 `sh start-course.command` |
 
-无图形浏览器、WSL 或远程环境可运行 `python3 serve_course.py --no-browser`，再按终端显示的本机 URL 打开；Windows 也可用 `py -3 serve_course.py --no-browser`。服务只监听 `127.0.0.1`，不是可直接部署公网的服务器。静态模式仍能阅读，但浏览器保存的答案不会自动进入 AI 可读取的课程文件。
+无图形浏览器、WSL 或远程环境可运行 `python3 serve_course.py --no-browser`，再按终端显示的本机 URL 打开；Windows 也可用 `py -3 serve_course.py --no-browser`。服务只监听 `127.0.0.1`，不是可直接部署公网的服务器。直接打开 HTML 可离线阅读，浏览器允许本地存储时可在当前配置中保存作答。通过课程设置导出 JSON，可带走浏览器中的记录。通过本地服务学习时，作答可同步到课程目录的 `learner-submissions/`，教学 Agent 才能从文件读取。长期备份时关闭课程服务并复制整个课程目录，另外保留浏览器导出的 JSON。用同一工作区继续学习，并核对恢复后的作答和进度。
 
 记住密钥统一使用 Python keyring 对接系统凭据存储。启动时自动检测，缺依赖时联网准备课程 `.teach-runtime/`，随后直接启动；后续复用，不改全局 Python。准备失败仍可阅读并选择会话模式；离线可加 `--session-only` 跳过准备。Linux 还需可用的桌面密钥环与 D-Bus。密钥不写入课程目录，复制或移动课程后需重新配置。
 
@@ -116,9 +118,9 @@ course-workspace/
 
 学习者从 `index.html` 进入课程。内部 Markdown 文件用于 AI 维护状态，不是主要教程页面。
 
-## 已有课程升级
+## 已有课程升级与回滚
 
-先预览变更，再应用。工具更新八个共享UI资产（包括 `tutor.js`），课文、作答、聊天和设置保持原样；每次应用保存本地备份，回滚时核对文件未被后续修改。
+更换 Skill 前关闭课程服务，备份已安装的完整 `teach-pro/`，再解压并将新包的 `teach-pro/` 切换为宿主的技能目录。回滚时恢复之前的技能目录。已有课程仍可独立打开和续课。每门课自带本地资源。需要更新课程资源时，关闭课程服务、备份整个课程目录，再预览差异并应用。工具只更新受支持的共享资产，保留课文、作答、聊天和设置。应用后保留返回的备份 ID。回滚前核对受影响资源的变更。
 
 ```sh
 python scripts/upgrade_assets.py <课程目录>
@@ -126,6 +128,6 @@ python scripts/upgrade_assets.py <课程目录> --apply
 python scripts/upgrade_assets.py <课程目录> --rollback <返回的备份ID>
 ```
 
-现有页面更新共享资产后自动获得题旁红/绿入口与作业弹窗；新增互动需在课文中安排学习任务并引用interactive.js/css。生成新课时模板自动部署。升级后重启课程服务并刷新网页。
+升级后重启课程服务，刷新网页并核对既有作答。旧课使用共享运行时的交互可获得相应修复。若旧课存在共享答案入口、题干缺失或反馈初态暴露等作者结构问题，备份课文后按 [练习格式](./EXERCISE-FORMAT.md) 逐题迁移，并复核正常作答、无脚本和打印。
 
 完整正式课深度示例见 [安全Agent循环](./references/examples/agent-loop/README.md)，以贯穿案例、过程记录、情境回放和一项综合作业展示充实的教学单元。

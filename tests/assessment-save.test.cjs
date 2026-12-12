@@ -17,7 +17,11 @@ function fixture(initial = new Map()) {
     { value: 'a', checked: false, dataset: { correct: 'true' } },
     { value: 'b', checked: false, dataset: {} },
   ];
-  const feedback = { textContent: '', className: '' };
+  const feedback = {
+    textContent: '', className: '',
+    replaceChildren(...nodes) { this.textContent = nodes.map(node => node.textContent).join(''); },
+    append(node) { this.textContent += node.textContent; },
+  };
   const group = {
     dataset: { saveKey: 'entry-q3', correctAnswer: 'A' },
     matches: (selector) => selector === '[data-quiz]',
@@ -122,6 +126,7 @@ test('cancelled clear preserves answers and never emits a clear event', () => {
   assert.equal(page.choices[0].checked, true);
   assert.equal(page.values.get('transformer-attention:entry-q3'), 'a');
   assert.equal(page.feedback.className, 'quiz-feedback is-visible is-correct');
+  assert.match(page.feedback.textContent, /回答正确.*正确答案：A/);
   assert.equal(cleared, 0);
   page.choices[0].checked = false; page.choices[1].checked = true; page.emit('group', 'change');
   assert.equal(page.feedback.className, 'quiz-feedback'); assert.equal(page.feedback.textContent, '');

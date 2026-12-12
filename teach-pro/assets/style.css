@@ -887,7 +887,11 @@ html[data-theme="dark"] {
   .has-course-js .page-shell { --sidebar-edge: calc(max(var(--sidebar-width), 12.25rem) + 1.5rem); grid-template-columns: var(--sidebar-edge) minmax(0, 1fr); }
   .has-course-js .page-shell:not(.is-sidebar-collapsed) .sidebar { padding-right: 2.3rem; }
   .page-shell .sidebar.has-theme-control { z-index: 60; overflow: visible; }
-  .page-shell.is-sidebar-collapsed { --sidebar-edge: 0rem; grid-template-columns: 0 minmax(0, 1fr); }
+  /* Reserve the shortcut rail plus its focus outline across the full page. */
+  .has-course-js .page-shell.is-sidebar-collapsed {
+    --sidebar-edge: 0rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
   .page-shell.is-sidebar-collapsed .sidebar { width: 0; height: 0; min-width: 0; padding: 0; border: 0; overflow: visible; background: none; }
   .page-shell.is-sidebar-collapsed .sidebar > :not(.sidebar-collapse):not(.sidebar-actions) { display: none; }
   .page-shell.is-sidebar-collapsed .sidebar-actions { margin: 0; justify-content: center; flex-direction: column; }
@@ -1739,4 +1743,53 @@ html[data-theme="dark"] th { background: var(--surface-2); }
   .has-course-js .page-shell:not(.is-sidebar-collapsed) .sidebar-collapse {
     position:absolute; inset-inline-start:auto; inset-inline-end:.3rem; top:50%;
   }
+}
+
+/* Native details are the static fallback. Known legacy panels stay closed until enhanced. */
+html:not(.has-course-js) :is([data-quiz-submit], [data-save-export], [data-save-clear], [data-save-import],
+  .tutor-open, .lesson-toolbar-toggle, button[data-homework-js-only]) { display: none !important; }
+[data-content-panel]:not([data-panel-ready]):not(details):is(.answer, [data-answer], [data-homework-feedback]) {
+  display: none;
+}
+
+/* Worksheet content is read-only and excludes personal records in both rendering modes. */
+@media print {
+  #learning-input, .content-dialog, [data-quiz-submit], [data-quiz-feedback], [data-homework-feedback],
+  [data-answer], .answer, [data-content-panel], [data-homework-js-only], [data-experiment-record],
+  :is([data-homework], [data-exercise="open"], [data-quiz]) noscript,
+  .exercise-card noscript, :is([data-exercise="open"], [data-quiz]) details, .content-panel-entry { display: none !important; }
+  :is(input, textarea, select)[data-save-key] { visibility: hidden; }
+  :is([data-homework], [data-exercise="open"]) :is(input, textarea, select)[data-save-key] {
+    display: none;
+  }
+  :is([data-homework], [data-exercise="open"]):not([data-quiz]):has(.homework-paper-blank, :is(input, textarea, select)[data-save-key]:not([data-experiment-record])) {
+    break-inside: avoid;
+    line-height: 1.5;
+  }
+  :is([data-homework], [data-exercise="open"]):has(.homework-paper-blank, :is(input, textarea, select)[data-save-key]:not([data-experiment-record])) :is(th, td) {
+    padding-block: .15em;
+    line-height: 1.35;
+  }
+  :is([data-homework], [data-exercise="open"]) > :is([data-homework-question], [data-homework-response]) {
+    break-after: avoid;
+  }
+
+  /* The inline block keeps the label and four 11 mm writing rows on one page. */
+  .homework-paper-blank::after,
+  :is([data-homework], [data-exercise="open"]):not([data-quiz]):not(:has(.homework-paper)):has(:is(input, textarea, select)[data-save-key]:not([data-experiment-record]))::after {
+    content: "作答区";
+    display: inline-block;
+    inline-size: 100%;
+    min-height: 54mm;
+    vertical-align: top;
+    padding-block-start: 1mm;
+    border-block-end: 1px solid #aaa;
+    color: #222;
+    font-size: .82em;
+    font-weight: 650;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44' preserveAspectRatio='none'%3E%3Cg fill='%23aaa'%3E%3Crect width='100' height='.25'/%3E%3Crect y='11' width='100' height='.25'/%3E%3Crect y='22' width='100' height='.25'/%3E%3Crect y='33' width='100' height='.25'/%3E%3C/g%3E%3C/svg%3E") bottom / 100% 44mm no-repeat;
+    print-color-adjust: exact;
+  }
+  [data-quiz] input[type="radio"] { display: none; }
+  [data-quiz] :is(.quiz-option, label:has(input[type="radio"]))::before { content: ""; display: inline-block; width: .75em; height: .75em; border: 1px solid; border-radius: 50%; flex: 0 0 auto; }
 }

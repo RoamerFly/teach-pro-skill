@@ -1,15 +1,18 @@
 <figure class="teaching-plate" id="{{instance}}" data-interactive="local-shadow">
   <figcaption><strong>灯不动，把挡板沿地面移远</strong></figcaption>
-  <svg viewBox="0 0 560 224" role="img" aria-label="高三米的灯照向一米高的挡板，光线延长至地面形成影子">
+  <svg viewBox="0 0 560 260" role="img" aria-label="高三米的灯照向一米高的挡板，光线延长至地面形成影子">
     <path d="M42 42V180H530" fill="none" stroke="currentColor"/>
+    <g data-model="">
     <path d="M42 42L249 180" data-ray="" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
     <circle cx="42" cy="42" r="6" fill="currentColor"/><text x="55" y="38">灯高 3 m</text>
     <path data-shadow="" d="M180 180H249" stroke="currentColor" stroke-width="6"/>
-    <g data-board="" transform="translate(180 0)"><rect x="-9" y="130" width="18" height="50" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M0 134v46" stroke="var(--accent)" stroke-width="4"/><text y="122" text-anchor="middle">挡板</text></g>
+    <g data-board="" transform="translate(180 0)"><rect x="-9" y="130" width="18" height="50" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M0 134v46" stroke="var(--accent)" stroke-width="4"/><text y="112" text-anchor="middle">挡板 1 m</text><text data-board-label="" y="94" text-anchor="middle">物距 3 m</text></g>
+    <path data-end-marker="" d="M249 186V222" stroke="currentColor" stroke-dasharray="2 3"/><text data-end-label="" x="249" y="242" text-anchor="middle">影长 1.5 m；末端 4.5 m</text>
+    </g>
     <g fill="currentColor"><text x="42" y="208">0</text><text x="179" y="208">3 m</text><text x="317" y="208">6 m</text><text x="455" y="208">9 m</text></g>
     <path d="M180 182v6m138 -6v6m138 -6v6" stroke="currentColor"/>
   </svg>
-  <div data-tools="" hidden><label>挡板到灯的水平距离 <input type="range" min="0" max="6" step="0.5" value="3"></label> <output data-distance="">3 m</output> <button type="button" data-reset="">复位</button></div>
+  <div data-tools="" hidden><label>挡板到灯的水平距离 <input type="range" min="0" max="6" step="0.5" value="3"></label> <label>距离数值（m） <input type="number" data-value="" min="0" max="6" step="0.5" value="3"></label> <output data-distance="">3 m</output> <button type="button" data-reset="">复位</button></div>
   <p data-reading="" aria-live="polite">影长 1.5 m。挡板内侧的水平距离是 3 m，对应高度差 2 m；外侧高度差 1 m，水平距离缩为一半。</p>
   <p>沿同一直线，水平距离与高度差成比例。灯与板顶高差 2 m，板顶到地面高差 1 m，故影长等于灯到板距离的一半。移到 6 m 处，影长为 3 m；移到灯的正下方，两个地面端点重合。</p>
 </figure>

@@ -149,7 +149,7 @@ def render_with_report(source, target):
         for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
                            ('NOTES',''), ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
             write(course / (name+'.md'), text+'\n')
-        result = check_course(course, strict_plans=True)
+        result = check_course(course, strict_plans=True, strict_exercises=True)
         if result['issues']:
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
         if target.exists() or target.is_symlink():

@@ -5,19 +5,47 @@
     if (!['number', 'string'].includes(typeof value) || typeof value === 'string' && !value.trim()) throw new Error('请输入有限数字。');
     const n = Number(value); if (!Number.isFinite(n)) throw new Error('请输入有限数字。'); return n;
   };
+  // Compensated addition retains small terms when opposite signs cancel.
+  const compensatedSum = (values, divisor = 1) => {
+    let sum = 0, correction = 0;
+    for (const value of values) {
+      const term = value / divisor, next = sum + term;
+      if (!Number.isFinite(next)) return next;
+      correction += Math.abs(sum) >= Math.abs(term) ? (sum - next) + term : (term - next) + sum;
+      sum = next;
+    }
+    return sum + correction;
+  };
   const statistics = values => {
     if (!Array.isArray(values) || !values.length || values.length > 100) throw new Error('请输入 1 到 100 个数字。');
-    const sorted = values.map(finite).sort((a, b) => a - b), n = sorted.length;
-    const mean = sorted.reduce((sum, x) => sum + x / n, 0);
-    const median = n % 2 ? sorted[(n - 1) / 2] : sorted[n / 2 - 1] / 2 + sorted[n / 2] / 2;
-    return { sorted, mean, median, count: n };
+    const data = values.map(finite), sorted = [...data].sort((a, b) => a - b), n = sorted.length;
+    let total = compensatedSum(data), mean = total / n;
+    if (!Number.isFinite(total)) {
+      // A power of two greater than the largest sample count keeps all
+      // partial sums finite without rounding normal terms at this scale.
+      const scaled = compensatedSum(data, 128);
+      total = scaled * 128;
+      mean = scaled / (n / 128);
+    }
+    const lower = sorted[(n - 1) >> 1], upper = sorted[n >> 1], middleSum = lower + upper;
+    // The exact mean lies in the sample interval, even when rounding the
+    // scaled sum before division would push the estimate outside it.
+    mean = Math.min(sorted.at(-1), Math.max(sorted[0], mean));
+    const median = Number.isFinite(middleSum) ? middleSum / 2 : lower / 2 + upper / 2;
+    return { sorted, mean, median, count: n, total, range: sorted.at(-1) - sorted[0] };
+  };
+  const gradientPoint = (x, curvature) => {
+    const gradient = 2 * (curvature * x), loss = (curvature * x) * x;
+    if (![x, gradient, loss].every(Number.isFinite)) throw new Error('数值超出计算范围，请回退或减小学习率。');
+    return { x, gradient, loss };
   };
   const gradientStep = (x, rate, curvature = 1) => {
     x = finite(x); rate = finite(rate); curvature = finite(curvature);
     if (rate < 0 || curvature <= 0) throw new Error('学习率须为非负数，曲率须大于零。');
-    const gradient = 2 * curvature * x, next = x - rate * gradient, loss = curvature * next * next;
-    if (![gradient, next, loss].every(Number.isFinite)) throw new Error('数值超出计算范围，请回退或减小学习率。');
-    return { x: next, gradient, step: next - x, loss };
+    const { gradient } = gradientPoint(x, curvature);
+    const step = -rate * gradient, next = gradientPoint(x + step, curvature);
+    if (!Number.isFinite(next.x - x)) throw new Error('步长超出计算范围。');
+    return { ...next, gradient, step: next.x - x };
   };
   const binaryStart = (values, target) => {
     const array = values.map(finite); target = finite(target);
@@ -80,7 +108,7 @@
       interpretation = 'c 是投影特征；其分量和不必为 1，不能称为归一化概率。';
     } else throw new Error('请选择已注册的矩阵运算。');
     result = matrix(result);
-    return { result, stages, rule, interpretation, dimensions: `${dims(a)} → ${dims(result)}`, sum: result.flat().reduce((s, v) => s + v, 0) };
+    return { result, stages, rule, interpretation, dimensions: `${dims(a)} → ${dims(result)}`, sum: compensatedSum(result.flat()) };
   };
   const parameterValue = (model, x, a = 1, b = 0) => {
     x = finite(x); a = finite(a); b = finite(b);
@@ -99,6 +127,7 @@
   if (!scope.document) return;
   const doc = scope.document, factories = new Map(), mounted = new WeakMap();
   const number = n => Number.isInteger(n) ? String(n) : Number(n.toPrecision(6)).toString();
+  const representable = n => Number.isFinite(n) ? number(n) : '超出数值范围';
   const parse = text => {
     const pieces = String(text).trim().split(/[\s,，、;；]+/);
     if (!pieces[0]) throw new Error('先输入一组数字。');
@@ -118,11 +147,36 @@
     const find = selector => root.querySelector(selector);
     const output = (name, text) => { const el = find(`[data-output="${name}"]`); if (el) el.textContent = text; };
     const error = message => { root.setAttribute('aria-invalid', String(Boolean(message))); const el = find('[data-interactive-error]'); if (el) { el.textContent = message; el.hidden = !message; el.setAttribute('role', 'status'); } };
+    const stateActions = '[data-action="step"], [data-action="back"], [data-action="record"]';
+    let invalidateResults;
+    const clearResultsOnError = (graphic, invalidate = () => {}) => {
+      const node = find(graphic);
+      const staticLabel = node?.getAttribute('aria-label');
+      invalidateResults = () => {
+        invalidate();
+        node?.replaceChildren();
+        if (node) {
+          if (staticLabel === null) node.removeAttribute('aria-label');
+          else node.setAttribute('aria-label', staticLabel);
+        }
+        root.querySelectorAll('[data-output]').forEach(el => { el.textContent = ''; });
+      };
+    };
     const safely = action => (...args) => {
       try { action(...args); error(''); root.querySelectorAll('[data-action="record"]').forEach(b => b.disabled = false); }
-      catch (e) { error(e.message); root.querySelectorAll('[data-action="step"], [data-action="back"], [data-action="record"]').forEach(b => b.disabled = true); }
+      catch (e) {
+        invalidateResults?.();
+        error(e.message);
+        root.querySelectorAll(stateActions).forEach(b => b.disabled = true);
+      }
     };
-    const on = (selector, event, action) => root.querySelectorAll(selector).forEach(el => listen(el, event, safely(action)));
+    const on = (selector, event, action) => root.querySelectorAll(selector).forEach(el => {
+      const run = safely(action);
+      listen(el, event, e => {
+        if (invalidateResults && el.disabled && el.matches(stateActions)) return;
+        run(e);
+      });
+    });
     const report = text => {
       const field = find('[data-experiment-record][data-save-key]') || doc.getElementById(root.dataset.experimentRecordId || '');
       if (!field) throw new Error('本实验尚未提供记录字段。');
@@ -142,12 +196,12 @@
         const width = Math.round(entries[0].contentRect.width);
         if (width === last) return;
         last = width;
-        if (!find('[data-interactive-error]')?.textContent) safely(action)();
+        if (invalidateResults ? root.getAttribute('aria-invalid') !== 'true' : !find('[data-interactive-error]')?.textContent) safely(action)();
       });
       observer.observe(find('.lab-scene') || root);
       disposers.push(() => observer.disconnect());
     };
-    const context = { find, output, on, safely, report, remember, restored, resize, models, number, parse, svgNode, listen, cleanup: action => cleanups.push(action) };
+    const context = { find, output, on, safely, report, remember, restored, resize, models, number, parse, svgNode, listen, clearResultsOnError, cleanup: action => cleanups.push(action) };
     root.querySelectorAll('[data-interactive-action]').forEach(button => button.disabled = false);
     safely(() => { factories.get(root.dataset.interactive)(root, context); root.classList.add('is-interactive'); })();
     listen(doc, 'teach:answers-cleared', () => {
@@ -224,6 +278,7 @@
   });
 
   register('statistics', (root, c) => {
+    c.clearResultsOnError('[data-chart]');
     const data = c.find('[data-input="values"]'), outlier = c.find('[data-input="outlier"]');
     const defaults = { values: data.value, outlier: outlier.value };
     let result;
@@ -231,12 +286,14 @@
       const base = c.parse(data.value), tail = finite(outlier.value); result = statistics([...base, tail]);
       c.output('outlier', number(tail)); c.output('mean', number(result.mean)); c.output('median', number(result.median));
       c.output('sorted', result.sorted.join('、')); c.output('count', result.count);
-      const total = result.mean * result.count;
-      c.output('calculation', Number.isFinite(total) ? `总和 ${number(total)} ÷ ${result.count} = ${number(result.mean)}` : `总和超出浮点数范围；逐项分摊得到均值 ${number(result.mean)}。`);
+      c.output('range', representable(result.range));
+      const { total } = result;
+      c.output('calculation', Number.isFinite(total) ? `总和 ${number(total)} ÷ ${result.count} = ${number(result.mean)}` : `总和超出浮点数范围；缩放后计算得到均值 ${number(result.mean)}。`);
       const chart = c.find('[data-chart]'); chart.replaceChildren();
       const width = Math.max(250, chart.clientWidth || 640); chart.setAttribute('viewBox', `0 0 ${width} 165`);
-      const lo = Math.min(0, ...result.sorted), hi = Math.max(lo + 1, ...result.sorted), scale = Math.max(1, Math.abs(lo), Math.abs(hi));
-      const x = v => 26 + (v / scale - lo / scale) / (hi / scale - lo / scale) * (width - 52);
+      const lo = Math.min(0, result.sorted[0]), hi = Math.max(0, result.sorted.at(-1));
+      const scale = Math.max(-lo, hi) || 1, span = hi / scale - lo / scale || 1;
+      const x = v => 26 + (v / scale - lo / scale) / span * (width - 52);
       chart.append(svgNode('line', { x1: 26, y1: 88, x2: width - 26, y2: 88, class: 'lab-axis' }));
       result.sorted.forEach((v, i) => chart.append(svgNode('circle', { cx: x(v), cy: 65 - (i % 3) * 12, r: 5, class: 'lab-dot' })));
       for (const [value, name, y, cls] of [[result.mean, '均值', 115, 'lab-mean'], [result.median, '中位数', 144, 'lab-median']]) {
@@ -255,12 +312,27 @@
   register('gradient', (root, c) => {
     const start = c.find('[data-input="start"]'), rate = c.find('[data-input="rate"]'), curve = c.find('[data-input="curvature"]');
     let history = [], settings;
-    const configuration = () => ({ start: finite(start.value), rate: finite(rate.value), curvature: finite(curve.value) });
-    const reset = () => { settings = configuration(); gradientStep(settings.start, settings.rate, settings.curvature); history = [{ x: settings.start, loss: settings.curvature * settings.start ** 2, gradient: 2 * settings.curvature * settings.start, step: 0 }]; draw(); };
+    c.clearResultsOnError('[data-chart]', () => { history = []; });
+    const boundedValue = (control, label) => {
+      const value = finite(control.value), minimum = control.getAttribute('min'), maximum = control.getAttribute('max');
+      if ((minimum !== null && value < finite(minimum)) || (maximum !== null && value > finite(maximum))) {
+        throw new Error(`${label}超出控件范围（${minimum ?? '无下限'} 至 ${maximum ?? '无上限'}）。`);
+      }
+      return value;
+    };
+    const reset = () => {
+      const x = boundedValue(start, '起点'), eta = boundedValue(rate, '学习率'), a = boundedValue(curve, '曲率');
+      if (eta < 0 || a <= 0) throw new Error('学习率须为非负数，曲率须大于零。');
+      const factor = 1 - 2 * (eta * a);
+      if (!Number.isFinite(factor)) throw new Error('更新系数超出计算范围，请减小学习率或曲率。');
+      history = [{ ...gradientPoint(x, a), step: 0 }];
+      settings = { start: x, rate: eta, curvature: a, factor };
+      draw();
+    };
     const draw = () => {
-      const last = history.at(-1), { rate: eta, curvature: a } = settings, factor = 1 - 2 * eta * a;
+      const last = history.at(-1), { rate: eta, curvature: a, factor } = settings;
       c.output('rate', number(eta)); c.output('x', number(last.x)); c.output('loss', number(last.loss));
-      c.output('gradient', number(2 * a * last.x)); c.output('step', number(last.step)); c.output('iteration', history.length - 1);
+      c.output('gradient', number(last.gradient)); c.output('step', number(last.step)); c.output('iteration', history.length - 1);
       c.output('rule', `x_next = (1 − 2 × ${number(eta)} × ${number(a)})x = ${number(factor)}x`);
       c.output('behavior', last.x === 0 ? '到达精确最优点 x = 0。' : eta === 0 ? '学习率为零，位置保持不变。' : Math.abs(factor) < 1 ? '该二次函数下收敛；观察位置与损失逐步趋近零。' : Math.abs(factor) === 1 ? '非零起点等幅震荡，损失保持不变。' : '非零起点发散，离最优点越来越远。');
       c.find('[data-action="back"]').disabled = history.length < 2;
@@ -268,22 +340,36 @@
       c.output('range', Math.abs(last.x) > 1e12 ? '已到展示范围；回退或重置后继续比较。' : '曲线随轨迹缩放；虚线连接连续两步，圆点位于真实损失曲线上。');
       const chart = c.find('[data-chart]'); chart.replaceChildren();
       const width = Math.max(250, chart.clientWidth || 640); chart.setAttribute('viewBox', `0 0 ${width} 270`);
-      const bound = Math.max(1, ...history.map(p => Math.abs(p.x))) * 1.1;
+      const scale = history.reduce((max, point) => Math.max(max, Math.abs(point.x)), 1);
       const center = width / 2;
-      const x = v => center + v / bound * (center - 30), y = v => 235 - (v / a / bound / bound) * 200;
-      const pts = Array.from({ length: 81 }, (_, i) => { const v = -bound + i / 80 * bound * 2; return `${x(v)},${y(a * v * v)}`; });
+      const coordinates = unit => {
+        const x = center + unit * (center - 30), y = 235 - unit ** 2 * 200;
+        if (![x, y].every(Number.isFinite)) throw new Error('轨迹超出绘图范围。');
+        return `${x},${y}`;
+      };
+      // Normalize x first. For L(x)=a*x² the normalized height is x²
+      // in plot units, so sampling the curve cannot overflow the loss.
+      const plot = point => coordinates(point.x / scale / 1.1);
+      const pts = Array.from({ length: 81 }, (_, i) => coordinates(i / 40 - 1));
       chart.append(svgNode('line', { x1: 25, x2: width - 25, y1: 235, y2: 235, class: 'lab-axis' }));
       chart.append(svgNode('line', { x1: center, x2: center, y1: 25, y2: 240, class: 'lab-axis' }));
       chart.append(svgNode('polyline', { points: pts.join(' '), class: 'lab-curve' }));
-      chart.append(svgNode('polyline', { points: history.map(p => `${x(p.x)},${y(p.loss)}`).join(' '), class: 'lab-path' }));
-      history.forEach((p, i) => chart.append(svgNode('circle', { cx: x(p.x), cy: y(p.loss), r: i === history.length - 1 ? 8 : 3, class: i === history.length - 1 ? 'lab-current' : 'lab-dot' })));
+      chart.append(svgNode('polyline', { points: history.map(plot).join(' '), class: 'lab-path' }));
+      history.forEach((p, i) => {
+        const [cx, cy] = plot(p).split(',');
+        chart.append(svgNode('circle', { cx, cy, r: i === history.length - 1 ? 8 : 3, class: i === history.length - 1 ? 'lab-current' : 'lab-dot' }));
+      });
       chart.append(svgNode('text', { x: center + 10, y: 256 }, '0'));
       chart.append(svgNode('text', { x: width - 30, y: 256 }, 'x'));
       chart.append(svgNode('text', { x: center + 10, y: 23 }, `L(x) = ${number(a)}x²`));
     };
     c.on('[data-input]', 'input', reset);
     c.on('[data-action="reset"]', 'click', reset);
-    c.on('[data-action="step"]', 'click', () => { history.push(gradientStep(history.at(-1).x, settings.rate, settings.curvature)); draw(); });
+    c.on('[data-action="step"]', 'click', () => {
+      const next = gradientStep(history.at(-1).x, settings.rate, settings.curvature);
+      history.push({ ...gradientPoint(next.x, settings.curvature), step: next.step });
+      draw();
+    });
     c.on('[data-action="back"]', 'click', () => { if (history.length > 1) history.pop(); draw(); });
     c.on('[data-action="record"]', 'click', () => { const last = history.at(-1); c.report(`实验记录（自行提交）：L(x)=${settings.curvature}x²，起点 ${settings.start}，学习率 ${settings.rate}；执行 ${history.length - 1} 步，x=${number(last.x)}，损失=${number(last.loss)}。参数变化后迭代重新开始。`); });
     reset(); c.resize(draw);
@@ -291,6 +377,7 @@
 
   register('binary', (root, c) => {
     const values = c.find('[data-input="values"]'), target = c.find('[data-input="target"]'); let history;
+    c.clearResultsOnError('[data-array]', () => { history = []; });
     const reset = () => { history = [binaryStart(c.parse(values.value), finite(target.value))]; draw(); };
     const draw = () => {
       const state = history.at(-1), row = c.find('[data-array]'); row.replaceChildren();
@@ -319,20 +406,28 @@
   const inputsOf = root => [...root.querySelectorAll('[data-input]')];
   function connectInputs(root, c, draw) {
     const inputs = inputsOf(root), defaults = inputs.map(input => input.value);
+    const checkNumber = input => {
+      if (input.type !== 'number') return;
+      finite(input.value);
+      if (!input.checkValidity()) throw new Error(`输入超出允许范围或步长，请按控件范围修正（${input.min || '无下限'} 至 ${input.max || '无上限'}）。`);
+    };
     // A range and number field may share a data-input name and stay synchronized.
     const restore = values => { inputs.forEach((input, i) => { if (values && typeof values[i] === 'string') input.value = values[i]; }); };
     if (c.restored?.inputs?.length === inputs.length) restore(c.restored.inputs);
-    const render = () => { draw(); c.remember({ inputs: inputs.map(input => input.value) }); };
+    const drawChecked = () => { inputs.forEach(checkNumber); draw(); };
+    const render = () => { drawChecked(); c.remember({ inputs: inputs.map(input => input.value) }); };
     c.on('[data-input]', 'input', event => {
       const source = event.currentTarget;
-      if (source.type === 'number' && !source.checkValidity()) throw new Error(`输入超出允许范围或步长，请按控件范围修正（${source.min || '无下限'} 至 ${source.max || '无上限'}）。`);
+      checkNumber(source);
       inputs.filter(input => input !== source && input.dataset.input === source.dataset.input).forEach(input => input.value = source.value);
       render();
     });
     c.on('[data-action="reset"]', 'click', () => { restore(defaults); render(); });
     // Ignore malformed saved exploration instead of making a course unreadable.
-    try { draw(); } catch { restore(defaults); draw(); }
-    c.resize(draw);
+    if (c.restored?.inputs?.length === inputs.length) {
+      try { drawChecked(); } catch { restore(defaults); drawChecked(); }
+    } else drawChecked();
+    c.resize(drawChecked);
   }
   function chartLines(chart, series, domain, labels) {
     if (!chart) return;
@@ -356,6 +451,7 @@
     chart.setAttribute('aria-label', labels);
   }
   register('parameter', (root, c) => {
+    c.clearResultsOnError('[data-chart]');
     const draw = () => {
       const model = c.find('[data-input="model"]')?.value || root.dataset.model || 'linear';
       const x = finite(c.find('[data-input="x"]').value), a = finite(c.find('[data-input="a"]')?.value ?? 1), b = finite(c.find('[data-input="b"]')?.value ?? 0);
@@ -370,14 +466,15 @@
     connectInputs(root, c, draw);
   });
   register('comparison', (root, c) => {
+    c.clearResultsOnError('[data-chart]');
     if (root.dataset.model && root.dataset.model !== 'statistics') throw new Error('对照实验台当前支持 statistics 模型。');
     const draw = () => {
       const values = c.parse(c.find('[data-input="values"]').value), tail = finite(c.find('[data-input="outlier"]').value);
       const result = compareStatistics(values, tail), { baseline, changed } = result;
       c.output('mean', number(changed.mean)); c.output('median', number(changed.median));
       c.output('baseline-mean', number(baseline.mean)); c.output('baseline-median', number(baseline.median));
-      c.output('mean-shift', number(result.meanShift)); c.output('median-shift', number(result.medianShift));
-      c.output('explanation', `两方案使用同一组 ${values.length} 个位置，仅将最后的 ${number(values.at(-1))} 替换为 ${number(tail)}；均值变化 ${number(result.meanShift)}，中位数变化 ${number(result.medianShift)}。中位数是否改变取决于排序后的中间位置，不保证永远不变。`);
+      c.output('mean-shift', representable(result.meanShift)); c.output('median-shift', representable(result.medianShift));
+      c.output('explanation', `两方案使用同一组 ${values.length} 个位置，仅将最后的 ${number(values.at(-1))} 替换为 ${number(tail)}；均值变化 ${representable(result.meanShift)}，中位数变化 ${representable(result.medianShift)}。中位数是否改变取决于排序后的中间位置，不保证永远不变。`);
       chartLines(c.find('[data-chart]'), [values.map((v, i) => [i, v]), [...values.slice(0, -1), tail].map((v, i) => [i, v])], [0, values.length - 1], '同一坐标：实线为基准数据，虚线为只替换末值的数据；横轴为原位置，纵轴为数值。');
     };
     connectInputs(root, c, draw);
@@ -385,6 +482,9 @@
   register('matrix', (root, c) => {
     const resultNode = c.find('[data-matrix-result]');
     if (!resultNode) throw new Error('矩阵组件需要 data-matrix-result 输出区。');
+    c.clearResultsOnError('[data-matrix-result]', () => {
+      root.querySelectorAll('.matrix-source').forEach(cell => cell.classList.remove('matrix-source'));
+    });
     // The original fields remain the source for persistence, reset and older lessons.
     if (!c.find('[data-output="substitution"]')) {
       const formula = doc.createElement('p');
@@ -469,11 +569,31 @@
       const activate = td => {
         resultNode.querySelectorAll('td').forEach(cell => cell.classList.toggle('is-current', cell === td));
         const [i, j] = td.dataset.cell.split(',').map(Number);
-        if (td.closest('.lab-matrix-wrap') === resultNode.lastElementChild) explain(i, j);
+        const stage = [...resultNode.children].indexOf(td.closest('.lab-matrix-wrap'));
+        if (stage === calculated.stages.length) {
+          explain(i, j);
+        } else {
+          for (const {grid} of editors.values()) {
+            grid.querySelectorAll('.matrix-source').forEach(cell => cell.classList.remove('matrix-source'));
+          }
+          const label = calculated.stages[stage].label;
+          let terms;
+          if (operation === 'projection') terms = '√' + number(left[i][j]);
+          else if (stage === 0) terms = left.map(row => number(row[j])).join(' + ');
+          else if (stage === 1) {
+            const totals = calculated.stages[0].value[0];
+            terms = number(totals[i]) + ' × ' + number(totals[j]);
+          } else if (stage === 2) {
+            terms = left.map(row => number(row[i]) + '×' + number(row[j])).join(' + ');
+          } else {
+            terms = number(calculated.stages[1].value[i][j]) + ' − ' + number(calculated.stages[2].value[i][j]);
+          }
+          c.output('substitution', label + ' [' + (i+1) + ',' + (j+1) + ']：' + terms + ' = ' + td.textContent);
+        }
         c.output('cell', `当前：第 ${i + 1} 行第 ${j + 1} 列 = ${td.textContent}；${td.closest('table').caption.textContent}。`);
       };
       resultNode.querySelectorAll('td').forEach(td => { td.addEventListener('focus', () => activate(td)); td.addEventListener('click', () => activate(td)); });
-      c.output('dimensions', calculated.dimensions); c.output('calculation', calculated.rule); c.output('sum', number(calculated.sum)); c.output('interpretation', calculated.interpretation);
+      c.output('dimensions', calculated.dimensions); c.output('calculation', calculated.rule); c.output('sum', representable(calculated.sum)); c.output('interpretation', calculated.interpretation);
       explain(0, 0);
       function explain(i, j) {
         const inputs = [];

@@ -17,7 +17,11 @@ class LessonDepthTests(unittest.TestCase):
             result = check_course(course)
             self.assertTrue(result['structurally_valid'], result['issues'])
             self.assertEqual(result['pages_checked'], 4)
-            self.assertEqual(result['teaching_warnings'], [])
+            # These legacy pages predate explicit question and static feedback markup.
+            self.assertCountEqual([(x['file'], x['code']) for x in result['teaching_warnings']], [
+                ('practice/entry-assessment.html', 'EXERCISE_QUESTION'),
+                ('practice/entry-assessment.html', 'EXERCISE_STATIC_FEEDBACK'),
+            ])
             html = (course / 'lessons' / LESSON).read_text(encoding='utf-8')
             page = inspect_html(html)
             self.assertEqual(sum(n.attrs.get('data-exercise') == 'open' for n in page.nodes), 1)

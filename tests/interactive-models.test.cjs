@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {statistics,gradientStep,binaryStart,binaryStep}=require('../teach-pro/assets/interactive.js');
 test('statistics sorts without mutating input, including negatives, duplicates, even and odd sizes',()=>{
   const data=[70,20,10,30,20];const original=[...data];
-  assert.deepEqual(statistics(data),{sorted:[10,20,20,30,70],mean:30,median:20,count:5});assert.deepEqual(data,original);
+  assert.deepEqual(statistics(data),{sorted:[10,20,20,30,70],mean:30,median:20,count:5,total:150,range:60});assert.deepEqual(data,original);
   assert.equal(statistics([10,20,30,700]).median,25);
   assert.equal(statistics([-8,0,4,12]).mean,2);assert.equal(statistics([-8,0,4,12]).median,2);
   assert.equal(statistics([9]).median,9);assert.equal(statistics([1e308,1e308]).mean,1e308);

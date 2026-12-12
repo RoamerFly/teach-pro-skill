@@ -65,7 +65,14 @@ class InteractiveTeachingTests(unittest.TestCase):
             result = check_course(course)
             self.assertTrue(result['structurally_valid'], result['issues'])
             self.assertEqual(result['pages_checked'], 7)
-            self.assertEqual(result['teaching_warnings'], [])
+            # These legacy pages predate explicit question and static feedback markup.
+            self.assertCountEqual([(x['file'], x['code']) for x in result['teaching_warnings']], [
+                ('lessons/0001-mean-and-median.html', 'EXERCISE_QUESTION'),
+                ('lessons/0002-gradient-descent.html', 'EXERCISE_QUESTION'),
+                ('lessons/0003-binary-search.html', 'EXERCISE_QUESTION'),
+                ('practice/entry-assessment.html', 'EXERCISE_QUESTION'),
+                ('practice/entry-assessment.html', 'EXERCISE_STATIC_FEEDBACK'),
+            ])
             self.assertEqual(len(result['content_balance']), 4)
             for balance in result['content_balance']:
                 self.assertGreaterEqual(balance['teaching_characters'], balance['exercise_characters'])

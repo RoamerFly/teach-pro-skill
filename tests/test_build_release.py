@@ -30,7 +30,7 @@ class BuildReleaseTests(unittest.TestCase):
             self.assertEqual(manifest['layout'], 'unified')
             self.assertEqual(manifest['channel'], 'stable')
             entry = manifest['archive']
-            self.assertEqual([p.name for p in output.glob('*.zip')], [f'teach-pro-{self.version}.zip'])
+            self.assertEqual([p.name for p in output.glob('*.zip')], [f'Teach-Pro-{self.version}-skill.zip'])
             archive_path = output / entry['file']
             self.assertEqual(entry['sha256'], hashlib.sha256(archive_path.read_bytes()).hexdigest())
             with ZipFile(archive_path) as archive:

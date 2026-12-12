@@ -22,20 +22,20 @@
   <header>
     <h3>练习 2 · 迁移任务</h3>
   </header>
-  <p>题目正文……</p>
+  <p data-homework-question>题目正文……</p>
   <div data-homework-response>
   <label for="lesson-0001-exercise-02">你的回答</label>
   <textarea id="lesson-0001-exercise-02" data-save-key="lesson-0001-exercise-02" rows="2" placeholder="写下推理、计算过程或作品说明。"></textarea>
-  <section data-content-panel data-panel-title="查看提示">
-    <h3>查看提示</h3>
+  <details data-homework-feedback>
+    <summary>查看提示</summary>
     <p>指出下一步可观察、可计算或可尝试的线索。</p>
-  </section>
-  <section class="answer" data-content-panel data-panel-title="查看答案与解析">
-    <h3>查看答案与解析</h3>
+  </details>
+  <details data-homework-feedback>
+    <summary>查看答案与解析</summary>
     <p>答案……</p>
     <p><strong>为什么：</strong>……</p>
     <p><strong>对照思路：</strong>……</p>
-  </section>
+  </details>
   </div>
 </section>
 ```
@@ -67,6 +67,14 @@
 正文完成后逐题独立求解。每一步指出已教概念、可定位的示范、题中变化条件；干扰项也须能用已教内容辨别。若首次教方法的位置在答案里，先将讲解和完整算例移入前面正文，或缩减考查范围。选读探索单列，给可直接操作的支架；略过可继续学习。
 
 设计依据包括 [IES教学实践指南](https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published) 关于示范与独立问题交替、图文结合、深层解释和提取练习的建议；上述内容量上限是本Skill按使用需求采用的产品约束。
+
+## 逐题反馈、无脚本和打印
+
+- 正式选择题以 [单选模板](./templates/quiz.html) 为起点。题干及必要图表留在回答容器外，或用 `aria-describedby` 引用同页题干。正式开放题按上面的示例装配。
+- 每道题内用独立的 `<details data-homework-feedback>` 和 `summary` 提供完整核对方法，初始不加 `open`。选做提示也单独折叠。提示或解析必须属于一道题，展开第一题不能提前看到第二题的答案。使用脚本的自定义检查按钮加 `data-homework-js-only`，静态题仍可凭原生控件作答并主动核对。
+- 打印保留必要题面、选项和开放题空白。分析默认页面的文本、示范、选项、图和后题数据是否透露其他题的具体结论。为独立练习更换实例，不删完整示范。
+- 构建新课时严格检查显式题干和折叠反馈归属。手写新页提交前运行 `check_course.py --strict-plans --strict-exercises`。兼容检查报告旧课同类警告。备份旧课后在作者材料中修复已露出的原文或共用解析，保留输入 ID 和保存键。仅升级资源无法为旧文自动编写无脚本解析。
+- 浏览器禁用 JavaScript 后逐题打开和关闭解析，再核对打印媒体及实际 PDF。HTML 源码仍可包含答案。语义泄漏与纸面可读性需要人工核对。
 
 ## 反馈要求
 

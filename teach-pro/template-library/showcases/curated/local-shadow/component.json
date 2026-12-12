@@ -19,6 +19,10 @@
     {
       "input": 0,
       "expected": 0
+    },
+    {
+      "input": "empty / -1 / 7 / 0.25",
+      "expected": "dynamic geometry hidden; reading cleared; fixed scale retained; reset restores 3 m"
     }
   ],
   "fallback": "直尺已按米标定。灯高 3 m、物体高 1 m、地面水平；物距 3 m 时末端在 4.5 m，影长 1.5 m。",
@@ -28,7 +32,7 @@
   ],
   "pattern": "parameter-study",
   "transfer": "地图剖面上的视线遮挡；透视绘画中从视点投射到画面。几何相似可迁移，地面与画面需重新选定。",
-  "design": "先顺着光线找到地面交点，再读地面上的影长。固定灯高和物高可单独解释位置的影响。只介绍一次作图时可直接画出一个三角形。",
+  "design": "先顺着光线找到地面交点，再读地面上的影长。固定灯高和物高可单独解释位置的影响。只介绍一次作图时可直接画出一个三角形。 跟随对象标记物距和影长，数值与几何由同一distance驱动；可编辑值无效时撤销动态几何与旧读数，保留参照。",
   "license": "Original teaching text, graphics and code created for Teach Pro. No third-party assets.",
   "prerequisite": "认识水平距离、高度和比例。",
   "misconception": "影子末端离灯的距离包含灯到板的那一段。"

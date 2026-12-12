@@ -1,6 +1,25 @@
 # 从作者材料生成课程
 
-从本课要解释的知识关系出发，在已有计划记录「观察什么 → 固定什么、改变什么 → 为什么选择这个表示」。先核对起点、关键变化、边界的结果，再用正常构建入口产出正文与组件。正文就近给出完整示范及读图方法。只查索引命中的模式；独立选择构图。涉及连续空间、精确计算或文本辨析时，分别采用能表达该关系的图、模型或原文。课程原创资源留在作者目录。桌面验收检查分屏、放大、键盘和静态阅读。
+## 新课入口
+
+在含 `SKILL.md` 的 `teach-pro/` 根目录操作。先按学习目标及来源定范围，再写作者材料。相对路径以运行命令时的目录为起点，中文或含空格的路径请加引号。Python 3.10+ 可以用本机的 `python`、`python3` 或 Windows 的 `py -3` 调用。
+
+```sh
+python -B -X utf8 scripts/render_planned_course.py "<作者目录>" "<新课程目录>" --json
+python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
+```
+
+构建已包含严格结构检查。预览命令读取成品，列出入口、课页路径及实际互动和作答实例。若普通浏览器足够，直接打开报告所列课页并进行相称验证。需要可复用截图和操作记录时，使用下文的[浏览器记录](#浏览器记录)。续课沿用[续课协议](./LESSON-DELIVERY-POLICY.md)。
+
+## 视觉决策
+
+在已有 concepts.visualization、interactions 或可选 design 中，用一两句写清：研究什么对象及关系；初学者最容易误解哪一步；哪种位置、长度、角度、连线或原文高亮代表真实变量；改变什么、在哪里看到反馈、不变量是什么。正文给出读图任务及完整示范，不另建前置设计文档或强制字段。
+
+按[关系索引](template-library/INDEX.md#让图承载关系)选读一两个条目。Reuse 保留合适机制，Adapt 改表示，Compose 共用状态组合，Invent 原创：四者按适配平级选择，无命中即可原创。先确定图如何消除误解，再决定实现；不要因现成工作台而把所有关系做成表格或独立读数。表格适合精确数值与规则比较；空间、边界、共享引用等关系先直接画在对象上。颜色同时配合标签、线型或形状。
+
+可直接查看[同状态贴标与无效输入撤销示范](template-library/showcases/curated/local-shadow/component.js)及其[HTML片段](template-library/showcases/curated/local-shadow/fragment.html)：物距标记随挡板移动，影长贴近影端；无效输入撤销动态几何与读数，固定参照保留。迁移时可以改为明确标注“上一次有效状态”，但不能让旧图冒充当前输入。
+
+移除图解后，如果初学者必须在脑中重建关键关系，就把关系直接画出来。文字本身足够清楚时可直接使用静态表达。图形、公式、读数和解释使用同一状态或计算模型；先核对初始、一次有意义变化和关键边界，核心图占据可读区域，说明靠近所指对象。静态表达足够时采用静态图；确需连续变化或局部原创时沿用 V2 或局部组件协议。课程原创资源留在作者目录。
 
 
 接到请求后，先按 SKILL.md 判断交付方式。对新建的系统教程，作者负责讲授和取舍，渲染器负责把已审核的正文、计划、相邻课页、离线资源、保存与答疑装配成可运行工作区。
@@ -8,12 +27,12 @@
 ## 从零制作
 
 1. 确定本次要让学习者独立解释或完成的事，依照 [知识规划](./KNOWLEDGE-PLANNING-SPEC.md) 排章节、定深度。文档精读把原文章节、图表和公式各自映射到课内解释。若同一原句支撑后面几步推理，把原文放入 `blockquote`，用 `<mark id="…">原词</mark>` 标出条件或回指词，在关键推理处用 `<a href="#…">原词</a>` 回到对应位置。引用保留原字句。对适合默想的反例，可让读者先判断，再在下句给出解释。
-2. 创建作者目录，内含 `course.json`、`bodies/<id>.html` 和 `lesson-plans/<id>.json`。先完成正文中的直觉、示范和边界，再编题并反查每一步依据。可参考 [厨房比例的清单](./references/examples/recipe-ratios/course.json)、[正文](./references/examples/recipe-ratios/bodies/0001-scale-a-recipe.html) 和 [知识计划](./references/examples/recipe-ratios/lesson-plans/0001-scale-a-recipe.json)。例中厨用单位靠一张对照表就能讲清，因此没有增加操作控件。
+2. 使用下面清单直接创建作者目录，正文、计划与组件围绕同一知识模型形成一致版本；无需扫描脚本实现或遍历全部案例来发现作者入口。仅在字段或接口不明时查相应规范/一个完整例子。目录内含 `course.json`、`bodies/<id>.html` 和 `lesson-plans/<id>.json`。先完成正文中的直觉、示范和边界，再编题并反查每一步依据。可参考 [厨房比例的清单](./references/examples/recipe-ratios/course.json)、[正文](./references/examples/recipe-ratios/bodies/0001-scale-a-recipe.html) 和 [知识计划](./references/examples/recipe-ratios/lesson-plans/0001-scale-a-recipe.json)。例中厨用单位靠一张对照表就能讲清，因此没有增加操作控件。
 3. `course.json` 的 `slug/title/description` 是课程标识、标题和使命。`lessons` 按学习顺序列出 `id/title/summary/takeaway/review`。用章节点的 `question` 作目录标签，用正文的稳定 HTML id 作锚点。 目录标签和正文 H2–H4 只写标题文字，章节顺序号由共享脚本添加。打开课页后核对目录、对应标题各只显示一次编号。正文片段是作者准备的本地 HTML；把外部文档摘录转为纯文本或已清理的语义标记。按需添加 `references` 数组，每项给出 `id/title/description`，原文片段放在 `references/<id>.html`。页面可链接 `../reference/<id>.html#段落锚点`。选学材料可省略。
-4. 以 Skill 目录为当前目录运行下面命令。输出选一个新目录；命令已执行严格结构检查，并以 JSON 输出报告。作者可以先单页多章，也可按先修顺序列出多个正式页。
+4. 以 Skill 目录为当前目录运行下面命令。输出选一个新目录；命令已执行严格结构检查，并以 JSON 输出报告；成功后无需重复运行同一检查。失败时保留作者材料，按报告定位局部修复，仅重跑受影响构建。作者可以先单页多章，也可按先修顺序列出多个正式页。
 
 ```sh
-python -X utf8 scripts/render_planned_course.py references/examples/recipe-ratios ../kitchen-course --json
+python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-ratios" "../kitchen-course" --json
 ```
 
 学习者打开输出目录的 `index.html` 即可离线阅读、操作和保存作答。只需在纯离线环境写入课程目录时，用本机启动器并加 `--session-only`，跳过凭据依赖准备。标准渲染器已装配这一路径；离线要求无需因此重写服务、工具栏或设置。选用课内答疑时，学员在设置页配置后主动使用。学员明确要求移除答疑入口时，按本课需要局部调整并检查。长期私教继续原工作区时，沿用 [续课协议](./LESSON-DELIVERY-POLICY.md)，新增课页及其计划，保留历史题面与保存键，更新已生成页面的导航。通用渲染器用于创建全新工作区。
@@ -24,8 +43,30 @@ python -X utf8 scripts/render_planned_course.py references/examples/recipe-ratio
 
 ## 验收
 
-按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，核对常用窗口、分屏以及初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -X utf8 scripts/check_course.py <course> --strict-plans --json`。发布 Skill 时另跑整包测试与图库；普通建课只验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
+按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，核对常用窗口、分屏以及初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -B -X utf8 scripts/check_course.py "<课程目录>" --strict-plans --strict-exercises --json`。发布 Skill 时另跑整包测试与图库；普通建课只验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
 
 作者可以在正文的知识锚点插入局部图解标记，并在 views/课节ID/ 中提供同名数据文件。渲染器将状态编译为可离线阅读的图文，仅在有图解的页面引用增强脚本。文件格式、示例及计划字段见[作者接入说明](template-library/INDEX.md)。
 
 对需要组合视图或局部 JS 的单元，按[作者接入协议](template-library/extension/author.md)编写作者目录，使用同一构建和严格检查命令。
+
+
+### 浏览器记录
+
+交付先用现有桌面浏览器打开完整成品，依据实际机制核对初态、一次有意义变化及边界。静态教材重点核对阅读、引用与必要练习。已有 Python Playwright 与浏览器时，可用同一预览命令捕获页面错误和截图，省去临时服务、通用启动脚本及截图逻辑。普通构建只需 Python 标准库。命令支持指定本机 Chromium 系浏览器，默认用 Playwright 已配置的 Chromium。
+
+```sh
+python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html" --browser-out "<全新证据目录>" --width 800 --json
+```
+
+高风险互动可加 `--steps "<操作.json>"`。先选本课真实选择器，以预期的知识结果核对观察文本及截图。可选 `--browser "<本机浏览器可执行文件>"`。工具打开本地文件，屏蔽网页 HTTP(S) 请求，适用于离线教材。
+
+```json
+[
+  {"action":"fill","selector":"#example input","value":"3","observe":"#example output"},
+  {"action":"click","selector":"#example button","observe":"#example output"},
+  {"action":"press","selector":"#example button","value":"Enter"},
+  {"action":"observe","selector":"#example output"}
+]
+```
+
+截图目录需在课程与 Skill 之外。退出码 0 表示盘点成功或取得浏览器记录，1 表示页面或操作失败，2 表示参数或文件错误，3 表示请求的浏览器不可用。报告中的 `captured` 表示已执行并记录指定操作。知识正确性、视觉与学习流程仍须按课核验。无法运行浏览器时按报告手工步骤补验，并如实标记待验证项。服务同步等功能使用实际课程启动器单独验证。

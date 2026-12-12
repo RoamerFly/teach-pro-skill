@@ -75,7 +75,7 @@ class Page(HTMLParser):
 
     def handle_data(self, data):
         for node in self.stack:
-            if node.tag in {'h2', 'h3', 'h4', 'a'}:
+            if node.tag in {'h2', 'h3', 'h4', 'a'} or 'data-quiz-feedback' in node.attrs:
                 node.text.append(data)
 
     def handle_startendtag(self, tag, attrs):
@@ -174,6 +174,62 @@ def inspect_html(text):
     return page
 
 
+def exercise_warnings(page):
+    """Check declared exercise ownership and fallback structure, without judging the answer text."""
+    questions = [node for node in page.nodes if 'data-quiz' in node.attrs or node.attrs.get('data-exercise') == 'open']
+    if not questions:
+        return
+    ownership = {id(question): question for question in questions}
+    by_id = {node.attrs['id']: node for node in page.nodes if node.attrs.get('id')}
+
+    def owner(node):
+        return next((parent for parent in node.ancestors() if id(parent) in ownership), None)
+
+    def marked_feedback(node):
+        attrs = node.attrs
+        return (any(name in attrs for name in ('data-homework-feedback', 'data-answer'))
+                or 'answer' in (attrs.get('class') or '').split())
+
+    def closed_details(node, stop=None):
+        for container in (node, *node.ancestors()):
+            if container is stop:
+                break
+            if container.tag == 'details' and 'open' not in container.attrs:
+                summary = next(iter(container.children), None)
+                if summary is not None and summary.tag == 'summary':
+                    return True
+        return False
+
+    for question in questions:
+        children = [node for node in question.descendants() if owner(node) is question]
+        refs = set((question.attrs.get('aria-describedby') or '').split())
+        for field in children:
+            if field.attrs.get('data-save-key'):
+                refs.update((field.attrs.get('aria-describedby') or '').split())
+        referenced = [by_id[ref] for ref in refs if ref in by_id]
+        if not any('data-homework-question' in child.attrs for child in children) and not any(
+                (owner(ref) is None or owner(ref) is question) and 'hidden' not in ref.attrs and not marked_feedback(ref)
+                for ref in referenced):
+            yield (question.line, 'EXERCISE_QUESTION', '用 data-homework-question 标出题干，或用 aria-describedby 指向题干。')
+        for child in children:
+            if 'data-quiz-feedback' in child.attrs and (child.children or ''.join(child.text).strip()):
+                yield (child.line, 'EXERCISE_FEEDBACK_EXPOSED', '运行时反馈区初始应为空，静态解析应折叠。')
+        feedback = [child for child in children if marked_feedback(child) or child.tag == 'details']
+        if not any(closed_details(node, question) for node in feedback):
+            yield (question.line, 'EXERCISE_STATIC_FEEDBACK', '每道正式题内部须有默认折叠、可独立打开的 details/summary 解析。')
+
+    for node in page.nodes:
+        question = owner(node)
+        if not marked_feedback(node) and not (question is not None and 'data-content-panel' in node.attrs):
+            continue
+        if question is None:
+            if any(sum(id(child) in ownership for child in parent.descendants()) > 1
+                   for parent in node.ancestors() if parent.tag not in {'html', 'body', 'main'}):
+                yield (node.line, 'EXERCISE_SHARED_FEEDBACK', '疑似跨题共用解析；将反馈分别放入各正式题。')
+        elif not closed_details(node, question):
+            yield (node.line, 'EXERCISE_FEEDBACK_EXPOSED', '已标记的题目反馈须置于该题的默认折叠 details 内。')
+
+
 # Match an explicit heading marker, leaving years, version names and measurements alone.
 HEADING_PREFIX = re.compile(r'^(?:0[1-9][0-9]*[\s、．.)：:]|[1-9][0-9]?[、．)]|'
                             r'[1-9][0-9]?\.[ 　]+|第[一二三四五六七八九十百0-9]+[章节][\s：:])')
@@ -243,7 +299,7 @@ def visual_warnings(root, file, page, text):
     return warnings
 
 
-def check_course(root, strict_plans=False):
+def check_course(root, strict_plans=False, strict_exercises=False):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError('课程目录不存在')
@@ -282,6 +338,12 @@ def check_course(root, strict_plans=False):
             teaching_warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in visual_warnings(root, file, page, text):
             warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
+        if relative.startswith(('lessons/', 'practice/')):
+            for line, code, message in exercise_warnings(page):
+                if strict_exercises:
+                    issue(relative, line, code, message)
+                else:
+                    teaching_warnings.append({'file': relative, 'line': line, 'code': code, 'message': message})
         for line, code, message in page.issues:
             issue(relative, line, code, message)
         for view in (n for n in page.nodes if n.attrs.get('data-view-kind')):
@@ -432,10 +494,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('course', type=Path)
     parser.add_argument('--json', action='store_true', help='print JSON; does not write a report file')
+    parser.add_argument('--strict-exercises', action='store_true', help='require new-course formal exercise markup')
     parser.add_argument('--strict-plans', action='store_true', help='require teaching plans for all lesson pages, including legacy pages')
     args = parser.parse_args()
     try:
-        report = check_course(args.course, strict_plans=args.strict_plans)
+        report = check_course(args.course, strict_plans=args.strict_plans, strict_exercises=args.strict_exercises)
     except (ValueError, OSError) as error:
         print(json.dumps({'error': type(error).__name__, 'message': '无法读取课程公开文件'}, ensure_ascii=False))
         return 2

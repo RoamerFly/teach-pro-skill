@@ -1,8 +1,8 @@
 # 学途智伴 · Teach Pro
 
-完整本地课程支持 Windows、Linux 和 macOS 桌面浏览器，可分屏、缩放和键盘操作。分别运行课程目录中的 `start-course.cmd`、`start-course.sh`、`start-course.command`。静态 HTML 也可直接阅读。手机和平板仅可尝试静态查看，不列入正式支持。
+**1.2.3 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.3/Teach-Pro-1.2.3-skill.zip) · [更新说明与发布记录](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.3) · [已有课程升级](#已有课程升级)
 
-从零学一个主题时，学途智伴按前置知识串起讲解、算例和可操作的教材。长期跟学时，它再依据本地作答与疑难安排下一节正式课以及需要的补充课。当前开发版的生成方式见 [课程构建与验收](./teach-pro/AUTHORING.md)。
+从零学一个主题时，学途智伴按前置知识串起讲解、算例和可操作的教材。长期跟学时，它再依据本地作答与疑难安排下一节正式课以及需要的补充课。教学设计与生成流程见 [课程构建与验收](./teach-pro/AUTHORING.md)。
 
 学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，沿用其目标驱动、逐课 HTML 教学与学习记录指导后续课程的框架。在此基础上，我们完善了**主动访谈、学员画像、入门评估与阶段路线**，将续课细化为**正式课推进新目标、关联补充课巩固具体难点**，并依据解释、应用和迁移等作答证据调整讲解、难度与练习支架。
 
@@ -10,7 +10,9 @@
 
 对照基座 [6f7f783 快照](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 与本项目 **1.2.2 的21份教学规则文档**，逐段语义对照、按正文字符量加权估算：**约68%新增、27%实质改写、5%语义保留**，翻译和同义改写计入保留。运行层另新增 **13份源码、5,420行**，与教学正文分别统计。我们扩展了教学决策与证据协议，并实现交互组件、作答同步、课内答疑和完整的阅读导航运行层。统计范围、逐条对应及复算方法见[1.2.2内容对照记录](./evals/records/2026-12-04-upstream-content-comparison.md)。
 
-当前统一维护一个 **teach-pro Skill 包**：[下载统一包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)。中文名称、教学规则、课程模板与答疑功能集中在同一目录，适用于课程学习、备考与项目技能提升。最新正式发布仍为 [**1.2.2**](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.2.2)，当前统一包包含其后的开发改进。历史更新见 [1.2.2 更新说明](./docs/releases/1.2.2.md)。
+**1.2.3 更新要点**　按学习需求选择系统精讲、原文深读或专项答疑。图解可以跟着参数和步骤变化，练习支持逐题核对和重做。修复桌面分屏时的侧栏遮挡、交互算例边界错误，以及开放题打印时题干和书写区容易分离的问题。详见[完整更新记录](./teach-pro/CHANGELOG.md)。
+
+目标平台为 Windows、Linux 和 macOS 桌面。本轮在 Windows Chrome 验证交互和 PDF 输出，在 Windows 与 WSL2 运行回归。原生 Linux 与 macOS 桌面交互、TeleAgent 导入、在线答疑、系统密钥环及实体打印机尚未在本轮完成实测。
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [完整示例课程](./example/agent-security/README.md)
 
@@ -52,7 +54,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [统一 Skill 包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，或下载本仓库，将完整的 `teach-pro/` 目录导入 TeleAgent 等支持 Skill 的 Agent 环境，或放入该环境的技能目录。安装后启用“学途智伴”。所有使用场景采用同一份包，已有课程继续使用原课文、作答及聊天。
+下载 [1.2.3 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.2.3/Teach-Pro-1.2.3-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
 
 **快速安装**
 
@@ -117,7 +119,7 @@ cd teach-pro-skill/example/agent-security
 
 ### 图解与练习
 
-以下为 **1.2.2 当前界面截图**。统一编号的课程导航、带课号的冻结标题栏与居中阅读区围绕当前目标组织；图解穿插讲解，题旁入口打开作业弹窗，理解后留下作答记录。
+以下为 **1.2.2 历史界面截图**。统一编号的课程导航、带课号的冻结标题栏与居中阅读区围绕当前目标组织；图解穿插讲解，题旁入口打开作业弹窗，理解后留下作答记录。
 
 ![智鉴 Agent 第一课实录：左侧课程导航、顶部课内答疑入口与消息流程图解](./example/showcase/assets/course-preview.png)
 
@@ -163,7 +165,7 @@ cd teach-pro-skill/example/agent-security
 ## 已有课程升级
 
 安装新版 Skill 后，新生成课程使用新版模板。已有课程可用包内工具预览并更新八个共享界面资产（包含本次折叠恢复所需的 `tutor.js`）；工具保留原课文、作答、聊天与设置，并生成可回滚备份。
-
+新建课程使用当前模板。已有课程可用包内工具先预览共享资源的变动，确认范围后再应用。升级工具保留课文、作答、聊天与设置，并生成可回滚备份。
 在 Skill 根目录运行：
 
 ```sh
@@ -196,12 +198,12 @@ python scripts/build_release.py dist --ref HEAD --extract
 
 [Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建检查产物。普通更新只提交代码，不创建新版本。
 
-版本发布由项目负责人明确通知后执行：更新版本、更新记录与发布说明，完成验证，再手动运行工作流并显式启用 publish。推送代码或标签不会自动发布 GitHub Release。
+正式发布需项目负责人授权。确认版本、回归结果和安装包摘要后，再通过 GitHub Release 上传核验过的附件，或手动运行发布工作流并显式启用 publish。推送代码或标签不会自动发布。
 
 ## 文档与反馈
 
 - [Skill 使用说明](./teach-pro/README.md)
-- [1.2.2 发布说明](./docs/releases/1.2.2.md)
+- [1.2.3 发布说明](./docs/releases/1.2.3.md) · [1.2.2 历史说明](./docs/releases/1.2.2.md)
 - [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
 - [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
 - [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)
@@ -213,4 +215,4 @@ python scripts/build_release.py dist --ref HEAD --extract
 
 **教学视觉决策。** 新课、精读和续课先确定需要看见的对象、变化与不变量，再决定使用正文、静态示范或互动。按需查阅[开放式设计索引](teach-pro/template-library/INDEX.md)，可复用、改造、组合或直接创作课程局部图解。用可核算的状态检查图、读数与解释，正文保留完整推理。
 
-第四阶段开发版支持连续参数、多视图联动和课程自定义组件。示范可离线打开，旧课按原作答键继续学习。[浏览精品图解](teach-pro/template-library/showcases/README.md) · [实施记录](IMPLEMENTATION-REPORT.md) · [测试与截图](TEST-REPORT.md)
+图解支持连续参数、多视图联动和课程自定义组件。示范可离线打开，旧课按原作答键继续学习。[浏览精品图解](teach-pro/template-library/showcases/README.md) · [历史实施记录](IMPLEMENTATION-REPORT.md) · [历史测试与截图](TEST-REPORT.md)
