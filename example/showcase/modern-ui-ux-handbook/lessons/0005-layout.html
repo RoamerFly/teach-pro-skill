@@ -59,15 +59,33 @@
         <section class="content-section reading" id="s1"><h2>一个盒子占多少空间</h2>
 <p class="" id="p1-1">想象一张项目卡。文字所在区域是内容盒，文字离边框的距离叫内边距（Padding），框外推开邻居的空间叫外边距（Margin），父容器在相邻项目之间统一留出的距离叫间隙（Gap）。在默认内容盒计算中，声明宽 200，左右各内收 16，边框各 1，实际外沿宽 234。改用 border-box 时给定的 200 已包含内边距与边框，净内容剩 166。</p>
 <p class="" id="p1-2">对齐让眼睛能沿共同的边扫过去，留白（Whitespace）告诉人哪些信息属于一组。设计网格是对齐的参考线，可以把画布想成十二个栏（Column）。CSS Grid 是安排实际行列的浏览器工具。工具栏通常只有一个主方向，用弹性布局（Flex）让按钮按内容排布；垂直堆叠（Stack）把主方向换成从上到下。</p>
+
+<h3>拿一把尺子画三张卡</h3>
+<p id="why-1">先规定测量对象。设计师报给你的“宽 200”可能是从外边框量到另一边，也可能是能放文字的净宽。拿尺子标出边框两端和文字两端，两次测量相差的正是两侧内边距与边框。把这两种宽度混在一个算式里，很容易多扣一次。</p>
+<p id="case-1" class="demo">一行容器外宽 680，左右各留 20，三张卡之间各留 16。先得到净宽 640。三张卡只有两道缝，再减 32，剩下 608。均分后每张外宽约 202.67。卡内左右各留 16，边框各 1，实际文字可用约 168.67。若标题需要 180 才能完整显示，这个设计就必须允许换行或调整列数。</p>
+<p id="change-1">换成两张卡，一道缝只扣一次，每张可分到 (640 − 16) ÷ 2 = 312。给第三张卡另起一行的代价是页面变长，收益是标题和说明可以一起读完。拿最长的真实标题试排，通常比盯着空白线框更容易做选择。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>从内容推导断点</h2>
 <p class="" id="p2-1">分栏视图（Split View）让两个面板同时工作。主从结构（Master–Detail）强调左侧的选择决定右侧的详情，分栏只是呈现方式之一。让项目列表至少宽 190，编辑区至少宽 330，间距为 20，两侧总内边距 40。容器最小宽度是 580 像素。加大间距到 40，阈值跟着变成 600。</p>
 <figure class="pathfig"><figcaption>图解　/　分屏判断</figcaption><ol><li>读容器宽度</li><li>减边距与间隔</li><li>检查两栏下限</li><li>并排或堆叠</li></ol></figure><p class="demo" id="worked1">把宽度从 640 收到 590，再增大间距。原本能并排的内容改成上下排列，项目名称保留在编辑区附近。若改成等宽两栏，每栏都要容得下 330 像素的编辑区，阈值变为 700 加间距。连续伸缩叫响应式，越过断点（Breakpoint）切换到另一套组织方式体现自适应。浏览器放大后可用的布局像素也会减少，应测实际容器宽度。</p>
 <div id="lab-layout" data-interactive="local-layout" class="uxlab"><div class="uxcap"><b>LAB　05　/　Layout Studio</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">设宽 590、间隙 20，再改成 40，观察内容是否换行。</p><div class="uxlive"><div class="row"><label>宽度 <span data-k="widthV">590</span><input type="range" data-k="width" min="300" max="960" value="590" step="10"></label><label>间隙 <span data-k="gapV">20</span><input type="range" data-k="gap" min="4" max="48" value="20" step="2"></label><label>组织 <select data-k="mode"><option>主从</option><option>网格</option></select></label></div><div class="mock"><div>项目库<br>● 春季访谈<br>○ 校园生活</div><div><b>春季访谈 / 摘要</b><p>首个发现是大家常用搜索来找旧文稿。</p><div tabindex="0" class="wide">时间　　　　　编号　　　　　录音　　　　　摘要　　　　　状态</div></div></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　列表最小 190，编辑区最小 330，左右内边距共 40。 总需求从 580 变为 600，宽度受限时上下排列。</div></div>
+
+<h3>找到刚好放不下的那一刻</h3>
+<p id="why-2">断点最好能用一次具体失败来解释。把列表里的“访谈”换成“春季访谈记录待复核”，再让编辑区显示一条错误信息。逐渐缩小容器，记下首次出现遮挡、按钮掉到意外位置或需要横向拖动的宽度。</p>
+<p id="case-2" class="demo">按示例下限计算，容器为 579 时，扣掉 40 和 20 后只剩 519。列表占 190，编辑器只能得到 329，差 1 像素。到 580 时刚好满足两个下限，581 时多出的那 1 像素可以分给编辑器。把边界两侧都试一遍，才能发现程序把“大于等于”写成“大于”的错误。</p>
+<p id="change-2">如果工作台右侧突然打开宽 280 的答疑栏，浏览器外框宽度不动，编辑器的空间却缩小了。让组件依据自己的可用宽度切换，并验证收起答疑栏之后，刚才选中的项目、输入内容和光标位置是否仍可找到。</p>
+<h3 id="trace">断点该量窗口，还是量卡片所在的地方</h3><p>假设两张卡片各需要 280 像素，中间留 24，内容至少要有 584 像素。窗口宽 960，扣掉侧栏 240 和左右留白 64，剩下 656，可以排成一行。点开右侧检查器又用掉 200，只剩 456。外面的窗口宽度一次也没变，里面却已经缺了 128 像素。</p><p>如果这时只监听窗口宽度，最先坏掉的常常是卡片下面那行“导出并发送给协作者”。可以让卡片组观察自己的可用宽度，低于 584 就换行。用最长的真实文件名、放大后的文字、打开和关闭的侧栏各试一次。若标题可以正常换行，而按钮却被挤出画面，就从按钮组重新估算最小宽度。断点随内容调整，数值才有依据。</p><figure id="width-map" style="margin:1.3em auto;max-width:780px"><svg viewBox="0 0 720 264" style="width:100%;display:block" role="img" aria-label="同一窗口的两种布局。白色间隔是左右留白，绿色线段表示并排所需的宽度。" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="264" rx="15" fill="#f5f7fe"/><text x="25" y="38" fill="#203453" font-size="17" text-anchor="start">关闭检查器</text><text x="694" y="38" fill="#394bc6" font-size="18" text-anchor="end">可用 656</text><rect x="25.0" y="55" width="166.79999999999998" height="42" rx="5" fill="#334261"/><text x="108.39999999999999" y="82" fill="white" font-size="17" text-anchor="middle">侧栏</text><rect x="214.04" y="55" width="455.91999999999996" height="42" rx="5" fill="#394bc6"/><text x="441.99999999999994" y="82" fill="white" font-size="17" text-anchor="middle">内容</text><text x="25" y="148" fill="#203453" font-size="17" text-anchor="start">打开检查器</text><text x="694" y="148" fill="#ac3e18" font-size="18" text-anchor="end">可用 456</text><rect x="25.0" y="165" width="166.79999999999998" height="42" rx="5" fill="#334261"/><text x="108.39999999999999" y="192" fill="white" font-size="17" text-anchor="middle">侧栏</text><rect x="214.04" y="165" width="316.91999999999996" height="42" rx="5" fill="#ac3e18"/><text x="372.5" y="192" fill="white" font-size="17" text-anchor="middle">内容</text><rect x="553.1999999999999" y="165" width="139.0" height="42" rx="5" fill="#754d99"/><text x="622.6999999999999" y="192" fill="white" font-size="17" text-anchor="middle">检查器</text><path d="M214 221L620 221" stroke="#067368" stroke-width="3"/><text x="417" y="246" fill="#067368" font-size="17" text-anchor="middle">两张卡片至少需要 584</text></svg><figcaption>同一窗口的两种布局。白色间隔是左右留白，绿色线段表示并排所需的宽度。</figcaption></figure>
 </section>
 <section class="content-section reading" id="s3"><h2>选择滚动的主人</h2>
 <p class="" id="p3-1">固定定位（Fixed）通常跟视口保持位置，粘性定位（Sticky）在最近的相关滚动容器内抵达阈值才贴住。内容溢出（Overflow）时，把必须对齐的宽表格放进可聚焦的局部滚动区，让正文自然换行。标题贴顶后给跳转锚点预留高度，避免落点藏在标题下。</p>
 <p class="" id="p3-2">卡片布局适合比较独立项目。便当盒网格（Bento Grid）用不同跨度拼出主次，适合几块互相独立的概览。连续推理需要读者顺着因果走，层层套框会让读者反复判断阅读顺序。可以把同一组数据的概览放进卡片，进入详情后换成一条连续阅读线。</p>
+
+<h3>滚轮停在谁的上方</h3>
+<p id="why-3">在一个长页面中嵌入一张宽表。试着把鼠标放在表头上向下滚动，再移到表格外继续滚。若前一次只滚表内十行，后一次才滚整篇正文，读者需要先判断当前由哪块区域接管滚动。只有当表内独立浏览对任务有帮助时，这个额外判断才值得保留。</p>
+<p id="case-3" class="demo">一篇说明有一条高 64 像素的粘性工具栏。点目录跳转时，目标标题的上沿正好落在容器顶部，于是前 64 像素被遮住。给目标预留 64 像素遮挡高度，再加 12 像素阅读余量。让标题落在距顶部 76 像素处。用键盘从目录进入正文，检查标题和焦点环能否同时看见。</p>
+<p id="change-3">分屏时标题栏可能从一行变成两行，固定写死的 76 就不够了。再次测量实际遮挡高度，按当前高度调整预留值。若表格自己拥有滚动容器，还要分清这个标题属于表内还是表外，避免两个容器重复补偿同一段距离。</p>
+
 </section>
 <section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-8"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods" target="_blank" rel="noopener noreferrer">Relationship of grid layout to other layout methods - CSS | MDN</a> · CSS　网格和弹性布局维度</li><li id="source-9"><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener noreferrer">The box model - Learn web development | MDN</a> · CSS　内容区、内外边距与边框</li></ul><a href="../reference/atlas.html#entry-5">本章词汇</a>　<a href="../reference/briefs.html#entry-5">开发描述</a></section>
       </article>

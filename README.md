@@ -14,6 +14,10 @@
 
 [![现代 UI/UX 界面设计全书在线首页，含潮汐项目、交互演示与学习入口](./docs/handbook/home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
+**带着一个问题读一节**　[为什么内外圆角一样大，边距看起来却不齐？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0002-shape.html#trace) · [窗口没变窄，卡片为什么换行？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0005-layout.html#trace) · [放大白板，怎样让指针下的字留在原位？](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
+
+[![第 13 章实测画面，沿绿色竖线观察放大前后文字如何偏离指针，再通过平移恢复对齐](./docs/handbook/zoom-anchor.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0013-space.html#trace)
+
 **[试读第 7 章 · 从项目列表到批量操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html)**　用四份素材走完五节讲解。从[列表、卡片和表格的选择](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-layouts)开始，追踪排序后的勾选，再用[十万行虚拟列表实验](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0007-data.html#lab-window)观察屏幕实际绘制的范围。
 
 ### 点击画面，直接进入实验

@@ -61,15 +61,33 @@
 <p class="" id="p1-2">完整版可以采用主从视图。左侧列出项目，右侧保留文稿，上方显示当前项目和已选数量，底部只放一个主操作。小于内容所需宽度就上下排列。项目未命名时提示字段，任务运行时禁用重复运行，启用“停止”，审核时展示前后差异。选中状态用图标和文字一起表示，避免只靠底色。</p>
 <figure class="pathfig"><figcaption>图解　/　交付顺序</figcaption><ol><li>提出目标</li><li>拆分状态</li><li>描述边界</li><li>重放验收</li></ol></figure><p class="demo" id="worked1">第一次打开，输入“春季访谈”，创建项目。三条资料已选，开始后立即停止，核对原稿。再次运行到待审，先拒绝，确认草稿和结果分离。最后一次核对后批准，成果版本加一。偏好先选托盘，关窗后从托盘恢复，看到同一个版本。若在运行中选择退出，先询问是否停止本地任务。用下方小样演练整条路径，四个阶段共享同一份状态。</p>
 <div id="lab-brief" data-interactive="local-brief" class="uxlab"><div class="uxcap"><b>LAB　18　/　潮汐 · 项目实战</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">先创建项目，再生成、拒绝或批准。切到托盘后恢复。全程本地模拟。</p><div class="uxlive"><div class="row"><label>项目名 <input data-k="name" value="春季访谈" maxlength="25"></label><button type="button" data-k="create" class="hot">创建项目</button><label>关闭策略 <select data-k="pref"><option>托盘</option><option>退出</option></select></label><button type="button" data-k="close" class="">关闭窗口</button><button type="button" data-k="resume" class="">恢复</button></div><div class="studio" data-k="board"><div class="bar"><b data-k="project">春季访谈</b>　 /　3 份素材　·　本地模拟</div><div class="cols"><div><small>− 当前成果</small><p data-k="saved"></p></div><div><small>＋ 拟写入摘要</small><p data-k="draft"></p></div></div><div class="row"><button type="button" data-k="go" class="hot">运行</button><button type="button" data-k="stop" class="">停止</button><button type="button" data-k="approve" class="">批准写入</button><button type="button" data-k="deny" class="">拒绝</button></div><div data-k="log"></div></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　已选三段匿名访谈，成果区显示旧版。 停止保留已到文字，拒绝不写入；批准当前任务后版本号才增加。</div></div>
+
+<h3>在动手之前写下完成证据</h3>
+<p id="why-1">把“成功”拆成用户能逐项指出的事实。刚建好项目，能指出项目名和三份来源。生成结束，能指出一份尚待核对的候选。批准之后，能指出正式成果的新版本。最后关窗再返回，能找到同一份成果。这几项检查决定了原型至少需要显示哪些东西。</p>
+<p id="case-1" class="demo">在纸上画两个方框，左边写“当前稿 v1”，右边留给候选。生成时只填右边，拒绝时在右边标记未采用，左边保持不动。再次生成并批准后，把这次候选复制到左边，写成 v2。此时合起纸页再打开，先从左边找成果。整个练习只用两张纸，就能检验生成与保存是否被错误地合并成一步。</p>
+<p id="change-1">若希望程序在关闭进程后仍保留成果，单靠页面内的两个框不够。再画一个持久存储位置，注明何时写、何时读、失败时如何保留草稿。把“托盘恢复”和“结束程序后重新启动”写成两条不同的验收路径，避免拿窗口重现替代数据恢复。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>交给 AI 的四份约定</h2>
 <p class="" id="p2-1">下方原型只演练单个项目的关键路径。成果与候选区在宽屏并排，窄窗上下排列。关闭策略是本页临时选项，持久化与未保存保护可回第十四章单独体验。</p>
 <p class="" id="p2-2"><strong>交互规格（Interaction Specification）</strong>写行为。为创建、提交、停止、审批和退出分别写前提、事件、允许的下一状态、焦点与失败恢复。<strong>动效规格（Motion Specification）</strong>写可观察的变化。内层以中心缩放到 0.96，用 90 毫秒缓出，松开在 160 毫秒恢复，取消统一归位。键盘激活沿用原生提交，减弱动态时只改填色。</p>
 <p class="" id="p2-3"><strong>组件约定</strong>指定基础与语义令牌、变体和键盘名称。使用实心主操作、描边次操作、独立危险色，数值集中管理。<strong>验收标准（Acceptance Criteria）</strong>用“给定条件、执行动作、观察结果”写成可判定句。例如给定正在运行的第 7 号请求，按停止后即使旧结果到达，成果区仍保留原版，草稿标出中断。这里的时间参数是设计起点，应用端要根据真实负载验证。</p>
+
+<h3>把一句形容词改成四项约定</h3>
+<p id="why-2">先保留用户原话“希望它有高级感”。找出这个词在当前工作里指向的困难。若用户说“每次摘要开始刷新，我就不知道刚才看的那一行去哪了”，具体目标已经出现。优先解决阅读位置和稿件身份，再谈材质和速度。</p>
+<p id="case-2" class="demo">可以把需求改写为“在同一项目里对照当前稿和候选稿。当前稿固定，候选分段到达。用户向上滚动时暂停跟随，显示回到最新。完成后由本人批准，成功才更新正式版本。”这段话已经指定对象、过程、例外和成功条件。接着在组件约定里补齐两个区域的标题、键盘顺序与窄屏布局，交付时可逐项核查。</p>
+<p id="change-2">若只能容纳一栏，保留两个有明确名称的切换入口，各自记住滚动位置。原来的左右同时比较要改成切换比较，于是还需要保留改动摘要，帮助读者记住刚才看了什么。改布局会改变比较成本，要连同交互约定一起更新。</p>
+
 </section>
 <section class="content-section reading" id="s3"><h2>如何审查第一版</h2>
 <p class="" id="p3-1">依次看入口是否可发现、信息是否有先后、控件是否兑现承诺、键盘能否走通、过渡能否中断、失败是否可恢复、刷新后能否解释状态。让 AI 给出每一项的复现步骤。若两个窗口都能批准同一份旧稿，反馈可以写成“在窗口乙修改后，窗口甲仍可覆盖新版。提交前比较版本，不一致就展示最新差异并要求重审”。这比“再可靠一点”提供了可以重现的条件和完成标准。</p>
 <p class="" id="p3-2">交付时把浏览器原型和真实集成分开验证。原型可以证明路径可走，真实程序还要验证文件写入、系统恢复入口和权限检查。带走下方的规格，替换对象与参数，再把检查结果反馈给执行者。</p>
+
+<h3>给第一版安排一次故意失败</h3>
+<p id="why-3">先选一个能暴露多种错误的测试。让项目生成一半时停止，立刻再运行一次。第一轮残留的文字、第二轮的状态和正式稿号都能在同一屏里观察。测试前记下预期，避免看到结果后才临时解释它为什么合理。</p>
+<p id="case-3" class="demo">从 v1 开始。第一轮停止后检查正式稿仍是 v1，第二轮拒绝后还是 v1。第三轮批准一次，正式稿变成 v2。此时再次尝试原来的批准动作，确认没有发生第二次写入。选择隐藏到托盘再恢复，核对项目名、稿号和文本三项。如果版本正确但内容来自第一轮，就应追查任务编号与候选绑定。</p>
+<p id="change-3">把测试换成键盘操作和窄窗口，再走一次同样的决策路径。若无法到达批准按钮，记录最后一次能看见焦点的位置、下一次按键和实际落点。把这三项连同预期结果交给开发者，比“键盘不好用”更容易复现。现在你已经可以把最初的一句愿望写成能实现、能演示、也能验收的设计说明。</p>
+
 </section>
 <section class="exercise-card" id="task-brief" data-exercise="open" data-difficulty="medium" data-homework-title="选做 · 把停止写进交付条件"><h3>选做 · 把停止写进交付条件</h3><p data-homework-question>同伴说“生成摘要时加个停止键”。请补齐出现时机、停止后的稿件处理、一次迟到响应的验收方法。</p><div data-homework-response><label for="answer-brief">你的判断与依据</label><textarea id="answer-brief" data-save-key="modern-ui-ux-0018-brief" rows="3"></textarea><details data-homework-feedback><summary>核对解析</summary><p>进入生成态显示可用的停止按钮。停止时结束本次接收并保留原稿，已生成片段单独标注。开始第二次任务，再模拟第一次回调，按任务编号拒绝过期结果，核对两份文字都没有被旧响应覆盖。</p></details></div></section><section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-33"><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" target="_blank" rel="noopener noreferrer">Understanding Success Criterion 4.1.3: Status Messages | WAI | W3C</a> · WAI WCAG 2.2 解读　进度与状态消息的识别</li><li id="source-34"><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" target="_blank" rel="noopener noreferrer">[Draft] Easy Checks – A First Review of Web Accessibility | Web Accessibility Initiative (WAI) | W3C</a> · WAI　键盘与可见焦点检查</li></ul><a href="../reference/atlas.html#entry-18">本章词汇</a>　<a href="../reference/briefs.html#entry-18">开发描述</a></section>
       </article>

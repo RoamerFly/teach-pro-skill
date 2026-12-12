@@ -60,6 +60,12 @@
 <p class="" id="p1-1">一次按下就执行命令，适合按钮（Button）；去另一个地址，优先链接（Link）。图标按钮（Icon Button）只省略可见文字，仍需可访问名称。切换按钮（Toggle Button）维持按下或未按下的选择，例如“固定”；分裂按钮（Split Button）把高频默认命令与旁边的更多选项分成两个命中区。浮动操作按钮（FAB）把重要动作悬置在内容上，必须给正文与滚动末尾留位置。</p>
 <figure class="pathfig"><figcaption>图解　/　选型顺序</figcaption><ol><li>用户想改什么</li><li>是否互斥</li><li>何时生效</li><li>检查读回值</li></ol></figure><p class="demo" id="worked1">为“运行摘要”逐层选型。先定为一次执行，排在本页主操作。用实心底提高强调，外形取胶囊，填充用不透明色。按下视觉层缩到 96%，松开复原。发出请求后显示等待，防止重复执行。若要多一种“仅提取标题”，可把右端分出菜单，左边仍直接运行。换了功能结构，圆角与颜色都可以保持原样。</p>
 <div class="matrix"><table><tr><th>维度</th><th>常用选择</th><th>怎样检查</th></tr><tr><td>角色</td><td>执行、切换、分裂</td><td>点击之后是事件还是持续值</td></tr><tr><td>优先级</td><td>主要 Primary、次要 Secondary、三级 Tertiary</td><td>第一眼看向哪项</td></tr><tr><td>强调</td><td>实心 Filled、描边 Outlined、文字 Text、浅色底 Tonal、弱背景 Ghost</td><td>移开指针后边界怎样表达</td></tr><tr><td>几何与材质</td><td>圆角、胶囊、圆形与实色、玻璃</td><td>轮廓和背景分别改变</td></tr><tr><td>状态与动画</td><td>聚焦、按压、忙碌与缩放、波纹</td><td>按住、松开、取消各看到什么</td></tr><tr><td>实现与操作</td><td>原生按钮、CSS 外观、脚本业务状态</td><td>键盘能否完成，焦点是否可见</td></tr></table></div><p class="" id="p1-3">按钮组（Button Group）只是把相关动作摆在一起。分段控件（Segmented Control）用相接的小段表示少量关联选项，单选时可用单选组表达语义。切换“按天／按周”立即改变预览；在提交表单里选一个配送方式，则把互斥的单选项（Radio Button）完整列出，让人比较说明。</p>
+
+<h3>写下控件按过之后的值</h3>
+<p id="why-1">把每个入口翻译成一句完整的话。运行摘要是“现在执行一次”，固定项目是“这个项目以后一直靠前”，查看帮助是“去另一个地址”。三张截图中的蓝色圆角外框可以完全相同，按下后需要验证的事实却不同。</p>
+<p id="case-1" class="demo">把“固定”做成切换按钮。首次按下后，记录固定状态，列表位置改变，按钮保持选中。移开鼠标再回来，仍能看见选中。再次按下，状态恢复。若只是在点击的一瞬间变深，用户下一次打开列表就得靠记忆判断。给切换按钮保持稳定名称，并把按下状态交给辅助技术读取。</p>
+<p id="change-1">如果这条命令变成“把当前片段放到列表首位一次”，执行后用户仍可以重新排序。此时持续点亮的固定图标会暗示一种并不存在的长期规则。改用一次性命令，并在操作结束后展示新位置和撤销入口。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>先决定改变何时生效</h2>
 <p class="" id="p2-1">开关（Switch）表达持续的开与关，常用来立即应用设置。复选框（Checkbox）表达选中一项，可用于多选、同意条款或稍后一起提交。若“自动保存”打开就开始生效，轨道上的滑块柄应立即移动。若只是把“同时导出原文”纳入下次导出，复选框让人知道这是一组条件。视觉也可以用开关，但务必交代何时生效。</p>
@@ -67,10 +73,22 @@
 <p class="" id="p2-3">用两个滑块定义一段录音的起止时间。把起点拖过终点，观察起点停在边界。两端相等时选择长度为零，若导出要求非空，应在确认前说明并阻止空片段提交。这里截取范围独立演示，确认只记录是否附原文。</p>
 <p class="demo" id="worked2">采样强度从 10 到 90，步长 5。手指或鼠标到达轨道四分之一处，先算 10＋0.25×80＝30，再按步长对齐。用方向键向右一次到 35。需要准确设为 33 时，先问业务是否允许这个精度，再决定把步长改小或配一个数值框。数值步进器（Stepper）适合逐次加减整数，如导出份数。</p>
 <div id="lab-controls" data-interactive="local-controls" class="uxlab"><div class="uxcap"><b>LAB　06　/　开关与滑块</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">快速切换自动保存，再用方向键调整强度。勾选原文，观察提交前后的区别。</p><div class="uxlive"><div class="art"><div class="row"><button type="button" role="switch" aria-checked="false" aria-label="自动保存" data-k="switch"><i></i></button><b data-k="bool">自动保存 · 关</b></div></div><div class="row"><label>强度 <span data-k="amountV">30</span><input type="range" data-k="amount" min="10" max="90" value="30" step="5"></label><label><input type="checkbox" data-k="raw"> 下一份附原文</label><button type="button" data-k="save" class="hot">确认导出</button></div><div class="grid"><label>片段起点 · 秒 <span data-k="loV">20</span><input type="range" data-k="lo" min="0" max="100" value="20" step="1"></label><label>片段终点 · 秒 <span data-k="hiV">75</span><input type="range" data-k="hi" min="0" max="100" value="75" step="1"></label></div><div class="interval"><i></i></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　自动保存关闭，采样强度 30，导出条件尚待确认。 开关立即改变布尔值，复选只修改下一份导出，强度每档改变 5。</div></div>
+
+<h3>两个值相遇时先保住含义</h3>
+<p id="why-2">截取音频时，“起点”和“终点”各有身份。两只柄相遇以后，一种设计让它们在边界停住，另一种让两只柄越过并交换角色。两种设计都能算出一个区间，但对正在用键盘微调某一端的人，交换焦点含义的代价很高。</p>
+<p id="case-2" class="demo">先在纸上设起点 20 秒，终点 35 秒，片段长 15 秒。把起点向右推到 40 秒。本例将起点限制到 35，长度变成零。若要求片段至少长 2 秒，起点最多只能到 33。向用户解释“至少保留 2 秒”，比让手柄无声地停住更容易理解。</p>
+<p id="change-2">若两个值代表最低预算和最高预算，允许相等可能表示一个确定金额。复用相同双柄外观时，给音频的最短时长规则就不该一起搬过来。先写出两个值之间允许的关系，再决定边界怎样响应。</p>
+
 </section>
 <section class="content-section reading" id="s3"><h2>输入自由度与选择负担</h2>
 <p class="" id="p3-1">单行文本框（Text Field）接收项目名，多行文本区（Text Area）接收长备注。下拉选择（Select）适合稳定的小集合。组合框（Combobox）把当前值和弹出列表结合，可设计为可编辑或只选。自动完成（Autocomplete）在输入时补出候选，它是一种行为。搜索框（Search Field）用词查找对象，允许结果为空。输入“法”可能是在找已有法语模型，也可能要新增标签，先确定能否提交列表外的词。</p>
 <p class="" id="p3-2">标签（Tag）标注类别，紧凑的词块（Chip）还可以筛选或移除。徽标（Badge）附在对象旁提示数量或状态，头像（Avatar）提示归属，分隔线（Divider）标出组界。把三者都画成胶囊并不会让它们获得同样行为。给可移除标签一个名为“移除法语”的操作，未读数量则直接随收件箱名称读出。</p>
+
+<h3>候选决定了能提交什么</h3>
+<p id="why-3">给一段录音选识别语言，和给它加一个自定义标签，看上去都可以有一个输入框、一个候选列表。真正的差别出现在输入完最后一个字，候选列表却为空的那一刻。先设计这个分支，控件选择就清楚多了。</p>
+<p id="case-3" class="demo">在语言框输入“法”，从列表选“法语”，界面展示中文名称，保存时记录对应语言标识。若输入一段没有匹配的文字就离开，保留输入、提示必须选一项，继续提供查看全部语言的入口。对标签框，同样的空结果可以显示“新建标签”，让用户明确确认后再把它变成可移除的词块。</p>
+<p id="change-3">输入了空格或同一个词两次时，先约定如何清理首尾空格、怎样判断重复。比如“访谈”和“访谈 ”归为同一项，第二次确认时把焦点移回已有标签并说明已存在。这样读者分得清没有结果、尚未创建和已经存在三种情况。</p>
+
 </section>
 <section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-2"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener noreferrer">Button Pattern | APG | WAI | W3C</a> · ARIA APG　动作、切换与键盘激活</li><li id="source-10"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/" target="_blank" rel="noopener noreferrer">Switch Pattern | APG | WAI | W3C</a> · ARIA APG　二态开关语义</li><li id="source-11"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" target="_blank" rel="noopener noreferrer">Combobox Pattern | APG | WAI | W3C</a> · ARIA APG　组合框与弹出选择</li><li id="source-12"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" target="_blank" rel="noopener noreferrer">Slider Pattern | APG | WAI | W3C</a> · ARIA APG　滑块键盘及上下限</li></ul><a href="../reference/atlas.html#entry-6">本章词汇</a>　<a href="../reference/briefs.html#entry-6">开发描述</a></section>
       </article>

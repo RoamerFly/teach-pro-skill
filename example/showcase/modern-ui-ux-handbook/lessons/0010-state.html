@@ -59,15 +59,33 @@
         <section class="content-section reading" id="s1"><h2>眼睛看到的变化持续多久</h2>
 <p class="" id="p1-1">默认（Default）是没有额外交互时的外观。指针经过产生悬停（Hover），按住时可见按压（Pressed），网页的 :active 通常只覆盖激活过程。焦点（Focus）表示哪个元素会接收键盘输入，:focus-visible 让浏览器根据输入方式决定何时显出焦点环。Tab 移到复选框时，勾选值还没有改变。</p>
 <p class="" id="p1-2">标签的已选（Selected）、复选框的已勾选（Checked）和切换按钮的持续按下各有语义。禁用（Disabled）阻止操作，原生禁用按钮通常跳过 Tab 顺序；只读（Read-only）的文本仍可聚焦复制。如果使用 aria-disabled 保留焦点，还需脚本拦截执行并说明原因。</p>
+
+<h3>把同时存在的状态分层</h3>
+<p id="why-1">移开鼠标，观察哪些变化仍在。把光标移到另一个控件，再看哪些变化仍在。最后关掉页面重新进入，检查保存下来的值。三次观察回答三种不同的问题，指针在哪里、键盘接下来作用于谁，以及用户先前做了什么决定。</p>
+<p id="case-1" class="demo">做一个已固定的项目。按 Tab 聚焦固定按钮，按钮应同时保留选中底色和焦点环。鼠标移入加一点明度，按住出现短暂下沉。把指针移开并取消这次按压，下沉消失，固定状态仍在。此刻若只有一张写着“激活”的素材图，开发者就无法知道到底该恢复哪一层。</p>
+<p id="change-1">换成等待中的“运行”。系统要防重复提交，但仍需让正在使用键盘的人知道发生了什么。可以保留焦点、宣布忙碌，并在事件处理处拒绝重复请求。若使用原生禁用导致控件退出键盘顺序，就在可感知的状态区说明原因和下一步。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>按下为何还不算提交</h2>
 <p class="" id="p2-1">指针事件（Pointer Events）把鼠标、笔等输入统一起来。按下时缩小绘制层，抬起或收到 pointercancel 时复原，让原生按钮的 click 统一负责激活。Space 通常在松开时激活按钮，Enter 常在按下时激活。若给按键和 click 都写提交逻辑，一次操作可能提交两次。</p>
 <figure class="pathfig"><figcaption>图解　/　取消路径</figcaption><ol><li>空闲</li><li>按下</li><li>移出松开</li><li>取消提交</li></ol></figure><p class="demo" id="worked1">空闲时键盘激活“运行”，请求计数从 0 到 1，界面进入等待（Pending），按钮保持焦点但拒绝第二次提交。收到失败（Error）后给出重试入口，第二次请求成功（Success）才更新结果。若返回的是有效空集合，应显示空内容（Empty）并引导改变条件。加载（Loading）描述正在获取数据，失败与空结果要给不同出口。</p>
 <div id="lab-state" data-interactive="local-state" class="uxlab"><div class="uxcap"><b>LAB　10　/　State Matrix</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">按住再拖出释放；试空格、回车、模拟失败与等待期间重复操作。</p><div class="uxlive"><div class="row"><label><input type="checkbox" data-k="fail"> 模拟失败</label><label><input type="checkbox" data-k="off"> 禁用</label></div><div class="art"><button type="button" class="hot" data-k="go"><span>运行</span><i></i></button><div class="row"><b data-k="hover">悬停</b><b data-k="press">按压</b><b data-k="focus">焦点</b><b data-k="busy">等待</b></div></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　焦点与悬停可以共存，计数只在激活时更新。 忙碌期间的激活被拦截。取消只清除按压，失败可重试。</div></div>
+
+<h3>把一次点击慢放</h3>
+<p id="why-2">把按下想成提出意向，把松开并完成激活想成确认。两者之间有一小段反悔空间。界面可以在按下时立即给出触感般的视觉回应，把会改变数据的动作交给最终激活事件。这样做也让同一份业务逻辑可以接受键盘激活。</p>
+<p id="case-2" class="demo">在纸上记两个数，视觉按压标志和已发请求数。初始是“关、0”。指针按下改成“开、0”，拖到外面释放并取消就回到“关、0”。正常激活才进入“关、1”。若开发者同时在按下和点击两个地方提交，正常路径会得到 2；若只在按下提交，取消路径也会得到 1。</p>
+<p id="change-2">再用空格完成一次操作。键盘可能没有任何指针移动，界面仍应能运行。让原生按钮负责键盘到激活的转换，再给统一的激活处理函数加忙碌检查。把视觉动作与数据动作分开后，通过减少动效也不会改变请求次数。</p>
+
 </section>
 <section class="content-section reading" id="s3"><h2>把允许的变化画成状态机</h2>
 <p class="" id="p3-1">状态机（State Machine）列出有限状态与允许的转换。写成“当前状态＋事件＋条件 → 新状态”。只有空闲或可重试时才接纳运行，等待时只响应本次任务的结束或取消。互斥状态用一个字段表达，可同时成立的焦点和悬停则独立。否则几个真假变量可能拼出“同时成功和失败”。</p>
 <p class="" id="p3-2">事件还会沿页面结构传播，内层按钮的点击可能冒泡到整行。阻止默认行为（例如表单跳转）和停止传播是两项决定。让外层只响应非按钮区域，再检查文字、辅助语义、业务值与刷新后读回的数据。勾选已变而保存失败时，明确保留草稿或回退到已保存版本。</p>
+
+<h3>用非法路径检验状态机</h3>
+<p id="why-3">先给每个状态写一句能观察的事实。空闲表示可以发起任务，等待表示已有任务在途，失败说明已经得到明确失败结果，成功则有可用成果。若把“过了一会儿”也算成功，慢网络会让界面在结果尚未出现时提前亮起对勾。</p>
+<p id="case-3" class="demo">沿着“运行 → 再次运行 → 失败 → 重试 → 成功”逐步记录请求数。第一次运行得到 1。第二次处于等待，只更新说明，计数仍为 1。失败使重试入口可用，计数不变。重试后为 2，成功后仍为 2。把这串数写成 1、1、1、2、2，下次改了动画也能核对业务行为。</p>
+<p id="change-3">假设第一次请求迟迟没有响应，允许重新发起后，旧请求才返回。仅凭当前处在等待就接受结果，会把旧消息交给新任务。每次发起时给任务一个编号，收到结果时先对编号，再核对当前状态。第十七章会用流式摘要把这个分支走完。</p>
+<h3 id="trace">一次请求为什么只能结算一次</h3><p>沿着时间写一条演练记录。0 毫秒按下，80 毫秒松开并发出请求 A，300 毫秒点击取消，600 毫秒收到 A 的完成通知。若界面只是把每条消息直接显示出来，就会先写“已取消”，随后突然写“已完成”。把 300 毫秒处的文字换成“正在请求取消”，直到后台告诉你哪个操作先完成。</p><p>再设想后台在 400 毫秒确认已经取消，随后到的是旧进度事件。此时任务已经有了结论，旧进度不能把它拉回运行中。新一轮导出要领新的编号。拿两支笔分别圈出属于 A 和 B 的通知，你会看到状态机除了决定下一步去哪里，还要判断消息该交给哪一次操作。</p>
 </section>
 <section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-2"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener noreferrer">Button Pattern | APG | WAI | W3C</a> · ARIA APG　动作、切换与键盘激活</li><li id="source-19"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" target="_blank" rel="noopener noreferrer">Pointer events - Web APIs | MDN</a> · Web API　捕获指针与取消</li></ul><a href="../reference/atlas.html#entry-10">本章词汇</a>　<a href="../reference/briefs.html#entry-10">开发描述</a></section>
       </article>

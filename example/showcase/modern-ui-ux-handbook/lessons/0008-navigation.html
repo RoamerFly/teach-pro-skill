@@ -59,14 +59,32 @@
         <section class="content-section reading" id="s1"><h2>先决定找东西的依据</h2>
 <p class="" id="p1-1">信息架构（Information Architecture）决定对象如何命名、分组与关联。导航（Navigation）把这些关系变成可走的路径。编辑者一天围绕一个项目切换素材、草稿和结果，适合以项目为根。审核者要跨项目处理待审项，适合把“待审、退回、完成”放在第一层。两条路可以打开同一个对象，保存时用同一个标识。</p>
 <p class="" id="p1-2">侧栏（Sidebar）常驻全局入口。窄导航轨（Navigation Rail）保留少数图标与当前态。页内标签（Tabs）在同一对象的关联面板间切换。菜单栏（Menu Bar）按类别列命令，工具栏（Toolbar）让常用动作直接可见。桌面 Dock 通常帮助启动或切换应用。先确定范围，再决定把命令放在哪里。</p>
+
+<h3>先画两条到达同一处的路</h3>
+<p id="why-1">想象文件柜里只有一份“春季访谈”。编辑者记得项目名，审核者只记得昨天有一份材料等他签收。如果把文件复制两次，改完一份后另一份很容易过期。把两种入口都指向同一个对象，才能保留各自熟悉的找法，又让修改只发生一次。</p>
+<p id="case-1" class="demo">给这份项目一个稳定编号 P17。编辑者从“项目库 → 春季访谈 → 批注”进入，审核者从“待审 → 昨日提交 → 春季访谈”进入。请沿两条路各改一次同一条批注。第二个人打开后应看到第一次修改。再让项目改名，编号不变，两个入口的名称都随之更新。这几步能把导航图和数据关系放到一起检验。</p>
+<p id="change-1">现在审核完成了，项目从待审列表消失。它的地址仍可在项目库里打开。给审核者一个“已处理，查看项目”的落点，解释为什么刚才那一行没有了。若把离开某个分类误当成对象被删除，系统就会错误地给出“文件不存在”。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>上一级和上一步</h2>
 <p class="" id="p2-1">路由（Route）把可访问地址对应到内容。面包屑（Breadcrumb）列出层级祖先。历史记录（History）按访问先后排列，可能跨越不同目录。标签栏一般保留当前项目，切换频繁且内容轻时可以让方向键移动焦点并自动切换；载入慢时可等 Enter 确认。需要分享特定面板时，再把标签也写入地址。</p>
 <figure class="pathfig"><figcaption>图解　/　返回轨迹</figcaption><ol><li>待审列表</li><li>打开详情</li><li>返回上一步</li><li>保留筛选</li></ol></figure><p class="demo" id="worked1">从“待审”打开“春季访谈”，查看“批注”，再按工作台内的返回。返回应落在“待审”，列表的筛选与滚动位置仍在。若点击面包屑中的“项目库”，则进入这个项目的上级。实验用内存栈模拟路径，切换页内标签不压栈，浏览器的返回键继续管理课页本身。</p>
 <div id="lab-navigation" data-interactive="local-navigation" class="uxlab"><div class="uxcap"><b>LAB　08　/　路径回放</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">先从待审打开项目，换到批注，比较返回与点项目库。</p><div class="uxlive"><div class="row"><button type="button" data-k="back" class="">← 返回</button><button type="button" data-k="inbox" class="">待审</button><button type="button" data-k="lib" class="">项目库</button></div><div class="art"><b data-k="trail"></b><button type="button" data-k="open" class="hot">打开春季访谈 →</button><div data-k="tabs" role="tablist" aria-label="报告视角"><button type="button" role="tab" data-k="summary">摘要</button> <button type="button" role="tab" data-k="note">批注</button></div><div role="tabpanel" data-k="panel" id="lab-navigation-view"></div></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　栈底是待审列表。 换页签维持当前路径；按返回会弹出一次页面访问。</div></div>
+
+<h3>画出访问栈</h3>
+<p id="why-2">把一次访问写在便签上，新访问的页面放在最上面。按返回就取走最上面的一张，露出之前那张。这种最后放入、最先取出的记录方式叫栈。每张便签上除了地址，还能写筛选词、选中行和滚动位置。返回时恢复这些值，用户才知道自己接下来该看哪一条。</p>
+<p id="case-2" class="demo">假设你从项目库进入待审，再查看一份摘要。先写三张便签。接着在摘要里切换“原文”和“批注”五次。实验把标签记在当前便签上，栈仍然只有三张。因此按一次返回就能回到待审。如果每次切换都新增一页，连续返回五次还在同一份摘要里。两种结果取决于你把什么当成一次访问。</p>
+<p id="change-2">从同学发来的链接直接打开批注，栈里只有一张便签，页面仍有上级项目。此时可以显式提供“回到项目”，把应用内返回留给真正存在的历史。浏览器自己的返回仍按浏览器历史工作。试着把链接放到新窗口，看页面有没有独立于访问历史的出口。</p>
+<h3 id="trace">返回时把阅读位置也还给用户</h3><p>假设你筛出“本周”，按时间倒序找到第 24 条访谈，打开后听了半分钟。返回时列表虽然还在，筛选却恢复为“全部”。对程序来说路径对了，对读者来说刚才花时间找到的位置已经丢失。把列表状态写成三项，筛选为本周，排序为时间倒序，屏幕上沿紧挨着记录 A24。</p><p>等你听完，队友在顶端新增了两条。若只记“第 24 行”，滚回去就会看见另一个人。恢复时先按原条件取回列表，再查 A24 的位置，最后恢复它离屏幕上沿的距离。若 A24 已被归档，就定位到旁边仍在的记录，说明原条目去了哪里。</p><p>有个容易忽略的次序。列表还没加载就恢复滚动，页面可能只有一屏高，浏览器把滚动位置限制在零。等到目标条目进入布局后再定位，键盘焦点也放回原来的详情入口。按一次向下键，能接着检查下一条，才算把任务接上。</p>
 </section>
 <section class="content-section reading" id="s3"><h2>缩窄时留下方向</h2>
 <p class="" id="p3-1">折叠侧栏会让出布局空间，抽屉（Drawer）覆盖正文则要考虑遮挡、关闭和焦点去向。持久化用户上次的展开偏好，临时分屏只改本次显示。返回时先恢复列表和选中对象，再让触发条目获得焦点，最后校正滚动位置。条目若已被删，选邻近行并说明变化。跨层级的搜索与命令面板应标注路径，帮助人从任意入口重新定位。</p>
+
+<h3>让收起和返回互不干扰</h3>
+<p id="why-3">把“用户喜欢侧栏展开”和“此刻屏幕放得下展开侧栏”写在两行。第一行属于偏好，第二行来自容器测量。如果只存一个开关，临时把窗口缩窄就可能改掉长期偏好。这也是许多界面在后退时忽然冒出半条侧栏的原因之一。</p>
+<p id="case-3" class="demo">在纸上模拟三个窗口宽度。假设本产品至少需要 900 像素才能容纳常驻侧栏。宽 1200 时偏好展开，实际展开；缩到 760 时暂时隐藏，留下展开入口；在 760 打开详情再返回，仍按 760 计算。恢复 1200 后读取原偏好，侧栏重新出现。历史记录告诉我们去哪，当前窗口决定怎么排。</p>
+<p id="change-3">再走一遍，先在宽屏主动按收起。此时应更新偏好。即使经历缩窄、跳转和放大，宽屏也继续收起。验收时把“主动收起”和“空间不足”两条路径都走完，比较最后的界面，才能发现把原因混为一谈的实现。</p>
+
 </section>
 <section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-15"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank" rel="noopener noreferrer">Tabs Pattern | APG | WAI | W3C</a> · ARIA APG　标签栏方向键与激活方式</li><li id="source-16"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API" target="_blank" rel="noopener noreferrer">Working with the History API - Web APIs | MDN</a> · Web API　前进、后退和历史条目</li></ul><a href="../reference/atlas.html#entry-8">本章词汇</a>　<a href="../reference/briefs.html#entry-8">开发描述</a></section>
       </article>

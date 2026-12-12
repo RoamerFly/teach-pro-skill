@@ -59,15 +59,33 @@
         <section class="content-section reading" id="s1"><h2>把代价放在显眼程度之前</h2>
 <p class="" id="p1-1">导出副本完成，轻提示（Toast）让人知道发生过什么，结果仍能在文件列表找到。把文件移到临时归档，可以用带撤销动作的反馈条（Snackbar），让人就地改主意。目标路径失效需要持续处理，把内联警告（Inline Alert）贴在路径旁；整个服务离线时用跨区横幅（Banner）。这些名称在不同系统中会有交叉，关键是消息留多久、作用于谁、能否恢复。</p>
 <p class="" id="p1-2">只有一份原稿且要永久清除时，确认对话框（Confirmation Dialog）要列出文件名、后果和可选操作。模态对话框（Modal Dialog）暂时隔离背景；非模态对话框可与正文并行工作。紧急且必须回应的消息才考虑警告对话框（Alert Dialog）。半透明遮罩（Backdrop 或 Scrim）是视觉线索，阻止背景交互还要靠真正的模态行为。</p>
+
+<h3>先算一次误操作的代价</h3>
+<p id="why-1">同一枚垃圾桶图标，背后可能是移入回收站，也可能是清除最后一份副本。决定是否中断当前工作时，先问用户还能从哪里恢复、多久之内有效、需要付出什么代价。恢复按钮存在，但用户根本找不到它，实际代价仍然很高。</p>
+<p id="case-1" class="demo">把一份刚处理完的录音移到归档。假设归档页一直可以恢复，短提示里给“撤销”就能加快连续整理。即使提示消失，也能去归档页找回。现在换成移除共享项目里所有人的唯一副本。写明项目名、受影响的人和后果，让最终按钮说“永久清除春季访谈”，取消仍保持原样。读者在确认前就能发现自己选错了对象。</p>
+<p id="change-1">若每整理一项都要求点一次“确定”，连续处理时很容易靠惯性连按。试把十次可逆操作合成一次批量归档，给出数量、查看清单和批量撤销。对于仍需确认的动作，保留足够具体的说明，让用户有理由停下来看。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>一条完整的键盘路径</h2>
 <p class="" id="p2-1">触发“永久清除”后，记录发起按钮，把焦点放在安全的“取消”。用 Tab 和 Shift＋Tab 在框内循环，按 Esc 取消，焦点回到原按钮。若确认后原按钮消失，就移到下一项或列表标题。浏览器原生 dialog 的 showModal 会把对话框送到顶层并使背景不可交互，本实验另明确规定首尾按键回绕。</p>
 <figure class="pathfig"><figcaption>图解　/　短时反馈</figcaption><div class="matrix"><table><thead><tr><th>动作</th><th>反馈</th><th>恢复</th></tr></thead><tbody><tr><td>归档</td><td>离开列表</td><td>撤销恢复</td></tr><tr><td>永久清除</td><td>先确认</td><td>取消回原位</td></tr></tbody></table></div><ol><li>可恢复归档</li><li>状态消息</li><li>选择撤销</li><li>文件回来</li></ol></figure><p class="demo" id="worked1">在实验里先移入归档再撤销，文件立刻回到列表。打开更多菜单，试用上下键，再按 Esc；随后打开永久清除，试着点击背景按钮。前一个浮层允许离开，后一个要求先完成决定。实验只改变本页样例。确认后可用复位重新创建演示初态，真实产品的永久清除应按实际存储语义评估。</p>
 <div id="lab-overlay" data-interactive="local-overlay" class="uxlab"><div class="uxcap"><b>LAB　09　/　文件操作与浮层</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">用更多菜单、指针右键或 Shift＋F10 打开命令。试试归档，再按 Esc 退出确认框。</p><div class="uxlive"><div class="art"><strong data-k="file">▤　访谈稿.txt</strong><div class="row"><button type="button" data-k="dup" aria-describedby="lab-overlay-tip">创建副本</button><span id="lab-overlay-tip" role="tooltip">保留原文件</span><button type="button" data-k="more" aria-haspopup="menu">更多 ▾</button></div></div><div popover="auto" role="menu" aria-label="文件菜单" data-k="menu"><button type="button" role="menuitem" data-k="archive">移入归档</button><button type="button" role="menuitem" data-k="trash">永久清除…</button></div><div data-k="snack" hidden>已归档　<button type="button" data-k="undo">撤销</button></div><div data-k="alert" role="alert"></div><dialog aria-label="永久清除" data-k="dialog"><strong>永久清除访谈稿.txt？</strong><p>样例将从本面板移除，无法用撤销恢复。</p><div class="row"><button type="button" autofocus data-k="no">取消</button><button type="button" data-k="ok">确认清除</button></div></dialog><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　原稿存在。归档后可撤销，清除需要明确确认。 临时面板允许外部点击关闭，模态打开时 Tab 留在框内，取消返回发起点。</div></div>
+
+<h3>跟着焦点走完全程</h3>
+<p id="why-2">视觉上的遮罩和键盘的活动范围是两回事。半透明遮罩可以把正文压暗，但按 Tab 时若焦点还能跑到背后，键盘用户就会在看不清的地方执行命令。把打开前、打开中和关闭后的焦点各记一次，能定位问题出在哪个阶段。</p>
+<p id="case-2" class="demo">用 Tab 键走到“更多”，按向下键打开菜单，再按一次向下键选中“永久清除”。按 Enter 打开对话框，读一遍标题，确认初始焦点落在取消。按一次 Shift + Tab，从第一个可用控件回到最后一个，再按 Tab 走回来。按 Esc 后确认触发按钮重新获得焦点。全程可以在不推动鼠标的情况下完成，下一次按 Tab 还能沿原来的页面继续。</p>
+<p id="change-2">如果确实删除了这一行，它的触发按钮也随之消失。预先约定把焦点放到下一行的同类操作，删掉末行则回到上一行，清空列表则落到空状态里的可用入口。关闭浮层时先查目标还在不在，再选择能接上当前任务的位置。</p>
+
 </section>
 <section class="content-section reading" id="s3"><h2>浮层靠什么定位</h2>
 <p class="" id="p3-1">锚点（Anchor）是触发元素，放置方向（Placement）决定面板出现在哪一侧。提示气泡（Tooltip）在悬停或聚焦时补简短说明，操作按钮放到可交互的弹出面板（Popover）中。有些平台称短暂飞出面板为 Flyout。下拉菜单（Dropdown Menu）常从按钮打开，上下文菜单（Context Menu）围绕当前对象列出命令，键盘用户也要能打开。</p>
 <p class="" id="p3-2">从锚点下沿算到视口底部，若容不下菜单就尝试上方，最后把边缘夹在可见区内。外部点击（Outside Click）可关闭临时面板，危险操作只接受明确确认。浮层（Overlay）泛指重叠显示，普通元素的层叠次序 z-index 只在自己的层叠上下文中比较；父层被压住时子层再大也跳不出去。把可关闭性、焦点、位置和层级分开检查。</p>
+
+<h3>把弹出位置当作几何题</h3>
+<p id="why-3">画一个高 600 像素的可见区域。把按钮上沿、下沿、菜单高度和留给边缘的间距标出来。所有坐标都以可见区域顶端为零，向下增大。把文档滚动距离再加到按钮坐标上，会把两套参照系混起来。</p>
+<p id="case-3" class="demo">按钮上沿是 490，下沿是 530，菜单高 160，按钮与菜单相隔 8，视口边缘再留 12。向下可用空间只有 600 − 530 − 8 − 12 = 50。向上有 490 − 8 − 12 = 470。于是把菜单下沿放在 482，上沿落在 322。最后检查左右两端，确保最长的一条命令还能完整读到。</p>
+<p id="change-3">若菜单高 520，两边都放不下。保留较宽裕的上方，把面板高度限制在可用的 470 以内，允许内部滚动。移动焦点到最后一条时，面板也要跟着滚到能看见它的位置。再缩放窗口，旧坐标已经失效，需要用新的可见区域重算。</p>
+<h3 id="trace">当两个边界同时起作用</h3><p>页面很高，弹出的菜单却只露出一半。先看窗口下沿，再看包住按钮的滚动区域。假设窗口下沿在 900，面板在 620 就裁掉内容，按钮下沿已经到了 600。对仍在面板内绘制的菜单来说，向下只剩 20。提高层级能改变遮挡顺序，裁剪边界还在。把菜单翻到上方，或放进合适的浮层容器，并在滚动时重新计算它和按钮的相对位置，才能让两者保持连接。</p>
 </section>
 <section class="exercise-card" id="task-overlay" data-exercise="open" data-difficulty="medium" data-homework-title="选做 · 选一个中断时机"><h3>选做 · 选一个中断时机</h3><p data-homework-question>草稿可以随时从归档还原，清空归档却无法恢复。分别选一种反馈方式，并写出取消清空时的焦点去向。</p><div data-homework-response><label for="answer-overlay">你的判断与依据</label><textarea id="answer-overlay" data-save-key="modern-ui-ux-0009-overlay" rows="3"></textarea><details data-homework-feedback><summary>核对解析</summary><p>归档后用状态消息给出撤销，保留可长期进入的归档页。清空前用模态框明示范围，先聚焦取消。按 Esc 保留内容并回到触发清空的按钮。</p></details></div></section><section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-17"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener noreferrer">Dialog (Modal) Pattern | APG | WAI | W3C</a> · ARIA APG　模态焦点边界与恢复</li><li id="source-18"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using" target="_blank" rel="noopener noreferrer">Using the Popover API - Web APIs | MDN</a> · Web API　非模态浮层与外部关闭</li></ul><a href="../reference/atlas.html#entry-9">本章词汇</a>　<a href="../reference/briefs.html#entry-9">开发描述</a></section>
       </article>

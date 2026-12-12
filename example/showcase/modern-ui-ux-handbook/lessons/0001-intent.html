@@ -60,15 +60,33 @@
 <p class="" id="p1-1">明早要交调研报告。你打开贯穿本书的虚构工作台「潮汐」，创建“春季访谈”项目，选择三段记录，运行摘要，校对后导出。最后一步，一个精致的箭头旋转了一下。下载目录却是空的。你会再点一次，还是等？</p>
 <p class="" id="p1-2">这几秒里，用户界面（UI）是你接触到的按钮、文字与进度。交互设计（IxD）决定按下之后系统怎样回应，等待时允许你做什么。用户体验（UX）还包括交稿前的焦虑、找到文件的把握和下次是否愿意再用。即使像素完全相同，保留与丢失未保存的校对稿也会带来不同的体验。</p>
 <p class="" id="p1-3">人机交互（HCI）研究人在具体环境下怎样与计算系统协作。把两种方案交给初次使用者，观察能否找到文件、重复点击几次、怎样解释当前状态，得到的是行为证据。视觉设计安排注意力，前端工程实现界面与数据连接，界面工程（UI Engineering）还要解决键盘、性能与组件复用。设计系统把团队反复采用的决定写成规则、组件和实例。</p>
+
+<h3>先找交付物</h3>
+<p id="why-1">给导出画一条结束线。制作者常把“服务器接受了请求”当作结束，学生却要把文件交到课程平台。把鼠标从左到右划过这两个终点，中间还隔着生成、传输、保存和找到文件。一个绿色对勾只能对其中已经发生的事负责。</p>
+<p id="case-1" class="demo">想象界面记录了三条消息。09:00 收到请求，09:02 摘要生成，09:03 文件可下载。在第一条后写“正在生成”，第二条后写“摘要已生成，正在准备下载”，第三条后给出文件名和下载入口。现在把第三条消息遮住，第二条仍然说得通。这是检查反馈有没有越过证据的简单方法。</p>
+<p id="change-1">换成自动保存到云端的产品，结束线又变了。文件其实已经在项目里，用户还在电脑上找。把最后一行改成“已保存到春季访谈 · 成果”，给出打开入口。有时一个地点比一段操作教程更有用。</p>
+
 </section>
 <section class="content-section reading" id="s2"><h2>从看见到确信</h2>
 <p class="" id="p2-1"><strong>心智模型</strong>是人对系统工作方式的预期。熟悉下载图标的人可能期待立刻拿到文件，产品却只创建了云端任务。可供性（Affordance）说的是人借助对象实际能做的事，示能符号（Signifier）是让人看出这个机会的线索。可拖动的边界提供改变宽度的机会，抓手和变形的光标让它容易被发现。只画抓手却无法拖动，会诱发无效尝试。</p>
 <p class="" id="p2-2">把组件看成能独立说明用途的单元。页面安排这些单元，流程连接多个页面。事件是“按下导出”这样的瞬间，状态是“生成中”这样能持续一段时间的条件。把“长任务可以取消，成功后给出结果入口”反复用于导出、转录与渲染，就形成一种设计模式。</p>
 <figure class="pathfig"><figcaption>图解　/　任务路径</figcaption><ol><li>确认目标</li><li>选中记录</li><li>提交导出</li><li>找到文件</li></ol></figure><p class="demo" id="worked1">沿着同一条任务链走两遍。方案甲只改变箭头，读者仍需猜测。方案乙在未选记录时写明前提，选中三条后显示“导出 3 条”，提交后禁用重复提交并提供取消，收到结果再给出文件名。前提属于约束，进展属于反馈，取消提供控制，失败后保留选择让人能够恢复。相同动作在各页用相同的词，会减少重新学习。</p>
 <div id="lab-intent" data-interactive="local-intent" class="uxlab"><div class="uxcap"><b>LAB　01　/　导出前后</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">先选三段记录，再导出；切换反馈方式，观察结果入口。</p><div class="uxlive"><div class="row"><label>对照 <select data-k="mode"><option>明确反馈</option><option>只有图标</option></select></label><label><input type="checkbox" data-k="all"> 选中三段访谈</label><button type="button" data-k="go" class="hot">导出</button><button type="button" data-k="stop" class="">取消</button></div><div class="art" data-k="doc"></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　初始选择为零，按钮缺少必要输入。 补足选择后，明确反馈给出摘要文件名，极简反馈只留下图标。</div></div>
+
+<h3>反推一次重复点击</h3>
+<p id="why-2">把屏幕录像停在鼠标刚刚抬起的那一帧。分别写下手上做完的动作、系统确认的事实和用户接下来最想知道的事。这三项可能同时发生，也可能相隔很久。设计等待过程时，优先填补中间那段信息空白。</p>
+<p id="case-2" class="demo">要是提交后出现“处理中”，它已经回答了请求有没有收到。可同伴问“我可以先去校对另一段吗”，这三个字就不够用了。若后台会继续运行，补上“可离开本页，完成后到成果查看”。若离开会中止，先给取消或留下的选择。相同的加载动画可以对应完全不同的离开代价。</p>
+<p id="change-2">再让请求在发送途中断开。用户看见的是没有结果，系统可能已经接到任务。先查这次任务有没有编号和进度，再决定能不能重新发起。若还无法确认，明确显示“正在核对提交结果”，让人知道重复点按会带来什么风险。</p>
+<h3 id="trace">把按钮和任务画在两张纸上</h3><p>上面一张纸写“导出”，下面一张纸写“任务 37”。点一下，把上面的按钮换成“查看进度”，给下面的任务标上“排队中”。现在把上面一张纸拿走，模拟关闭页面。任务还在下面那张纸上。重新打开项目时，界面应该先读任务 37 的记录，才能决定给你哪个按钮。</p><p>如果第二次打开页面时只看到一个崭新的“导出”，两次点击就可能产生两份相同的文件。把这个纸面模型交给同伴，让他扮演后台，趁你关页时把任务改成“失败”。再打开时，你要能读到失败的这一次、找回原始选择，并从这里重试。这样，一张按钮草图就变成了可以检查的交互过程。</p>
 </section>
 <section class="content-section reading" id="s3"><h2>把感受换成检验</h2>
 <p class="" id="p3-1">请同伴从一个空项目拿到摘要，先别告诉他按钮在哪。记录首次停顿和他说出的预期。如果他迅速找到按钮，却在提交后反复点击，应该优先补任务状态。若他一直点标题上的图标，先改入口线索。对不同问题采用不同修复，才能解释改完为什么有效。</p>
+
+<h3>用观察区分两个原因</h3>
+<p id="why-3">把测试指令写成“请把昨天的三段访谈交给同学”。如果你说“请点击右上角的导出按钮”，就已经替参与者完成了寻找入口这一步。要观察哪个决定，就把这个决定留给对方做。</p>
+<p id="case-3" class="demo">下面是演练用的两段记录。甲在文件名上点了三次，从未触及导出。乙一次就找到导出，在箭头转动时又点了三次。两个人都多点三次，却卡在提交前和提交后两个地方。给甲把无标签图标换成“导出摘要”，给乙保留位置，只补上生成状态。再用另一份文件重走原路径，看停顿发生在哪里。</p>
+<p id="change-3">如果改完后没有人重复点击，却仍然找不到文件，说明你只改善了等待。把“能打开正确的文件”作为结束标准，再记录中间步骤。少量观察可以帮助提出原因，要判断哪版对更多人有效，还需让起点相近的人在可比条件下重复试用。</p>
+
 </section>
 <section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-1"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener noreferrer">10 Usability Heuristics for User Interface Design - NN/G</a> · Web 可用性　目标、控制与错误恢复</li><li id="source-2"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener noreferrer">Button Pattern | APG | WAI | W3C</a> · ARIA APG　动作、切换与键盘激活</li></ul><a href="../reference/atlas.html#entry-1">本章词汇</a>　<a href="../reference/briefs.html#entry-1">开发描述</a></section>
       </article>
