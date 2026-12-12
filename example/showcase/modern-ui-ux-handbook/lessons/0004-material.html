@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 课 · 同一个面板，六种表面 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="固定任务与内容，观察背景怎样穿过面板。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-material/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">风格是成组的视觉决定</a></li><li><a href="#s2">把玻璃拆成四层</a></li><li><a href="#s3">选读 · 平台材质的边界</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0004" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 4 课 · 同一个面板，六种表面</h1>
+          <p class="lead">固定任务与内容，观察背景怎样穿过面板。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>从背景、表面、边界和光照四层拆解材质。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>风格是成组的视觉决定</h2>
+<p class="" id="p1-1">项目摘要浮在预览图上。扁平设计（Flat Design）用实色、间距和字重分层；拟物设计（Skeuomorphism）借用现实物体的结构，例如带压纹的纸质文件夹标签。新拟态（Neumorphism）常把控件做成与背景同色的凸起，靠一亮一暗两组阴影提示深度。相邻表面太接近时，低视力读者难以分辨可按边界。</p>
+<p class="" id="p1-2">极简主义（Minimalism）主要讲取舍，删掉重复指令、只保留当前任务最需要的信息。粗野主义（Brutalism）在网页设计语境中常指直接暴露结构、强边框和粗排印，这个社区标签并无唯一参数。一个极简界面也可以采用扁平图标和一层透明工具栏。把风格名字拆成可调因素，别人才能复现。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>把玻璃拆成四层</h2>
+<p class="" id="p2-1">玻璃拟态（Glassmorphism）的底层是有明暗变化的图像，上面是取样并模糊背后像素的区域，再叠半透明填色，最后用亮边和阴影指示轮廓。背景模糊会让边缘细节变软，整块设置不透明度却会连文字一起变淡。要让字保持清晰，把透明度写在背景色里。</p>
+<figure class="pathfig"><figcaption>图解　/　图层从后到前</figcaption><ol><li>背景图案</li><li>背板模糊</li><li>覆盖色与边线</li><li>不透明前景</li></ol></figure><p class="demo" id="worked1">先保留“导出摘要”这组信息，关闭模糊，降低表面覆盖率，观察边界穿过小字。随后增大模糊半径，细纹消失，但大块深色仍在。最后提高浅色填充比例，文字背后的亮度稳定下来。若展示区从一张图片换成持续滚动的视频，采样成本和可读性都要重新检查，可用实色底作保底。</p>
+<div id="lab-material" data-interactive="local-material" class="uxlab"><div class="uxcap"><b>LAB　04　/　表面样本室</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">拖动背景位置。把模糊设为零，比较高光和模糊各自的作用。</p><div class="uxlive"><div class="art"><article><small>FIELD NOTES　 /　03</small><strong>春季访谈</strong><span>三段录音　·　18 分钟</span><b>导出摘要　↗</b></article></div><div class="row"><label>材质 <select data-k="style"><option>毛玻璃</option><option>扁平</option><option>纸张拟物</option><option>新拟态</option><option>极简</option><option>粗野</option></select></label><label>底色 % <span data-k="opacityV">62</span><input type="range" data-k="opacity" min="12" max="100" value="62" step="1"></label><label>模糊 px <span data-k="blurV">14</span><input type="range" data-k="blur" min="0" max="35" value="14" step="1"></label><label>背景位置 <span data-k="posV">42</span><input type="range" data-k="pos" min="0" max="100" value="42" step="1"></label></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　同一张摘要面板盖在深浅交界处。 半透明使下层可见，模糊会软化边界。实色表面盖住下层。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>选读 · 平台材质的边界</h2>
+<p class="" id="p3-1">Apple 在 WWDC25 介绍的 Liquid Glass 是特定平台设计语言中的动态材质。它结合随内容变化的折射外观、边缘光照和形态变化，用来区分控件与内容层。此处的网页实验只组合了背景取样、透明填色和边缘高光。把一条斜线放在下面，若它只是变糊、没有弯折或位移，观察到的就是模糊。第十二课再拆开几何形变与图像位移。</p>
+</section>
+<section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-6"><a href="https://developer.apple.com/videos/play/wwdc2025/219/" target="_blank" rel="noopener noreferrer">Meet Liquid Glass - WWDC25 - Videos - Apple Developer</a> · Apple WWDC25 · 2025　平台材质与导航层的关系</li><li id="source-7"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter" target="_blank" rel="noopener noreferrer">backdrop-filter CSS property - CSS | MDN</a> · CSS　背景采样与半透明前景</li></ul><a href="../reference/atlas.html#entry-4">本章词汇</a>　<a href="../reference/briefs.html#entry-4">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>材质帮助辨认层级，混杂背景上的文字需要稳定衬底</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>把示例放在最亮和最暗的区域，检查哪些边界仍可见</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0004-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-material/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

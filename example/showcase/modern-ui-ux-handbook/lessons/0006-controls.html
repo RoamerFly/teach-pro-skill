@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 课 · 控件怎么选，从动作到连续值 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="用导出、自动保存和采样强度辨认控件的承诺。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-controls/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">把按钮分成互相独立的维度</a></li><li><a href="#s2">先决定改变何时生效</a></li><li><a href="#s3">输入自由度与选择负担</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0006" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 6 课 · 控件怎么选，从动作到连续值</h1>
+          <p class="lead">用导出、自动保存和采样强度辨认控件的承诺。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>用生效时机、选项数量和精度选择合适控件。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>把按钮分成互相独立的维度</h2>
+<p class="" id="p1-1">一次按下就执行命令，适合按钮（Button）；去另一个地址，优先链接（Link）。图标按钮（Icon Button）只省略可见文字，仍需可访问名称。切换按钮（Toggle Button）维持按下或未按下的选择，例如“固定”；分裂按钮（Split Button）把高频默认命令与旁边的更多选项分成两个命中区。浮动操作按钮（FAB）把重要动作悬置在内容上，必须给正文与滚动末尾留位置。</p>
+<figure class="pathfig"><figcaption>图解　/　选型顺序</figcaption><ol><li>用户想改什么</li><li>是否互斥</li><li>何时生效</li><li>检查读回值</li></ol></figure><p class="demo" id="worked1">为“运行摘要”逐层选型。先定为一次执行，排在本页主操作。用实心底提高强调，外形取胶囊，填充用不透明色。按下视觉层缩到 96%，松开复原。发出请求后显示等待，防止重复执行。若要多一种“仅提取标题”，可把右端分出菜单，左边仍直接运行。换了功能结构，圆角与颜色都可以保持原样。</p>
+<div class="matrix"><table><tr><th>维度</th><th>常用选择</th><th>怎样检查</th></tr><tr><td>角色</td><td>执行、切换、分裂</td><td>点击之后是事件还是持续值</td></tr><tr><td>优先级</td><td>主要 Primary、次要 Secondary、三级 Tertiary</td><td>第一眼看向哪项</td></tr><tr><td>强调</td><td>实心 Filled、描边 Outlined、文字 Text、浅色底 Tonal、弱背景 Ghost</td><td>移开指针后边界怎样表达</td></tr><tr><td>几何与材质</td><td>圆角、胶囊、圆形与实色、玻璃</td><td>轮廓和背景分别改变</td></tr><tr><td>状态与动画</td><td>聚焦、按压、忙碌与缩放、波纹</td><td>按住、松开、取消各看到什么</td></tr><tr><td>实现与操作</td><td>原生按钮、CSS 外观、脚本业务状态</td><td>键盘能否完成，焦点是否可见</td></tr></table></div><p class="" id="p1-3">按钮组（Button Group）只是把相关动作摆在一起。分段控件（Segmented Control）用相接的小段表示少量关联选项，单选时可用单选组表达语义。切换“按天／按周”立即改变预览；在提交表单里选一个配送方式，则把互斥的单选项（Radio Button）完整列出，让人比较说明。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>先决定改变何时生效</h2>
+<p class="" id="p2-1">开关（Switch）表达持续的开与关，常用来立即应用设置。复选框（Checkbox）表达选中一项，可用于多选、同意条款或稍后一起提交。若“自动保存”打开就开始生效，轨道上的滑块柄应立即移动。若只是把“同时导出原文”纳入下次导出，复选框让人知道这是一组条件。视觉也可以用开关，但务必交代何时生效。</p>
+<p class="" id="p2-2">从外到内看控件构成（Anatomy）。容器承载底色和命中区，标签与图标说出用途。状态层（State Layer）在悬停或按下时改变明暗。连续滑块（Slider）由轨道 Track、可拖动的柄 Thumb 和读数构成。单柄选一个值，双柄范围滑块（Range Slider）选上下界。双柄相遇时要定义能否交叉，键盘仍要能分别触达。</p>
+<p class="" id="p2-3">用两个滑块定义一段录音的起止时间。把起点拖过终点，观察起点停在边界。两端相等时选择长度为零，若导出要求非空，应在确认前说明并阻止空片段提交。这里截取范围独立演示，确认只记录是否附原文。</p>
+<p class="demo" id="worked2">采样强度从 10 到 90，步长 5。手指或鼠标到达轨道四分之一处，先算 10＋0.25×80＝30，再按步长对齐。用方向键向右一次到 35。需要准确设为 33 时，先问业务是否允许这个精度，再决定把步长改小或配一个数值框。数值步进器（Stepper）适合逐次加减整数，如导出份数。</p>
+<div id="lab-controls" data-interactive="local-controls" class="uxlab"><div class="uxcap"><b>LAB　06　/　开关与滑块</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">快速切换自动保存，再用方向键调整强度。勾选原文，观察提交前后的区别。</p><div class="uxlive"><div class="art"><div class="row"><button type="button" role="switch" aria-checked="false" aria-label="自动保存" data-k="switch"><i></i></button><b data-k="bool">自动保存 · 关</b></div></div><div class="row"><label>强度 <span data-k="amountV">30</span><input type="range" data-k="amount" min="10" max="90" value="30" step="5"></label><label><input type="checkbox" data-k="raw"> 下一份附原文</label><button type="button" data-k="save" class="hot">确认导出</button></div><div class="grid"><label>片段起点 · 秒 <span data-k="loV">20</span><input type="range" data-k="lo" min="0" max="100" value="20" step="1"></label><label>片段终点 · 秒 <span data-k="hiV">75</span><input type="range" data-k="hi" min="0" max="100" value="75" step="1"></label></div><div class="interval"><i></i></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　自动保存关闭，采样强度 30，导出条件尚待确认。 开关立即改变布尔值，复选只修改下一份导出，强度每档改变 5。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>输入自由度与选择负担</h2>
+<p class="" id="p3-1">单行文本框（Text Field）接收项目名，多行文本区（Text Area）接收长备注。下拉选择（Select）适合稳定的小集合。组合框（Combobox）把当前值和弹出列表结合，可设计为可编辑或只选。自动完成（Autocomplete）在输入时补出候选，它是一种行为。搜索框（Search Field）用词查找对象，允许结果为空。输入“法”可能是在找已有法语模型，也可能要新增标签，先确定能否提交列表外的词。</p>
+<p class="" id="p3-2">标签（Tag）标注类别，紧凑的词块（Chip）还可以筛选或移除。徽标（Badge）附在对象旁提示数量或状态，头像（Avatar）提示归属，分隔线（Divider）标出组界。把三者都画成胶囊并不会让它们获得同样行为。给可移除标签一个名为“移除法语”的操作，未读数量则直接随收件箱名称读出。</p>
+</section>
+<section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-2"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener noreferrer">Button Pattern | APG | WAI | W3C</a> · ARIA APG　动作、切换与键盘激活</li><li id="source-10"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/" target="_blank" rel="noopener noreferrer">Switch Pattern | APG | WAI | W3C</a> · ARIA APG　二态开关语义</li><li id="source-11"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" target="_blank" rel="noopener noreferrer">Combobox Pattern | APG | WAI | W3C</a> · ARIA APG　组合框与弹出选择</li><li id="source-12"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" target="_blank" rel="noopener noreferrer">Slider Pattern | APG | WAI | W3C</a> · ARIA APG　滑块键盘及上下限</li></ul><a href="../reference/atlas.html#entry-6">本章词汇</a>　<a href="../reference/briefs.html#entry-6">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>先说出一次操作改变什么，再定角色、强调、形状和反馈</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>同一个“保留原文”选项改成提交后生效，看看提示应怎样变化</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0006-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-controls/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 课 · 颜色与文字怎样建立顺序 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="用一份发布面板测量前景和背景的距离。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-type/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">色值是怎样变成角色的</a></li><li><a href="#s2">给一行字做对比度体检</a></li><li><a href="#s3">扫读时眼睛先去哪里</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0003" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 3 课 · 颜色与文字怎样建立顺序</h1>
+          <p class="lead">用一份发布面板测量前景和背景的距离。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>按计算结果改进正文对比度，并用字重与文字区分状态。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>色值是怎样变成角色的</h2>
+<p class="" id="p1-1">显示器用红绿蓝三个通道混合光。以网页常用的 sRGB 为例，十六进制 #3366FF 分成 33、66、FF 三组，对应十进制 51、102、255。HSL 换了一个观察角度，用色相环上的角度、饱和度和明度来选色。相同 HSL 明度的蓝和黄，看上去仍可能相差很大。进阶调色可以试 OKLCH，它让感知明度、彩度和色相分别可调，超出显示器色域时仍要核对实际结果。</p>
+<p class="" id="p1-2">先定表面色和正文色，再给“执行”分配强调色，给“失败”分配语义色。沿明暗排出色阶，可为悬停、边界和浅底提示挑选不同层次。深色主题要重新配对，简单反转容易让浅底上的柔和强调变成刺眼光斑。透明文字还会与下面的颜色混合，计算时要取合成后的颜色。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>给一行字做对比度体检</h2>
+<p class="" id="p2-1">相对亮度 L 在这里从黑的 0 到白的 1。把每个通道除以 255 得到 c。若 c≤0.04045，用 c/12.92，否则用 ((c+0.055)/1.055) 的 2.4 次方得到线性通道。再按红 0.2126、绿 0.7152、蓝 0.0722 加权求和。绿色权重大，因此换一个同样饱和的色相就能显著改变可读性。</p>
+<figure class="pathfig"><figcaption>图解　/　普通文字 · AA</figcaption><ol><li>实色转亮度</li><li>较亮值 + .05</li><li>除以暗值 + .05</li><li>比较 4.5</li></ol></figure><p class="demo" id="worked1">浅色亮度加 0.05，除以深色亮度加 0.05，得到对比度。白底 #FFFFFF 与 #777777 的灰字约为 1.05/0.2345≈4.48。按 WCAG 2.2 的 AA 正常正文 4.5∶1 门槛，4.48 仍低于要求。把灰字改成 #666666，约为 5.74。大号文字另有 3∶1 条件，不能只凭感觉认为字够大。这里仅检查不透明色对。</p>
+<div id="lab-type" data-interactive="local-type" class="uxlab"><div class="uxcap"><b>LAB　03　/　对比度测量台</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">将前景灰度从 119 改成 102，再降低背景亮度。</p><div class="uxlive"><div class="art"><b>✓　摘要已导出</b><span>春季访谈 · 三份记录</span></div><div class="grid"><label>字灰 <span data-k="inkV">119</span><input type="range" data-k="ink" min="0" max="255" value="119" step="1"></label><label>底灰 <span data-k="bgV">255</span><input type="range" data-k="bg" min="0" max="255" value="255" step="1"></label><label>字号 <span data-k="sizeV">18</span><input type="range" data-k="size" min="15" max="28" value="18" step="1"></label><label>标题字重 <span data-k="weightV">700</span><input type="range" data-k="weight" min="300" max="900" value="700" step="100"></label></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　白底灰字 119 对应 #777777，约 4.48∶1。 改为 102 后约 5.74∶1，等级按未舍入的结果判断。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>扫读时眼睛先去哪里</h2>
+<p class="" id="p3-1">文字排印（Typography）安排字号、字重、字距与行高。先给结果“3 段已合并”较大字重，把文件名放在下方，用较轻的日期作辅助。若正文 18 像素，行高倍数 1.6 给出 28.8 像素的行框。增大字距会让短标签变宽，长中文段落则可能失去词组感。先看最窄窗口能否读全。</p>
+<p class="" id="p3-2">图标按可见笔画对齐，三角形的视觉重心可能比几何中心靠左。按钮突出一个主动作，次操作用描边或文字。错误旁加“上传失败”和重试入口，键盘焦点用清晰的外环。把红绿拿走，读者仍可知道发生了什么、接下来做什么。</p>
+</section>
+<section class="exercise-card" id="task-type" data-exercise="open" data-difficulty="medium" data-homework-title="选做 · 检验一条提示"><h3>选做 · 检验一条提示</h3><p data-homework-question>白底上，普通提示字的相对亮度为 0.20。按本课的 AA 阈值，它够清晰吗？如果改到 0.15 呢？</p><div data-homework-response><label for="answer-type">你的判断与依据</label><textarea id="answer-type" data-save-key="modern-ui-ux-0003-type" rows="3"></textarea><details data-homework-feedback><summary>核对解析</summary><p>白色亮度为 1。第一次用 1.05 除以 0.25，得到 4.2，低于 4.5。第二次用 1.05 除以 0.20，得到 5.25，达到阈值。检查实际相邻背景，避免把亮度当成透明度。</p></details></div></section><section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-4"><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2</a> · WCAG 2.2　对比度、键盘、目标大小及例外</li><li id="source-5"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value" target="_blank" rel="noopener noreferrer">&lt;color&gt; CSS type - CSS | MDN</a> · Web 色彩　通道、色彩空间与透明度</li></ul><a href="../reference/atlas.html#entry-3">本章词汇</a>　<a href="../reference/briefs.html#entry-3">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>对比度取决于一对实际呈现的颜色，任务优先级还要靠文字和位置</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>把状态面板改为灰度，在没有彩色线索时检查含义</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0003-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-type/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

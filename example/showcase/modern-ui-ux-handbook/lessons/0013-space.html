@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 13 课 · 让对象从列表走进详情 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="观察同一封面的起点、终点，以及排序的撤销。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-space/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">详情为什么从这里出现</a></li><li><a href="#s2">拖动只是排序的一种入口</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0013" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 13 课 · 让对象从列表走进详情</h1>
+          <p class="lead">观察同一封面的起点、终点，以及排序的撤销。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>保留对象身份，并让拖动有键盘和取消路径。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>详情为什么从这里出现</h2>
+<p class="" id="p1-1">把“春季访谈”从小缩略图展开。若列表直接消失，读者要靠名字重新确认对象。共享元素过渡（Shared Element Transition）让同一封面从原位置移动到详情位置，同时改变大小。周围说明可以交叉淡化（Crossfade），前后两层透明度此消彼长；横向滑动（Slide）更适合沿同一方向翻页，缩放（Scale）强调远近。</p>
+<p class="" id="p1-2">布局动画（Layout Animation）可按先测量、后排版、再抵消差异的方式实现。先记录对象旧框，写入新布局并量新框，用反向变换让它暂时看起来还在旧位置，然后平滑回到新布局。浏览器支持 View Transition API 时还可由浏览器管理两次快照，用相同过渡名匹配同一对象。先检测支持，基础跳转仍可独立工作。</p>
+<figure class="pathfig"><figcaption>图解　/　FLIP</figcaption><ol><li>记录旧位置</li><li>测量新位置</li><li>反向补偿</li><li>播放至原位</li></ol></figure><p class="demo" id="worked1">旧封面横坐标 24、宽 80，新位置 64、宽 200。以左上为原点，先平移 −40 并缩到 80/200＝0.4 倍，随后回到位移 0、倍数 1。实验移动真实封面节点，文字单独呈现，避免文字被拉伸。收起时重新测量，因为窗口可能已经改变宽度。</p>
+<div id="lab-space" data-interactive="local-space" class="uxlab"><div class="uxcap"><b>LAB　13　/　封面转场与排序</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">打开封面再收起。拖动下方抓手，或用上下移按钮；Esc 放弃本次拖动。</p><div class="uxlive"><div class="art"><div class="cover">春<br>访谈</div><span data-k="detail">项目库　/　封面预览</span><button type="button" data-k="open" class="">打开详情</button></div><div data-k="list"></div><button type="button" data-k="undo" class="">撤销排序</button><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　封面始终是同一个节点，初始顺序为访谈、提纲、摘要。 释放才改变顺序，取消保持原位，撤销恢复上一次排列。</div></div>
+</section>
+<section class="content-section reading" id="s2"><h2>拖动只是排序的一种入口</h2>
+<p class="" id="p2-1">直接操纵让动作跟着对象走。按下抓手时记住项目标识和旧顺序，捕获指针（Pointer Capture）后即使离开抓手仍能接收移动。划过某行中线时给出候选位置，松开才提交。Esc、指针取消或移出有效区时恢复。用上移、下移按钮提供相同能力，首尾禁用越界动作。撤销（Undo）按旧顺序恢复，焦点跟着同一条记录。</p>
+<p class="" id="p2-2">调整尺寸（Resize）改变可用空间，平移（Pan）改变观察原点，缩放（Zoom）改变观察比例，吸附（Snap）在接近边缘时对齐，停靠（Docking）把面板纳入布局。一个拖动手势能有多种解释，要用抓手和预览说明松开后的结果。滚动联动让进度随阅读位置变化，视差让不同层以不同速度走。保留原生滚动与减弱动态的入口，避免让读者为看完动画反复滚动。</p>
+</section>
+<section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-19"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" target="_blank" rel="noopener noreferrer">Pointer events - Web APIs | MDN</a> · Web API　捕获指针与取消</li><li id="source-24"><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using" target="_blank" rel="noopener noreferrer">Using the View Transition API - Web APIs | MDN</a> · Web API　同文档视图过渡与命名对象</li></ul><a href="../reference/atlas.html#entry-13">本章词汇</a>　<a href="../reference/briefs.html#entry-13">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>顺序用标识记录，视觉过渡用起止几何记录</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>把中间条目移到第一位，再撤销并观察焦点</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0013-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-space/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

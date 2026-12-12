@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 8 课 · 在工作台里认路 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="同一份报告，试走按项目与按任务两条路。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-navigation/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">先决定找东西的依据</a></li><li><a href="#s2">上一级和上一步</a></li><li><a href="#s3">缩窄时留下方向</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0008" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 8 课 · 在工作台里认路</h1>
+          <p class="lead">同一份报告，试走按项目与按任务两条路。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>区分层级位置、局部视图和真实访问历史。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>先决定找东西的依据</h2>
+<p class="" id="p1-1">信息架构（Information Architecture）决定对象如何命名、分组与关联。导航（Navigation）把这些关系变成可走的路径。编辑者一天围绕一个项目切换素材、草稿和结果，适合以项目为根。审核者要跨项目处理待审项，适合把“待审、退回、完成”放在第一层。两条路可以打开同一个对象，保存时用同一个标识。</p>
+<p class="" id="p1-2">侧栏（Sidebar）常驻全局入口。窄导航轨（Navigation Rail）保留少数图标与当前态。页内标签（Tabs）在同一对象的关联面板间切换。菜单栏（Menu Bar）按类别列命令，工具栏（Toolbar）让常用动作直接可见。桌面 Dock 通常帮助启动或切换应用。先确定范围，再决定把命令放在哪里。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>上一级和上一步</h2>
+<p class="" id="p2-1">路由（Route）把可访问地址对应到内容。面包屑（Breadcrumb）列出层级祖先。历史记录（History）按访问先后排列，可能跨越不同目录。标签栏一般保留当前项目，切换频繁且内容轻时可以让方向键移动焦点并自动切换；载入慢时可等 Enter 确认。需要分享特定面板时，再把标签也写入地址。</p>
+<figure class="pathfig"><figcaption>图解　/　返回轨迹</figcaption><ol><li>待审列表</li><li>打开详情</li><li>返回上一步</li><li>保留筛选</li></ol></figure><p class="demo" id="worked1">从“待审”打开“春季访谈”，查看“批注”，再按工作台内的返回。返回应落在“待审”，列表的筛选与滚动位置仍在。若点击面包屑中的“项目库”，则进入这个项目的上级。实验用内存栈模拟路径，切换页内标签不压栈，浏览器的返回键继续管理课页本身。</p>
+<div id="lab-navigation" data-interactive="local-navigation" class="uxlab"><div class="uxcap"><b>LAB　08　/　路径回放</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">先从待审打开项目，换到批注，比较返回与点项目库。</p><div class="uxlive"><div class="row"><button type="button" data-k="back" class="">← 返回</button><button type="button" data-k="inbox" class="">待审</button><button type="button" data-k="lib" class="">项目库</button></div><div class="art"><b data-k="trail"></b><button type="button" data-k="open" class="hot">打开春季访谈 →</button><div data-k="tabs" role="tablist" aria-label="报告视角"><button type="button" role="tab" data-k="summary">摘要</button> <button type="button" role="tab" data-k="note">批注</button></div><div role="tabpanel" data-k="panel" id="lab-navigation-view"></div></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　栈底是待审列表。 换页签维持当前路径；按返回会弹出一次页面访问。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>缩窄时留下方向</h2>
+<p class="" id="p3-1">折叠侧栏会让出布局空间，抽屉（Drawer）覆盖正文则要考虑遮挡、关闭和焦点去向。持久化用户上次的展开偏好，临时分屏只改本次显示。返回时先恢复列表和选中对象，再让触发条目获得焦点，最后校正滚动位置。条目若已被删，选邻近行并说明变化。跨层级的搜索与命令面板应标注路径，帮助人从任意入口重新定位。</p>
+</section>
+<section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-15"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank" rel="noopener noreferrer">Tabs Pattern | APG | WAI | W3C</a> · ARIA APG　标签栏方向键与激活方式</li><li id="source-16"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API" target="_blank" rel="noopener noreferrer">Working with the History API - Web APIs | MDN</a> · Web API　前进、后退和历史条目</li></ul><a href="../reference/atlas.html#entry-8">本章词汇</a>　<a href="../reference/briefs.html#entry-8">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>面包屑回答归属，返回沿访问路径走，标签只换当前视角</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>从搜索进入详情后，比较点上级与点返回的目的地</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0008-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-navigation/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

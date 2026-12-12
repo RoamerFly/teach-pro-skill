@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 14 课 · 关掉窗口，任务还在吗 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="走完询问、最小化、隐藏到托盘、恢复和退出。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-desktop/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">把红叉拆成四个问题</a></li><li><a href="#s2">在关窗事件里作一次决定</a></li><li><a href="#s3">平台差异决定恢复入口</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0014" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 14 课 · 关掉窗口，任务还在吗</h1>
+          <p class="lead">走完询问、最小化、隐藏到托盘、恢复和退出。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>分别写出窗口、进程、任务与偏好的状态。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>把红叉拆成四个问题</h2>
+<p class="" id="p1-1">窗口（Window）是屏幕上的工作区域，标题栏（Title Bar）放窗口命令，客户区（Client Area）承载内容。进程是系统正在运行的程序实例，任务是其中正在处理的工作。三者可以有不同寿命。一个程序可以开多个窗口，云端任务也可能在本地程序结束后继续。此处只模拟一个进程内的一项本地任务。</p>
+<p class="" id="p1-2">普通最小化（Minimize）缩到任务栏等平台入口，最大化（Maximize）扩大到工作区，还原（Restore）恢复窗口。关闭窗口（Close Window）可能销毁这个窗口，也可能被应用接管。隐藏到托盘（Close to Tray）保留进程并提供通知区域入口；退出应用（Quit）结束本地运行。任务究竟继续、暂停还是取消，需要单独规定。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>在关窗事件里作一次决定</h2>
+<p class="" id="p2-1">“退出行为选择”是本书的功能标签。常见英文描述有 Window Close Behavior 和 Close Action。关闭事件（Close Event）到来时读取偏好，策略为询问（Ask）就展示一次选择。只在用户确认托盘或退出并勾选记住时写入偏好。取消时不改窗口和旧设置；弹窗已经存在时复用它。已记住的选择可以在设置里改回询问。</p>
+<figure class="pathfig"><figcaption>图解　/　托盘路径</figcaption><div class="matrix"><table><thead><tr><th>窗口操作</th><th>运行状态</th><th>再次访问</th></tr></thead><tbody><tr><td>最小化</td><td>进程继续</td><td>任务栏还原</td></tr><tr><td>隐藏</td><td>进程继续</td><td>托盘恢复</td></tr><tr><td>退出</td><td>停止本地任务</td><td>重新启动</td></tr></tbody></table></div><ol><li>关闭请求</li><li>询问并确认</li><li>窗口隐藏</li><li>托盘恢复</li></ol></figure><p class="demo" id="worked1">先启动模拟任务，点关闭、勾记住、取消，策略仍为询问。第二次选托盘并记住，窗口消失但任务仍运行；从托盘恢复，再关就直接隐藏。重置后改记退出，未保存的草稿或运行中的本地任务会再触发保护确认。确认后任务停止，草稿丢弃；重新启动只恢复策略。实验重置只清本实例，页面刷新也不会恢复虚构的进程。</p>
+<div id="lab-desktop" data-interactive="local-desktop" class="uxlab"><div class="uxcap"><b>LAB　14　/　桌面生命周期模拟</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">在模拟窗口里启动任务，试试最小化、关窗、托盘恢复和退出。只在本浏览器记录策略。</p><div class="uxlive"><div class="row"><label>关窗设置 <select data-k="policy"><option>每次询问</option><option>隐藏到托盘</option><option>退出应用</option></select></label><button type="button" data-k="set" class="">应用设置</button><button type="button" data-k="forget" class="">重置偏好</button></div><div class="desk"><div class="window" data-k="win"><div class="row"><b>潮汐　/　模拟</b><button type="button" data-k="min">最小化</button><button type="button" data-k="close">关闭 ×</button></div><div class="row"><button type="button" data-k="task" class="hot">启动任务</button><label><input type="checkbox" data-k="dirty"> 有未保存草稿</label></div></div><div data-k="dock" class="row"><button type="button" data-k="restore" class="">托盘恢复</button><button type="button" data-k="start" class="">重新启动</button></div></div><div class="signals" data-k="signals"></div><dialog data-k="dlg" aria-label="选择关窗行为"><strong data-k="question">关闭时怎么做？</strong><div data-k="choice"><p>隐藏保留任务，退出结束本地运行。</p><label><input type="checkbox" data-k="remember"> 记住选择</label><div class="row"><button type="button" data-k="tray" class="">托盘</button><button type="button" data-k="quit" class="">退出</button></div></div><div class="row"><button type="button" data-k="cancel" class="">取消</button><button type="button" data-k="confirm" class="">停止任务并放弃草稿</button></div></dialog><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　空白偏好下每次询问。最小化从任务栏恢复，托盘从图标恢复。 退出遇到任务或草稿需二次确认。取消不写偏好，确认并记住后刷新仍沿用策略。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>平台差异决定恢复入口</h2>
+<p class="" id="p3-1">Windows 的通知区域属于任务栏，图标可能折入隐藏区。macOS 应用常允许关闭最后一个窗口后继续运行，菜单中的退出与窗口关闭要分别说明。Linux 的托盘支持依桌面环境而变。若探测不到恢复入口，就退回普通最小化或显式询问。快捷键的标签跟随平台，避免用网页按键模拟全局退出。</p>
+<p class="" id="p3-2">以 Electron 的桌面 API 为例，BrowserWindow 的 close 事件可以阻止默认关闭，Tray 提供托盘入口，app 的 window-all-closed 对应所有窗口已关闭时的策略。真正退出时要区分主动退出与普通关窗，避免再次被拦截成隐藏。单实例（Single Instance）应用再次启动时宜唤回旧窗口。会话恢复记录已打开的项目，窗口状态持久化记录大小与位置，用户偏好记录策略。外接屏拔掉后需把旧位置限制在现有工作区，这三类信息分开存更容易纠错。</p>
+</section>
+<section class="exercise-card" id="task-desktop" data-exercise="open" data-difficulty="medium" data-homework-title="选做 · 恢复一次误操作"><h3>选做 · 恢复一次误操作</h3><p data-homework-question>初始每次询问。勾选记住后取消，再次关闭会发生什么？这次确认记住并收至托盘。怎样重新打开窗口并恢复每次询问？</p><div data-homework-response><label for="answer-desktop">你的判断与依据</label><textarea id="answer-desktop" data-save-key="modern-ui-ux-0014-desktop" rows="3"></textarea><details data-homework-feedback><summary>核对解析</summary><p>取消保留原偏好，第二次仍询问。确认后窗口隐藏，偏好改为托盘。用托盘恢复，在策略设置中改回每次询问并应用，再关闭验证。</p></details></div></section><section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-25"><a href="https://www.electronjs.org/docs/latest/api/browser-window" target="_blank" rel="noopener noreferrer">BrowserWindow | Electron</a> · Electron latest · 桌面　关闭事件和取消默认行为</li><li id="source-26"><a href="https://www.electronjs.org/docs/latest/api/app" target="_blank" rel="noopener noreferrer">app | Electron</a> · Electron latest · 桌面　所有窗口关闭后进程策略</li><li id="source-27"><a href="https://www.electronjs.org/docs/latest/api/tray" target="_blank" rel="noopener noreferrer">Tray | Electron</a> · Electron latest · 桌面　托盘与 Linux 环境差异</li><li id="source-28"><a href="https://learn.microsoft.com/en-us/windows/win32/shell/notification-area" target="_blank" rel="noopener noreferrer">Notifications and the Notification Area - Win32 apps | Microsoft Learn</a> · Windows Shell　通知区域图标</li></ul><a href="../reference/atlas.html#entry-14">本章词汇</a>　<a href="../reference/briefs.html#entry-14">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>关窗是一项请求，退出是一项有后果的决定</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>记住托盘策略后刷新，检查它与当前任务是否独立</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0014-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-desktop/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

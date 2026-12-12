@@ -1,0 +1,54 @@
+body{--blue:#314ec4;--bookink:var(--text);--sea:color-mix(in srgb,var(--surface),#657aff 9%)}
+[hidden]{display:none!important}
+main.content .bookhead{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;color:#f7f8ff;background:radial-gradient(ellipse at 86% 51%,#263985,#16204b 54%,#101831);padding:clamp(24px,3vw,54px);border-radius:22px;overflow:hidden}
+.bookhead div{min-width:0}.bookhead svg{display:block;width:100%;margin:auto;max-width:510px}.bookhead small{font:700 13px/1.8 Consolas,monospace;color:#c6ceff;letter-spacing:.09em}
+main .bookhead h1{font-size:clamp(33px,3.2vw,60px);line-height:1.18;letter-spacing:-.035em;margin:.55em 0;color:white;text-wrap:balance}
+.bookhead h1 span{display:block;font-size:.47em;line-height:1.5;margin:.55em 0;color:#c9d6ff;letter-spacing:.01em}
+main .bookhead p{color:#e2eaff;line-height:1.65;font-size:17px;margin:16px 0 24px}
+.bookhead a,.uxgo{display:inline-flex;align-items:center;min-height:42px;font-size:16px;font-weight:bold;padding:10px 15px;border-radius:9px;text-decoration:none;background:#ffbf8d;color:#201d33}
+main .bookhead a:hover{color:#121939;background:white}.uxgo{background:var(--blue);color:white}.uxgo:hover{color:white;text-decoration:underline}
+main.content .mapnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:18px auto 30px}
+.mapnav a,.pathrow a{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;color:var(--text);font-size:18px;font-weight:bold;text-decoration:none}
+.mapnav small,.pathrow small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:5px}
+.mapnav a:hover,.pathrow a:hover{background:var(--sea);border-color:var(--accent)}
+.pathrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px}
+.pathrow a{background:var(--sea);border:0}.pathrow b{display:block;font:700 15px/2 monospace;color:var(--accent)}
+.reading>p.demo{border-inline-start:4px solid #f8a059;padding:15px 19px;background:var(--surface);border-radius:0 12px 12px 0}
+.pathfig{margin:22px 0;padding:18px 20px;border:1px solid var(--border);border-radius:16px;background:var(--sea);overflow:auto;break-inside:avoid}
+.pathfig figcaption{font-weight:700;font-size:16px;color:var(--text);margin:0 0 14px}
+.pathfig ol{display:flex;gap:24px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.pathfig li{position:relative;background:var(--surface);border-radius:8px;padding:10px 8px;flex:1 1 132px;text-align:center;font-size:16px;font-weight:600;margin:0}
+.pathfig li+li:before{content:"→";position:absolute;left:-21px;color:var(--accent)}
+.pathfig svg{display:block;max-width:760px;width:100%;margin:auto auto 14px}
+.matrix{overflow:auto}.uxlab table,.matrix table{font-size:16px;border-collapse:collapse;width:100%}
+.matrix td,.matrix th,.uxlab td,.uxlab th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+.uxlab{background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 10px 34px #1424610e;border-radius:18px;margin:26px auto;padding:clamp(16px,2vw,30px);font-size:17px;scroll-margin-top:128px;line-height:1.55;isolation:isolate}
+.uxlab *{box-sizing:border-box;min-width:0}
+.uxcap,.uxlab .row,.findbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.uxcap,.uxlab .row.end{justify-content:space-between}
+.uxcap b{font-size:19px;color:var(--accent);letter-spacing:.02em}
+main .uxlead{font-size:17px;line-height:1.65;color:var(--text);margin:8px 0 18px}
+.uxlab .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:16px}
+.uxlab .row,.uxlab .grid{margin:12px 0}.uxlab .row.end{border-top:1px solid var(--border);margin:20px 0 0;padding-top:16px}
+:where(.uxlab) .art{display:grid;place-items:center;background-color:#edf1fe;background-image:radial-gradient(#9aabd566 1px,transparent 1px);background-size:16px 16px;color:#15244c;min-height:180px;gap:12px;padding:22px 14px;border-radius:14px}
+:where(.uxlab,.findbar,.shelf) :is(button,input,select,textarea){max-width:100%;font:inherit;color:var(--text);background:var(--surface);border:1px solid color-mix(in srgb,var(--border),var(--text) 22%);border-radius:9px;padding:8px 12px;line-height:1.4}
+:where(.uxlab,.findbar,.shelf) button{cursor:pointer;font-weight:650;min-height:40px;transition:box-shadow .14s}
+:where(.uxlab,.findbar,.shelf) button:hover{box-shadow:0 0 0 2px #748dff80}
+:where(.uxlab,.findbar,.shelf) :focus-visible{outline:3px solid #ea8127;outline-offset:3px}
+.uxlab button:disabled{opacity:.58;cursor:default}
+:where(.uxlab) .hot,.shelf button.copybtn{background:#344bc8;color:#fff;border:1px solid #3245af}
+.uxlab .uxlive>label:has([type=range]){display:block;margin:14px 0}.uxlab label{font-size:16px;font-weight:600;display:inline-block}.uxlab label:has([type=range]){flex:1 1 155px}
+.uxlab input[type=range]{display:block;width:100%;padding:0;accent-color:#6573e8;cursor:pointer;margin:8px 0}
+.uxlab input:is([type=checkbox],[type=radio]){height:18px;width:18px;vertical-align:middle;accent-color:#3849ca}
+.uxlab textarea{width:100%;display:block;margin:12px 0;line-height:1.7}
+.uxlab dialog{color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:0 18px 80px #10142b40;max-width:min(90vw,530px);border-radius:20px;padding:25px}
+.uxlab dialog::backdrop{background:#0d143c66}
+.uxlab:not(.is-interactive) :is(.uxlive,.uxcap button),.uxlab.is-interactive .uxstatic{display:none}
+.uxlab .uxstatic{padding:14px;background:var(--sea)}
+.findbar{background:var(--surface);padding:14px;border-radius:14px;border:1px solid var(--border);margin:18px auto;font-size:16px}
+.shelf .item{padding:20px;border-radius:14px;margin:12px auto;background:var(--surface);border:1px solid var(--border)}
+.shelf .item h3{margin:0 0 6px;font-size:21px}.shelf .item p{font-size:17px;margin:8px 0}.shelf small{color:var(--muted);font-size:15px}
+@media(max-width:1050px){main.content .bookhead{grid-template-columns:1fr}.bookhead svg{max-width:350px}.uxlab .plot{overflow:auto}.uxlab .plot svg{min-width:620px}.pathfig li+li:before{content:''}}
+@media(prefers-reduced-motion:reduce){.uxlab *{transition:none!important;animation:none!important}}
+@media print{.uxlab{border:1px solid #888;box-shadow:none;break-inside:avoid}.uxlab .uxlive,.uxcap button,.findbar,.copybtn,.mapnav{display:none!important}.uxlab.is-interactive .uxstatic{display:block!important}.bookhead *{color:black!important}.pathfig{overflow:visible}.pathfig svg{min-width:0!important}.shelf .item{break-inside:avoid}}
+@page { margin: 14mm 14mm 16mm; } @media print{.pathfig.visual-figure--wide>svg{max-width:100%!important;width:100%!important}.pathfig ol{gap:8px}.pathfig li+li:before{content:none}}

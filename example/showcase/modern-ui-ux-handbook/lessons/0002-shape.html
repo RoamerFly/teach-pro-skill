@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 课 · 一枚按钮的轮廓与命中区 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="在同一动作上拆开几何、强调和功能。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-shape/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">用轮廓组织注意力</a></li><li><a href="#s2">圆角半径怎样算</a></li><li><a href="#s3">用边界交代层次</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0002" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 2 课 · 一枚按钮的轮廓与命中区</h1>
+          <p class="lead">在同一动作上拆开几何、强调和功能。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>量出胶囊的端部半径，并区分可见图标与可点击区域。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>用轮廓组织注意力</h2>
+<p class="" id="p1-1">把工作台缩到看不清字。高亮的小点提示有变化，分隔线切开区域，成片底色把一组操作合在一起。元素周围的空白叫负空间，它能把靠近的对象归成一组。先拉开“删除”与“保存”的间距，再考虑是否需要加一条分隔线。形状语言（Shape Language）就是在多处用类似的轮廓提示关系，例如附件标签都有切角，执行动作都用小圆角。</p>
+<p class="" id="p1-2">直角便于密排，圆角矩形保留长直边，胶囊（Pill 或 Capsule）两端为半圆，圆形适合宽高相同的图标容器。不对称轮廓可强调相接的边，比如分裂按钮只把两端做圆。方圆形（Squircle）常用连续变化的曲率让边角衔接柔和，普通 CSS 圆角由直线接椭圆弧，两者轮廓可以近似，构造方法不同。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>圆角半径怎样算</h2>
+<p class="" id="p2-1">CSS 像素是网页布局的长度单位。这里宽 W、高 H 都取边框外沿之间的距离。四个角都用相同圆半径 r 时，相邻两角合计不能比边长更长。浏览器把过大的半径按比例缩小，所以本例实际半径取 r、W/2、H/2 中最小值。写 50% 会让横纵半径分别参照宽高，长条上会得到椭圆，想保留水平直边可使用足够大的像素半径。</p>
+<figure class="pathfig"><figcaption>图解　/　尺寸关系</figcaption><svg viewBox="0 0 580 106" role="img" aria-label="直角、圆角和胶囊的外框等大"><rect x="6" y="5" width="168" height="56" rx="0" fill="#2953c7"/><text x="90" y="40" fill="white" text-anchor="middle" font-size="18">运行摘要</text><text x="90" y="90" text-anchor="middle" fill="currentColor">r = 0</text><rect x="206" y="5" width="168" height="56" rx="10" fill="#2953c7"/><text x="290" y="40" fill="white" text-anchor="middle" font-size="18">运行摘要</text><text x="290" y="90" text-anchor="middle" fill="currentColor">r = 10</text><rect x="406" y="5" width="168" height="56" rx="28" fill="#2953c7"/><text x="490" y="40" fill="white" text-anchor="middle" font-size="18">运行摘要</text><text x="490" y="90" text-anchor="middle" fill="currentColor">r = 28</text></svg><ol><li>高度 56</li><li>端部半径 28</li><li>直边 112</li><li>命中框不动</li></ol></figure><p class="demo" id="worked1">宽 168、高 56、半径 12 时，两端仍各有 56−24＝32 像素竖直边。把半径调到 28，竖直边消失，中段仍有 112 像素直边。继续调到 60，外观保持胶囊。若外框圆角为 20，内层四边等距内收 6，可先试 14，使两道圆弧近似同心。边距不等时再目测调整。</p>
+<div id="lab-shape" data-interactive="local-shape" class="uxlab"><div class="uxcap"><b>LAB　02　/　Button Studio</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">把半径从 12 拉到 28，再改角色与强调。试着按住按钮或移到边缘。</p><div class="uxlive"><div class="art"><div class="shapeRef"><i></i><i></i><i></i></div><button type="button" data-k="run"><span data-k="face"></span></button><small data-k="measure"></small></div><div class="grid"><label>宽 <span data-k="wV">168</span><input type="range" data-k="w" min="124" max="240" value="168" step="1"></label><label>高 <span data-k="hV">56</span><input type="range" data-k="h" min="40" max="88" value="56" step="1"></label><label>圆角 <span data-k="rV">12</span><input type="range" data-k="r" min="0" max="72" value="12" step="1"></label><label>描边 <span data-k="bV">1</span><input type="range" data-k="b" min="0" max="5" value="1" step="1"></label></div><div class="row"><label>强调 <select data-k="tone"><option>实心</option><option>描边</option><option>浅色</option><option>文字</option></select></label><label>图标 <select data-k="ico"><option>前</option><option>后</option><option>无</option></select></label><label>角色 <select data-k="role"><option>执行</option><option>切换</option></select></label><label><input type="checkbox" data-k="shadow"> 投影</label><label><input type="checkbox" data-k="mag"> 磁吸</label><label><input type="checkbox" data-k="off"> 禁用</label></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　168 × 56 的外框，半径 12，圆角之间还有直边。 半径达到 28 后形成胶囊；按下内层缩小，虚线命中框不动。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>用边界交代层次</h2>
+<p class="" id="p3-1">描边（Stroke）描述轮廓画法，CSS 边框（Border）参与盒子尺寸，轮廓线（Outline）可在外侧标焦点而不挤走旁边元素。外阴影暗示表面抬升（Elevation），内阴影把边缘压暗，让槽看上去凹入。统一光源方向能使不同高度容易比较。移除阴影后仍应用文字、边缘或间距说明哪里可按。</p>
+<p class="" id="p3-2">一个 16 像素的播放三角可以放进 40 像素的按钮。前者是视觉尺寸，后者才是指针命中区。把图标缩小不必把按钮缩小。图标语义不明确时保留可见标签，省略标签时仍要给辅助技术一个可读名称。沿实验中的虚线内侧点击，比较图形占地与实际响应。</p>
+</section>
+<section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-3"><a href="https://www.w3.org/TR/css-backgrounds-3/" target="_blank" rel="noopener noreferrer">CSS Backgrounds and Borders Module Level 3</a> · CSS　相邻半径挤压时的归一化</li><li id="source-4"><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2</a> · WCAG 2.2　对比度、键盘、目标大小及例外</li></ul><a href="../reference/atlas.html#entry-2">本章词汇</a>　<a href="../reference/briefs.html#entry-2">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>先量外框再谈圆角，最后用真实指针和键盘检查边界</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>把同一个图标从工具栏移到主操作区，重新决定标签和留白</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0002-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-shape/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 课 · 把回弹画成时间曲线 | 现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</title>
+  <meta name="description" content="从一次按压到可中断的弹簧运动。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-motion/component.css">
+<link rel="stylesheet" href="../assets/handbook.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="modern-ui-ux-handbook">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <nav class="course-settings-nav" aria-label="课程设置"><a href="../settings.html">课程设置</a></nav>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">现代 UI/UX 界面设计全书：组件、视觉、动效与交互工程</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#s1">一次按压的四个问题</a></li><li><a href="#s2">同样的终点，不同的时间分配</a></li><li><a href="#s3">选读 · 从力到下一帧</a></li><li><a href="#s4">同时安排形变与注意力</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+
+          <li><a href="./0001-intent.html">第 1 课 · 从一次失败的导出看懂 UI 与 UX</a></li><li><a href="./0002-shape.html">第 2 课 · 一枚按钮的轮廓与命中区</a></li><li><a href="./0003-type.html">第 3 课 · 颜色与文字怎样建立顺序</a></li><li><a href="./0004-material.html">第 4 课 · 同一个面板，六种表面</a></li><li><a href="./0005-layout.html">第 5 课 · 工作台缩窄时，先保住什么</a></li><li><a href="./0006-controls.html">第 6 课 · 控件怎么选，从动作到连续值</a></li><li><a href="./0007-data.html">第 7 课 · 从项目列表到批量操作</a></li><li><a href="./0008-navigation.html">第 8 课 · 在工作台里认路</a></li><li><a href="./0009-overlay.html">第 9 课 · 消息该打断人吗</a></li><li><a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a></li><li><a href="./0011-motion.html">第 11 课 · 把回弹画成时间曲线</a></li><li><a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a></li><li><a href="./0013-space.html">第 13 课 · 让对象从列表走进详情</a></li><li><a href="./0014-desktop.html">第 14 课 · 关掉窗口，任务还在吗</a></li><li><a href="./0015-recovery.html">第 15 课 · 保存、失败与恢复</a></li><li><a href="./0016-system.html">第 16 课 · 一个色值怎样走到整套界面</a></li><li><a href="./0017-agent.html">第 17 课 · 流式输出到哪一步才算完成</a></li><li><a href="./0018-brief.html">第 18 课 · 把“高级一点”改成可验收的规格</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0011" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="uxgo" href="../reference/gallery.html">展馆</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 11 课 · 把回弹画成时间曲线</h1>
+          <p class="lead">从一次按压到可中断的弹簧运动。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>读懂位置曲线，用阻尼和时间轴解释超调。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <section class="content-section reading" id="s1"><h2>一次按压的四个问题</h2>
+<p class="" id="p1-1">微交互（Microinteraction）可以从触发、规则、反馈和循环来拆。按下是触发，按钮可用才响应是规则，视觉面轻轻缩小是反馈，松开后回到可再次触发的状态形成循环。动效设计（Motion Design）安排这些变化的顺序和节奏。用户一松手就可提交，界面无需等回弹演完。</p>
+<p class="" id="p1-2">让命中区固定，把宽 160 的内层绕中心缩到 0.96 倍，得到 153.6，两侧各缩进 3.2 像素。悬停提升（Hover Lift）可用两像素微位移与阴影，按下改色或从触点扩散波纹（Ripple）。磁吸按钮（Magnetic Button）让内层朝指针移动少许，指针离开立即回中。移动实际命中区会让人追着按钮跑。</p>
+</section>
+<section class="content-section reading" id="s2"><h2>同样的终点，不同的时间分配</h2>
+<p class="" id="p2-1">过渡（Transition）连接两种样式；关键帧（Keyframe）可以指定动画（Animation）途中的若干姿态。时间轴（Timeline）安排各段开始时间，延迟（Delay）是开始前等待，持续时间（Duration）是变化区间。300 毫秒从 0 走到 100%，线性（Linear）在第 150 毫秒走到一半。缓入先慢，缓出末段减速，缓入缓出两端都较慢。</p>
+<p class="" id="p2-2">三次贝塞尔（Cubic Bézier）用固定端点 (0,0)、(1,1) 和两个控制点刻画缓动（Easing）。横轴是经过的时间比例，纵轴是完成比例。读一半时间时，从横坐标 0.5 竖直找到曲线，再横向读值。曲线内部参数通常不等于横坐标。CSS 的两个控制点横坐标取 0 到 1，纵坐标可以越界，所以一次超调也能由手调曲线做出。</p>
+<figure class="pathfig visual-figure--wide" style="--diagram-min-width:620px"><figcaption>图解　/　三次缓出与线性对照 · 下方为弹簧阶段</figcaption><svg style="min-width:min(620px,100%)" viewBox="0 0 720 194" role="img" aria-label="缓出曲线在半程达到百分之八十七点五，线性为一半"><path d="M60 20V150H660M60 150L660 42M360 20V150" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><polyline points="60,150.0 66,146.8 72,143.6 78,140.6 84,137.6 90,134.6 96,131.7 102,128.9 108,126.1 114,123.4 120,120.7 126,118.1 132,115.6 138,113.1 144,110.7 150,108.3 156,106.0 162,103.8 168,101.5 174,99.4 180,97.3 186,95.2 192,93.3 198,91.3 204,89.4 210,87.6 216,85.8 222,84.0 228,82.3 234,80.7 240,79.0 246,77.5 252,76.0 258,74.5 264,73.0 270,71.7 276,70.3 282,69.0 288,67.7 294,66.5 300,65.3 306,64.2 312,63.1 318,62.0 324,61.0 330,60.0 336,59.0 342,58.1 348,57.2 354,56.3 360,55.5 366,54.7 372,53.9 378,53.2 384,52.5 390,51.8 396,51.2 402,50.6 408,50.0 414,49.4 420,48.9 426,48.4 432,47.9 438,47.5 444,47.0 450,46.6 456,46.2 462,45.9 468,45.5 474,45.2 480,44.9 486,44.6 492,44.4 498,44.1 504,43.9 510,43.7 516,43.5 522,43.3 528,43.1 534,43.0 540,42.9 546,42.7 552,42.6 558,42.5 564,42.4 570,42.4 576,42.3 582,42.2 588,42.2 594,42.1 600,42.1 606,42.1 612,42.1 618,42.0 624,42.0 630,42.0 636,42.0 642,42.0 648,42.0 654,42.0 660,42.0" fill="none" stroke="#4383ee" stroke-width="4"/><circle cx="360" cy="55.5" r="6" fill="#e97728"/><g fill="currentColor" font-size="16"><text x="80" y="36">三次缓出 · 半程 87.5%</text><text x="381" y="119">线性 · 半程 50%</text><text x="345" y="178">0.5</text><text x="605" y="178">时间比</text></g></svg><ol><li>按下变小</li><li>释放回升</li><li>越过目标</li><li>振幅衰减</li></ol></figure><p class="demo" id="worked1">实验的缓出参照采用函数 1−(1−u)³，u 是已用时间除以 600 毫秒并限制到 0～1。第 300 毫秒得到 0.875。和下方弹簧在同一时刻比较，先看谁到目标，再看谁真正停稳。轨迹上方越过目标的部分叫超调（Overshoot）；碰到地面再反向的弹跳（Bounce）还可能涉及碰撞与能量损失。</p>
+<div id="lab-motion" data-interactive="local-motion" class="uxlab"><div class="uxcap"><b>LAB　11　/　Motion Studio</b><button type="button" data-k="reset" class="">↺ 复位</button></div><p class="uxlead">播放时反向，或拖动时间轴。将阻尼 10 与 20 对比，沿竖线读同一帧。</p><div class="uxlive"><div class="plot"><div class="row"><b>● 弹簧</b><b style="color:#ffc275">◆ 缓出</b><span data-k="mark"></span></div><svg viewBox="0 0 720 330" role="img" aria-label="横向位移标尺与同帧的两条时间曲线"><g data-k="axes"></g><path data-k="spring" fill="none" stroke="#94b1ff" stroke-width="4"/><path data-k="ease" fill="none" stroke="#ffc275" stroke-width="3" stroke-dasharray="7 5"/><line data-k="cursor" y1="114" y2="290" stroke="#eeeefa"/><circle data-k="p" r="7" fill="#94b1ff"/><circle data-k="e" r="6" fill="#ffc275"/><circle data-k="orb" r="15" cy="36" fill="#94b1ff"/><path data-k="gem" d="M0 -11 L11 0 L0 11 L-11 0 Z" fill="#ffc275"/></svg></div><label>时间轴 · ms <span data-k="timeV">0</span><input type="range" data-k="time" min="0" max="2400" value="0" step="1"></label><div class="row"><button type="button" data-k="play" class="hot">播放</button><button type="button" data-k="reverse" class="">反向</button><button type="button" data-k="again" class="">从头播放</button><label><input type="checkbox" data-k="still"> 手动逐帧</label></div><div class="grid"><label>阻尼 <span data-k="dV">10</span><input type="range" data-k="d" min="5" max="40" value="10" step="1"></label><label>刚度 <span data-k="stiffV">100</span><input type="range" data-k="stiff" min="60" max="180" value="100" step="10"></label><label>质量 <span data-k="massV">1</span><input type="range" data-k="mass" min="0.5" max="2" value="1" step="0.5"></label></div><div class="row end"><b data-k="status" role="status"></b><button type="button" data-k="spec" class="">查看开发规格 ↗</button></div><div data-k="drawer" hidden><textarea rows="5" readonly aria-label="实时开发规格" data-k="text"></textarea><button type="button" data-k="copy" class="hot">复制当前规格</button> <span data-k="notice" role="status"></span></div></div><div class="uxstatic"><strong>图解读法</strong>　质量 1，刚度 100，阻尼 10，从 0 向 1 运动。 蓝线越过 1 后回落，橙线缓出停在 1。阻尼调到 20 再点播放，蓝线不再越过目标。</div></div>
+</section>
+<section class="content-section reading" id="s3"><h2>选读 · 从力到下一帧</h2>
+<p class="" id="p3-1">想象一颗珠子停在 0，要被拉到目标 g＝1。当前位置 x 用轨道长度作单位，速度 v 表示每秒跨几条轨道。弹簧力是刚度 k 乘距离 g−x，阻尼力按速度反向抵消。加速度 a＝[k(g−x)−cv]/m，m 是相对质量，c 是阻尼。以秒为时间单位，k/m 量纲为每平方秒，c/m 为每秒。参数只属于这套教学模型。</p>
+<p class="" id="p3-2">蓝点和橙色菱形在各自的水平标尺上移动。标尺的 0 和 1 表示起点和目标，左右留出越界空间。下图纵轴按轨迹范围调整，比较不同参数时先对齐刻度。反向会延续弹簧的位置与速度，缓出参照则从当前位置重新计时。手动逐帧一次前进 50 毫秒。</p>
+<p class="" id="p3-3">取 m＝1、k＝100、c＝10，从静止出发。第一步 0.001 秒，加速度 100，先更新速度到 0.1，再更新位置到 0.0001。下一步加速度为 100×0.9999−10×0.1＝98.99。反复小步积分得到整条轨迹。穿过目标时即使弹簧拉力为零，速度仍可能向前，阻尼会持续耗散运动。</p>
+<p class="" id="p3-4">临界阻尼为 2√(km)，这里等于 20。由静止出发时 c 为 10 会来回摆动，20 接近最快的无振荡返回，40 会拖慢靠近过程。增大质量会减小相同力下的加速度。稳定时间（Settling Time）需要先约定容差，实验检查剩余轨迹是否始终在目标上下 2% 内，超出观测窗就继续观察。中途切换目标时继承当前速度和位置，避免瞬间跳回起点。</p>
+</section>
+<section class="content-section reading" id="s4"><h2>同时安排形变与注意力</h2>
+<p class="" id="p4-1">果冻动画（Jelly）常用挤压与拉伸（Squash and Stretch），让宽度扩大 1.1 倍同时把高度除以 1.1，近似保持面积。轮廓变形（Shape Morphing）还可改变边界路径。列表依次出现是错峰（Stagger），先微微后退再向前是预备（Anticipation），主体停后小部件继续摆动是跟随（Follow-through）。让每一项都大幅摆动会拖慢扫读。</p>
+<p class="" id="p4-2">减弱动态偏好（prefers-reduced-motion）开启时直接显示目的状态，保留标签、图线和可手动查看的帧。快速操作还要允许打断。返回第二课试试改变强调与形状，第六课的开关用手工关键帧做短暂回摆，可与这里按力计算的结果对照。</p>
+</section>
+<section class="exercise-card" id="task-motion" data-exercise="open" data-difficulty="medium" data-homework-title="选做 · 算出中途位置"><h3>选做 · 算出中途位置</h3><p data-homework-question>按本课的三次缓出函数，面板在 400 ms 里平移 160 px。200 ms 时移动了多远？和线性运动相比呢？</p><div data-homework-response><label for="answer-motion">你的判断与依据</label><textarea id="answer-motion" data-save-key="modern-ui-ux-0011-motion" rows="3"></textarea><details data-homework-feedback><summary>核对解析</summary><p>时间占一半。1−(1−0.5)³ 为 0.875。乘以 160 得 140 px，线性只走了 80 px。缓出先快后慢，两者终点相同。</p></details></div></section><section class="content-section" id="sources"><h2>查证与延伸</h2><p>核对日期 2026-12-12。示例数值供实验，平台行为以对应版本为准。</p><ul><li id="source-20"><a href="https://motion.dev/docs/spring" target="_blank" rel="noopener noreferrer">spring | JS and CSS spring generation | Motion</a> · Motion 文档　物理弹簧的刚度、阻尼和质量</li><li id="source-21"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier" target="_blank" rel="noopener noreferrer">cubic-bezier() CSS function - CSS | MDN</a> · CSS　三次贝塞尔时间映射</li><li id="source-22"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener noreferrer">prefers-reduced-motion CSS media feature - CSS | MDN</a> · CSS　减弱动态偏好</li></ul><a href="../reference/atlas.html#entry-11">本章词汇</a>　<a href="../reference/briefs.html#entry-11">开发描述</a></section>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>横轴是时间，纵轴是当前位置，斜率才代表速度</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>暂停在首次越过目标的一帧，比较位置和速度的符号</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0011-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="mapnav" aria-label="全书工具"><a href="../reference/gallery.html">组件与动效展馆 ↗<small>18 个实验 · 从现象查机制</small></a><a href="../reference/atlas.html">术语百科 ↗<small>143 个词条 · 中英文检索</small></a><a href="../reference/briefs.html">AI 开发描述库 ↗<small>从口语到可复制的规格</small></a></nav><nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0010-state.html">第 10 课 · 一次按下，四种状态</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0012-liquid.html">第 12 课 · 让滑块像液滴一样变形</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-motion/component.js"></script>
+<script src="../assets/handbook.js"></script></body>
+</html>
