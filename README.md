@@ -14,7 +14,7 @@
 
 [![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
-**保存和下载旁边都有箭头，点左边有什么不同？** [第 1 课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)用分裂按钮和菜单按钮讲清这个差别。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
+**[第 1 课 · 按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)**　试试分裂按钮和菜单按钮，看看点左侧是直接保存，还是展开选项。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
 
 [![第一课的分裂按钮、菜单按钮和图标按钮，配有用途和开发例句](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
 
@@ -22,7 +22,7 @@
 
 [![按钮外观实验室，切换表面、轮廓与背景并生成当前组合的描述](./docs/handbook/studio-looks.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s02-looks.html#try-looks)
 
-| [第 11 课 · 关闭到托盘](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 动效与形变](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
+| [第 11 课 · 退出交互](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
 | --- | --- |
 | [![模拟关窗，选择隐藏、退出或取消，比较下载进度](./docs/handbook/studio-scene11.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [![在时间轴上对比缓出和弹簧回弹，观察圆点是否越过终点](./docs/handbook/studio-scene15.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
 | 选择隐藏，模拟经过一秒，再从托盘恢复。 | 拖动时间轴，比较哪种效果适合精确刻度。 |

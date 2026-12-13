@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第 12 课 · 任务停了，怎样接着做 | 认识 UI 组件与交互设计</title>
+  <title>第 12 课 · 任务与恢复 | 认识 UI 组件与交互设计</title>
   <meta name="description" content="任务中心、任务队列与断点续传">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/interactive.css">
@@ -31,7 +31,7 @@
 
       <nav class="sidebar-section" aria-label="全部课程">
         <h2>课程目录</h2>
-        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a></li></ol>
       </nav>
     </aside>
 
@@ -39,7 +39,7 @@
       <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0012" aria-label="本课工具栏">
         <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
         <div class="lesson-toolbar-context">
-          <h1>第 12 课 · 任务停了，怎样接着做</h1>
+          <h1>第 12 课 · 任务与恢复</h1>
           <p class="lead">任务中心、任务队列与断点续传</p>
         </div>
         <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
@@ -118,9 +118,9 @@
 
 
       <nav class="lesson-pager" aria-label="课程翻页">
-        <a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a>
+        <a href="./0011-windowing.html">第 11 课 · 退出交互</a>
         <a class="pager-home" href="../index.html">返回课程首页</a>
-        <a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a>
+        <a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a>
       </nav>
       <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
     </main>
