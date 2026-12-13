@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课补充 03 · 按钮状态与防误触 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="危险按钮、按住确认与成功反馈">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0001" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0001-s03" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 1 课补充 03 · 按钮状态与防误触</h1>
+          <p class="lead">危险按钮、按住确认与成功反馈</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认危险按钮、按住确认与成功反馈等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0001-actions.html">回到第 1 课</a><a href="./0001-s01-commands.html">补充 01　动作入口还能怎么设计</a><a href="./0001-s02-looks.html">补充 02　按钮外观与材质选样</a><a href="./0001-s04-press.html">补充 04　按钮响应与动效试验</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">按钮的文字、可用性和当前结果要互相对得上。停留在上面叫悬停，正在按下只持续到松手，收藏成功后仍亮着才是选中。焦点只是告诉你按键将由谁接收。</p><p id="demo"><strong>跟着看　</strong>发送邀请时，第一次点击就进入等待，挡住重复发送。服务确认后改成已发送；如果失败，保留地址，让用户选择重试。删除项目则有不同风险，按钮需要点明对象，在动作发生之前提供确认或在发生之后提供可靠恢复。</p><div class="scene-box" id="try-safety" data-interactive="local-safety"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>按发送，再模拟一次失败。改好地址后重新发送并确认成功。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-22-1" id="word-1"><div class="mock"><div>删除项目</div></div>
+<div class="desc"><div class="name"><strong>危险按钮</strong> <span lang="en">Destructive Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按操作的后果标记风险，不能只凭红色判断。</div><p id="ex-word-1">按钮写“删除相册”，确认时带出相册名和照片数量，默认焦点留在取消。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-2" id="word-2"><div class="mock"><div>按住以清空</div></div>
+<div class="desc"><div class="name"><strong>按住确认</strong> <span lang="en">Hold to Confirm</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">持续按住到进度走完才执行，提早松手取消。</div><p id="ex-word-2">清空缓存需按住至完成，离开或失焦就取消，同时提供不用长按的确认方式。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-3" id="word-3"><div class="mock"><div>●　滑动完成　→</div></div>
+<div class="desc"><div class="name"><strong>滑动确认</strong> <span lang="en">Slide to Confirm</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">拖过明确终点才执行，途中放开会退回。</div><p id="ex-word-3">拖到轨道末端才签收，松手过早复位，键盘用户可通过确认对话框完成。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-4" id="word-4"><div class="mock"><div><span class="filled">移除</span> → <span class="filled">确认移除</span></div></div>
+<div class="desc"><div class="name"><strong>二次点击确认</strong> <span lang="en">Two-step Confirmation</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">第一次点亮确认入口，第二次才执行，适合后果较轻的动作。</div><p id="ex-word-4">第一次点击后把文字改成“确认移除标签”，旁边出现取消，移开焦点组后恢复原文。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-5" id="word-5"><div class="mock"><div>重新发送 28 s</div></div>
+<div class="desc"><div class="name"><strong>倒计时按钮</strong> <span lang="en">Countdown Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">等待一段时间后恢复操作，数字说明还要等多久。</div><p id="ex-word-5">验证码发送成功后显示剩余秒数，计时结束恢复重发，刷新后延续实际等待时间。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-6" id="word-6"><div class="mock"><div>✓ 已发送</div></div>
+<div class="desc"><div class="name"><strong>成功反馈</strong> <span lang="en">Success State</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">显示已确认完成的结果，让用户知道无需再按。</div><p id="ex-word-6">收到成功确认后显示“邀请已发送”，保留对方名字供核对。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-22-7" id="word-7"><div class="mock"><div><span class="filled">导出 42%　×</span></div></div>
+<div class="desc"><div class="name"><strong>可取消的进度按钮</strong> <span lang="en">Cancelable Progress Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">等待中保留一个停止入口，点击后停止本次操作。</div><p id="ex-word-7">把导出按钮换成带百分比和取消图标的进度键，确认中止后恢复导出。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="more-links"><b>关联图例</b><a href="./0012-resilience.html#word-5">重试</a><a href="./0019-handoff.html#word-6">禁用状态</a><a href="./0017-inclusive.html#word-6">焦点环</a></div><section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>点邀请后一直转圈，用户连按三次。失败后应该保留什么，允许什么？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0001-s03-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>等待时阻止重复发送。失败后说明原因并保留地址，让用户改正或主动重试。不能把收到请求当作邀请送达。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" rel="noopener noreferrer" target="_blank">W3C APG · 按钮</a>　<a href="https://carbondesignsystem.com/components/button/usage/" rel="noopener noreferrer" target="_blank">Carbon · 按钮</a>　<a href="https://ant.design/components/button/" rel="noopener noreferrer" target="_blank">Ant Design · 按钮</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>分别描述动作发生前、处理中、完成和失败的入口。把不能操作的原因放在按钮附近。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。点邀请后一直转圈，用户连按三次。失败后应该保留什么，允许什么？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0001-s03-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-safety/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

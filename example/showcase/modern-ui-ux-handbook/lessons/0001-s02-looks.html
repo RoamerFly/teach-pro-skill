@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课补充 02 · 按钮外观与材质选样 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="实心按钮、浅填充按钮与凸起按钮">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0001" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0001-s02" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 1 课补充 02 · 按钮外观与材质选样</h1>
+          <p class="lead">实心按钮、浅填充按钮与凸起按钮</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认实心按钮、浅填充按钮与凸起按钮等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0001-actions.html">回到第 1 课</a><a href="./0001-s01-commands.html">补充 01　动作入口还能怎么设计</a><a href="./0001-s03-safety.html">补充 03　按钮状态与防误触</a><a href="./0001-s04-press.html">补充 04　按钮响应与动效试验</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">主按钮描述优先级，实心描述填充，胶囊描述轮廓。这些词可以同时出现在一条需求里。给 AI 参考图时，先说哪件事最重要，再说用什么外观表现。下方样式都可以更换，操作仍是同一个。</p><p id="demo"><strong>跟着看　</strong>比如封面上的“开始阅读”放在照片上，实色底能隔开杂乱纹理。把同一按钮移到纯白设置页，可以保留相同功能，改用柔和浅色底。若喜欢通透效果，先把背景从亮图切到暗图，逐一核对文字和边缘。</p><div class="scene-box" id="try-looks" data-interactive="local-looks"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>选一种表面，换轮廓与底图。点预览中的按钮，再复制这组外观描述。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-21-1" id="word-1"><div class="mock"><span class="facet f1">开始阅读</span></div>
+<div class="desc"><div class="name"><strong>实心按钮</strong> <span lang="en">Filled Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">强调色填满轮廓，文字与底色形成明确反差。</div><p id="ex-word-1">用实色背景托住开始阅读，在照片不同区域都保持标题清楚。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-2" id="word-2"><div class="mock"><span class="facet f2">稍后阅读</span></div>
+<div class="desc"><div class="name"><strong>浅填充按钮</strong> <span lang="en">Tonal Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同色系浅底深字，强调程度比饱和实心弱。</div><p id="ex-word-2">给稍后阅读使用浅青底深青字，视觉上低于立即打开。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-3" id="word-3"><div class="mock"><span class="facet f3">查看详情</span></div>
+<div class="desc"><div class="name"><strong>幽灵按钮</strong> <span lang="en">Ghost Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在背景上尽量隐去按钮表面。不同库对是否描边约定不同。</div><p id="ex-word-3">在深色封面上用透明底和白色细边框，悬停时加半透明衬底。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-4" id="word-4"><div class="mock"><span class="facet f4">＋ 添加章节</span></div>
+<div class="desc"><div class="name"><strong>虚线按钮</strong> <span lang="en">Dashed Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">断开的边界常用来提示一块待填区域。</div><p id="ex-word-4">列表末尾用虚线轮廓标出可添加的章节，点击插入空白行。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-5" id="word-5"><div class="mock"><span class="facet f5">展开简介</span></div>
+<div class="desc"><div class="name"><strong>链接式按钮</strong> <span lang="en">Link-style Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">外观接近文字链接，但动作改变当前页面的状态。</div><p id="ex-word-5">简介下方用带下划线的文字展开余下段落，跳转地址时改用真正的链接。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-6" id="word-6"><div class="mock"><span class="facet f6">播放</span></div>
+<div class="desc"><div class="name"><strong>凸起按钮</strong> <span lang="en">Elevated Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">投影把可点击表面从底图中抬起。</div><p id="ex-word-6">播放按钮叠在封面上，用短阴影区分表面，按下时阴影变短。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-7" id="word-7"><div class="mock"><span class="facet f7">生成封面</span></div>
+<div class="desc"><div class="name"><strong>渐变按钮</strong> <span lang="en">Gradient Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">颜色在按钮内部连续变化，文字位置保持固定。</div><p id="ex-word-7">为生成封面使用从深蓝到紫色的渐变，保证文字在两端都清晰。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-8" id="word-8"><div class="mock"><span class="facet f8">播放片段</span></div>
+<div class="desc"><div class="name"><strong>玻璃按钮</strong> <span lang="en">Glass Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按钮后方色块若隐若现，细节柔化。</div><p id="ex-word-8">把封面角落的播放键做成磨砂表面，背景太亮时加强衬底。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-9" id="word-9"><div class="mock"><span class="facet f9">空格　播放</span></div>
+<div class="desc"><div class="name"><strong>立体按键</strong> <span lang="en">Keycap Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">正面下方还看得到一截侧壁，像实体键帽。</div><p id="ex-word-9">试听键保留深色下沿，按下时正面下沉，松手恢复。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-10" id="word-10"><div class="mock"><span class="facet f10">保存并继续</span></div>
+<div class="desc"><div class="name"><strong>全宽按钮</strong> <span lang="en">Full-width Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">宽度跟随表单内容区，与实心、描边等外观可组合。</div><p id="ex-word-10">把下一步铺满当前表单宽度，保持上下间距，宽屏时随表单限宽。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-21-11" id="word-11"><div class="mock"><span class="facet f11">编辑</span></div>
+<div class="desc"><div class="name"><strong>紧凑按钮</strong> <span lang="en">Compact Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">缩小视觉占用，常与表格行并排。</div><p id="ex-word-11">在每行放紧凑编辑键，收窄边距但保留可辨识且互不重叠的点击范围。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="more-links"><b>关联图例</b><a href="./0013-hierarchy.html#word-1">胶囊形</a><a href="./0013-hierarchy.html#word-4">描边样式</a><a href="./0014-surfaces.html#word-4">毛玻璃</a><a href="./0014-surfaces.html#word-6">渐变</a></div><section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>同一个保存命令要放在深色照片和浅色表单上，怎么把两种外观写给 AI？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0001-s02-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>照片上用深色实心底与浅字。表单里若保存是次要动作，可用浅填充。两处调用同一保存命令，并分别看焦点和文字对比。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://fluent2.microsoft.design/components/web/react/core/button/usage" rel="noopener noreferrer" target="_blank">Fluent 2 · 按钮</a>　<a href="https://carbondesignsystem.com/components/button/usage/" rel="noopener noreferrer" target="_blank">Carbon · 按钮</a>　<a href="https://ant.design/components/button/" rel="noopener noreferrer" target="_blank">Ant Design · 按钮</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>角色、轮廓、表面和文字分开描述。更换外观不应改变触发的命令。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。同一个保存命令要放在深色照片和浅色表单上，怎么把两种外观写给 AI？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0001-s02-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-looks/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

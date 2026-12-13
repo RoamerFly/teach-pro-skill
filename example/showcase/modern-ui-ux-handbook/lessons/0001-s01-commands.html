@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课补充 01 · 动作入口还能怎么设计 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="切换分裂按钮、复合按钮与速拨菜单">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0001" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0001-s01" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 1 课补充 01 · 动作入口还能怎么设计</h1>
+          <p class="lead">切换分裂按钮、复合按钮与速拨菜单</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认切换分裂按钮、复合按钮与速拨菜单等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0001-actions.html">回到第 1 课</a><a href="./0001-s02-looks.html">补充 02　按钮外观与材质选样</a><a href="./0001-s03-safety.html">补充 03　按钮状态与防误触</a><a href="./0001-s04-press.html">补充 04　按钮响应与动效试验</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">保存、静音、字号加一，表面上都可以用一个按钮。区别在于手指松开以后还要发生什么。按一次完成的命令、持续重复的命令、把结果保留在按钮上的选择，需要不同的操作约定。</p><p id="demo"><strong>跟着看　</strong>例如演示文稿的放映按钮。左边开关字幕，右边箭头选择字幕语言。点右边只是换一种语言，左边的开关不跟着改变。若左边每次都是导出一份文件，就用主课的普通分裂按钮。</p><div class="scene-box" id="try-commands" data-interactive="local-commands"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>开字幕，换语言，再关字幕，看看哪一步改变了开关。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-20-1" id="word-1"><div class="mock"><div><span class="filled">✓ 字幕</span><span class="filled">⌄</span></div></div>
+<div class="desc"><div class="name"><strong>切换分裂按钮</strong> <span lang="en">Toggle Split Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一个区域保存开关状态，另一区域给出相关选项。</div><p id="ex-word-1">点字幕切换开关，右侧只改语言，切换语言保持原开关状态。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-2" id="word-2"><div class="mock"><div><span class="filled">导入本地图片</span></div><div>支持多选，保留原图</div></div>
+<div class="desc"><div class="name"><strong>复合按钮</strong> <span lang="en">Compound Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">标题下面还有一行帮助做决定的说明，整块触发同一个动作。</div><p id="ex-word-2">用两行可点区域展示导入方式，标题下说明会不会改动原件。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-3" id="word-3"><div class="mock"><div><span class="edged"> − </span>  22 pt  <span class="edged"> ＋ </span></div></div>
+<div class="desc"><div class="name"><strong>重复按钮</strong> <span lang="en">Repeat Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按住后连续触发，松手即停。</div><p id="ex-word-3">字号加号短按一次加一，持续按住连加，失焦和松手都停止。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-4" id="word-4"><div class="mock"><div><span class="edged">按住画笔</span> → 粗细　颜色</div></div>
+<div class="desc"><div class="name"><strong>长按菜单</strong> <span lang="en">Long-press Menu</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">维持按压一会儿才出现选项，不会连续执行命令。</div><p id="ex-word-4">按住画笔展示常用笔刷，同时留可见的更多入口供键盘打开。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-5" id="word-5"><div class="mock"><div><span class="filled">＋  新建文稿</span></div></div>
+<div class="desc"><div class="name"><strong>扩展悬浮按钮</strong> <span lang="en">Extended FAB</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">图标旁写出主动作，在悬浮位置保持可见。</div><p id="ex-word-5">右下角常驻带“新建文稿”文字的加号，滚动后收成图标，保留可访问名称。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-6" id="word-6"><div class="mock"><div>　<span class="edged">相机</span></div><div>　<span class="edged">文档</span></div><div>　<span class="filled">＋</span></div></div>
+<div class="desc"><div class="name"><strong>速拨菜单</strong> <span lang="en">Speed Dial</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一个浮动入口展开一小组相关动作。</div><p id="ex-word-6">点加号展开拍照、选图和新建文档，再点加号或按 Esc 收起。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-20-7" id="word-7"><div class="mock"><div><span class="edged">导出　Ctrl E</span></div></div>
+<div class="desc"><div class="name"><strong>按钮快捷键</strong> <span lang="en">Keyboard Accelerator</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">同一个命令有直接可发现的键盘入口。</div><p id="ex-word-7">在导出按钮附近显示实际快捷键，菜单和快捷键调用同一个动作。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="more-links"><b>关联图例</b><a href="./0001-actions.html#word-1">分裂按钮</a><a href="./0001-actions.html#word-9">切换按钮</a></div><section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>录屏软件左侧控制麦克风是否开启，右侧选设备。选设备会自动开麦吗？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0001-s01-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>使用切换分裂按钮。更换设备时沿用静音状态，只有显式开启才开麦。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://fluent2.microsoft.design/components/web/react/core/button/usage" rel="noopener noreferrer" target="_blank">Fluent 2 · 按钮</a>　<a href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/buttons" rel="noopener noreferrer" target="_blank">Microsoft · 按钮</a>　<a href="https://mui.com/material-ui/react-floating-action-button/" rel="noopener noreferrer" target="_blank">MUI · 悬浮按钮</a>　<a href="https://mui.com/material-ui/react-speed-dial/" rel="noopener noreferrer" target="_blank">MUI · 速拨</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>看主区域会不会保留一个开关状态，再决定要不要把另选入口拆出来。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。录屏软件左侧控制麦克风是否开启，右侧选设备。选设备会自动开麦吗？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0001-s01-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-commands/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

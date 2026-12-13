@@ -34,6 +34,7 @@ class ReadmeVisualTests(unittest.TestCase):
         base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
         previews = {
             'studio-home.png': '',
+            'studio-looks.png': 'lessons/0001-s02-looks.html#try-looks',
             'studio-words.png': 'lessons/0001-actions.html#basics',
             'studio-scene11.png': 'lessons/0011-windowing.html#try-windowing',
             'studio-scene15.png': 'lessons/0015-motionlab.html#try-motionlab',
@@ -53,7 +54,11 @@ class ReadmeVisualTests(unittest.TestCase):
     def test_ui_course_lessons_and_examples(self):
         course = ROOT / 'example/showcase/modern-ui-ux-handbook'
         pages = sorted((course / 'lessons').glob('*.html'))
-        self.assertEqual(len(pages), 19)
+        extra = [p for p in pages if re.match(r'^\d{4}-s\d{2}-', p.name)]
+        formal = {p.name[:4] for p in pages if p not in extra}
+        self.assertEqual(len(formal), 19)
+        self.assertGreaterEqual(len([p for p in extra if p.name.startswith('0001-')]), 4)
+        self.assertIn(f'{len(extra)} 节补充课', README)
         self.assertFalse((course / 'handbook.html').exists())
         self.assertFalse((course / 'reference').exists())
         self.assertFalse((course / 'lessons/0002-shape.html').exists())
@@ -65,10 +70,22 @@ class ReadmeVisualTests(unittest.TestCase):
             self.assertIn('data-teaching-plan="1.0"', text)
             self.assertIn('data-interactive="local-', text)
             self.assertIn('data-homework-question', text)
+            if page in extra:
+                self.assertIn(page.name[:4], formal)
+                self.assertIn('data-lesson-kind="supplement"', text)
+                self.assertIn(f'data-related-lesson="{page.name[:4]}"', text)
+                self.assertIn(f'data-lesson-number="{page.name[:8]}"', text)
+            else:
+                self.assertIn('data-lesson-kind="formal"', text)
+            words = re.findall(r'<span lang="en">([^<]+)</span>', text)
+            self.assertTrue(words)
             for token in ('class="mock"', 'class="clue"', 'data-copy', 'data-add'):
-                self.assertEqual(text.count(token), 10, page.name)
-            names.update(re.findall(r'<span lang="en">([^<]+)</span>', text))
-        self.assertEqual(len(names), 190)
+                self.assertEqual(text.count(token), len(words), page.name)
+            for word in words:
+                self.assertNotIn(word.casefold(), names)
+                names.add(word.casefold())
+        self.assertIn(f'{len(names)} 个中英文术语', README)
+        self.assertIn(f'{len(names)} 组中英文用语', index)
 
     def test_online_course_and_video_links_are_present(self):
         for suffix in ('/', '/#video', '/#experience'):

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课补充 04 · 按钮响应与动效试验 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="悬停抬升、磁吸按钮与按下缩放">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0001" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0001-s04" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 1 课补充 04 · 按钮响应与动效试验</h1>
+          <p class="lead">悬停抬升、磁吸按钮与按下缩放</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认悬停抬升、磁吸按钮与按下缩放等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0001-actions.html">回到第 1 课</a><a href="./0001-s01-commands.html">补充 01　动作入口还能怎么设计</a><a href="./0001-s02-looks.html">补充 02　按钮外观与材质选样</a><a href="./0001-s03-safety.html">补充 03　按钮状态与防误触</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">观察触发时机。悬停说明这里能点，按下回应手势，松手后的变化说明操作是否生效。三者可以独立设计。像磁吸、扫光这样的描述常用于设计交流，开发时补充触发条件会更准确。</p><p id="demo"><strong>跟着看　</strong>试把光标从按钮左侧移到右侧。磁吸效果跟随指针轻微偏移，真正能点的范围保持原位。若松手前移出，取消这一次操作。需要快速反复操作的工具键可以只保留短促按压反馈，省去持续移动。</p><div class="scene-box" id="try-press" data-interactive="local-press"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>移动到按钮上，按下后移出，再用键盘激活。切换效果比较移动的部位。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-23-1" id="word-1"><div class="mock"><div>预览</div></div>
+<div class="desc"><div class="name"><strong>悬停抬升</strong> <span lang="en">Hover Lift</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">指针进入时整体略微上移，阴影同步拉长。</div><p id="ex-word-1">悬停时让预览键抬起一点，移开回原位，周围按钮不动。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-2" id="word-2"><div class="mock"><div>靠近试试</div></div>
+<div class="desc"><div class="name"><strong>磁吸按钮</strong> <span lang="en">Magnetic Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">可见表面微微朝光标偏移，外层可点击范围保持固定。</div><p id="ex-word-2">让主按钮表面在原区域内跟随鼠标，离开后归中，键盘焦点保持可见。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-3" id="word-3"><div class="mock"><div>导出</div></div>
+<div class="desc"><div class="name"><strong>扫光按钮</strong> <span lang="en">Shine Button</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一道高光横向掠过，轮廓和文字都不位移。</div><p id="ex-word-3">指针第一次进入导出按钮时扫过一次细亮带，停留时不循环。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-4" id="word-4"><div class="mock"><div>继续　→</div></div>
+<div class="desc"><div class="name"><strong>图标微移</strong> <span lang="en">Icon Nudge</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">只有箭头向下一步的方向短移，标签不跟着动。</div><p id="ex-word-4">悬停继续时箭头右移少许，移出复位，按钮总宽度固定。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-5" id="word-5"><div class="mock"><div>加入收藏</div></div>
+<div class="desc"><div class="name"><strong>描边动效</strong> <span lang="en">Animated Border</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">沿轮廓画出一条强调线，文字和底板不变。</div><p id="ex-word-5">聚焦收藏按钮时描出边缘，结束后保留静态焦点指示。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-6" id="word-6"><div class="mock"><div>试读</div></div>
+<div class="desc"><div class="name"><strong>按下缩放</strong> <span lang="en">Press Scale</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按住时短暂缩小，松手恢复，界面排布不变。</div><p id="ex-word-6">按下试读键时只缩小内层，移出取消，释放时回到原尺寸。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-23-7" id="word-7"><div class="mock"><div>＋ → ×</div></div>
+<div class="desc"><div class="name"><strong>图标变换</strong> <span lang="en">Icon Morph</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一个符号连续变成另一个，提示再次点击会执行什么。</div><p id="ex-word-7">展开更多工具后让加号旋转成关闭符号，同步更新可访问名称。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<div class="more-links"><b>关联图例</b><a href="./0015-motionlab.html#word-3">波纹反馈</a><a href="./0015-motionlab.html#word-5">弹簧回弹</a><a href="./0017-inclusive.html#word-10">减弱动态效果</a></div><section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>希望按钮有吸附感，但鼠标追不上按钮怎么办？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0001-s04-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>固定外层命中区域和焦点框，只让内部表面轻微跟随，离开或失焦复位。减弱动态效果时用静态颜色反馈。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" rel="noopener noreferrer" target="_blank">W3C APG · 按钮</a>　<a href="https://fluent2.microsoft.design/components/web/react/core/button/usage" rel="noopener noreferrer" target="_blank">Fluent 2 · 按钮</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>讲动效时说明触发时机、动的对象、结束位置与取消条件。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。希望按钮有吸附感，但鼠标追不上按钮怎么办？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0001-s04-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-press/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

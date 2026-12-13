@@ -10,13 +10,17 @@
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
-**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节场景课，190 个中英文术语和例子。先看一个操作怎样改变界面，再看图认名，把选中的例子组合成一段 AI 开发需求。
+**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节正式课、11 节补充课，274 个中英文术语和例子。先看一个操作怎样改变界面，再看图认名，把选中的例子组合成一段 AI 开发需求。
 
 [![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
 **保存和下载旁边都有箭头，点左边有什么不同？** [第 1 课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)用分裂按钮和菜单按钮讲清这个差别。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
 
 [![第一课的分裂按钮、菜单按钮和图标按钮，配有用途和开发例句](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
+
+**按钮怎么说给 AI？** 第 1 课用 12 个例子讲常用按钮，另有 4 节补充课、32 个例子。按需要选读[操作入口](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s01-commands.html#try-commands)、[外观与材质](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s02-looks.html#try-looks)、[状态与防误触](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s03-safety.html#try-safety)或[动效反馈](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s04-press.html#try-press)。例如，给「开始阅读」换成玻璃表面，切到暗底，选圆角矩形，再复制这组需求。
+
+[![按钮外观实验室，切换表面、轮廓与背景并生成当前组合的描述](./docs/handbook/studio-looks.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s02-looks.html#try-looks)
 
 | [第 11 课 · 关闭到托盘](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 动效与形变](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
 | --- | --- |

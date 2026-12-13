@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 8 课补充 01 · 大表格里的分析工具 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="列选择器、列宽调整与透视表">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮长得相似，点下去会怎样</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 动作入口还能怎么设计</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质选样</a></li><li><a href="./0001-s03-safety.html">补充 · 按钮状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮响应与动效试验</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选、多选和立即生效</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项太多时怎样帮人找到它</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 从会填到填对</a></li><li><a href="./0004-values.html">第 4 课 · 选数值、日期和文件</a></li><li><a href="./0005-wayfinding.html">第 5 课 · 在哪一页，怎样回来</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 跨页、多文档和快速返回</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 提示、浮层和必须回答的弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 多层菜单和鼠标右键</a></li><li><a href="./0006-s02-interrupt.html">补充 · 什么时候值得打断用户</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 一个窗口里怎么放多个区域</a></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 大表格里的分析工具</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a></li><li><a href="./0010-feedback.html">第 10 课 · 同一句提示该出现在哪里</a></li><li><a href="./0011-windowing.html">第 11 课 · 关了窗口，任务去哪儿了</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 浮窗、停靠与多窗口协作</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务停了，怎样接着做</a></li><li><a href="./0013-hierarchy.html">第 13 课 · 把形状、颜色和文字说准确</a></li><li><a href="./0014-surfaces.html">第 14 课 · 看到一种风格，如何说出它的特征</a></li><li><a href="./0015-motionlab.html">第 15 课 · 把“动起来”换成具体的动效名</a></li><li><a href="./0016-manipulation.html">第 16 课 · 让用户知道东西从哪来、到哪去</a></li><li><a href="./0017-inclusive.html">第 17 课 · 让不同屏幕和操作方式都好用</a></li><li><a href="./0018-assistant-ui.html">第 18 课 · 聊天框里容易漏掉的十个动作</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 的建议怎样逐条核对</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 把想法拼成 AI 能执行的需求</a></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0008" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0008-s01" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 8 课补充 01 · 大表格里的分析工具</h1>
+          <p class="lead">列选择器、列宽调整与透视表</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认列选择器、列宽调整与透视表等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0008-collections.html">回到第 8 课</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">先看需要改变的是数据的排列方式，还是可见的字段。横向空间不够时可以只看关键列，想比较每组总量时则要把记录按属性聚合。把字段藏起来不会删掉任何一条数据。</p><p id="demo"><strong>跟着看　</strong>一张报销表按部门分组。把备注列隐藏后，金额和小计仍然一样；把筛选改成只看本月，小计才随之改变。需要固定展示关键字段时，再配合主课的固定列。</p><div class="scene-box" id="try-dataview" data-interactive="local-dataview"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>隐藏备注，再筛选月份。对照这两步对总额的影响。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-28-1" id="word-1"><div class="mock"><div>☑ 金额　☐ 备注</div></div>
+<div class="desc"><div class="name"><strong>列选择器</strong> <span lang="en">Column Chooser</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按任务控制哪些字段可见。</div><p id="ex-word-1">把低频字段放入列设置，隐藏不删除数据，重新显示保留原顺序。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-28-2" id="word-2"><div class="mock"><div>名称　　　│↔│金额</div></div>
+<div class="desc"><div class="name"><strong>列宽调整</strong> <span lang="en">Column Resizing</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">拖表头分隔线，在截断和宽度之间取舍。</div><p id="ex-word-2">允许拖表头边缘改宽度，双击按当前内容适配。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-28-3" id="word-3"><div class="mock"><div>⌄ 设计组　3 笔</div><div>　差旅　物料</div></div>
+<div class="desc"><div class="name"><strong>分组行</strong> <span lang="en">Row Grouping</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把同一属性的记录归到可展开的组标题下。</div><p id="ex-word-3">按部门分组，可折叠明细，标题里显示记录数。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-28-4" id="word-4"><div class="mock"><div>本月合计　¥ 820</div></div>
+<div class="desc"><div class="name"><strong>汇总行</strong> <span lang="en">Summary Row</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在固定位置显示当前统计口径的结果。</div><p id="ex-word-4">在表尾显示筛选后总额，注明是全部匹配记录还是仅当前页。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-28-5" id="word-5"><div class="mock"><div>▁▂▅▃▇▆▅</div></div>
+<div class="desc"><div class="name"><strong>迷你趋势图</strong> <span lang="en">Sparkline</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">缩在单元格内表现一段变化。</div><p id="ex-word-5">每行金额后放最近七天趋势，提供具体数字和日期说明。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-28-6" id="word-6"><div class="mock"><div>　　　一月　二月</div><div>设计　 50　 30</div></div>
+<div class="desc"><div class="name"><strong>透视表</strong> <span lang="en">Pivot Table</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">把两种分类交叉放到行和列上，在交点汇总指标。</div><p id="ex-word-6">按部门分行、按月份分列，每格显示总金额，点格能追溯明细。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>只想少看几列，每组小计却变了。怎样纠正？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0008-s01-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>列设置只改变字段可见性，保持参与汇总的记录和金额不变。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件总览</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>列设置改变显示，筛选改变参与统计的行，分组决定在哪些行之间汇总。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。只想少看几列，每组小计却变了。怎样纠正？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0008-s01-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0008-collections.html">第 8 课 · 列表、表格、看板怎么选</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0009-finding.html">第 9 课 · 把说不清的搜索需求拆开</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-dataview/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>
