@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 课补充 04 · 输入框样式对照 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="Ant版输入框、MUI版输入框与Bootstrap版输入框">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li><li><a href="./0001-s05-libbuttons.html">补充 · 按钮样式对照</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li><li><a href="./0002-s02-rangesel.html">补充 · 连续与跨项选择</a></li><li><a href="./0002-s03-libswitches.html">补充 · 开关样式对照</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a><ul class="lesson-supplements"><li><a href="./0003-s01-assist.html">补充 · 输入辅助</a></li><li><a href="./0003-s02-validation.html">补充 · 表单校验</a></li><li><a href="./0003-s03-snippets.html">补充 · 代码片段</a></li><li><a href="./0003-s04-libinputs.html">补充 · 输入框样式对照</a></li></ul></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a><ul class="lesson-supplements"><li><a href="./0004-s01-calendar.html">补充 · 日历与排期</a></li><li><a href="./0004-s02-upload.html">补充 · 上传与预览</a></li></ul></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li><li><a href="./0005-s02-navforms.html">补充 · 导航样式</a></li><li><a href="./0005-s03-editorgroup.html">补充 · 编辑器分组</a></li><li><a href="./0005-s04-libpages.html">补充 · 分页样式对照</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a><ul class="lesson-supplements"><li><a href="./0007-s01-gridlab.html">补充 · 网格与对齐</a></li><li><a href="./0007-s02-cards.html">补充 · 卡片结构</a></li><li><a href="./0007-s03-workbench.html">补充 · 工作区布局</a></li></ul></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li><li><a href="./0008-s02-charts.html">补充 · 常用图表</a></li><li><a href="./0008-s03-treegrid.html">补充 · 树形表格</a></li><li><a href="./0008-s04-sheetgrid.html">补充 · 电子表格</a></li><li><a href="./0008-s05-schedule.html">补充 · 甘特图</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a><ul class="lesson-supplements"><li><a href="./0009-s01-syntax.html">补充 · 搜索语法</a></li><li><a href="./0009-s02-conditions.html">补充 · 条件组合</a></li></ul></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a><ul class="lesson-supplements"><li><a href="./0010-s01-loaders.html">补充 · 加载与刷新</a></li><li><a href="./0010-s02-notice.html">补充 · 通知偏好</a></li><li><a href="./0010-s03-libalerts.html">补充 · 状态提示样式对照</a></li></ul></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li><li><a href="./0011-s02-lifecycle.html">补充 · 退出与恢复</a></li><li><a href="./0011-s03-chromearea.html">补充 · 标题栏</a></li><li><a href="./0011-s04-openroute.html">补充 · 链接唤起</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a><ul class="lesson-supplements"><li><a href="./0012-s01-progress.html">补充 · 任务进度</a></li><li><a href="./0012-s02-syncstate.html">补充 · 同步状态</a></li><li><a href="./0012-s03-libmeters.html">补充 · 进度条样式对照</a></li></ul></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a><ul class="lesson-supplements"><li><a href="./0013-s01-typeset.html">补充 · 文字排版</a></li><li><a href="./0013-s02-palette.html">补充 · 配色与层次</a></li></ul></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a><ul class="lesson-supplements"><li><a href="./0014-s01-gradients.html">补充 · 渐变样式</a></li><li><a href="./0014-s02-depth.html">补充 · 阴影与层次</a></li><li><a href="./0014-s03-styles.html">补充 · 界面风格图鉴</a></li><li><a href="./0014-s04-mixing.html">补充 · 图层混合</a></li><li><a href="./0014-s05-masking.html">补充 · 蒙版与聚光灯</a></li><li><a href="./0014-s06-frost.html">补充 · 模糊与景深</a></li><li><a href="./0014-s07-warp.html">补充 · 水纹与折射</a></li></ul></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a><ul class="lesson-supplements"><li><a href="./0015-s01-timing.html">补充 · 动效节奏</a></li><li><a href="./0015-s02-liquid.html">补充 · 液态与形变</a></li><li><a href="./0015-s03-signals.html">补充 · 操作反馈动效</a></li><li><a href="./0015-s04-depthcard.html">补充 · 立体卡片</a></li><li><a href="./0015-s05-particles.html">补充 · 粒子与光环</a></li></ul></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a><ul class="lesson-supplements"><li><a href="./0016-s01-transition.html">补充 · 页面转场</a></li><li><a href="./0016-s02-snapping.html">补充 · 画布吸附</a></li><li><a href="./0016-s03-snapstory.html">补充 · 滚动叙事</a></li><li><a href="./0016-s04-nodeflow.html">补充 · 节点编辑器</a></li></ul></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a><ul class="lesson-supplements"><li><a href="./0017-s01-responsive.html">补充 · 响应式布局模式</a></li><li><a href="./0017-s02-keyboard.html">补充 · 键盘交互</a></li><li><a href="./0017-s03-keymap.html">补充 · 快捷键映射</a></li></ul></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li><li><a href="./0018-s02-chatparts.html">补充 · 会话管理</a></li><li><a href="./0018-s03-mergetool.html">补充 · 差异与合并</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a><ul class="lesson-supplements"><li><a href="./0019-s01-mapping.html">补充 · 批量导入</a></li><li><a href="./0019-s02-bulkedit.html">补充 · 批量编辑</a></li><li><a href="./0019-s03-collision.html">补充 · 同名文件处理</a></li></ul></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0003" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0003-s04" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 3 课补充 04 · 输入框样式对照</h1>
+          <p class="lead">Ant版输入框、MUI版输入框与Bootstrap版输入框</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认Ant版输入框、MUI版输入框与Bootstrap版输入框等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0003-fields.html">回到第 3 课</a><a href="./0003-s01-assist.html">补充 01　输入辅助</a><a href="./0003-s02-validation.html">补充 02　表单校验</a><a href="./0003-s03-snippets.html">补充 03　代码片段</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">同一任务，四种呈现。这里是各库在浅色主题下按本课配置实际渲染的截图。版本见图，组件选项见下方例句。</p><p id="demo"><strong>跟着看　</strong>同样的草稿名，比较输入框高度和错误提示位置。Element 示例显式配置了表单错误文字，Bootstrap 使用内嵌警示图标。可把这些线索和修正建议组合起来。</p><div class="scene-box" id="try-libinputs" data-interactive="local-libinputs"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>切换两种状态，选中喜欢的样式，再跳到对应的例句。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-83-1" id="word-1"><div class="mock"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-ant-0.png" alt="Ant Design · 正常"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-ant-1.png" alt="Ant Design · 名称冲突"></div>
+<div class="desc"><div class="name"><strong>Ant版输入框</strong> <span lang="en">Ant Design Input</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">紧凑圆角轮廓，出错时整圈变红。</div><p id="ex-word-1">参考 Ant Design 5.27.6 的 Input，给名称框设 error 状态，字段下补充同名时的解决方式。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-83-2" id="word-2"><div class="mock"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-mui-0.png" alt="Material UI · 正常"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-mui-1.png" alt="Material UI · 名称冲突"></div>
+<div class="desc"><div class="name"><strong>MUI版输入框</strong> <span lang="en">Material UI TextField</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">高边框和较多上下留白，错误描边明显。</div><p id="ex-word-2">参考 Material UI 7.3.4 的 TextField，名称框用 outlined 外观，发生冲突时设 error 并增加帮助文字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-83-3" id="word-3"><div class="mock"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-ep-0.png" alt="Element Plus · 正常"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-ep-1.png" alt="Element Plus · 名称冲突"></div>
+<div class="desc"><div class="name"><strong>Element版输入框</strong> <span lang="en">Element Plus ElInput</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">下方有一行贴近边框的红字。</div><p id="ex-word-3">参考 Element Plus 2.11.5 的 ElInput，放进 ElFormItem，错误时在下方显示名称已占用，并留好一行空间。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-83-4" id="word-4"><div class="mock"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-bs-0.png" alt="Bootstrap · 正常"><img class="swatch" width="340" height="96" src="../assets/swatches/inputs-bs-1.png" alt="Bootstrap · 名称冲突"></div>
+<div class="desc"><div class="name"><strong>Bootstrap版输入框</strong> <span lang="en">Bootstrap Form Control</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">输入框右端出现红色感叹号。</div><p id="ex-word-4">参考 Bootstrap 5.3.8 的 Form Control，同名时加 is-invalid 状态，右侧保留警示图标位置，并在下方说明原因。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>想在框内放图标，框下再写修改建议，应怎样说？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0003-s04-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>参考 Bootstrap 的内嵌警示，另给字段关联一条可读的修正建议。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://5x.ant.design/components/input/" rel="noopener noreferrer" target="_blank">Ant Design · 输入框</a>　<a href="https://mui.com/material-ui/react-text-field/" rel="noopener noreferrer" target="_blank">Material UI · 输入框</a>　<a href="https://element-plus.org/en-US/component/input.html" rel="noopener noreferrer" target="_blank">Element Plus · 输入框</a>　<a href="https://getbootstrap.com/docs/5.3/forms/form-control/" rel="noopener noreferrer" target="_blank">Bootstrap · 输入框</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>错误态既要能认出，也要能告诉人怎样改。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。想在框内放图标，框下再写修改建议，应怎样说？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0003-s04-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0003-fields.html">第 3 课 · 输入框</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0004-values.html">第 4 课 · 数值、日期与文件</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-libinputs/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

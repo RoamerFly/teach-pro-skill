@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 课补充 03 · 编辑器分组 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="预览标签、保留打开与向右拆分">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li><li><a href="./0001-s05-libbuttons.html">补充 · 按钮样式对照</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li><li><a href="./0002-s02-rangesel.html">补充 · 连续与跨项选择</a></li><li><a href="./0002-s03-libswitches.html">补充 · 开关样式对照</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a><ul class="lesson-supplements"><li><a href="./0003-s01-assist.html">补充 · 输入辅助</a></li><li><a href="./0003-s02-validation.html">补充 · 表单校验</a></li><li><a href="./0003-s03-snippets.html">补充 · 代码片段</a></li><li><a href="./0003-s04-libinputs.html">补充 · 输入框样式对照</a></li></ul></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a><ul class="lesson-supplements"><li><a href="./0004-s01-calendar.html">补充 · 日历与排期</a></li><li><a href="./0004-s02-upload.html">补充 · 上传与预览</a></li></ul></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li><li><a href="./0005-s02-navforms.html">补充 · 导航样式</a></li><li><a href="./0005-s03-editorgroup.html">补充 · 编辑器分组</a></li><li><a href="./0005-s04-libpages.html">补充 · 分页样式对照</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a><ul class="lesson-supplements"><li><a href="./0007-s01-gridlab.html">补充 · 网格与对齐</a></li><li><a href="./0007-s02-cards.html">补充 · 卡片结构</a></li><li><a href="./0007-s03-workbench.html">补充 · 工作区布局</a></li></ul></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li><li><a href="./0008-s02-charts.html">补充 · 常用图表</a></li><li><a href="./0008-s03-treegrid.html">补充 · 树形表格</a></li><li><a href="./0008-s04-sheetgrid.html">补充 · 电子表格</a></li><li><a href="./0008-s05-schedule.html">补充 · 甘特图</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a><ul class="lesson-supplements"><li><a href="./0009-s01-syntax.html">补充 · 搜索语法</a></li><li><a href="./0009-s02-conditions.html">补充 · 条件组合</a></li></ul></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a><ul class="lesson-supplements"><li><a href="./0010-s01-loaders.html">补充 · 加载与刷新</a></li><li><a href="./0010-s02-notice.html">补充 · 通知偏好</a></li><li><a href="./0010-s03-libalerts.html">补充 · 状态提示样式对照</a></li></ul></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li><li><a href="./0011-s02-lifecycle.html">补充 · 退出与恢复</a></li><li><a href="./0011-s03-chromearea.html">补充 · 标题栏</a></li><li><a href="./0011-s04-openroute.html">补充 · 链接唤起</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a><ul class="lesson-supplements"><li><a href="./0012-s01-progress.html">补充 · 任务进度</a></li><li><a href="./0012-s02-syncstate.html">补充 · 同步状态</a></li><li><a href="./0012-s03-libmeters.html">补充 · 进度条样式对照</a></li></ul></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a><ul class="lesson-supplements"><li><a href="./0013-s01-typeset.html">补充 · 文字排版</a></li><li><a href="./0013-s02-palette.html">补充 · 配色与层次</a></li></ul></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a><ul class="lesson-supplements"><li><a href="./0014-s01-gradients.html">补充 · 渐变样式</a></li><li><a href="./0014-s02-depth.html">补充 · 阴影与层次</a></li><li><a href="./0014-s03-styles.html">补充 · 界面风格图鉴</a></li><li><a href="./0014-s04-mixing.html">补充 · 图层混合</a></li><li><a href="./0014-s05-masking.html">补充 · 蒙版与聚光灯</a></li><li><a href="./0014-s06-frost.html">补充 · 模糊与景深</a></li><li><a href="./0014-s07-warp.html">补充 · 水纹与折射</a></li></ul></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a><ul class="lesson-supplements"><li><a href="./0015-s01-timing.html">补充 · 动效节奏</a></li><li><a href="./0015-s02-liquid.html">补充 · 液态与形变</a></li><li><a href="./0015-s03-signals.html">补充 · 操作反馈动效</a></li><li><a href="./0015-s04-depthcard.html">补充 · 立体卡片</a></li><li><a href="./0015-s05-particles.html">补充 · 粒子与光环</a></li></ul></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a><ul class="lesson-supplements"><li><a href="./0016-s01-transition.html">补充 · 页面转场</a></li><li><a href="./0016-s02-snapping.html">补充 · 画布吸附</a></li><li><a href="./0016-s03-snapstory.html">补充 · 滚动叙事</a></li><li><a href="./0016-s04-nodeflow.html">补充 · 节点编辑器</a></li></ul></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a><ul class="lesson-supplements"><li><a href="./0017-s01-responsive.html">补充 · 响应式布局模式</a></li><li><a href="./0017-s02-keyboard.html">补充 · 键盘交互</a></li><li><a href="./0017-s03-keymap.html">补充 · 快捷键映射</a></li></ul></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li><li><a href="./0018-s02-chatparts.html">补充 · 会话管理</a></li><li><a href="./0018-s03-mergetool.html">补充 · 差异与合并</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a><ul class="lesson-supplements"><li><a href="./0019-s01-mapping.html">补充 · 批量导入</a></li><li><a href="./0019-s02-bulkedit.html">补充 · 批量编辑</a></li><li><a href="./0019-s03-collision.html">补充 · 同名文件处理</a></li></ul></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0005" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0005-s03" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 5 课补充 03 · 编辑器分组</h1>
+          <p class="lead">预览标签、保留打开与向右拆分</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认预览标签、保留打开与向右拆分等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0005-wayfinding.html">回到第 5 课</a><a href="./0005-s01-travel.html">补充 01　文档标签页</a><a href="./0005-s02-navforms.html">补充 02　导航样式</a><a href="./0005-s04-libpages.html">补充 04　分页样式对照</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">浏览工程时连续点了十个文件，却只多了一个标签。这是临时预览位在复用。并排比较需要再建一个编辑器组。</p><p id="demo"><strong>跟着看　</strong>单击文件名，斜体标题被替换。保留其中一个后再打开另一个，两个名称同时留下。向右拆分后可以同时阅读。</p><div class="scene-box" id="try-editorgroup" data-interactive="local-editorgroup"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>预览后点保留，再向右拆分并切换文件。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-78-1" id="word-1"><div class="mock"><div class="pic editorgroup-art v1"><div>首页　<span class="edged">草稿…</span> → <span class="edged">封面…</span></div></div></div>
+<div class="desc"><div class="name"><strong>预览标签</strong> <span lang="en">Preview Tab</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">新文件替换上一个临时位置。</div><p id="ex-word-1">单击文件用斜体预览标签，下一次单击复用这个位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-78-2" id="word-2"><div class="mock"><div class="pic editorgroup-art v2"><div>草稿… → <span class="filled">草稿</span></div></div></div>
+<div class="desc"><div class="name"><strong>保留打开</strong> <span lang="en">Keep Open</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">临时标签转成常驻文档。</div><p id="ex-word-2">双击或开始编辑后保留打开，后续预览其他文件时留下原文档。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-78-3" id="word-3"><div class="mock"><div class="pic editorgroup-art v3"><div><span class="filled">甲 乙</span>　<span class="filled">丙 丁</span></div></div></div>
+<div class="desc"><div class="name"><strong>编辑器组</strong> <span lang="en">Editor Group</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">每个分区有独立的一排标签。</div><p id="ex-word-3">工作区按编辑器组管理标签，每组记住上次阅读位置。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-78-4" id="word-4"><div class="mock"><div class="pic editorgroup-art v4"><div><span class="filled">文档</span> → <span class="filled">文</span><span class="filled">文</span></div></div></div>
+<div class="desc"><div class="name"><strong>向右拆分</strong> <span lang="en">Split Right</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">窗口内多出一个并排视图。</div><p id="ex-word-4">向右拆分当前文件，在右侧保留参考段落，左侧继续浏览项目。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>想一边看说明一边找示例，应如何组合？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0005-s03-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>把说明拆到右组，左组用临时预览查看示例。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://code.visualstudio.com/docs/getstarted/userinterface" rel="noopener noreferrer" target="_blank">工作台</a>　<a href="https://code.visualstudio.com/docs/editing/codebasics" rel="noopener noreferrer" target="_blank">编辑器</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>分清临时预览、永久打开和并排查看。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。想一边看说明一边找示例，应如何组合？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0005-s03-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0005-wayfinding.html">第 5 课 · 导航</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-editorgroup/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

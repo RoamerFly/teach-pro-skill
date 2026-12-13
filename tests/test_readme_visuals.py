@@ -34,6 +34,8 @@ class ReadmeVisualTests(unittest.TestCase):
         base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
         previews = {
             'studio-home.png': '',
+            'studio-focus-warp.png': 'lessons/0014-s07-warp.html#try-warp',
+            'studio-focus-libinputs.png': 'lessons/0003-s04-libinputs.html#try-libinputs',
             'studio-lab-gradients.png': 'lessons/0014-s01-gradients.html#try-gradients',
             'studio-lab-liquid.png': 'lessons/0015-s02-liquid.html#try-liquid',
             'studio-looks.png': 'lessons/0001-s02-looks.html#try-looks',
@@ -73,6 +75,14 @@ class ReadmeVisualTests(unittest.TestCase):
             for child in children:
                 self.assertIn(f'href="./{child.name}"', body)
         self.assertEqual(index.count('class="family"'), len(formal))
+        self.assertIn('id="focus"', index)
+        comparisons = [p for p in extra if '-lib' in p.stem]
+        self.assertGreaterEqual(len(comparisons), 6)
+        for page in comparisons:
+            images = re.findall(r'<img class="swatch"[^>]+src="([^"]+)"', page.read_text(encoding='utf-8'))
+            self.assertEqual(len(set(images)), 8, page.name)
+            for src in images:
+                self.assertTrue((page.parent / src).is_file(), src)
         names = set()
         for page in pages:
             self.assertIn('./lessons/' + page.name, index)
