@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 8 课补充 02 · 常用图表 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="柱状图、折线图与热力图">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li><li><a href="./0002-s02-rangesel.html">补充 · 连续与跨项选择</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a><ul class="lesson-supplements"><li><a href="./0003-s01-assist.html">补充 · 输入辅助</a></li><li><a href="./0003-s02-validation.html">补充 · 表单校验</a></li></ul></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a><ul class="lesson-supplements"><li><a href="./0004-s01-calendar.html">补充 · 日历与排期</a></li><li><a href="./0004-s02-upload.html">补充 · 上传与预览</a></li></ul></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li><li><a href="./0005-s02-navforms.html">补充 · 导航样式</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a><ul class="lesson-supplements"><li><a href="./0007-s01-gridlab.html">补充 · 网格与对齐</a></li><li><a href="./0007-s02-cards.html">补充 · 卡片结构</a></li></ul></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li><li><a href="./0008-s02-charts.html">补充 · 常用图表</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a><ul class="lesson-supplements"><li><a href="./0009-s01-syntax.html">补充 · 搜索语法</a></li><li><a href="./0009-s02-conditions.html">补充 · 条件组合</a></li></ul></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a><ul class="lesson-supplements"><li><a href="./0010-s01-loaders.html">补充 · 加载与刷新</a></li><li><a href="./0010-s02-notice.html">补充 · 通知偏好</a></li></ul></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li><li><a href="./0011-s02-lifecycle.html">补充 · 退出与恢复</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a><ul class="lesson-supplements"><li><a href="./0012-s01-progress.html">补充 · 任务进度</a></li><li><a href="./0012-s02-syncstate.html">补充 · 同步状态</a></li></ul></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a><ul class="lesson-supplements"><li><a href="./0013-s01-typeset.html">补充 · 文字排版</a></li><li><a href="./0013-s02-palette.html">补充 · 配色与层次</a></li></ul></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a><ul class="lesson-supplements"><li><a href="./0014-s01-gradients.html">补充 · 渐变样式</a></li><li><a href="./0014-s02-depth.html">补充 · 阴影与层次</a></li><li><a href="./0014-s03-styles.html">补充 · 界面风格图鉴</a></li></ul></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a><ul class="lesson-supplements"><li><a href="./0015-s01-timing.html">补充 · 动效节奏</a></li><li><a href="./0015-s02-liquid.html">补充 · 液态与形变</a></li><li><a href="./0015-s03-signals.html">补充 · 操作反馈动效</a></li></ul></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a><ul class="lesson-supplements"><li><a href="./0016-s01-transition.html">补充 · 页面转场</a></li><li><a href="./0016-s02-snapping.html">补充 · 画布吸附</a></li></ul></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a><ul class="lesson-supplements"><li><a href="./0017-s01-responsive.html">补充 · 响应式布局模式</a></li><li><a href="./0017-s02-keyboard.html">补充 · 键盘交互</a></li></ul></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li><li><a href="./0018-s02-chatparts.html">补充 · 会话管理</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a><ul class="lesson-supplements"><li><a href="./0019-s01-mapping.html">补充 · 批量导入</a></li><li><a href="./0019-s02-bulkedit.html">补充 · 批量编辑</a></li></ul></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0008" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0008-s02" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 8 课补充 02 · 常用图表</h1>
+          <p class="lead">柱状图、折线图与热力图</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认柱状图、折线图与热力图等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0008-collections.html">回到第 8 课</a><a href="./0008-s01-dataview.html">补充 01　表格分析</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">同一组销量，用柱长比较大小，用折线表达有序变化，用扇区表达占比。先问你要读出什么，再给 AI 图表名称。</p><p id="demo"><strong>跟着看　</strong>三个月销量为 20、50、30。柱图能直接看出第二个月最高。环图把三个月合在一起，第二个月正好占一半，时间顺序反而变得不突出。</p><div class="scene-box" id="try-charts" data-interactive="local-charts"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>把相同销量切成柱图或环图，观察第二个月。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-39-1" id="word-1"><div class="mock"><div class="pic charts-art v1"><svg viewBox="0 0 200 100" aria-hidden="true" style="width:190px;max-width:100%;border-radius:9px;background:white"><path d="M19 9V76H187" stroke="#b6cdd8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="35" y="52" width="32" height="24" fill="#12756d" rx="1"/><rect x="87" y="16" width="32" height="60" fill="#7756b6" rx="1"/><rect x="139" y="40" width="32" height="36" fill="#bd5823" rx="1"/><text x="43" y="92" fill="#163850" font-size="12">20</text><text x="95" y="92" fill="#163850" font-size="12">50</text><text x="147" y="92" fill="#163850" font-size="12">30</text></svg></div></div>
+<div class="desc"><div class="name"><strong>柱状图</strong> <span lang="en">Bar Chart</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">共用尺度的条形比较大小。</div><p id="ex-word-1">用零起点柱图对比月销量，在每根柱旁标实际值。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-39-2" id="word-2"><div class="mock"><div class="pic charts-art v2"><svg viewBox="0 0 200 100" aria-hidden="true" style="width:190px;max-width:100%;border-radius:9px;background:white"><path d="M19 9V76H187" stroke="#b6cdd8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 62L67 28L98 48L130 18L175 35" stroke="#12756d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="62" r="4" fill="#12756d"/><circle cx="67" cy="28" r="4" fill="#12756d"/><circle cx="98" cy="48" r="4" fill="#12756d"/><circle cx="130" cy="18" r="4" fill="#12756d"/><circle cx="175" cy="35" r="4" fill="#12756d"/></svg></div></div>
+<div class="desc"><div class="name"><strong>折线图</strong> <span lang="en">Line Chart</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">按连续顺序连接数据点。</div><p id="ex-word-2">按天连接访问量，缺失日期留断点并写明缺失。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-39-3" id="word-3"><div class="mock"><div class="pic charts-art v3"><svg viewBox="0 0 200 100" aria-hidden="true" style="width:190px;max-width:100%;border-radius:9px;background:white"><circle cx="54" cy="50" r="31" stroke-width="15" stroke="#6542a3" fill="none"/><path d="M54 19A31 31 0 0 1 54 81" stroke="#12756d" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="38" y="54" fill="#163850" font-size="12">50%</text><text x="110" y="39" fill="#7756b6" font-size="12">二月 50</text><text x="110" y="66" fill="#12756d" font-size="12">其他 50</text></svg></div></div>
+<div class="desc"><div class="name"><strong>环形图</strong> <span lang="en">Donut Chart</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">围绕中心的圆环被切成几段。</div><p id="ex-word-3">用环图表示存储构成，中心标总容量，旁边列出每类用量。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-39-4" id="word-4"><div class="mock"><div class="pic charts-art v4"><svg viewBox="0 0 200 100" aria-hidden="true" style="width:190px;max-width:100%;border-radius:9px;background:white"><path d="M19 9V76H187" stroke="#b6cdd8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="60" r="4" fill="#12756d"/><circle cx="59" cy="64" r="4" fill="#12756d"/><circle cx="50" cy="43" r="4" fill="#12756d"/><circle cx="69" cy="33" r="4" fill="#12756d"/><circle cx="88" cy="52" r="4" fill="#12756d"/><circle cx="110" cy="28" r="4" fill="#7756b6"/><circle cx="120" cy="56" r="4" fill="#7756b6"/><circle cx="128" cy="37" r="4" fill="#7756b6"/><circle cx="144" cy="15" r="4" fill="#7756b6"/><circle cx="163" cy="20" r="4" fill="#7756b6"/><circle cx="172" cy="46" r="4" fill="#7756b6"/></svg></div></div>
+<div class="desc"><div class="name"><strong>散点图</strong> <span lang="en">Scatter Plot</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">每个点同时表示两个数值。</div><p id="ex-word-4">横轴为时长，纵轴为完成率，每门课画一个点，聚焦可查看名称。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-39-5" id="word-5"><div class="mock"><div class="pic charts-art v5"><svg viewBox="0 0 200 100" aria-hidden="true" style="width:190px;max-width:100%;border-radius:9px;background:white"><rect x="14" y="10" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="39" y="10" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="64" y="10" width="22" height="17" fill="#12756d" rx="2"/><rect x="89" y="10" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="114" y="10" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="139" y="10" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="164" y="10" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="14" y="30" width="22" height="17" fill="#12756d" rx="2"/><rect x="39" y="30" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="64" y="30" width="22" height="17" fill="#25526e" rx="2"/><rect x="89" y="30" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="114" y="30" width="22" height="17" fill="#12756d" rx="2"/><rect x="139" y="30" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="164" y="30" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="14" y="50" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="39" y="50" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="64" y="50" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="89" y="50" width="22" height="17" fill="#12756d" rx="2"/><rect x="114" y="50" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="139" y="50" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="164" y="50" width="22" height="17" fill="#12756d" rx="2"/><rect x="14" y="70" width="22" height="17" fill="#c4e6e4" rx="2"/><rect x="39" y="70" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="64" y="70" width="22" height="17" fill="#e2f0f1" rx="2"/><rect x="89" y="70" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="114" y="70" width="22" height="17" fill="#6bb5b3" rx="2"/><rect x="139" y="70" width="22" height="17" fill="#12756d" rx="2"/><rect x="164" y="70" width="22" height="17" fill="#c4e6e4" rx="2"/></svg></div></div>
+<div class="desc"><div class="name"><strong>热力图</strong> <span lang="en">Heatmap</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在网格里用颜色深浅表示数值。</div><p id="ex-word-5">按星期和时段展示客流，带色阶说明和每格可读取的数字。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>三个渠道没有时间顺序，比较各自访问量用什么？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0008-s02-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>柱状图。用渠道做类别，柱长表示访问量，避免把类别连成时间趋势。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://ant.design/components/overview/" rel="noopener noreferrer" target="_blank">Ant Design · 组件</a>　<a href="https://www.w3.org/WAI/WCAG22/Understanding/" rel="noopener noreferrer" target="_blank">W3C · 无障碍</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>比较量看长度，趋势看顺序，占比看整体。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。三个渠道没有时间顺序，比较各自访问量用什么？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0008-s02-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0009-finding.html">第 9 课 · 搜索与筛选</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-charts/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

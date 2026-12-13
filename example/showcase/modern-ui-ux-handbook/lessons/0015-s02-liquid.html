@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 15 课补充 02 · 液态与形变 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="水波填充、有机形变与波形遮罩">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li><li><a href="./0002-s02-rangesel.html">补充 · 连续与跨项选择</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a><ul class="lesson-supplements"><li><a href="./0003-s01-assist.html">补充 · 输入辅助</a></li><li><a href="./0003-s02-validation.html">补充 · 表单校验</a></li></ul></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a><ul class="lesson-supplements"><li><a href="./0004-s01-calendar.html">补充 · 日历与排期</a></li><li><a href="./0004-s02-upload.html">补充 · 上传与预览</a></li></ul></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li><li><a href="./0005-s02-navforms.html">补充 · 导航样式</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a><ul class="lesson-supplements"><li><a href="./0007-s01-gridlab.html">补充 · 网格与对齐</a></li><li><a href="./0007-s02-cards.html">补充 · 卡片结构</a></li></ul></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li><li><a href="./0008-s02-charts.html">补充 · 常用图表</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a><ul class="lesson-supplements"><li><a href="./0009-s01-syntax.html">补充 · 搜索语法</a></li><li><a href="./0009-s02-conditions.html">补充 · 条件组合</a></li></ul></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a><ul class="lesson-supplements"><li><a href="./0010-s01-loaders.html">补充 · 加载与刷新</a></li><li><a href="./0010-s02-notice.html">补充 · 通知偏好</a></li></ul></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li><li><a href="./0011-s02-lifecycle.html">补充 · 退出与恢复</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a><ul class="lesson-supplements"><li><a href="./0012-s01-progress.html">补充 · 任务进度</a></li><li><a href="./0012-s02-syncstate.html">补充 · 同步状态</a></li></ul></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a><ul class="lesson-supplements"><li><a href="./0013-s01-typeset.html">补充 · 文字排版</a></li><li><a href="./0013-s02-palette.html">补充 · 配色与层次</a></li></ul></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a><ul class="lesson-supplements"><li><a href="./0014-s01-gradients.html">补充 · 渐变样式</a></li><li><a href="./0014-s02-depth.html">补充 · 阴影与层次</a></li><li><a href="./0014-s03-styles.html">补充 · 界面风格图鉴</a></li></ul></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a><ul class="lesson-supplements"><li><a href="./0015-s01-timing.html">补充 · 动效节奏</a></li><li><a href="./0015-s02-liquid.html">补充 · 液态与形变</a></li><li><a href="./0015-s03-signals.html">补充 · 操作反馈动效</a></li></ul></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a><ul class="lesson-supplements"><li><a href="./0016-s01-transition.html">补充 · 页面转场</a></li><li><a href="./0016-s02-snapping.html">补充 · 画布吸附</a></li></ul></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a><ul class="lesson-supplements"><li><a href="./0017-s01-responsive.html">补充 · 响应式布局模式</a></li><li><a href="./0017-s02-keyboard.html">补充 · 键盘交互</a></li></ul></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li><li><a href="./0018-s02-chatparts.html">补充 · 会话管理</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a><ul class="lesson-supplements"><li><a href="./0019-s01-mapping.html">补充 · 批量导入</a></li><li><a href="./0019-s02-bulkedit.html">补充 · 批量编辑</a></li></ul></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0015" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0015-s02" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 15 课补充 02 · 液态与形变</h1>
+          <p class="lead">水波填充、有机形变与波形遮罩</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认水波填充、有机形变与波形遮罩等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0015-motionlab.html">回到第 15 课</a><a href="./0015-s01-timing.html">补充 01　动效节奏</a><a href="./0015-s03-signals.html">补充 03　操作反馈动效</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">液态感可能来自轮廓、填充物或镜头扭曲。先看外框有没有动，再看里面的颜色和图案。</p><p id="demo"><strong>跟着看　</strong>同样表示容量，水平水面起伏时外框保持圆形，软团则让整个边缘缓慢变形。进度读数要能脱离动画单独读懂。</p><div class="scene-box" id="try-liquid" data-interactive="local-liquid"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>调整水位，再切换软团轮廓。用播放和暂停观察两层运动。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-53-1" id="word-1"><div class="mock"><div class="pic liquid-art v1"><div>◒ 60%</div></div></div>
+<div class="desc"><div class="name"><strong>水波填充</strong> <span lang="en">Liquid Fill</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">液面高度表示数值，波浪只是附加提示。</div><p id="ex-word-1">容量球按剩余百分比升降水位，数字放在独立稳定层。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-53-2" id="word-2"><div class="mock"><div class="pic liquid-art v2"><div>软团</div></div></div>
+<div class="desc"><div class="name"><strong>有机形变</strong> <span lang="en">Blob Animation</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">不规则圆团的各个角缓慢改变曲率。</div><p id="ex-word-2">让封面色团缓慢变形，保持在标题后方并允许停止。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-53-3" id="word-3"><div class="mock"><div class="pic liquid-art v3"><div>● → ● ·</div></div></div>
+<div class="desc"><div class="name"><strong>水滴分离</strong> <span lang="en">Droplet Split</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">小滴从主体拉出，连接变细后分离。</div><p id="ex-word-3">发送成功后从图标边缘分出一颗小水滴，结束后移除。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-53-4" id="word-4"><div class="mock"><div class="pic liquid-art v4"><div>●━━→ ◉</div></div></div>
+<div class="desc"><div class="name"><strong>液态切换</strong> <span lang="en">Liquid Toggle</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">切换中滑块拉长，抵达另一端后收回。</div><p id="ex-word-4">开关滑块向目标端拉伸再归圆，选中状态同步更新。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-53-5" id="word-5"><div class="mock"><div class="pic liquid-art v5"><div>∿∿∿∿</div></div></div>
+<div class="desc"><div class="name"><strong>波形遮罩</strong> <span lang="en">Wave Mask</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">用波浪边界逐步露出底下的画面。</div><p id="ex-word-5">用向上移动的波浪边界揭开封面，文字等画面稳定后再出现。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>上传进度要像水位上涨，应该让整个图标持续拉伸吗？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0015-s02-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>固定容器，让内部液面随数值变化，保持读数稳定。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using" rel="noopener noreferrer" target="_blank">MDN · 动画</a>　<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path" rel="noopener noreferrer" target="_blank">MDN · 裁切</a>　<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" rel="noopener noreferrer" target="_blank">MDN · 减弱动效</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>说清哪一层变形、哪些字始终稳定。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。上传进度要像水位上涨，应该让整个图标持续拉伸吗？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0015-s02-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0015-motionlab.html">第 15 课 · 微交互动效</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-liquid/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

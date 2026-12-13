@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 17 课补充 02 · 键盘交互 | 认识 UI 组件与交互设计</title>
+  <meta name="description" content="游走焦点、焦点约束与首尾跳转">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/interactive.css">
+
+<link rel="stylesheet" href="../assets/studio.css"><link rel="icon" href="data:,"></head>
+<body data-course-key="ui-interaction-studio">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">认识 UI 组件与交互设计</a>
+      </div>
+
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#start">先看一次操作</a></li><li><a href="#more">图例与开发用语</a></li>
+        </ol>
+      </nav>
+
+
+
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list"><li><a href="./0001-actions.html">第 1 课 · 按钮</a><ul class="lesson-supplements"><li><a href="./0001-s01-commands.html">补充 · 按钮操作方式</a></li><li><a href="./0001-s02-looks.html">补充 · 按钮外观与材质</a></li><li><a href="./0001-s03-safety.html">补充 · 状态与防误触</a></li><li><a href="./0001-s04-press.html">补充 · 按钮动效</a></li></ul></li><li><a href="./0002-choices.html">第 2 课 · 单选与多选</a><ul class="lesson-supplements"><li><a href="./0002-s01-pickers.html">补充 · 选项与列表框</a></li><li><a href="./0002-s02-rangesel.html">补充 · 连续与跨项选择</a></li></ul></li><li><a href="./0003-fields.html">第 3 课 · 输入框</a><ul class="lesson-supplements"><li><a href="./0003-s01-assist.html">补充 · 输入辅助</a></li><li><a href="./0003-s02-validation.html">补充 · 表单校验</a></li></ul></li><li><a href="./0004-values.html">第 4 课 · 数值、日期与文件</a><ul class="lesson-supplements"><li><a href="./0004-s01-calendar.html">补充 · 日历与排期</a></li><li><a href="./0004-s02-upload.html">补充 · 上传与预览</a></li></ul></li><li><a href="./0005-wayfinding.html">第 5 课 · 导航</a><ul class="lesson-supplements"><li><a href="./0005-s01-travel.html">补充 · 文档标签页</a></li><li><a href="./0005-s02-navforms.html">补充 · 导航样式</a></li></ul></li><li><a href="./0006-overlays.html">第 6 课 · 浮层与弹窗</a><ul class="lesson-supplements"><li><a href="./0006-s01-menus.html">补充 · 菜单</a></li><li><a href="./0006-s02-interrupt.html">补充 · 弹窗与引导</a></li></ul></li><li><a href="./0007-workspace.html">第 7 课 · 页面布局</a><ul class="lesson-supplements"><li><a href="./0007-s01-gridlab.html">补充 · 网格与对齐</a></li><li><a href="./0007-s02-cards.html">补充 · 卡片结构</a></li></ul></li><li><a href="./0008-collections.html">第 8 课 · 列表、表格与看板</a><ul class="lesson-supplements"><li><a href="./0008-s01-dataview.html">补充 · 表格分析</a></li><li><a href="./0008-s02-charts.html">补充 · 常用图表</a></li></ul></li><li><a href="./0009-finding.html">第 9 课 · 搜索与筛选</a><ul class="lesson-supplements"><li><a href="./0009-s01-syntax.html">补充 · 搜索语法</a></li><li><a href="./0009-s02-conditions.html">补充 · 条件组合</a></li></ul></li><li><a href="./0010-feedback.html">第 10 课 · 状态反馈</a><ul class="lesson-supplements"><li><a href="./0010-s01-loaders.html">补充 · 加载与刷新</a></li><li><a href="./0010-s02-notice.html">补充 · 通知偏好</a></li></ul></li><li><a href="./0011-windowing.html">第 11 课 · 退出交互</a><ul class="lesson-supplements"><li><a href="./0011-s01-windows.html">补充 · 窗口管理</a></li><li><a href="./0011-s02-lifecycle.html">补充 · 退出与恢复</a></li></ul></li><li><a href="./0012-resilience.html">第 12 课 · 任务与恢复</a><ul class="lesson-supplements"><li><a href="./0012-s01-progress.html">补充 · 任务进度</a></li><li><a href="./0012-s02-syncstate.html">补充 · 同步状态</a></li></ul></li><li><a href="./0013-hierarchy.html">第 13 课 · 形状与排版</a><ul class="lesson-supplements"><li><a href="./0013-s01-typeset.html">补充 · 文字排版</a></li><li><a href="./0013-s02-palette.html">补充 · 配色与层次</a></li></ul></li><li><a href="./0014-surfaces.html">第 14 课 · 风格与材质</a><ul class="lesson-supplements"><li><a href="./0014-s01-gradients.html">补充 · 渐变样式</a></li><li><a href="./0014-s02-depth.html">补充 · 阴影与层次</a></li><li><a href="./0014-s03-styles.html">补充 · 界面风格图鉴</a></li></ul></li><li><a href="./0015-motionlab.html">第 15 课 · 微交互动效</a><ul class="lesson-supplements"><li><a href="./0015-s01-timing.html">补充 · 动效节奏</a></li><li><a href="./0015-s02-liquid.html">补充 · 液态与形变</a></li><li><a href="./0015-s03-signals.html">补充 · 操作反馈动效</a></li></ul></li><li><a href="./0016-manipulation.html">第 16 课 · 转场与拖放</a><ul class="lesson-supplements"><li><a href="./0016-s01-transition.html">补充 · 页面转场</a></li><li><a href="./0016-s02-snapping.html">补充 · 画布吸附</a></li></ul></li><li><a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a><ul class="lesson-supplements"><li><a href="./0017-s01-responsive.html">补充 · 响应式布局模式</a></li><li><a href="./0017-s02-keyboard.html">补充 · 键盘交互</a></li></ul></li><li><a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a><ul class="lesson-supplements"><li><a href="./0018-s01-review.html">补充 · AI 建议审阅</a></li><li><a href="./0018-s02-chatparts.html">补充 · 会话管理</a></li></ul></li><li><a href="./0019-handoff.html">第 19 课 · 批量操作</a><ul class="lesson-supplements"><li><a href="./0019-s01-mapping.html">补充 · 批量导入</a></li><li><a href="./0019-s02-bulkedit.html">补充 · 批量编辑</a></li></ul></li></ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content lesson-page" data-lesson-kind="supplement" data-related-lesson="0017" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0017-s02" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><button class="bundle" hidden>组合需求</button></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 17 课补充 02 · 键盘交互</h1>
+          <p class="lead">游走焦点、焦点约束与首尾跳转</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives">
+        <h2>今天要解决什么</h2>
+        <p>学会辨认游走焦点、焦点约束与首尾跳转等常见用法，向 AI 说明动作与结果。</p>
+      </section>
+
+
+
+
+      <article class="lesson-body teaching-article">
+        <div class="more-links"><a href="./0017-inclusive.html">回到第 17 课</a><a href="./0017-s01-responsive.html">补充 01　响应式布局模式</a></div><section id="start"><h2>先看一次操作</h2><p id="explain">键盘用户要知道现在在哪儿、如何移动、按什么生效、怎样离开。组合控件里有时一次 Tab 只访问整个组，方向键才负责组内移动。</p><p id="demo"><strong>跟着看　</strong>颜色工具栏有三项。按右方向键把焦点移到蓝色，先观察预览，按回车再应用。移到某个选项与实际选择可以分开。</p><div class="scene-box" id="try-keyboard" data-interactive="local-keyboard"><div class="demo-head"><b>动手试试　/　界面模拟</b><button class="reset" hidden>重置</button></div><p>聚焦颜色组，用左右键移动，再按回车应用。也可以直接点击。</p><div class="scene" hidden></div><output aria-live="polite"></output><noscript>可对照上面的操作过程和下方图例阅读。</noscript></div></section>
+<section id="more"><h2>图例与开发用语</h2><div class="deck"><button class="recall" hidden>遮住术语练习</button>
+<article class="pattern pat-58-1" id="word-1"><div class="mock"><div class="pic keyboard-art v1"><div>Tab → <span class="filled">甲</span> ⇄ 乙 ⇄ 丙</div></div></div>
+<div class="desc"><div class="name"><strong>游走焦点</strong> <span lang="en">Roving Tabindex</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一组元素只留一个顺序键盘入口。</div><p id="ex-word-1">工具栏里用左右键换焦点，离开再回来时定位上次聚焦的工具。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-58-2" id="word-2"><div class="mock"><div class="pic keyboard-art v2"><div>弹窗内　甲 ⇄ 乙</div></div></div>
+<div class="desc"><div class="name"><strong>焦点约束</strong> <span lang="en">Focus Trap</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">模态期间焦点循环留在当前层。</div><p id="ex-word-2">打开确认框后 Tab 在框内循环，提供清楚可达的关闭入口。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-58-3" id="word-3"><div class="mock"><div class="pic keyboard-art v3"><div>入口 → 弹窗 → <span class="filled">入口</span></div></div></div>
+<div class="desc"><div class="name"><strong>焦点恢复</strong> <span lang="en">Focus Restoration</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">临时界面关闭后有明确落点。</div><p id="ex-word-3">取消选择器后将焦点还给打开它的按钮，按钮移除时转到相邻入口。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-58-4" id="word-4"><div class="mock"><div class="pic keyboard-art v4"><div>查找　<span class="filled">Ctrl</span><span class="filled">F</span></div></div></div>
+<div class="desc"><div class="name"><strong>快捷键提示</strong> <span lang="en">Key Hint</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">在操作旁写明可用键位。</div><p id="ex-word-4">命令菜单右侧展示当前平台对应的快捷键，重映射后同步更新。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+<article class="pattern pat-58-5" id="word-5"><div class="mock"><div class="pic keyboard-art v5"><div>Home ← 中间 → End</div></div></div>
+<div class="desc"><div class="name"><strong>首尾跳转</strong> <span lang="en">Home and End</span></div><button class="answer" hidden>揭晓名称</button><div class="clue">一次移动到组内开头或末尾。</div><p id="ex-word-5">长标签栏支持 Home 和 End 到首尾，保留当前已打开内容直到确认。</p><div class="helpers" hidden><button data-copy>复制给 AI</button><button data-add>＋ 加入需求</button></div></div></article>
+</div></section>
+<section id="check" data-exercise="open" data-homework-title="换个场景"><h2>换个场景</h2><p data-homework-question>方向键只是预览，何时应用新值？</p><div data-homework-response><label for="idea">写出你的选择和理由</label><textarea id="idea" data-save-key="lesson-0017-s02-apply"></textarea><details data-homework-feedback><summary>对照一种写法</summary><p>在提示中写明回车或空格确认，焦点外框与已选底色分开呈现。</p></details></div></section>
+<p class="srcnote" id="source">术语延伸　<a href="https://www.w3.org/WAI/ARIA/apg/patterns/" rel="noopener noreferrer" target="_blank">W3C · 交互模式</a>　<a href="https://www.w3.org/WAI/WCAG22/Understanding/" rel="noopener noreferrer" target="_blank">W3C · 无障碍</a>。本课情境、示意图和开发例句为教学示例。</p>
+      </article>
+
+
+
+
+
+
+
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>写清焦点移动和提交选择是否同步。</p>
+      </section>
+
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>换一个软件，试着回答这个问题。方向键只是预览，何时应用新值？</p>
+      </section>
+
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0017-s02-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+
+
+
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a href="./0017-inclusive.html">第 17 课 · 设计系统与无障碍</a>
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+        <a href="./0018-assistant-ui.html">第 18 课 · AI 对话界面</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+
+  <script src="../assets/course.js"></script>
+
+  <script src="../assets/interactive.js"></script>
+
+<script src="../assets/components/local-keyboard/component.js"></script>
+<dialog class="compose" aria-label="组合需求"><div class="compose-actions"><strong>组合开发需求</strong><button class="close-compose">关闭</button></div><p>点名称移除。按你的项目替换对象和操作。</p><div class="picked"></div><textarea aria-label="开发提示词" readonly></textarea><button class="hot copyall">复制给 AI</button></dialog><script src="../assets/guide.js"></script></body>
+</html>

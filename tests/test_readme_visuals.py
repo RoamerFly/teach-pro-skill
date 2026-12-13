@@ -34,6 +34,8 @@ class ReadmeVisualTests(unittest.TestCase):
         base = 'https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/'
         previews = {
             'studio-home.png': '',
+            'studio-lab-gradients.png': 'lessons/0014-s01-gradients.html#try-gradients',
+            'studio-lab-liquid.png': 'lessons/0015-s02-liquid.html#try-liquid',
             'studio-looks.png': 'lessons/0001-s02-looks.html#try-looks',
             'studio-words.png': 'lessons/0001-actions.html#basics',
             'studio-scene11.png': 'lessons/0011-windowing.html#try-windowing',
@@ -63,6 +65,14 @@ class ReadmeVisualTests(unittest.TestCase):
         self.assertFalse((course / 'reference').exists())
         self.assertFalse((course / 'lessons/0002-shape.html').exists())
         index = (course / 'index.html').read_text(encoding='utf-8')
+        for parent in formal:
+            children = [p for p in extra if p.name.startswith(parent + '-s')]
+            self.assertGreaterEqual(len(children), 2, parent)
+            main = next(p for p in pages if p not in extra and p.name.startswith(parent + '-'))
+            body = main.read_text(encoding='utf-8')
+            for child in children:
+                self.assertIn(f'href="./{child.name}"', body)
+        self.assertEqual(index.count('class="family"'), len(formal))
         names = set()
         for page in pages:
             self.assertIn('./lessons/' + page.name, index)
