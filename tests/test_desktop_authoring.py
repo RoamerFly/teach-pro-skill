@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 SKILL = Path(__file__).resolve().parents[1] / 'teach-pro'
 sys.path.insert(0, str(SKILL / 'scripts'))
@@ -23,6 +23,16 @@ class DesktopAuthoringTests(unittest.TestCase):
         for path in [*SKILL.glob('*.md'), *SKILL.glob('templates/*.html'),
                      *SKILL.glob('template-library/**/*.md'), SKILL / 'scripts/check_course.py']:
             self.assertNotRegex(path.read_text('utf-8'), r'手机|平板|移动端|窄屏|窄窗口', path)
+
+    def test_each_step_keeps_full_and_visible_desktop_views(self):
+        tab = Mock()
+        tab.evaluate.return_value = 30
+        result = preview_course.capture_state(tab, Path('out'), 'step-01')
+        self.assertEqual(result, {'viewport_image': 'step-01-viewport.png',
+                                  'full_image': 'step-01.png', 'overflow_x_px': 30})
+        self.assertEqual([c.kwargs for c in tab.screenshot.call_args_list], [
+            {'path': Path('out/step-01-viewport.png')},
+            {'path': Path('out/step-01.png'), 'full_page': True}])
 
     def test_preview_dimensions_and_manual_steps(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -32,12 +32,25 @@ def inventory(root):
     return pages
 
 
+def capture_state(tab, output, name):
+    """Compare the visible desktop window with the whole document at the same step."""
+    viewport = name + '-viewport.png'
+    document = name + '.png'
+    tab.screenshot(path=output / viewport)
+    overflow = tab.evaluate("""() => {
+        const root = document.scrollingElement || document.documentElement;
+        return Math.max(0, root.scrollWidth - root.clientWidth);
+    }""")
+    tab.screenshot(path=output / document, full_page=True)
+    return {'viewport_image': viewport, 'full_image': document, 'overflow_x_px': overflow}
+
+
 def capture(page, output, browser_path, width, operations, height=900):
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
         return {'status': 'unverified', 'reason': '可选 Python Playwright 不可用'}
-    result = {'status': 'failed', 'page_errors': [], 'observations': [],
+    result = {'status': 'failed', 'page_errors': [], 'observations': [], 'captures': [],
               'viewport': {'width': width, 'height': height}}
     try:
         with sync_playwright() as playwright:
@@ -53,7 +66,7 @@ def capture(page, output, browser_path, width, operations, height=900):
                 tab.set_default_timeout(3500)
                 tab.on('pageerror', lambda error: result['page_errors'].append(str(error)))
                 tab.goto(page.as_uri(), wait_until='load')
-                tab.screenshot(path=output / 'initial.png', full_page=True)
+                result['captures'].append(capture_state(tab, output, 'initial'))
                 for index, operation in enumerate(operations, 1):
                     selector = operation['selector']
                     target = tab.locator(selector)
@@ -72,7 +85,7 @@ def capture(page, output, browser_path, width, operations, height=900):
                         'disabled': observed.is_disabled(),
                         'value': observed.evaluate('(node) => node.value ?? null'),
                     })
-                    tab.screenshot(path=output / f'step-{index:02d}.png', full_page=True)
+                    result['captures'].append(capture_state(tab, output, f'step-{index:02d}'))
                 if not result['page_errors']:
                     result['status'] = 'captured'
     except (Error, subprocess.SubprocessError) as exc:
@@ -160,6 +173,9 @@ def main():
         for page in result['pages']:
             print(f"{page['path']}  ({len(page['instances'])} 个互动或作答实例)")
         print(f"浏览器 {result['browser']['status']}  {result['browser'].get('reason', '')}")
+        for state in result['browser'].get('captures', []):
+            if state['overflow_x_px']:
+                print(f"请核对 {state['viewport_image']}，整页横向溢出 {state['overflow_x_px']} px")
         print(*result['manual'], sep='\n')
     return status
 

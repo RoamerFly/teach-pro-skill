@@ -91,15 +91,17 @@ def branch(course, case, source):
     label = case['label'] if case else '共同起点 · 访谈、评估与首课'
     key = 'statistics-adaptive-' + (case['id'] if case else 'start')
     values = base_values(key, label, has_second, has_supplement)
-    interpretation = case['interpretation'] if case else '模拟评估回答能说明150÷5；中位数算法自述不清楚，暂从两种中心开始。'
-    pending = case['pending'] if case else '第一课已交付，等你提交计算与解释后安排下一步。'
-    values['REVIEW_AND_NEXT_HTML'] = f'<p><strong>{escape(label)}</strong> · 合成输入与预期交付。</p><p>{escape(interpretation)}</p><p>{escape(pending)}</p><p><a href="./reference/decision-trace.html">查看原始输入与决策依据</a></p>'
+    interpretation = case['interpretation'] if case else '模拟作答能解释平均数的计算，先从中位数的位置讲起。'
+    pending = case['pending'] if case else '新课练习待作答。'
+    feedback = case['feedback'] if case else '你已经会用 150 ÷ 5 算出平均消费。把这五笔消费排好，正中间的那笔是多少？'
+    suggestion = case['suggestion'] if case else '从第一课开始，比较这两个数分别告诉你什么。'
+    values['REVIEW_AND_NEXT_HTML'] = f'<p><strong>{escape(label)}</strong> · 模拟作答与续课示范</p><p>{escape(feedback)}</p><p>{escape(suggestion)}</p><p><a href="./reference/decision-trace.html">查看原始输入与决策依据</a></p>'
     cards = f'<h3>正式课</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{FIRST}">第 1 课 · 均值与中位数</a></article>'
     if has_second:
-        cards += f'<article class="lesson-card"><a href="./lessons/{SECOND}">第 2 课 · 比较分散程度</a><p>新目标，待作答。</p></article>'
+        cards += f'<article class="lesson-card"><a href="./lessons/{SECOND}">第 2 课 · 比较分散程度</a><p>均值相同的两组数据，哪组更集中？</p></article>'
     cards += '</div>'
     if has_supplement:
-        cards += f'<h3>第 1 课相关内容补充课</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{SUPPLEMENT}">排序位置与人数</a><p>已交付，误区是否纠正待复核。</p></article></div>'
+        cards += f'<h3>第 1 课补充</h3><div class="lesson-grid"><article class="lesson-card"><a href="./lessons/{SUPPLEMENT}">排序位置与人数</a><p>多一个人后，中间的位置怎么变？</p></article></div>'
     values['GENERATED_LESSON_CARDS'] = cards
     (course / 'index.html').write_text(render('course-index.html', values), encoding='utf-8')
     write_lesson(course, values, FIRST, '0001', '均值与中位数', '算出两个中心，解释替换和新增何时改变结果。',
@@ -123,8 +125,8 @@ def branch(course, case, source):
     if has_supplement:
         write_lesson(course, values, SUPPLEMENT, '0001-s01', '排序位置与人数', '换一种位置表示，区分替换与新增，并用新题复核。',
                      (SOURCE / 'supplement.html').read_text(encoding='utf-8'), '先数人数，再排序定位；固定人数也要检查居中值有没有变化。',
-                     '本页练习后，隔一天换新数据复核；完成补充不自动代表误区已纠正。', '约 10 分钟', True, True, True)
-    trace = ('<section id="trace"><h2>从原始输入到教学安排</h2><p>合成教学案例回放，不是宿主执行日志。原始题目与预期判断来自案例源文件。</p>'
+                     '明天换一组数据，先预测中位数怎么变，再排序核对。', '约 10 分钟', True, True, True)
+    trace = ('<section id="trace"><h2>从原始输入到教学安排</h2><p>这组预写案例展示了怎样根据模拟作答选择下一步。</p>'
              f'<p><strong>题目：</strong>{escape(source["question"])}</p><p><strong>条件：</strong>{escape(source["conditions"])}</p>')
     if case:
         trace += f'<blockquote><p>{escape(case["fields"]["lesson-0001-evidence"])}</p><p>疑难：{escape(case["fields"]["lesson-0001-questions"])}</p></blockquote>'
@@ -181,7 +183,7 @@ def build(output: Path, selection='all'):
     cards = '<article class="phase-card"><span class="phase-number">01</span><h2><a href="./start/index.html">共同起点</a></h2><p>访谈、评估与完整第一课；尚无首课作答。</p></article>'
     for case in cases:
         cards += f'<article class="phase-card"><span class="phase-number">{case["id"].upper()}</span><h2><a href="./case-{case["id"]}/index.html">{escape(case["label"])}</a></h2><p>{escape(case["interpretation"])}</p><p><strong>交付：</strong>第2课' + ('＋第1课补充' if case['supplement'] else '') + f'。</p><p>{escape(case["scaffolding"])}</p></article>'
-    portal = '<!doctype html><html lang="zh-CN" data-theme="auto" data-visual-theme="field"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>学途智伴 · 自适应教学案例</title><meta name="description" content="同一目标、不同作答、不同教学支持"><link rel="stylesheet" href="./assets/style.css"></head><body><main class="content"><header class="course-hero"><div><span class="eyebrow">校园生活 · 合成案例回放</span><h1>同一目标，两种续课路径</h1><p>依次看共同起点、两组作答与续课结果。页面来自预写案例，不是模型现场生成。</p></div><div class="progress-panel"><strong>读懂数据，逐课推进</strong><p>共同首课：均值与中位数<br>正式续课：比较分散程度<br>差异支持：迁移练习／分步支架与补充</p></div></header><section class="content-section"><h2>从理解证据到下一步</h2><div class="phase-grid">' + cards + '</div></section><section class="content-section"><h2>怎么体验</h2><p>从上面的课程入口阅读和做题；要保存到文件或启用答疑，进入所选分支目录运行课程启动器。每个分支有独立的设置、记录与导航。点击“案例依据与教学决策”查看输入和判断；构建器不分析现场作答，也不自动续课。</p></section></main><script src="./assets/course.js"></script></body></html>'
+    portal = '<!doctype html><html lang="zh-CN" data-theme="auto" data-visual-theme="field"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>学途智伴 · 自适应教学案例</title><meta name="description" content="同一目标、不同作答、不同教学支持"><link rel="stylesheet" href="./assets/style.css"></head><body><main class="content"><header class="course-hero"><div><span class="eyebrow">校园生活 · 合成案例回放</span><h1>同一目标，两种续课路径</h1><p>依次看共同起点、两组作答与续课结果。本页使用预写的模拟作答演示续课。</p></div><div class="progress-panel"><strong>读懂数据，逐课推进</strong><p>共同首课：均值与中位数<br>正式续课：比较分散程度<br>差异支持：迁移练习／分步支架与补充</p></div></header><section class="content-section"><h2>从理解证据到下一步</h2><div class="phase-grid">' + cards + '</div></section><section class="content-section"><h2>怎么体验</h2><p>从上面的课程入口阅读和做题；要保存到文件或启用答疑，进入所选分支目录运行课程启动器。每个分支有独立的设置、记录与导航。点击“案例依据与教学决策”查看输入和判断；构建器不分析现场作答，也不自动续课。</p></section></main><script src="./assets/course.js"></script></body></html>'
     (output / 'index.html').write_text(portal, encoding='utf-8')
     (output / 'README.md').write_text('# 自适应教学案例\n\n打开index.html对照；每个分支独立启动。预写合成案例，不是宿主执行记录。原始模拟输入在各分支synthetic-inputs，真实体验输入自动写入learner-submissions，两者不合并。\n', encoding='utf-8')
     return output

@@ -2,13 +2,13 @@
 
 在 Windows、Linux 和 macOS 桌面浏览器中打开课程的 `index.html`，即可离线阅读和操作。可以全屏学习，也可以左右分屏，对照教材完成练习。页面支持浏览器缩放、键盘操作和深浅主题。
 
-面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.3.0**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
+面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.3.1**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
 
 如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。本地课程服务需要 Python 3.10 或更高版本。
 
-要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.3.0 所沿用功能基线的实测环境与验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
+要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.2.3 版的历史验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
 
-本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按1.2.2教学正文字符量加权估算，约68%新增、27%实质改写、5%语义保留；13份运行源码、5,420行另行统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.2/evals/records/2026-12-04-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
+本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按 1.3.0 版教学规则正文字符量加权估算，74.7% 新增、22.2% 实质改写、3.1% 语义保留。15 份运行层源码共 6,259 行，单独统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.3.1/evals/records/2026-12-12-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
 
 围绕知识选择学习方式：改变参数看规律、逐步运行看过程、对照结果找条件，或在原文中标注证据。必要讲解与示范完整保留；课堂保留题干和作答按钮，回答与反馈集中在作业大弹窗。设计与扩展见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)，可运行的四类样例见 [交互示例](./references/examples/interactive/README.md)。
 
@@ -22,7 +22,7 @@
 
 - 新会话接着本地课程状态教学，减少反复说明背景。
 - 根据解释、应用和迁移等证据调整目标、难度与练习，回应具体疑难。
-- 正式课推进新目标，独立补充课巩固难点，两类课程分别展示与记录。
+- 正式课推进新目标，同一课可按需配多节补充课，分别展示与记录。
 
 学习者主要负责学习、作答和提问，教学 AI 维护路线与进度，减少自行编排长期课程的负担。
 

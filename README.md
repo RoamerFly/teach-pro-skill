@@ -1,12 +1,14 @@
 # 学途智伴 · Teach Pro
 
-**1.3.0 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.0/Teach-Pro-1.3.0-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.0) · [已有课程升级](#已有课程升级)
+**1.3.1 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.1/Teach-Pro-1.3.1-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.1) · [已有课程升级](#已有课程升级)
 
 学途智伴是一套自适应教学 Skill。说出想学的主题，教学 Agent 会根据你的基础设计路线，生成带图解和实验的网页教材。下次继续时，它会读取本地作答和疑难记录，安排新课或补讲。
 
 学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 为基座，沿用目标驱动、逐课生成 HTML 和根据学习记录续课的思路。我们根据**入门诊断、先修知识和实际作答**安排课程，用正式课推进主线，用补充课讲透难点，并实现了**可扩展的交互实验、本地作答同步和课内 AI 答疑**。
 
 **改写规模**　将 1.3.0 的 24 份教学规则文档与基座逐段对照，按正文字符量加权估算，**74.7% 新增、22.2% 实质改写、3.1% 语义保留**。翻译和同义改述计入保留。另有 15 份运行层源码，共 6,259 行，单独统计。[逐项对照与复算方法](./evals/records/2026-12-12-upstream-content-comparison.md) · [1.2.2 历史对照](./evals/records/2026-12-04-upstream-content-comparison.md) · [上游 MIT 许可](./teach-pro/UPSTREAM-LICENSE)
+
+**1.3.1 更新**　按学习目标选择讲法，课内答疑结合选文与刚写的答案直接举例。主课可配多节补充课。桌面预览能对照当前窗口和整页截图，检查分屏时的阅读布局。[查看更新明细](./docs/releases/1.3.1.md)
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
@@ -76,7 +78,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 例如，学员能说出“托盘菜单”，却把“隐藏窗口”和“退出应用”混为一谈。续课时可以用[下载器关窗演示](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing)核对任务进度，再进入暂停、重试和断点续传。
 
 - **自适应教学**：建立学员画像与学习路线，依据学习证据选择下一课。
-- **主线与补充**：每次推进一节正式课，按需同时提供补充课，分别展示与保存。
+- **主线与补充**：每次续课推进一节正式课。同一课可配多节补充课，按独立难点和扩展主题安排，作答与聊天分开保存。
 - **完整课节**：以一项核心能力串起机制、推导、完整示范、交互和应用。[安全Agent循环示范](./teach-pro/references/examples/agent-loop/README.md)。
 - **图解教学**：根据知识关系选择静态图、参数实验或逐步演示，可复用、改编、组合已有组件，也可为当前课程编写专属组件。
 - **交互式理解**：参数实验、逐步演示、对照与原文标注服务不同知识；支持回退、复位和静态讲解。题目旁一键打开作业弹窗，作答状态自动更新。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
@@ -89,7 +91,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [1.3.0 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.0/Teach-Pro-1.3.0-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
+下载 [1.3.1 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.1/Teach-Pro-1.3.1-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
 
 **快速安装**
 
@@ -241,7 +243,7 @@ python scripts/build_release.py dist --ref HEAD --extract
 ## 文档与反馈
 
 - [Skill 使用说明](./teach-pro/README.md)
-- [1.3.0 全部功能与用法](./docs/releases/1.3.0.md)
+- [1.3.1 全部功能与用法](./docs/releases/1.3.1.md)
 - [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
 - [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
 - [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)
