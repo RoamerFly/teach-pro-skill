@@ -34,7 +34,7 @@ def author(key, directory):
     save(directory/'course.json',manifest)
     save(directory/'bodies'/f'{lesson}.html',body)
     save(directory/'lesson-plans'/f'{lesson}.json',plan)
-    save(directory/'BUILD-RECORD.md','# 构建性质\n\n人工编写正文与显式知识映射的教学夹具；构建时离线渲染本次撰写的课程源文件，未调用外部模型，无真实学员作答。结构通过不代表语义或学习效果已验证。原始正文位于Skill的references/examples/reconstructed。\n')
+    save(directory/'BUILD-RECORD.md','# 构建性质\n\n人工编写正文与显式知识映射的教学夹具；构建时离线渲染本次撰写的课程源文件，未调用外部模型，无真实学员作答。构建报告记录结构结果。教学内容另行复核，学习成效按实际作答评估。原始正文位于Skill的references/examples/reconstructed。\n')
 
 
 def build(output):

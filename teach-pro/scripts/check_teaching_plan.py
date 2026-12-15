@@ -549,7 +549,7 @@ def check_teaching_plans(course, strict=False):
             emit(name, 'main', 'PLAN_MISSING', '新课须先建立 lesson-plans/' + Path(name).stem + '.json；旧课可继续使用，补计划后再做语义审查', not (strict or page.required))
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
             'warnings': warnings, 'depth_review': depth_review, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
-            'limits': '仅校验公开计划、引用和顺序；不读取答案/聊天/密钥，不证明解释正确、证据可靠或教学讲透。'}
+            'limits': '校验公开计划、引用和顺序。解释、依据与示范深度需结合正文复核。检查器不读取答案、聊天或密钥。'}
 
 
 def main():

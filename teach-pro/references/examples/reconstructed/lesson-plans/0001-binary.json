@@ -136,7 +136,7 @@
       "worked_example_anchors": [
         "#bs-success-example"
       ],
-      "boundaries": "返回5是索引而不是目标11；介于相邻值之间不等于存在。",
+      "boundaries": "返回的 5 表示目标 11 的索引。目标落在两个相邻值之间时，搜索结果为未找到。",
       "transition": "在实验里逐次检查每个保留区间。"
     },
     {
@@ -202,7 +202,7 @@
       "worked_example_anchors": [
         "#bs-edge-static"
       ],
-      "boundaries": "重复值实例只验证任意命中，不证明总是返回第一个。",
+      "boundaries": "重复值示例接受任意一次命中。要找首个匹配项，还需继续检查左侧。",
       "transition": "用四个元素查最左目标，独立检查两轮边界。"
     }
   ],

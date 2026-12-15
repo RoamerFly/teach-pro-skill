@@ -294,7 +294,7 @@ def visual_warnings(root, file, page, text):
         wide = ancestor and 'visual-figure--wide' in (ancestor.attrs.get('class') or '').split()
         if width >= 600 and any(node.tag == 'text' for node in children) and not wide:
             warnings.append((svg.line, 'SVG_TEXT_SCALE',
-                '宽 SVG 包含文字但未使用宽图容器；请实测窄屏字号，必要时用 '
+                '宽 SVG 包含文字但未使用宽图容器；请在桌面分屏和浏览器放大时检查字号，必要时用 '
                 'visual-figure--wide 与 --diagram-min-width 保持图内滚动。'))
     return warnings
 
@@ -480,14 +480,14 @@ def check_course(root, strict_plans=False, strict_exercises=False):
     for balance in balances:
         if balance['file'] in planned_pages and balance['exercise_characters'] > .25 * balance['teaching_characters']:
             teaching_warnings.append({'file': balance['file'], 'line': 1, 'code': 'EXERCISE_DENSITY_25',
-                                      'message': '题面/选项/解析字符量超过核心教学量 25%；检查全局负担及计划例外。公式、代码和图解需人工另计，此提示不证明理解质量。'})
+                                      'message': '题面/选项/解析字符量超过核心教学量 25%；检查全局负担及计划例外。另计公式、代码和图解的学习时间，结合实际作答评估理解。'})
     return {'structurally_valid': not issues, 'pages_checked': len(pages),
             'assessment_counts': counts, 'issues': issues, 'visual_warnings': warnings,
             'content_balance': balances, 'teaching_warnings': teaching_warnings,
             'teaching_plan': plan_report,
             'plan_warnings': plan_report['warnings'],
             'semantic_review': 'not_performed',
-            'limits': '不检查学员能力、概念正确性、外链可用性、播放器或真实模型连接；不读取答案、聊天或密钥配置。'}
+            'limits': '结构检查覆盖课程文件、链接结构和教学计划。学员能力、概念、外链、播放和模型连接分别实测。检查器不读取答案、聊天或密钥配置。'}
 
 
 def main():

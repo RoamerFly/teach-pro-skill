@@ -20,7 +20,7 @@
 
 ## 从原语到局部场景
 
-共享交互已有参数计算、矩阵、步进和文本标注，详见 [交互契约](../INTERACTIVE-TEACHING-SPEC.md)。新增的离散状态场景将几何、控制和文字解耦。图形角色 context 使用虚线，current 使用实心，result 使用实线；状态名称和解释同时传达意义。正文连续阅读，主图单独成组，窄屏控件自然折行。复用语义色时继承正文的 accent、muted、text 和 surface。
+共享交互已有参数计算、矩阵、步进和文本标注，详见 [交互契约](../INTERACTIVE-TEACHING-SPEC.md)。新增的离散状态场景将几何、控制和文字解耦。图形角色 context 使用虚线，current 使用实心，result 使用实线；状态名称和解释同时传达意义。正文连续阅读，主图单独成组，桌面分屏控件自然折行。复用语义色时继承正文的 accent、muted、text 和 surface。
 
 将 [折页数据](showcases/hinge.json) 复制到作者目录 `views/0001-lesson/fold.json`，正文在对应知识点旁写 `<!-- learning-view: fold -->`。计划 interactions 增加 type 为 scene 的条目，id 与 anchor 对应 view-fold，填写实际知识点、独立正文 static_anchor、状态、输入、预期结果及 assets/learning-view.js 和 assets/learning-view.css。用正常作者渲染命令构建。续课可以在独立输出目录构建新增页，再按原续课流程追加其页面、计划和所用共享资产。
 
@@ -38,7 +38,7 @@
 
 ## 单独选择构图
 
-同一个教学模式可以用不同构图。在 V2 声明中选用 composition：figure 用于看单一主图的变化；paired 把共用状态的多个视图并排；annotated 把解释贴在图旁；inline 让小图穿插在段落间。窄空间会沿阅读次序堆叠。构图是可选项，旧声明按视图数量取默认值。需要直接拖动对象、改变拓扑或呈现特定材料时，可以自行实现局部组件。
+同一个教学模式可以用不同构图。在 V2 声明中选用 composition：figure 用于看单一主图的变化；paired 把共用状态的多个视图并排；annotated 把解释贴在图旁；inline 让小图穿插在段落间。桌面分屏或放大时按阅读次序堆叠。构图是可选项，旧声明按视图数量取默认值。需要直接拖动对象、改变拓扑或呈现特定材料时，可以自行实现局部组件。
 
 ## 设计入口
 

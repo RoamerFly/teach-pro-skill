@@ -32,19 +32,20 @@ def inventory(root):
     return pages
 
 
-def capture(page, output, browser_path, width, operations):
+def capture(page, output, browser_path, width, operations, height=900):
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
         return {'status': 'unverified', 'reason': '可选 Python Playwright 不可用'}
-    result = {'status': 'failed', 'page_errors': [], 'observations': []}
+    result = {'status': 'failed', 'page_errors': [], 'observations': [],
+              'viewport': {'width': width, 'height': height}}
     try:
         with sync_playwright() as playwright:
             try:
                 browser = playwright.chromium.launch(executable_path=browser_path)
             except Error as exc:
                 return {'status': 'unverified', 'reason': str(exc).splitlines()[0]}
-            with browser.new_context(viewport={'width': width, 'height': 900},
+            with browser.new_context(viewport=result['viewport'],
                                      service_workers='block') as context:
                 context.route('http://**/*', lambda route: route.abort())
                 context.route('https://**/*', lambda route: route.abort())
@@ -110,7 +111,8 @@ def main():
     parser.add_argument('--page', default='index.html', help='课程内的相对课页')
     parser.add_argument('--browser-out', type=Path, help='课程外的全新截图目录。省略时只盘点')
     parser.add_argument('--browser', help='本机 Chrome/Chromium/Edge 可执行文件，可选')
-    parser.add_argument('--width', type=int, default=1280, help='桌面视口宽度')
+    parser.add_argument('--width', type=int, default=1280, help='桌面浏览器内容区宽度，默认 1280，左右分屏可用 800')
+    parser.add_argument('--height', type=int, default=900, help='桌面浏览器内容区高度，默认 900，左右分屏可用 650')
     parser.add_argument('--steps', type=Path, help='作者操作 JSON，见 AUTHORING.md')
     parser.add_argument('--json', action='store_true', help='输出机器可读报告')
     args = parser.parse_args()
@@ -122,13 +124,15 @@ def main():
             raise ValueError('--page 须匹配课程盘点中的相对课页')
         if args.width <= 0:
             raise ValueError('--width 必须大于零')
+        if args.height <= 0:
+            raise ValueError('--height 必须大于零')
         if args.steps and not args.browser_out:
             raise ValueError('--steps 需要 --browser-out')
         result = {
             'entry': 'index.html', 'pages': pages, 'page': args.page,
             'browser': {'status': 'unverified', 'reason': '仅执行了课页盘点'},
             'manual': [
-                '在桌面浏览器打开所选课页，记录页面错误与截图。',
+                '在桌面浏览器检查常用窗口、800×650 分屏及 125% 和 200% 缩放，记录实际环境、页面错误与截图。',
                 '按本课风险实际操作初态、一次变化及边界，对照正文示范及预期状态。',
             ],
         }
@@ -143,7 +147,7 @@ def main():
             if resolved_output(requested) != output:
                 raise ValueError('截图目录解析结果已变化，请更换目标')
             output.mkdir()
-            result['browser'] = capture(root / args.page, output, args.browser, args.width, operations)
+            result['browser'] = capture(root / args.page, output, args.browser, args.width, operations, args.height)
             status = {'captured': 0, 'failed': 1, 'unverified': 3}[result['browser']['status']]
     except (OSError, ValueError) as exc:
         result = {'error': str(exc)}

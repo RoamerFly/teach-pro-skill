@@ -41,13 +41,13 @@
 
 `importance` 为 `core`、`supporting`、`optional`。深度 `1–5` 是本计划内的操作性层次：1 识别与定义，2 解释关系，3 跟随完整计算/操作，4 独立变式应用，5 综合迁移。写清对应动作，数字不能代替语义判断。题目所需深度不得高于正文实际已解释的深度；独立审核仍要逐步求解。
 
-概念状态分别为 `planned` 计划、`introduced` 提及/简述、`explained` 达到所需讲解深度、`practiced` 实际练习、`verified` 已有适当学习证据。`explained` 不代表掌握，浏览、操作滑块、单次点击或提交空答案不升级掌握状态。`verified` 对应 `starting_point.verified` 中 `{concept_id, evidence, anchor}`，锚点指向公开、去标识的证据摘要，真实学习记录仍按原隐私规则保留；摘要的可靠性由教师审核。
+概念状态分别为 `planned` 计划、`introduced` 提及/简述、`explained` 达到所需讲解深度、`practiced` 实际练习、`verified` 已有适当学习证据。`explained` 记录讲授进度。浏览、操作滑块、单次点击和空答仅记录行为，升为 `verified` 需要相应的独立表现证据。`verified` 对应 `starting_point.verified` 中 `{concept_id, evidence, anchor}`，锚点指向公开、去标识的证据摘要，真实学习记录仍按原隐私规则保留；摘要的可靠性由教师审核。
 
 ## 锚点与先教后练
 
 锚点写为当前页 `#vector-example` 或相对课程根目录 `lessons/0001-intro.html#vector-example`，不使用 `../`、外部 URL 或私人文件。定义、示范、来源说明、题目、互动及静态替代都必须实际存在且 ID 唯一。来源的外部原始 URL 写在公开来源说明里，由人工另行核验；机器不联网。
 
-每道题的 `teaching_evidence` 是 `[{"concept_id":"vector", "anchor":"#vector-explanation"}]`。本页证据和对应概念的首次讲授必须在题目之前，不能把答案区的第一次解释作为教学。`answer_example_anchors` 指向已示范的解题步骤，`transfer` 描述允许改变的数据或条件。必做题不能依赖选读。先前可靠掌握可豁免本课重讲，但仍须提供可追溯证据；机器仅检查引用，不评估证据真伪。
+每道题的 `teaching_evidence` 是 `[{"concept_id":"vector", "anchor":"#vector-explanation"}]`。把首次讲解及对应证据放在题目前的正文里，答案区用于回顾和核对。`answer_example_anchors` 指向已示范的解题步骤，`transfer` 描述允许改变的数据或条件。必做题不能依赖选读。先前可靠掌握可豁免本课重讲，但仍须提供可追溯证据；机器仅检查引用，不评估证据真伪。
 
 每个先修均声明为概念节点；当前课不重讲的节点可标为 supporting。系统精讲拆页时，允许引用已生成的更早正式课讲解，状态仍为 explained，不升级为已掌握；机器按稳定四位正式课编号确认先后，同编号补充页不推断先后。未来课、未生成课及没有可确认顺序的跨页引用须修复；有可靠先前掌握证据时可使用 verified。`concepts`、`chapters` 的数组用于表达计划，同页最终顺序以 HTML 锚点位置为准。概念和章节依赖各自校验 DAG。
 
@@ -61,7 +61,7 @@
 
 ## 互动与预算
 
-`interaction_id` 等于 HTML 的 `id`，`type` 等于 `data-interactive`。`model` 说明真实计算、教学模拟或有限预计算及其范围，不能把固定文本切换称为拟合或实时计算。`assets` 使用相对课程根的 `assets/…`，对应页实际引用这些本地文件。`static_anchor` 初始 HTML 可读，不能藏于 hidden、display:none 或关闭的 details。输入、复位、正常/边界/非法状态、计算输出和静态示范的数值一致性须实际运行确认。
+`interaction_id` 等于 HTML 的 `id`，`type` 等于 `data-interactive`。`model` 说明真实计算、教学模拟或有限预计算及其范围，固定文本切换按预设示例标明。`assets` 使用相对课程根的 `assets/…`，对应页实际引用这些本地文件。`static_anchor` 初始 HTML 可读，不能藏于 hidden、display:none 或关闭的 details。输入、复位、正常/边界/非法状态、计算输出和静态示范的数值一致性须实际运行确认。
 
 初学系统精讲/文档深读默认时间参考 70/20/10（讲解及完整示范/主动探索/正式作答），合理范围约 65–80%/15–25%/5–15%。普通课正式题通常 1–3 道，综合任务通常 1 项；多章节教程末尾通常 3–8 道可选自测。短答疑不强制题目。考试训练及明确用户要求允许调整，写出例外并报告。超出建议时间比例/题数产生复核警告；预算少于所列题目总耗时为错误。
 

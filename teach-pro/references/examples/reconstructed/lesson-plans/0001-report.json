@@ -164,7 +164,7 @@
       "worked_example_anchors": [
         "#doc-outer-example"
       ],
-      "boundaries": "去除自身流不等于清空包形对角；矩阵已经不保留流身份。",
+      "boundaries": "去掉自身配对后，不同流的同包形配对仍在对角线上。矩阵按包形汇总。",
       "transition": "剩下的有序异流配对数决定归一化分母。"
     },
     {
@@ -211,7 +211,7 @@
       "worked_example_anchors": [
         "#doc-matrix-static"
       ],
-      "boundaries": "转置选项只展示输入矩阵转置，不代表执行异流归一化。",
+      "boundaries": "转置选项交换输入矩阵的行列，异流归一化需要单独计算。",
       "transition": "后续表示使用另给的P，不能与当前M的来源混淆。"
     },
     {
@@ -277,7 +277,7 @@
       "worked_example_anchors": [
         "#doc-evidence-static"
       ],
-      "boundaries": "合成一致性不证明真实分类提升、发现新类别或业务因果。",
+      "boundaries": "合成算例核对公式，真实分类提升、新类别发现和业务因果各需对应实验。",
       "transition": "自测同时迁移一次配对计算与一次结论范围判断。"
     }
   ],
@@ -402,7 +402,7 @@
         "点选未来计划",
         "复位"
       ],
-      "expected_output": "明确已有证据是手算一致性，真实授权数据实验尚未进行；不能据此声称分类提升。",
+      "expected_output": "说明手算一致性是已得到的结果，使用真实授权数据比较分类表现是后续计划。",
       "static_anchor": "#doc-evidence-static",
       "assets": [
         "assets/interactive.js",

@@ -202,7 +202,7 @@
       "worked_example_anchors": [
         "#en-context-static"
       ],
-      "boundaries": "She visited the museum twice可描述结束的过去阶段，不能说永远不合语法。",
+      "boundaries": "She visited the museum twice可描述结束的过去阶段，结合说话人设定的时间范围判断。",
       "transition": "自测把昨天经过与当前结果分别组织成句。"
     }
   ],
@@ -268,7 +268,7 @@
         "点读时间线索",
         "复位"
       ],
-      "expected_output": "输出所选短语如何支持过去叙述或当前结果视角，并提示不能仅凭单一关键词判时态。",
+      "expected_output": "输出所选短语如何支持过去叙述或当前结果视角，再结合时间范围和上下文判断时态。",
       "static_anchor": "#en-read-static",
       "assets": [
         "assets/interactive.js",

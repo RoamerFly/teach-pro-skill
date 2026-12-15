@@ -43,7 +43,7 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 
 ## 验收
 
-按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，核对常用窗口、分屏以及初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -B -X utf8 scripts/check_course.py "<课程目录>" --strict-plans --strict-exercises --json`。发布 Skill 时另跑整包测试与图库；普通建课只验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
+按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，按[桌面验收范围](./TEACHING-QUALITY-GATES.md#桌面验收范围)核对常用窗口、800×650 分屏与浏览器缩放。实际操作初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -B -X utf8 scripts/check_course.py "<课程目录>" --strict-plans --strict-exercises --json`。发布 Skill 时另跑整包测试与图库；普通建课验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
 
 作者可以在正文的知识锚点插入局部图解标记，并在 views/课节ID/ 中提供同名数据文件。渲染器将状态编译为可离线阅读的图文，仅在有图解的页面引用增强脚本。文件格式、示例及计划字段见[作者接入说明](template-library/INDEX.md)。
 
@@ -55,7 +55,7 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 交付先用现有桌面浏览器打开完整成品，依据实际机制核对初态、一次有意义变化及边界。静态教材重点核对阅读、引用与必要练习。已有 Python Playwright 与浏览器时，可用同一预览命令捕获页面错误和截图，省去临时服务、通用启动脚本及截图逻辑。普通构建只需 Python 标准库。命令支持指定本机 Chromium 系浏览器，默认用 Playwright 已配置的 Chromium。
 
 ```sh
-python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html" --browser-out "<全新证据目录>" --width 800 --json
+python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html" --browser-out "<全新证据目录>" --width 800 --height 650 --json
 ```
 
 高风险互动可加 `--steps "<操作.json>"`。先选本课真实选择器，以预期的知识结果核对观察文本及截图。可选 `--browser "<本机浏览器可执行文件>"`。工具打开本地文件，屏蔽网页 HTTP(S) 请求，适用于离线教材。
@@ -69,4 +69,4 @@ python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html
 ]
 ```
 
-截图目录需在课程与 Skill 之外。退出码 0 表示盘点成功或取得浏览器记录，1 表示页面或操作失败，2 表示参数或文件错误，3 表示请求的浏览器不可用。报告中的 `captured` 表示已执行并记录指定操作。知识正确性、视觉与学习流程仍须按课核验。无法运行浏览器时按报告手工步骤补验，并如实标记待验证项。服务同步等功能使用实际课程启动器单独验证。
+默认预览窗口为 1280×900。上例以 800×650 检查桌面分屏。浏览器缩放在常用窗口中另行操作。截图目录需在课程与 Skill 之外。退出码 0 表示盘点成功或取得浏览器记录，1 表示页面或操作失败，2 表示参数或文件错误，3 表示请求的浏览器不可用。报告中的 `captured` 表示已执行并记录指定操作。知识正确性、视觉与学习流程仍须按课核验。无法运行浏览器时按报告手工步骤补验，并如实标记待验证项。服务同步等功能使用实际课程启动器单独验证。
