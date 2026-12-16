@@ -98,3 +98,51 @@ class PortableCourseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cache outside'):
             render_with_report(self.source, self.course, runtime='windows-x64', cache=self.course / 'cache')
         self.assertFalse(self.course.exists())
+
+    def test_download_retry_keeps_digest_gate_and_cache(self):
+        import hashlib
+        url = 'https://example.invalid/runtime.tar.gz'
+        digest = hashlib.sha256(b'valid').hexdigest()
+        with patch.object(portable.time, 'sleep'), patch.object(
+                portable, 'urlopen', side_effect=[OSError('EOF'), io.BytesIO(b'valid')]) as get:
+            self.assertEqual(portable.cached_bytes(self.cache, url, digest), b'valid')
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(portable.cached_bytes(self.cache, url, digest), b'valid')
+            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                portable.cached_bytes(self.cache, url, '0' * 64)
+            self.assertEqual(get.call_count, 2)
+
+    def test_archive_excludes_launchers_but_templates_generate_each_entry(self):
+        self.assertFalse(any(p.suffix in {'.cmd', '.command', '.sh', '.bat', '.ps1'} for p in SKILL.rglob('*')))
+        for target in portable.TARGETS:
+            folder = self.root / target
+            with self.subTest(target=target), patch.object(portable, 'install') as install:
+                _, result = render_with_report(self.source, folder, runtime=target)
+                self.assertEqual(result['runtime'], target)
+                install.assert_called_once()
+                files = list(folder.glob('start-course.*'))
+                self.assertEqual([p.name for p in files], [result['launcher']])
+                self.assertEqual(result['launcher'], launchers.FILES[target.split('-')[0]])
+                data = files[0].read_bytes()
+                self.assertIn(b'.teach-portable', data)
+                self.assertEqual(b'\r\n' in data, target.startswith('windows'))
+                if not target.startswith('windows') and os.name != 'nt':
+                    self.assertTrue(os.access(files[0], os.X_OK))
+
+    def test_upgrade_preserves_custom_unix_entry_and_unrelated_data(self):
+        for target in ('macos-arm64', 'linux-x64'):
+            folder = self.root / target
+            folder.mkdir()
+            entry = folder / launchers.FILES[target.split('-')[0]]
+            entry.write_text('my own entry', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Custom launcher'):
+                portable.add_to_existing(folder, target=target)
+            self.assertEqual(entry.read_text(), 'my own entry')
+            entry.unlink()
+            keep = folder / 'NOTES.md'
+            keep.write_bytes(b'existing notes')
+            with patch.object(portable, 'install'):
+                portable.add_to_existing(folder, target=target)
+            self.assertEqual(keep.read_bytes(), b'existing notes')
+            self.assertIn(b'.teach-portable/', (folder / '.gitignore').read_bytes().splitlines())
+            self.assertIn(b'python3.13', entry.read_bytes())

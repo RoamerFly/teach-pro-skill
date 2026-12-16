@@ -112,3 +112,19 @@ document.addEventListener('keydown', event => {
     navToggle.focus();
   }
 });
+
+// One learner's path through the four stages. No requests or saved learner data.
+const stages = [
+  ['LEARNER-PROFILE.md', '先了解你的基础', '我看得懂界面，但很难向 AI 说清一个控件该怎么用。', 'Agent 会追问你打算做什么、已经会什么，再用一道入门题确认起点。', '学习目标　能用专业术语描述按钮的行为。'],
+  ['index.html', '打开你的第一课', '我想先试一试，点「保存」和点它旁边的箭头有什么区别？', '每课围绕一个具体能力展开。先看例子，再操作图解或实验，把刚学到的概念用在真实场景中。', '交互实验　对照分裂按钮和菜单按钮。'],
+  ['learner-chats/', '带着刚写的答案追问', '我把两个控件都写成了菜单按钮，为什么不对？', '连接课内答疑模型后，可以选中文字、附上截图，或让它结合刚填的答案解释差异。', '提示　观察点击左侧文字能否直接保存。'],
+  ['learner-submissions/', '换个会话，接着上次学', '读取我的作答和疑难，继续上课。', '本地服务把作答、疑难和对话保存在课程目录。让 Agent 打开原目录，它会推进正式课，按需另配一节或多节补充课。', '下次安排　先辨认另一组按钮，再学习新的控件。']
+];
+document.querySelectorAll('[data-step]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-step]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    ['file', 'stage', 'learner', 'response', 'outcome'].forEach((id, i) => {
+      document.getElementById(id).textContent = stages[Number(button.dataset.step)][i];
+    });
+  });
+});

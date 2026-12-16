@@ -15,23 +15,24 @@
   <link rel="stylesheet" href="assets/showcase.css">
   <link rel="icon" href="data:,">
   <script defer src="assets/showcase.js"></script>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script type="module" src="assets/moments/moments.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="site-top"><nav class="wrap" aria-label="主导航">
+<header class="nav site-top"><a class="skip" href="#main">跳到主要内容</a><nav class="wrap" aria-label="主导航">
   <a class="brand" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v15q-6 -1 -11 2q-5 -3 -11 -2ZM18 13V27" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>学途智伴 <span>Teach Pro</span></a>
   <button id="nav-toggle" aria-expanded="false" aria-controls="links">菜单</button>
   <div id="links">
     <a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">课程案例</a><a href="#experience">安装指南</a>
-    <a class="github" href="https://github.com/RoamerFly/teach-pro-skill">GitHub ↗</a>
+    <a class="github" href="https://github.com/RoamerFly/teach-pro-skill">访问 GitHub ↗</a>
   </div>
 </nav></header>
 <main id="main">
   <section id="intro" class="intro hero" data-enter>
-    <div class="wrap pair split">
+    <div class="wrap"><div class="hero-text pair split">
       <div class="pitch">
         <h1><span class="eyebrow">学途智伴 · 自适应教学 Skill</span>让 AI 根据你的作答<br><em>安排下一课</em></h1>
-        <p>告诉学途智伴你想学什么，AI 就能按你的基础编写交互式网页教材。下次打开同一课程目录，说一句「继续上课」，它会查看上次的练习和疑问，决定接下来讲什么。</p>
+        <p>说出学习目标，让 AI 按你的基础编写交互式网页教材。再说一句「继续上课」，它会根据上次的练习和疑问接着教。</p>
         <div class="actions">
           <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
           <a class="plain" href="#experience">查看安装指南</a>
@@ -55,18 +56,30 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
   <section id="workflow" class="block">
-    <div class="wrap">
-      <h2>学途智伴怎样教你学完一门课</h2>
-      <div class="steps grid" role="list" aria-label="四步教学流程">
-        <article role="listitem"><span>01</span><h3>确定学习起点</h3><p>说出想学的内容和用途。目标还不清楚时，Agent 会追问几个关键问题，结合入门作答确定先学什么。</p></article>
-        <article role="listitem"><span>02</span><h3>生成网页教材</h3><p>每课围绕一个具体能力展开，先用完整例子讲清原理，再穿插图解、参数实验或操作演示。教材可以离线打开。</p></article>
-        <article role="listitem"><span>03</span><h3>边学边问</h3><p>遇到疑问，选中文字或带着刚填的答案提问。配置课内答疑模型后，可以继续追问，也可以附上截图让它解释。</p></article>
-        <article role="listitem"><span>04</span><h3>根据记录续课</h3><p>本地服务把作答、疑难和对话保存在课程目录。下次请求续课时，Agent 推进一节正式课，按需另配一节或多节补充课。</p></article>
+    <div class="wrap pair split">
+      <div>
+        <h2>学途智伴怎样教你学完一门课</h2>
+        <p class="lead">从第一次说出目标，到换个会话接着学，选一步看看课程里留下了什么。</p>
+        <div class="steps" role="group" aria-label="四步教学流程">
+          <button aria-pressed="true" data-step="0">01　确定学习起点</button>
+          <button aria-pressed="false" data-step="1">02　生成网页教材</button>
+          <button aria-pressed="false" data-step="2">03　边学边问</button>
+          <button aria-pressed="false" data-step="3">04　根据记录续课</button>
+        </div>
       </div>
-      <aside class="handoff"><strong>换了一个新会话，怎样接着学？</strong>
-      <p>让 Agent 打开原来的课程目录，再发一句「读取我的作答和疑难，接着上次的进度继续讲」。</p></aside>
+      <div class="demo notebook" data-ui="learning-notes">
+        <div class="chrome"><i></i><i></i><i></i><span>课程档案 · 示例</span></div>
+        <div class="pad" aria-live="polite">
+          <small id="file">LEARNER-PROFILE.md</small>
+          <h3 id="stage">先了解你的基础</h3>
+          <blockquote id="learner">我看得懂界面，但很难向 AI 说清一个控件该怎么用。</blockquote>
+          <p id="response">Agent 会追问你打算做什么、已经会什么，再用一道入门题确认起点。</p>
+          <p id="outcome">学习目标　能用专业术语描述按钮的行为。</p>
+        </div>
+      </div>
     </div>
   </section>
   <section class="block modes" id="modes">
@@ -80,6 +93,7 @@
         </div>
       </div>
       <div class="composer" data-ui="prompt">
+        <h3>试写一条学习请求</h3>
         <label for="goal">想学的主题</label>
         <input id="goal" placeholder="输入一个主题或问题" maxlength="100" autocomplete="off">
         <label for="request">发给 Agent 的学习请求</label>
@@ -93,11 +107,11 @@
       <div>
         <p class="eyebrow">使用案例 · 交互式网页教材</p>
         <h2>认识 UI 组件与交互设计</h2>
-        <p class="lead">想让 AI 做出心里的界面，先要说清楚每个控件怎样工作。这门课把术语、交互实验和开发例句放在一起。试试第一课的两种按钮，看看点击后会发生什么。</p>
-        <ul class="stats"><li><b>19</b> 节正式课</li><li><b>67</b> 节补充课</li><li><b>531</b> 个术语与用法</li></ul>
+        <p class="lead">想让 AI 做出心里的界面，先说清控件怎么用。试试第一课的两种按钮，比较点击后的结果。</p>
+        <ul class="stats" data-moment="counter-rolls"><li><b data-count>19</b> 节正式课</li><li><b data-count>67</b> 节补充课</li><li><b data-count>531</b> 个术语与用法</li></ul>
         <div class="actions"><a class="primary" href="modern-ui-ux-handbook/index.html">进入示例课程 →</a><a class="plain" href="downloads/modern-ui-ux-handbook.zip" download>下载离线教材</a></div>
         <p class="meta"><a href="modern-ui-ux-handbook/index.html#focus">按专题选读</a> · <a href="https://github.com/RoamerFly/teach-pro-skill/tree/main/example/showcase/modern-ui-ux-handbook">查看课程源码 ↗</a></p>
-        <p class="small">在线示例与离线网页包可直接操作。文件同步和课内 AI 答疑需要在本地课程中启用。</p>
+        <p class="small">网页可直接操作。同步作答和 AI 答疑需启动本地服务。</p>
       </div>
       <div class="demo lab" data-ui="lesson" aria-labelledby="demo-title">
       <div class="chrome"><i></i><i></i><i></i><span>01 &nbsp; / &nbsp; 按钮</span></div>
@@ -118,29 +132,34 @@
 
     </div>
   </section>
-  <section class="block install" id="experience">
+</main>
+<footer class="closing block install" id="experience">
     <div class="wrap">
+      <div class="closing__cta">
       <h2>把学途智伴装进你的 Agent</h2>
       <div class="pair split">
         <div>
           <h3>导入 Skill 文件夹</h3>
           <p>下载并解压安装包，将包含 <code>SKILL.md</code> 的整个 <code>teach-pro/</code> 文件夹导入支持 Skill 的 Agent，或放进它的技能目录。</p>
-          <a class="primary" href="downloads/teach-pro.zip" download>下载 Teach Pro Skill ↓</a>
+          <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill</a>
           <h3>也可以用命令安装</h3>
           <p>已安装 Node.js 22.20+ 时，可用 Skills CLI 安装。</p>
           <div class="terminal" data-ui="terminal"><code id="cli">npx skills add RoamerFly/teach-pro-skill --skill teach-pro</code><button data-copy="cli" aria-label="复制安装命令">复制</button></div>
           <span role="status" id="cli-result"></span>
         </div>
-        <ol>
+        <div class="demo start" data-ui="startup">
+          <div class="chrome"><i></i><i></i><i></i><span>我的课程　/　首次启动</span></div>
+          <ol class="pad">
           <li><h3>新建课程目录</h3><p>启用学途智伴，在可写入的目录中告诉 Agent 你的学习目标。也可以使用<a href="#modes">上面的学习请求</a>。</p></li>
-          <li><h3>打开课程</h3><p>阅读教材可直接打开 <code>index.html</code>。要保存作答和聊天，请运行对应的启动脚本。</p>
+          <li><h3>打开课程</h3><p>阅读教材可直接打开 <code>index.html</code>。本地同步和答疑请运行按目标系统生成的入口。</p>
           <dl><dt>Windows</dt><dd>start-course.cmd</dd><dt>macOS</dt><dd>start-course.command</dd><dt>Linux</dt><dd>sh start-course.sh</dd></dl></li>
-          <li><h3>按需开启课内答疑</h3><p>在课程设置中连接模型。Windows x64 便携课程自带 Python，系统版课程需要 Python 3.10 或更高版本。</p></li>
-        </ol>
+          <li><h3>按需开启课内答疑</h3><p>在课程设置中连接模型。便携课程随附对应系统和架构的 Python。换机后，请在新设备重新配置密钥。</p></li>
+          </ol>
+        </div>
       </div>
+      </div>
+    <div class="bottom closing__links"><b>学途智伴 · Teach Pro</b><a href="https://github.com/RoamerFly/teach-pro-skill#readme">使用说明 ↗</a><a href="https://github.com/RoamerFly/teach-pro-skill/tree/main/teach-pro">Skill 源码 ↗</a><a href="https://github.com/RoamerFly/teach-pro-skill/issues">问题反馈 ↗</a></div>
     </div>
-  </section>
-</main>
-<footer class="wrap"><b>学途智伴 · Teach Pro</b><a href="https://github.com/RoamerFly/teach-pro-skill#readme">使用说明 ↗</a><a href="https://github.com/RoamerFly/teach-pro-skill/tree/main/teach-pro">Skill 源码 ↗</a><a href="https://github.com/RoamerFly/teach-pro-skill/issues">问题反馈 ↗</a></footer>
+</footer>
 </body>
 </html>

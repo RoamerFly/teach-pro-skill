@@ -71,7 +71,9 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
-        elif rel not in {'assets/showcase.css', 'assets/showcase.js'}:
+        elif rel not in {'assets/showcase.css', 'assets/showcase.js',
+                          'assets/moments/moments.js', 'assets/moments/lib.js',
+                          'assets/moments/counter-rolls/moment.js', 'assets/moments/counter-rolls/moment.css'}:
             if not rel.startswith(COURSE) or Path(rel).suffix not in {'.html', '.css', '.js', '.png'}:
                 continue
         check_public(rel, data)

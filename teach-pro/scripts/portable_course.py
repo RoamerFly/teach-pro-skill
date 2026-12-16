@@ -14,6 +14,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError
 from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
 
@@ -62,8 +65,17 @@ def cached_bytes(cache, url, digest):
     if path.exists():
         data = path.read_bytes()
     else:
-        with urlopen(url, timeout=90) as response:
-            data = response.read()
+        for attempt in range(3):
+            try:
+                with urlopen(url, timeout=90) as response:
+                    data = response.read()
+                break
+            except (OSError, IncompleteRead) as exc:
+                if isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                if attempt == 2:
+                    raise OSError(f'Could not download {path.name}: {exc}') from exc
+                time.sleep(2 ** attempt)
     if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f'SHA-256 mismatch: {path.name}. Remove this cached archive and retry.')
     if not path.exists():
