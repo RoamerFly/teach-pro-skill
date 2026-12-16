@@ -38,8 +38,8 @@ class PublicDemoTests(unittest.TestCase):
             for name in paths:
                 self.assertEqual(archive.read(name), public[name])
 
-    def test_shared_skill_avatar_and_local_page_paths(self):
-        icon = 'teach-pro/assets/teach-pro.png'
+    def test_showcase_avatar_stays_outside_skill(self):
+        icon = MODULE.SHOWCASE + 'assets/teach-pro.png'
         image = (ROOT / icon).read_bytes()
         self.assertTrue(image.startswith(b'\x89PNG\r\n\x1a\n'))
         self.assertLess(len(image), 2_000_000)
@@ -51,11 +51,11 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn(b'src="assets/teach-pro.png"', public['index.html'])
         self.assertIn(b'href="assets/teach-pro.png"', public['index.html'])
         self.assertNotIn(b'../../teach-pro/', public['index.html'])
-        for name, path in [('README.md', './' + icon), ('teach-pro/README.md', './assets/teach-pro.png')]:
-            self.assertIn('src="' + path + '"', (ROOT / name).read_text('utf-8'))
+        self.assertIn('src="./' + icon + '"', (ROOT / 'README.md').read_text('utf-8'))
+        self.assertFalse((ROOT / 'teach-pro/assets/teach-pro.png').exists())
         config = (ROOT / 'teach-pro/agents/openai.yaml').read_text('utf-8')
         for key in ('icon_small', 'icon_large'):
-            self.assertIn(key + ': "./assets/teach-pro.png"', config)
+            self.assertNotIn(key + ':', config)
 
     def test_course_private_files_are_rejected_before_archiving(self):
         with self.assertRaises(ValueError):

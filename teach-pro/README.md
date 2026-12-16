@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="./assets/teach-pro.png" width="136" height="136" alt="学途智伴猫头鹰捧着画有学习路线的书" />
   <h1>学途智伴 · Teach Pro Skill</h1>
   <p>你的长期 AI 私教，根据每次作答和疑问调整下一课。</p>
 </div>

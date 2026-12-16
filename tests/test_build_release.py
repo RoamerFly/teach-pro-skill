@@ -36,6 +36,8 @@ class BuildReleaseTests(unittest.TestCase):
             with ZipFile(archive_path) as archive:
                 self.assertIsNone(archive.testzip())
                 self.assertEqual(set(archive.namelist()), set(self.files))
+                self.assertNotIn('teach-pro/assets/teach-pro.png', archive.namelist())
+                self.assertFalse(any(b'teach-pro.png' in archive.read(n) for n in archive.namelist()))
                 for name, (_, source) in self.files.items():
                     self.assertEqual(archive.read(name), source, name)
                     if name.endswith(('.sh', '.command')):
@@ -44,6 +46,29 @@ class BuildReleaseTests(unittest.TestCase):
             for line in (output/'SHA256SUMS').read_text().splitlines():
                 sha, name = line.split('  ',1)
                 self.assertEqual(sha, hashlib.sha256((output/name).read_bytes()).hexdigest())
+
+    def test_import_limits_and_front_matter(self):
+        entry = 'teach-pro/SKILL.md'
+        base = {entry: (None, b'---\r\nname: teach-pro\r\ndescription: demo\r\n---\r\n')}
+        exact = dict(base)
+        for i in range(10):
+            exact[f'teach-pro/{i}'] = None, b'x' * (1_000_000 - (len(base[entry][1]) if i == 0 else 0))
+        release.validate_skill_files(exact)
+        with self.assertRaisesRegex(ValueError, '10 MB'):
+            release.validate_skill_files({**exact, 'teach-pro/extra': (None, b'x')})
+        with self.assertRaisesRegex(ValueError, '1 MB: teach-pro/assets/large.png'):
+            release.validate_skill_files({**base, 'teach-pro/assets/large.png': (None, b'x' * 1_000_001)})
+        many = {**base, **{f'teach-pro/{i}': (None, b'') for i in range(299)}}
+        release.validate_skill_files(many)
+        with self.assertRaisesRegex(ValueError, '300 files'):
+            release.validate_skill_files({**many, 'teach-pro/extra': (None, b'')})
+        release.check_zip_size(10_000_000)
+        with self.assertRaisesRegex(ValueError, 'Compressed'):
+            release.check_zip_size(10_000_001)
+        with self.assertRaisesRegex(ValueError, 'Missing Skill field'):
+            release.validate_skill_files({entry: (None, b'---\nname: teach-pro\n---\ndescription: body')})
+        with self.assertRaisesRegex(ValueError, 'delimiters'):
+            release.validate_skill_files({entry: (None, b'name: teach-pro\ndescription: text')})
 
     def test_same_source_builds_identical_archives(self):
         with tempfile.TemporaryDirectory() as temporary:

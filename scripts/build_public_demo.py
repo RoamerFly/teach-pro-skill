@@ -63,9 +63,6 @@ def select_showcase(source):
     """Publish the landing page and one static course from the same snapshot."""
     public = {}
     for name, (_, data) in source.items():
-        if name == 'teach-pro/assets/teach-pro.png':
-            public['assets/teach-pro.png'] = data
-            continue
         if name.startswith(PREVIEWS) and name.endswith('.png'):
             public[name] = data
             continue
@@ -74,8 +71,7 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
-            data = data.replace(b'../../teach-pro/assets/teach-pro.png', b'assets/teach-pro.png')
-        elif rel not in {'assets/showcase.css', 'assets/showcase.js',
+        elif rel not in {'assets/teach-pro.png', 'assets/showcase.css', 'assets/showcase.js',
                           'assets/moments/moments.js', 'assets/moments/lib.js',
                           'assets/moments/counter-rolls/moment.js', 'assets/moments/counter-rolls/moment.css'}:
             if not rel.startswith(COURSE) or Path(rel).suffix not in {'.html', '.css', '.js', '.png'}:
@@ -115,6 +111,7 @@ def build(output, ref='HEAD'):
             for name, (info, data) in sorted(skill.items()):
                 package.write_member(archive, name, data, info)
         public['downloads/teach-pro.zip'] = raw.getvalue()
+    package.check_zip_size(len(public['downloads/teach-pro.zip']))
     public['.nojekyll'] = b''
     validate(public)
     report = {'source_revision': revision, 'status': 'pass', 'local_links': 'pass',

@@ -19,10 +19,32 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Use decimal MB so the limits also hold for importers using MiB.
+MAX_MEMBER_BYTES = 1_000_000
+MAX_SKILL_BYTES = 10_000_000
+MAX_MEMBERS = 300
+
+
+def check_zip_size(size):
+    if size > MAX_SKILL_BYTES:
+        raise ValueError('Compressed Skill exceeds 10 MB')
+
+
 def validate_skill_files(files):
     """Keep the source layout, metadata and relative references intact."""
     import posixpath
-    header = files['teach-pro/SKILL.md'][1].decode('utf-8').split('\n---\n', 1)[0]
+    if len(files) > MAX_MEMBERS:
+        raise ValueError('Skill exceeds 300 files')
+    if sum(len(data) for _, data in files.values()) > MAX_SKILL_BYTES:
+        raise ValueError('Extracted Skill exceeds 10 MB')
+    for name, (_, data) in files.items():
+        if len(data) > MAX_MEMBER_BYTES:
+            raise ValueError(f'Skill member exceeds 1 MB: {name} ({len(data)} bytes)')
+    text = files['teach-pro/SKILL.md'][1].decode('utf-8').replace('\r\n', '\n')
+    match = re.match(r'\A---\n(.*?)\n---(?:\n|\Z)', text, re.S)
+    if not match:
+        raise ValueError('Missing Skill YAML front matter delimiters')
+    header = match[1]
     for field in ('name', 'description'):
         if not re.search(r'^' + field + r': \S', header, re.M):
             raise ValueError('Missing Skill field: ' + field)
@@ -113,6 +135,7 @@ def build_files(files, output, revision, tag=None, extract=False):
     with ZipFile(archive_path, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
         for name, (info, data) in sorted(files.items()):
             write_member(archive, name, data, info)
+    check_zip_size(archive_path.stat().st_size)
     with ZipFile(archive_path) as archive:
         if archive.testzip() is not None:
             raise ValueError('ZIP integrity check failed: ' + filename)
