@@ -1,12 +1,21 @@
-<img align="right" src="./teach-pro/assets/teach-pro.png" width="100" height="100" alt="学途智伴猫头鹰捧着画有学习路线的书">
-
-# 学途智伴 · Teach Pro
-
-**让 AI 把你想学的内容做成一门能接着学的课。**
+<div align="center">
+  <img src="./teach-pro/assets/teach-pro.png" width="136" height="136" alt="学途智伴猫头鹰捧着画有学习路线的书" />
+  <h1>学途智伴 · Teach Pro</h1>
+  <p>你的长期 AI 私教，根据每次作答和疑问调整下一课。</p>
+  <p>
+    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip">下载 1.3.2 正式版</a>
+    ·
+    <a href="#快速开始">快速开始</a>
+    ·
+    <a href="https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/">在线体验一门课</a>
+    ·
+    <a href="https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip">下载离线教材</a>
+    ·
+    <a href="#已有课程升级">已有课程升级</a>
+  </p>
+</div>
 
 学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
-
-[下载 1.3.2 正式版](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [快速开始](#快速开始) · [在线体验一门课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/) · [下载离线教材](https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip) · [已有课程升级](#已有课程升级)
 
 ## 从一句话开始
 

@@ -1,6 +1,8 @@
-<img align="right" src="./assets/teach-pro.png" width="100" height="100" alt="学途智伴猫头鹰捧着画有学习路线的书">
-
-# 学途智伴 · Teach Pro Skill
+<div align="center">
+  <img src="./assets/teach-pro.png" width="136" height="136" alt="学途智伴猫头鹰捧着画有学习路线的书" />
+  <h1>学途智伴 · Teach Pro Skill</h1>
+  <p>你的长期 AI 私教，根据每次作答和疑问调整下一课。</p>
+</div>
 
 在 Windows、Linux 和 macOS 桌面浏览器中打开课程的 `index.html`，即可离线阅读和操作。可以全屏学习，也可以左右分屏，对照教材完成练习。页面支持浏览器缩放、键盘操作和深浅主题。
 

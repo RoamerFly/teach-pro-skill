@@ -8,6 +8,17 @@ ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
 
 class ReadmeVisualTests(unittest.TestCase):
+    def test_readme_headers_center_the_owl_above_the_title(self):
+        for base in (ROOT, ROOT / 'teach-pro'):
+            intro, end, body = (base / 'README.md').read_text(encoding='utf-8').partition('</div>')
+            self.assertTrue(end and body.strip())
+            self.assertTrue(intro.startswith('<div align="center">'))
+            self.assertLess(intro.index('<img '), intro.index('<h1>'))
+            self.assertIn('width="136" height="136"', intro)
+            self.assertNotIn('align="right"', intro)
+        for anchor in re.findall(r'<a href="#([^"]+)">', README):
+            self.assertIn('\n## ' + anchor + '\n', README)
+
     def test_skill_intro_and_current_contributions(self):
         path = 'docs/origin-and-contributions.md'
         visible = re.sub(r'<details\b[^>]*>.*?(?:</details>|\Z)', '', README, flags=re.I | re.S)
