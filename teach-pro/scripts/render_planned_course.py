@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 import re
 import tempfile
+import subprocess
 import sys
 
 from build_example import SKILL, install_runtime, render
 from check_course import check_course
+from portable_windows import attach
 from learning_views import compile_views
 from local_components import assemble
 import shutil
@@ -37,9 +39,11 @@ def render_course(source, target):
     return course
 
 
-def render_with_report(source, target):
+def render_with_report(source, target, *, runtime='system', cache=None):
     source = Path(source).resolve()
     target = Path(target).absolute()
+    if cache is not None and Path(cache).resolve().is_relative_to(target.resolve()):
+        raise ValueError('Keep the runtime cache outside the output directory.')
     if target.exists() or target.is_symlink():
         raise FileExistsError('Choose a new output directory; existing courses keep their records.')
     if target.resolve().is_relative_to(SKILL) or target.resolve().is_relative_to(source):
@@ -155,6 +159,7 @@ def render_with_report(source, target):
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
+        result['runtime'] = attach(course, runtime, cache)
         course.rename(target)
     return target, result
 
@@ -164,13 +169,16 @@ if __name__ == '__main__':
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
+    parser.add_argument('--runtime', choices=('auto', 'windows-x64', 'system'), default='auto',
+                        help='auto bundles Windows x64 on Windows; windows-x64 requires a portable build')
+    parser.add_argument('--runtime-cache', type=Path, help='verified Python and wheel archive cache')
     args = parser.parse_args()
     try:
-        course, report = render_with_report(args.source, args.output)
+        course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache)
         if not args.json:
             for warning in report['plan_warnings']:
                 if warning['code'] == 'PLAN_DEPTH_REVIEW':
                     print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         parser.exit(2, f'{type(error).__name__}: {error}\n')

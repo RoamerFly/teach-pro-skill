@@ -9,6 +9,18 @@ python -B -X utf8 scripts/render_planned_course.py "<作者目录>" "<新课程�
 python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 ```
 
+### 换机与离线启动
+
+标准构建命令在 Windows 默认尝试把 x64 版 Python 和凭据依赖放入课程根目录的 `.teach-portable/`。首次从 python.org 和 PyPI 文件服务下载并按固定 SHA-256 检验，后续复用已验证的本地缓存。构建报告的 `runtime` 为 `windows-x64` 表示已附带解释器。自动模式下载失败会在标准错误中说明原因，`system` 表示目标机需要 Python 3.10+ 才能启动本地服务。macOS、Linux 和直接调用渲染库的默认模式为 `system`。
+
+**交付 Windows x64 便携课程**时，在标准构建命令后加 `--runtime windows-x64`。该模式在运行环境准备失败时停止交付。离线构建可加 `--runtime-cache "<已有校验包目录>"` 指向预先备好的安装文件，缓存置于课程外。Windows 默认缓存为 `%LOCALAPPDATA%/TeachPro/downloads`。纯网页展示和已有系统环境可显式用 `--runtime system`。
+
+已有标准课程可在 Skill 目录执行 `python -B scripts/portable_windows.py "<已有课程目录>"`。该工具保留课程内容、服务脚本和作答，补齐便携目录并更新已识别的 Windows 启动器。遇到自定义启动器时先比对并保留课程专属逻辑。
+
+压缩时带上整个 `.teach-portable/` 目录、启动器、课程服务和教材。排除依赖原电脑路径的 `.teach-runtime/`、个人配置、答案与聊天。解压至另一目录，隔离系统 Python 后运行 `start-course.cmd --no-browser`，打开终端给出的地址，在测试副本上核对阅读、答疑设置页、作答写入和重启恢复。旧设备保存的密钥在新设备上重新配置。
+
+### 构建报告
+
 构建已包含严格结构检查。阅读 JSON 中的 `teaching_plan.depth_review` 与 `plan_warnings`，按[深度复核](KNOWLEDGE-PLANNING-SPEC.md#核读教学深度)核实示范是否切题。普通命令将深度提示写入标准错误流。预览命令读取成品，列出入口、课页路径及实际互动和作答实例。若普通浏览器足够，直接打开报告所列课页并进行相称验证。需要可复用截图和操作记录时，使用下文的[浏览器记录](#浏览器记录)。续课沿用[续课协议](./LESSON-DELIVERY-POLICY.md)。
 
 ## 视觉决策

@@ -1,0 +1,96 @@
+"""Course portability checks. Use local fixtures, never download code during unit tests."""
+import contextlib
+import io
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import venv
+
+SKILL = Path(__file__).resolve().parents[1] / 'teach-pro'
+sys.path.insert(0, str(SKILL / 'scripts'))
+import portable_windows as portable
+from render_planned_course import render_with_report
+
+
+class PortableCourseTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = SKILL / 'references/examples/recipe-ratios'
+        self.course = self.root / 'course moved'
+        self.cache = self.root / 'cache'
+
+    def test_missing_base_interpreter_does_not_block_startup(self):
+        self.course.mkdir()
+        runtime = self.course / '.teach-runtime'
+        if os.name == 'nt':
+            venv.EnvBuilder(with_pip=False).create(runtime)
+            (runtime / 'pyvenv.cfg').write_text('home = Z:\\does-not-exist\\python311\n', 'ascii')
+            launches = [[os.environ['COMSPEC'], '/d', '/c', 'start-course.cmd']]
+        else:
+            (runtime / 'bin').mkdir(parents=True)
+            python = runtime / 'bin/python'
+            python.write_text('#!/bin/sh\nexit 97\n', 'ascii')
+            python.chmod(0o755)
+            launches = [['sh', 'start-course.sh'], ['sh', 'start-course.command']]
+        for name in ('serve_course.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
+            shutil.copyfile(SKILL / 'assets' / name, self.course / name)
+        env = dict(os.environ, PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ['PATH'])
+        for cmd in launches + [[sys.executable, 'serve_course.py']]:
+            with self.subTest(cmd=cmd):
+                p = subprocess.run(cmd + ['--help'], cwd=self.course, capture_output=True,
+                                   env=env, stdin=subprocess.DEVNULL, timeout=20)
+                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertIn(b'Open the course with automatic local answer sync', p.stdout)
+                self.assertTrue(runtime.is_dir())
+
+    def test_strict_build_rejects_changed_cache_before_extracting(self):
+        self.cache.mkdir()
+        archive = self.cache / portable.SOURCES[0][0].rsplit('/', 1)[1]
+        archive.write_bytes(b'wrong archive')
+        with patch.object(portable, 'urlopen', side_effect=AssertionError), self.assertRaisesRegex(ValueError, 'SHA-256'):
+            render_with_report(self.source, self.course, runtime='windows-x64', cache=self.cache)
+        self.assertFalse(self.course.exists())
+        self.assertEqual(archive.read_bytes(), b'wrong archive')
+
+    def test_system_mode_is_offline_and_does_not_bundle_any_environment(self):
+        with patch.object(portable, 'urlopen', side_effect=AssertionError):
+            course, result = render_with_report(self.source, self.course, runtime='system')
+        self.assertEqual(result['runtime'], 'system')
+        self.assertFalse((course / '.teach-portable').exists())
+        self.assertIn('.teach-portable/', (course / '.gitignore').read_text('utf-8'))
+
+    def test_auto_mode_reports_failure_and_strict_mode_propagates_it(self):
+        stderr = io.StringIO()
+        with patch.object(sys, 'platform', 'win32'), patch.object(portable, 'install', side_effect=OSError('offline')), \
+                contextlib.redirect_stderr(stderr):
+            self.assertEqual(portable.attach(self.course, 'auto'), 'system')
+            self.assertIn('offline', stderr.getvalue())
+            with self.assertRaises(OSError):
+                portable.attach(self.course, 'windows-x64')
+
+    def test_existing_course_preserves_custom_launcher_and_portable_install(self):
+        render_with_report(self.source, self.course, runtime='system')
+        f = self.course / 'start-course.cmd'
+        original = f.read_bytes()
+        f.write_bytes(b'custom command')
+        with self.assertRaisesRegex(ValueError, 'Custom launcher'):
+            portable.add_to_existing(self.course)
+        self.assertEqual(f.read_bytes(), b'custom command')
+        f.write_bytes(original)
+        runtime = self.course / '.teach-portable'
+        runtime.mkdir()
+        with self.assertRaises(FileExistsError):
+            portable.add_to_existing(self.course)
+        self.assertEqual(f.read_bytes(), original)
+
+    def test_cache_must_be_outside_output(self):
+        with self.assertRaisesRegex(ValueError, 'cache outside'):
+            render_with_report(self.source, self.course, runtime='windows-x64', cache=self.course / 'cache')
+        self.assertFalse(self.course.exists())

@@ -11,6 +11,7 @@ class PublicDemoTests(unittest.TestCase):
         with self.assertRaises(ValueError): MODULE.check_public('course/learner-submissions/a.json', b'{}')
     def test_runtime_not_selected(self):
         with self.assertRaises(ValueError): MODULE.check_public('course/.teach-runtime/key', b'{}')
+        with self.assertRaises(ValueError): MODULE.check_public('course/.teach-portable/python.exe', b'{}')
     def test_credential_pattern_rejected(self):
         with self.assertRaises(ValueError): MODULE.check_public('a.txt', b'sk-' + b'x' * 32)
     def test_private_key_rejected(self):

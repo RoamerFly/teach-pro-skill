@@ -215,6 +215,18 @@ def restart_course(executable: Path) -> None:
     os.execv(str(executable), command)
 
 
+def usable_runtime(executable: Path) -> bool:
+    """A copied venv launcher can exist while its base Python is missing."""
+    try:
+        probe = ('import sys, ssl, http.server; from pathlib import Path; '
+                 'sys.exit(0 if sys.version_info >= (3, 10) and '
+                 'Path(sys.prefix).resolve() == Path(sys.argv[1]).resolve() else 1)')
+        return subprocess.run([str(executable), '-I', '-B', '-c', probe, str(executable.parent.parent)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def use_course_environment() -> None:
     """Reuse an installed course environment even when launched with system Python."""
     environment = ROOT / '.teach-runtime'
@@ -223,7 +235,8 @@ def use_course_environment() -> None:
         return
     if environment.is_symlink() or not environment.resolve().is_relative_to(ROOT):
         raise ValueError('Invalid course runtime path')
-    restart_course(executable)
+    if usable_runtime(executable):
+        restart_course(executable)
 
 
 def keyring_ready() -> bool:
@@ -244,6 +257,8 @@ def install_keyring() -> Path:
     if environment.is_symlink() or not environment.resolve().is_relative_to(ROOT):
         raise ValueError('Invalid course runtime path')
     executable = environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    if executable.is_file() and not usable_runtime(executable):
+        raise ValueError('Unusable virtual environment. Keep it aside and restart to recreate it.')
     if not executable.is_file():
         venv.EnvBuilder(with_pip=True).create(environment)
     subprocess.run([str(executable), '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input',
@@ -256,6 +271,9 @@ def install_keyring() -> Path:
 
 def prepare_runtime() -> None:
     if keyring_ready():
+        return
+    if Path(sys.prefix).resolve() == (ROOT / '.teach-portable').resolve():
+        print('Portable keyring unavailable. Use session-only AI or restore the portable bundle.', flush=True)
         return
     print('Preparing course runtime for remembered credentials (first launch only)...', flush=True)
     try:

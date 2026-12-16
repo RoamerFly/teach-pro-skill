@@ -4,7 +4,7 @@
 
 面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.3.1**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
 
-如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。本地课程服务需要 Python 3.10 或更高版本。
+如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。Windows x64 便携课程自带 Python。其他课程的本地服务使用 Python 3.10 或更高版本。
 
 要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.2.3 版的历史验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
 
@@ -51,17 +51,19 @@
 
 ## 启动课程
 
-生成的课程可直接打开 `index.html` 静态阅读。要把作答自动写入课程目录，或启用可选课内 AI 答疑，须安装 Python 3.10+ 并从课程根目录启动本地服务：
+生成的课程可直接打开 `index.html` 静态阅读。要把作答自动写入课程目录，或启用可选课内 AI 答疑，从课程根目录启动本地服务。Windows x64 便携课程解压后即可启动，其他版本需在本机安装 Python 3.10+。
 
 | 系统 | 启动方式 |
 | --- | --- |
-| Windows | 双击 `start-course.cmd`，自动尝试 `python` 或 `py -3` |
+| Windows | 双击 `start-course.cmd`，优先使用课程内的 `.teach-portable/`，其次尝试可用的本机环境 |
 | Linux 桌面 | 运行 `sh start-course.sh`；有执行权限时也可用 `./start-course.sh` |
 | macOS | 双击 `start-course.command`；若系统阻止打开，可在终端运行 `sh start-course.command` |
 
 无图形浏览器、WSL 或远程环境可运行 `python3 serve_course.py --no-browser`，再按终端显示的本机 URL 打开；Windows 也可用 `py -3 serve_course.py --no-browser`。服务只监听 `127.0.0.1`，不是可直接部署公网的服务器。直接打开 HTML 可离线阅读，浏览器允许本地存储时可在当前配置中保存作答。通过课程设置导出 JSON，可带走浏览器中的记录。通过本地服务学习时，作答可同步到课程目录的 `learner-submissions/`，教学 Agent 才能从文件读取。长期备份时关闭课程服务并复制整个课程目录，另外保留浏览器导出的 JSON。用同一工作区继续学习，并核对恢复后的作答和进度。
 
-记住密钥统一使用 Python keyring 对接系统凭据存储。启动时自动检测，缺依赖时联网准备课程 `.teach-runtime/`，随后直接启动；后续复用，不改全局 Python。准备失败仍可阅读并选择会话模式；离线可加 `--session-only` 跳过准备。Linux 还需可用的桌面密钥环与 D-Bus。密钥不写入课程目录，复制或移动课程后需重新配置。
+换机前按[便携课程说明](./AUTHORING.md#换机与离线启动)确认课程内含 `.teach-portable/`。复制时保留该目录，跳过依赖原电脑路径的 `.teach-runtime/`。
+
+记住密钥统一使用 Python keyring 对接系统凭据存储。便携版已包含相关依赖。系统版启动时自动检测，缺依赖时联网准备课程 `.teach-runtime/`，随后直接启动；后续复用，不改全局 Python。准备失败仍可阅读并选择会话模式；离线可加 `--session-only` 跳过准备。Linux 还需可用的桌面密钥环与 D-Bus。密钥不写入课程目录，复制或移动课程后需重新配置。
 
 ## Skill 包结构
 

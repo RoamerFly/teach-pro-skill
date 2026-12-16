@@ -125,7 +125,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 ### 运行课程
 
-本地服务需要 **Python 3.10+**，核心服务使用标准库。在生成的课程目录中启动：
+**Windows x64 便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
 
 | 平台 | 启动方式 |
 | --- | --- |
@@ -200,7 +200,7 @@ cd teach-pro-skill/example/agent-security
 
 本地服务仅面向单用户本机使用。课内答疑与课程生成相互独立，更新 Skill 不会自动更新已生成的课程。
 
-启动器自动检查密钥存储依赖，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
+Windows x64 便携课程已包含密钥存储依赖。系统版启动器自动检查，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
 
 ## 已有课程升级
 

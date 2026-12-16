@@ -2,6 +2,7 @@ learner-submissions/
 learner-chats/
 .tutor-settings.json
 .teach-runtime/
+.teach-portable/
 __pycache__/
 *.pyc
 

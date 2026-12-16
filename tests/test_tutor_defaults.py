@@ -91,7 +91,8 @@ class DefaultTutorTests(unittest.TestCase):
         executable = environment / ('Scripts/python.exe' if server.os.name == 'nt' else 'bin/python')
         executable.parent.mkdir(parents=True)
         executable.touch()
-        with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), patch.object(server.subprocess, 'run') as run:
+        with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), patch.object(server.subprocess, 'run') as run, \
+                patch.object(server, 'usable_runtime', return_value=True):
             server.main()
         self.assertEqual(run.call_args_list[0].args[0][0], str(executable))
         self.assertIn('keyring==25.7.0', run.call_args_list[0].args[0])
@@ -137,7 +138,8 @@ class DefaultTutorTests(unittest.TestCase):
         executable = environment / ('Scripts/python.exe' if server.os.name == 'nt' else 'bin/python')
         executable.parent.mkdir(parents=True)
         executable.touch()
-        with patch.object(sys, 'argv', ['serve_course.py', '--no-browser', '--port', '0']), patch.object(server.os, 'execv') as execute:
+        with patch.object(sys, 'argv', ['serve_course.py', '--no-browser', '--port', '0']), patch.object(server.os, 'execv') as execute, \
+                patch.object(server, 'usable_runtime', return_value=True):
             server.use_course_environment()
         self.assertEqual(execute.call_args.args, (str(executable), [str(executable), '-X', 'utf8', '-B', str(self.root / 'serve_course.py'), '--no-browser', '--port', '0']))
         with patch.object(sys, 'prefix', str(environment)), patch.object(server.os, 'execv') as execute:
