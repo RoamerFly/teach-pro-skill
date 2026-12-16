@@ -1,5 +1,7 @@
 interface:
   display_name: "学途智伴"
   short_description: "循证、逐课生成的长期 AI 私教"
+  icon_small: "./assets/teach-pro.png"
+  icon_large: "./assets/teach-pro.png"
 policy:
   allow_implicit_invocation: false

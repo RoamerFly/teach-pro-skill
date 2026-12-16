@@ -1,3 +1,5 @@
+<img align="right" src="./teach-pro/assets/teach-pro.png" width="100" height="100" alt="学途智伴猫头鹰捧着画有学习路线的书">
+
 # 学途智伴 · Teach Pro
 
 **让 AI 把你想学的内容做成一门能接着学的课。**

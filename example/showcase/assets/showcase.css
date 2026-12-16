@@ -14,7 +14,7 @@ nav,.bottom{height:80px;font-size:16px;gap:32px}
 .site-top{position:fixed;inset:0 0 auto;z-index:5;background:#f7fbf9f7;border-bottom:1px solid var(--line)}
 nav{position:relative;z-index:2}
 .brand{min-height:44px;margin-right:auto;gap:10px;font-size:21px;color:var(--ink)}
-.brand svg{width:36px;color:var(--teal)}
+.brand img{width:44px;height:44px;border-radius:12px}
 .brand span{font-size:16px;color:var(--teal)}
 #links{gap:clamp(20px,2.6vw,46px)}
 #links a,.bottom a,.meta a,.lesson{display:inline-flex;align-items:center;min-height:44px}
@@ -142,7 +142,7 @@ dd,code{font: .94em/1.8 Consolas,monospace;overflow-wrap:anywhere}
   .github{justify-content:center}.bottom{height:auto;gap:10px 24px;padding:20px 0;flex-wrap:wrap}
 }
 @media(max-width:580px){
-  .wrap{width:89%}nav{gap:8px;height:70px}.brand{font-size:18px;gap:7px}.brand span{font-size:14px}.brand svg{width:30px}
+  .wrap{width:89%}nav{gap:8px;height:70px}.brand{font-size:18px;gap:7px}.brand span{font-size:14px}.brand img{width:36px;height:36px;border-radius:10px}
   .hero,.block{padding-block:42px}.install{padding-bottom:0}.pad,.composer{padding:16px}.hero .pair{gap:26px}
   h1{font-size:clamp(30px,8.7vw,45px)}h2{font-size:29px}.case h2{font-size:clamp(23px,6.6vw,32px)}
   .eyebrow{font-size:14px}.actions{gap:10px;margin:24px 0 14px}.primary,.plain{padding:10px 13px;gap:10px}.actions>a,.actions>button,.install .primary{width:100%}
