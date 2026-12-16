@@ -5,7 +5,7 @@
 ## 部署与更新
 
 - 课程根目录：复制 assets 中的 `serve_course.py`、`tutor_chat.py`、`credential_store.py`，并按[启动模板](templates/launchers.md)生成目标系统的入口。Windows 双击 cmd，macOS 双击 command，Linux 用 `sh start-course.sh`；无图形浏览器时用 `python3 serve_course.py --no-browser`。发布保留 sh/command 的可执行权限。
-- 自适应启动：三端优先使用[随课便携环境](./AUTHORING.md#换机与离线启动)。三端启动器会实际探测虚拟环境，跳过换机后失效的解释器，再尝试系统 Python 3.10+。服务统一检测固定版本 keyring，缺少或导入失败时自动在当前课程 `.teach-runtime/` 创建隔离环境、安装并核验，再继续启动。可运行的已有环境优先复用。旧环境失效时保留原目录，系统版可暂用会话模式，关闭服务后将失效目录移至课程外再启动即可重建。依赖就绪不重复安装；直接运行服务走同一流程，不要求学员输入安装命令或再启动一次。不改全局 Python，不在浏览器请求中安装包。pip 安装限时 60 秒、导入核验 10 秒；网络、venv/pip 或安装失败明确显示简短结果并继续打开课程，下次启动可重新准备。离线可用 `--session-only` 跳过准备；`--install-keyring` 仅保留为兼容的维护入口。
+- 课程由学员主动启动。入口优先使用[随课便携环境](./AUTHORING.md#换机与离线启动)，其次使用系统 Python 3.10+。服务沿用启动时的解释器，跳过旧虚拟环境。系统凭据保存使用已有的 keyring 与系统凭据服务。缺少依赖时，可取消“记住此设备”使用本次会话。启动过程不安装依赖。
 - 多课程总入口也在启动各课服务前完成同一环境准备流程。可复用一门课程的隔离环境，让总入口及子进程使用该解释器；依赖只准备一次，每课仍保留独立模块、凭据绑定与学习目录。导入`serve_course`只加载模块，不会运行其主入口的准备逻辑；总入口须显式接入准备与重启，并传递端口、浏览器和会话参数。验收总入口实际启动的每门课，确认bootstrap的系统凭据可用及保存／重启恢复成功。
 - 网页 assets：复制 `style.css`、`course.js`、`sync.js`、`interactive.css`、`interactive.js`、`homework.js`、`homework.css`、`tutor.js`、`tutor-settings.js`、`tutor-markdown.js` 和完整 `vendor/`，包括固定发行脚本与许可证。Tutor入口仍只需加载 `../assets/tutor.js`；它加载本地排版组件，不依赖 CDN 或 npm。互动的静态规则就近写入正文，预声明记录字段参与即时作答快照；作业弹窗中的原控件保持在main内，未打开的题也一并采集，非当前面板用CSS切换而非hidden属性排除；探索与正式作答的契约见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)。
 - 将 `assets/course-settings.html` 复制为根目录 `settings.html`，沿用课程名称、`data-course-key` 和 `data-visual-theme`。所有页左侧置顶设置入口：根页 `./settings.html`，子页 `../settings.html`。正式课与补充课均保留 `#learning-input`，标题栏使用模板的 `.lesson-toolbar`；按分类显示编号，旧课原位兼容，不改页面保存 ID、不重复创建课末入口。

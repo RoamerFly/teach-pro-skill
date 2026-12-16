@@ -1,6 +1,6 @@
 """Serve this course on loopback and persist learner answers for the local tutor.
 
-Run ``python3 serve_course.py`` (or a platform launcher); missing keyring is prepared automatically.
+Run ``python3 serve_course.py`` (or a platform launcher); credential storage uses existing dependencies only.
 This is a single-user development helper, not a production web server.
 """
 
@@ -18,10 +18,6 @@ from threading import Lock
 from urllib.parse import unquote, urlsplit
 import re
 import webbrowser
-import subprocess
-import sys
-import importlib
-from importlib.metadata import PackageNotFoundError, version
 
 try:
     import tutor_chat
@@ -207,103 +203,15 @@ class CourseHandler(BaseHTTPRequestHandler):
         self.send_error(403)
 
 
-def restart_course(executable: Path) -> None:
-    command = [str(executable), '-X', 'utf8', '-B', str(ROOT / 'serve_course.py'), *sys.argv[1:]]
-    if os.name == 'nt':
-        # Windows execv joins argv without quoting paths or arguments that contain spaces.
-        command = [subprocess.list2cmdline([argument]) for argument in command]
-    os.execv(str(executable), command)
-
-
-def usable_runtime(executable: Path) -> bool:
-    """A copied venv launcher can exist while its base Python is missing."""
-    try:
-        probe = ('import sys, ssl, http.server; from pathlib import Path; '
-                 'sys.exit(0 if sys.version_info >= (3, 10) and '
-                 'Path(sys.prefix).resolve() == Path(sys.argv[1]).resolve() else 1)')
-        return subprocess.run([str(executable), '-I', '-B', '-c', probe, str(executable.parent.parent)],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8).returncode == 0
-    except (OSError, subprocess.SubprocessError):
-        return False
-
-
-def use_course_environment() -> None:
-    """Reuse an installed course environment even when launched with system Python."""
-    environment = ROOT / '.teach-runtime'
-    executable = environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
-    if not executable.is_file() or Path(sys.prefix).resolve() == environment.resolve():
-        return
-    if environment.is_symlink() or not environment.resolve().is_relative_to(ROOT):
-        raise ValueError('Invalid course runtime path')
-    if usable_runtime(executable):
-        restart_course(executable)
-
-
-def keyring_ready() -> bool:
-    from credential_store import KEYRING_REQUIREMENT
-    try:
-        if version('keyring') != KEYRING_REQUIREMENT.split('==')[1]:
-            return False
-        importlib.import_module('keyring')
-        return True
-    except (ImportError, PackageNotFoundError):
-        return False
-
-
-def install_keyring() -> Path:
-    import venv
-    from credential_store import KEYRING_REQUIREMENT
-    environment = ROOT / '.teach-runtime'
-    if environment.is_symlink() or not environment.resolve().is_relative_to(ROOT):
-        raise ValueError('Invalid course runtime path')
-    executable = environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
-    if executable.is_file() and not usable_runtime(executable):
-        raise ValueError('Unusable virtual environment. Keep it aside and restart to recreate it.')
-    if not executable.is_file():
-        venv.EnvBuilder(with_pip=True).create(environment)
-    subprocess.run([str(executable), '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input',
-                    '--retries', '1', '--timeout', '10', KEYRING_REQUIREMENT],
-                   check=True, capture_output=True, timeout=60)
-    subprocess.run([str(executable), '-c', 'import keyring'],
-                   check=True, capture_output=True, timeout=10)
-    return executable
-
-
-def prepare_runtime() -> None:
-    if keyring_ready():
-        return
-    if Path(sys.prefix).resolve() == (ROOT / '.teach-portable').resolve():
-        print('Portable keyring unavailable. Use session-only AI or restore the portable bundle.', flush=True)
-        return
-    print('Preparing course runtime for remembered credentials (first launch only)...', flush=True)
-    try:
-        executable = install_keyring()
-    except (OSError, ValueError, subprocess.SubprocessError):
-        print('Runtime preparation failed. Check network/Python venv support, then restart. '
-              'The course will open; uncheck Remember device for session-only AI.', flush=True)
-        return
-    print('Course runtime ready. Continuing startup...', flush=True)
-    # Fresh imports after installation; arguments and chosen port are preserved.
-    restart_course(executable)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Open the course with automatic local answer sync")
     parser.add_argument("--port", type=int, default=0, help="loopback port; 0 chooses a free port")
     parser.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
-    parser.add_argument("--install-keyring", action="store_true", help="install optional keyring in this course's isolated Python environment")
-    parser.add_argument("--session-only", action="store_true", help="skip automatic dependency preparation; use existing environment")
+    parser.add_argument("--install-keyring", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--session-only", action="store_true", help="compatibility option; startup uses existing dependencies only")
     args = parser.parse_args()
     if args.install_keyring:
-        try:
-            install_keyring()
-        except (OSError, ValueError, subprocess.SubprocessError) as exc:
-            print('Optional keyring installation failed. Check pip/network and Python venv support; session mode remains available.', file=sys.stderr)
-            raise SystemExit(1) from exc
-        print('Keyring installed in .teach-runtime/. Restart the course launcher to use it.', flush=True)
-        return
-    if not args.session_only:
-        prepare_runtime()
+        parser.error("Automatic installation has been retired. Use a prepared environment or session credentials.")
     if tutor_chat:
         tutor_chat.config_status(ROOT)  # Restore local credentials before any lesson request.
     with ThreadingHTTPServer(("127.0.0.1", args.port), CourseHandler) as server:
@@ -319,5 +227,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    use_course_environment()
     main()

@@ -19,13 +19,13 @@ python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 | macOS Apple 芯片、Intel | `--runtime macos-arm64`、`--runtime macos-x64` | `start-course.command` |
 | Linux glibc 2.28+，ARM64、x86-64 | `--runtime linux-arm64`、`--runtime linux-x64` | `sh start-course.sh` |
 
-在目标平台和架构上构建，同系统、同架构且兼容该 Python 发行包的机器之间可迁移。Windows 使用 python.org 嵌入包，macOS 和 Linux 使用 [python-build-standalone](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215)，凭据依赖取自 PyPI。下载文件逐个校验 SHA-256。默认缓存为 Windows 的 `%LOCALAPPDATA%/TeachPro/downloads` 或 Unix 的 `~/.cache/TeachPro/downloads`。离线构建用 `--runtime-cache "<课程外缓存目录>"` 指向已备好的完整缓存。
+在目标平台和架构上构建，同系统、同架构且兼容该 Python 发行包的机器之间可迁移。Windows 使用 python.org 嵌入包，macOS 和 Linux 使用 [python-build-standalone](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215)，凭据依赖取自 PyPI。构建器只读取本地归档，逐个核对内置 SHA-256 后解包，静态检查必要文件。缓存由使用者或受信任的构建环境预先准备，生成过程中不联网获取、试运行或安装依赖。默认缓存为 Windows 的 `%LOCALAPPDATA%/TeachPro/downloads` 或 Unix 的 `~/.cache/TeachPro/downloads`。离线构建用 `--runtime-cache "<课程外缓存目录>"` 指向已备好的完整缓存。
 
 标准命令的 `--runtime auto` 尝试准备本机便携版，失败时输出原因并回退为 `system`。核对 JSON 报告，`runtime` 为目标名才表示便携环境已附加。承诺离线迁移时用表中严格参数，失败即停止。纯网页展示或已有 Python 3.10+ 时可选 `--runtime system`。直接调用渲染库默认使用 `system`。
 
 已有标准课程可在 Skill 根目录执行 `python -B scripts/portable_course.py "<已有课程目录>"`，按本机构建并更新相应标准入口，保留课程内容、服务和作答。自定义启动器或已有便携目录会触发保护提示。
 
-换机前停止服务。复制课程时带上隐藏目录 `.teach-portable/` 和课程入口，跳过依赖旧路径的 `.teach-runtime/`。macOS 和 Linux 建议用 tar 归档，保留执行权限。分享前移除个人配置、答案与聊天。移位后隔离系统 Python，运行入口并加 `--no-browser`，检查首页、设置、提交和重启恢复。密钥在新设备上重新配置，记住密钥依赖已解锁的系统钥匙串或 Linux Secret Service。
+换机前停止服务。复制课程时带上隐藏目录 `.teach-portable/` 和课程入口，跳过依赖旧路径的 `.teach-runtime/`。macOS 和 Linux 建议用 tar 归档，保留执行权限。分享前移除个人配置、答案与聊天。由用户或独立迁移测试在移位后隔离系统 Python，运行入口并加 `--no-browser`，检查首页、设置、提交和重启恢复。密钥在新设备上重新配置，记住密钥依赖已解锁的系统钥匙串或 Linux Secret Service。
 
 ### 构建报告
 
@@ -55,7 +55,7 @@ python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-ratios" "../kitchen-course" --json
 ```
 
-学习者打开输出目录的 `index.html` 即可离线阅读、操作和保存作答。只需在纯离线环境写入课程目录时，用本机启动器并加 `--session-only`，跳过凭据依赖准备。标准渲染器已装配这一路径；离线要求无需因此重写服务、工具栏或设置。选用课内答疑时，学员在设置页配置后主动使用。学员明确要求移除答疑入口时，按本课需要局部调整并检查。长期私教继续原工作区时，沿用 [续课协议](./LESSON-DELIVERY-POLICY.md)，新增课页及其计划，保留历史题面与保存键，更新已生成页面的导航。通用渲染器用于创建全新工作区。
+学习者打开输出目录的 `index.html` 即可离线阅读、操作和保存作答。只需在纯离线环境写入课程目录时，由用户打开本机启动器。标准渲染器已装配这一路径；离线要求无需因此重写服务、工具栏或设置。选用课内答疑时，学员在设置页配置后主动使用。学员明确要求移除答疑入口时，按本课需要局部调整并检查。长期私教继续原工作区时，沿用 [续课协议](./LESSON-DELIVERY-POLICY.md)，新增课页及其计划，保留历史题面与保存键，更新已生成页面的导航。通用渲染器用于创建全新工作区。
 
 ## 看不同主题怎样落地
 
@@ -93,4 +93,4 @@ python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html
 
 先看 `initial-viewport.png` 和各步 `step-NN-viewport.png`，核对当前窗口里的标题、正文和控件位置。再用同名的 `initial.png`、`step-NN.png` 查看整页。JSON 中的 `browser.captures` 按初态和操作顺序列出两张截图及文档横向溢出量 `overflow_x_px`。正值时检查越界元素。表格或代码块内部的滚动单独检查。
 
-退出码 0 表示盘点成功或取得浏览器记录，1 表示页面或操作失败，2 表示参数或文件错误，3 表示请求的浏览器不可用。报告中的 `captured` 表示已执行并记录指定操作。知识正确性、视觉与学习流程仍须按课核验。无法运行浏览器时按报告手工步骤补验，并如实标记待验证项。服务同步等功能使用实际课程启动器单独验证。
+退出码 0 表示盘点成功或取得浏览器记录，1 表示页面或操作失败，2 表示参数或文件错误，3 表示请求的浏览器不可用。报告中的 `captured` 表示已执行并记录指定操作。知识正确性、视觉与学习流程仍须按课核验。无法运行浏览器时按报告手工步骤补验，并如实标记待验证项。服务同步由用户或独立测试环境启动课程后单独验证。

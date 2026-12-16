@@ -11,13 +11,8 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
-import time
-from http.client import IncompleteRead
-from urllib.error import HTTPError
-from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -52,38 +47,29 @@ SOURCES = [
         "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8"
     ]
 ]
-LEGACY_CMD = '13fd63d3e790bd6cb7538a0239117369caac21e2c2a7de3ff17c14a647a78df8'
+LEGACY_CMD = ('13fd63d3e790bd6cb7538a0239117369caac21e2c2a7de3ff17c14a647a78df8',
+              '280269d9feb29c88ac69d50bac925903db00646fcf22d8e0a18fa4895e5fd753')
 
 
 PINS = json.loads(Path(__file__).with_name('portable-sources.json').read_text('utf-8'))
 TARGETS = ('windows-x64', 'macos-arm64', 'macos-x64', 'linux-arm64', 'linux-x64')
-LEGACY_SH = '3c48e1e04c652bf5ee59962f9cc2a1db0b2c26aa1f7f02915ced8a3ed2e61b87'
+LEGACY_SH = ('3c48e1e04c652bf5ee59962f9cc2a1db0b2c26aa1f7f02915ced8a3ed2e61b87',
+              'af9f4d7c16d94d652b1405534db9978b9868e31f905051d9405feebb43e4e348')
+
+
+def default_cache():
+    return Path(os.environ.get('LOCALAPPDATA') or Path.home() / '.cache') / 'TeachPro' / 'downloads'
 
 
 def cached_bytes(cache, url, digest):
+    """The builder only consumes local, pinned archives. Never fetch or launch them."""
     path = cache / url.rsplit('/', 1)[1]
-    if path.exists():
-        data = path.read_bytes()
-    else:
-        for attempt in range(3):
-            try:
-                with urlopen(url, timeout=90) as response:
-                    data = response.read()
-                break
-            except (OSError, IncompleteRead) as exc:
-                if isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
-                    raise
-                if attempt == 2:
-                    raise OSError(f'Could not download {path.name}: {exc}') from exc
-                time.sleep(2 ** attempt)
+    if path.is_symlink() or not path.is_file():
+        raise FileNotFoundError(f'Missing regular file in local runtime cache: {path.name}. '
+                                'Supply a verified cache or select --runtime system.')
+    data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
-        raise ValueError(f'SHA-256 mismatch: {path.name}. Remove this cached archive and retry.')
-    if not path.exists():
-        cache.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=cache) as tmp:
-            verified = Path(tmp) / path.name
-            verified.write_bytes(data)
-            verified.replace(path)
+        raise ValueError(f'SHA-256 mismatch: {path.name}. Replace the cached archive before retrying.')
     return data
 
 
@@ -109,29 +95,49 @@ def unpack_python(data, runtime):
             dest.chmod(0o755 if item.mode & 0o111 else 0o644)
 
 
-def install_unix(runtime, cache, target):
-    if target != host_target():
-        raise ValueError('Prepare this portable course on the target operating system and architecture.')
+def runtime_sources(target):
+    if target not in TARGETS:
+        raise ValueError('Unsupported portable target: ' + str(target))
+    if target == 'windows-x64':
+        return SOURCES
     arch = target.split('-')[1]
     linux = target.startswith('linux-')
-    if linux and platform.libc_ver()[0] != 'glibc':
-        raise ValueError('Portable Linux requires glibc 2.28+.')
     packages = ['certifi']
     if linux:
         packages += ['SecretStorage', 'jeepney', 'pycparser', 'cffi-' + arch, 'cryptography-' + arch]
-    wheels = SOURCES[1:-1] + [PINS[name] for name in packages]
-    unpack_python(cached_bytes(cache, *PINS[target]), runtime)
-    for pair in wheels:
+    return [PINS[target]] + SOURCES[1:-1] + [PINS[name] for name in packages]
+
+
+def install_unix(runtime, cache, target):
+    if target != host_target():
+        raise ValueError('Prepare this portable course on the target operating system and architecture.')
+    if target.startswith('linux-') and platform.libc_ver()[0] != 'glibc':
+        raise ValueError('Portable Linux requires glibc 2.28+.')
+    sources = runtime_sources(target)
+    unpack_python(cached_bytes(cache, *sources[0]), runtime)
+    for pair in sources[1:]:
         with cached_archive(cache, *pair) as wheel:
             wheel.extractall(runtime / 'lib/python3.13/site-packages')
-    probe = ('import sys, ssl, http.server, keyring, certifi, pathlib; '
-             'assert pathlib.Path(sys.prefix).resolve() == pathlib.Path.cwd(); '
-             'assert ssl.create_default_context(cafile=certifi.where()).get_ca_certs(); ')
-    probe += ('import secretstorage, keyring.backends.SecretService; from cryptography.hazmat.primitives.ciphers import Cipher'
-              if linux else 'import keyring.backends.macOS')
-    subprocess.run([str(runtime / 'bin/python3.13'), '-I', '-B', '-c', probe],
-                   cwd=runtime, check=True, timeout=45)
-    return [PINS[target]] + wheels
+    return sources
+
+
+def validate_layout(runtime, target):
+    # The archive hashes establish identity. These checks catch incomplete assembly.
+    if target == 'windows-x64':
+        required = ['python.exe', 'python314.dll', 'python314.zip', 'python314._pth',
+                    'Lib/site-packages/keyring/__init__.py', 'Lib/site-packages/win32ctypes/__init__.py']
+    else:
+        required = ['bin/python3.13', 'lib/python3.13/http/server.py',
+                    'lib/python3.13/site-packages/keyring/__init__.py',
+                    'lib/python3.13/site-packages/certifi/cacert.pem']
+        if target.startswith('linux-'):
+            required.append('lib/python3.13/site-packages/secretstorage/__init__.py')
+        if not os.access(runtime / 'bin/python3.13', os.X_OK):
+            raise ValueError('Missing executable permissions on portable Python.')
+    for name in required:
+        path = runtime / name
+        if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+            raise ValueError('Incomplete portable runtime: ' + name)
 
 
 def install(course, cache=None, target='windows-x64'):
@@ -145,7 +151,7 @@ def install(course, cache=None, target='windows-x64'):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(f'Keep the existing portable runtime aside before replacing it: {dest}')
     if cache is None:
-        cache = Path(os.environ.get('LOCALAPPDATA') or Path.home() / '.cache') / 'TeachPro' / 'downloads'
+        cache = default_cache()
     cache = Path(cache).resolve()
     if cache.is_relative_to(course):
         raise ValueError('Use a cache outside the course directory.')
@@ -156,6 +162,7 @@ def install(course, cache=None, target='windows-x64'):
         else:
             sources = SOURCES
             install_windows(runtime, cache)
+        validate_layout(runtime, target)
         (runtime / 'RUNTIME-ORIGIN.json').write_text(json.dumps(sources, indent=2), encoding='ascii')
         runtime.rename(dest)
     return dest
@@ -166,11 +173,6 @@ def install_windows(runtime, cache):
         with cached_archive(cache, url, digest) as archive:
             archive.extractall(runtime if url.endswith('.zip') else runtime / 'Lib/site-packages')
     (runtime / 'python314._pth').write_text('python314.zip\n.\nLib/site-packages\n..\n', encoding='ascii')
-    if sys.platform == 'win32':
-        subprocess.run([str(runtime / 'python.exe'), '-X', 'utf8', '-B', '-c',
-                        'import ssl, http.server, keyring, win32ctypes, importlib.metadata as m; '
-                        'assert m.version("keyring") == "25.7.0"'],
-                       cwd=runtime, check=True, timeout=20)
 
 
 def attach(course, mode, cache=None):
@@ -185,11 +187,11 @@ def attach(course, mode, cache=None):
         else:
             install(course, cache, target)
         return target
-    except (OSError, ValueError, subprocess.SubprocessError, tarfile.TarError, BadZipFile) as exc:
+    except (OSError, ValueError, tarfile.TarError, BadZipFile) as exc:
         if mode != 'auto':
             raise
         print(f'Portable runtime unavailable ({exc}). Using system Python 3.10+. '
-              'Use portable_course.py before moving to a machine without Python.', file=sys.stderr)
+              'For portability, supply a verified local cache and rebuild with an explicit runtime.', file=sys.stderr)
         return 'system'
 
 
@@ -207,7 +209,7 @@ def add_to_existing(course, cache=None, target=None):
     if launcher.exists():
         old = launcher.read_bytes().replace(b'\r\n', b'\n')
         legacy = LEGACY_CMD if system == 'windows' else LEGACY_SH
-        if old != content.replace(b'\r\n', b'\n') and hashlib.sha256(old).hexdigest() != legacy:
+        if old != content.replace(b'\r\n', b'\n') and hashlib.sha256(old).hexdigest() not in legacy:
             raise ValueError('Custom launcher detected. Preserve it and review ' + launcher.name)
     ignore = course / '.gitignore'
     if ignore.is_symlink() or (ignore.exists() and (not ignore.is_file() or ignore.stat().st_nlink != 1)):
@@ -233,7 +235,7 @@ def main(default=None):
     args = parser.parse_args()
     try:
         print(add_to_existing(args.course, args.cache, args.runtime))
-    except (OSError, ValueError, subprocess.SubprocessError, tarfile.TarError, BadZipFile) as error:
+    except (OSError, ValueError, tarfile.TarError, BadZipFile) as error:
         parser.exit(1, str(error) + '\n')
 
 

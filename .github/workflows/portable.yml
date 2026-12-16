@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'teach-pro/**'
+      - 'scripts/prepare_runtime_cache.py'
       - 'tests/portable_migration.py'
       - '.github/workflows/portable.yml'
   workflow_dispatch:
@@ -23,6 +24,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - run: python -X utf8 -B scripts/prepare_runtime_cache.py
       - run: python -X utf8 -B tests/portable_migration.py build
       - uses: actions/upload-artifact@v7
         with:

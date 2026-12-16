@@ -25,7 +25,7 @@ def system_backend():
     try:
         import keyring
     except ImportError:
-        raise CredentialError('密钥存储尚未就绪，请检查启动窗口的环境准备结果；联网后重新启动课程即可。') from None
+        raise CredentialError('当前环境缺少密钥存储依赖。取消“记住此设备”即可使用本次会话，或使用已配置 keyring 的环境。') from None
     try:
         selected = keyring.get_keyring()
         name = type(selected).__module__ + '.' + type(selected).__name__

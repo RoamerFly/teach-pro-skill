@@ -80,6 +80,25 @@ def verify(folder):
         archive.extractall(folder, filter='data')
     root = folder / '课程 with spaces'
     (folder / 'course').rename(root)
+    # Only the isolated restore test imports bundled packages, never the Skill builder.
+    check = root / 'verify_dependencies.py'
+    check.write_text('''import http.server, keyring, ssl, sys
+from pathlib import Path
+assert Path(sys.prefix).resolve() == Path(".teach-portable").resolve()
+if sys.platform == "win32":
+    import win32ctypes, keyring.backends.Windows
+else:
+    import certifi
+    assert ssl.create_default_context(cafile=certifi.where()).get_ca_certs()
+    if sys.platform == "darwin":
+        import keyring.backends.macOS
+    else:
+        import secretstorage, keyring.backends.SecretService
+        from cryptography.hazmat.primitives.ciphers import Cipher
+''', encoding='utf-8')
+    executable = root / '.teach-portable' / ('python.exe' if os.name == 'nt' else 'bin/python3.13')
+    subprocess.run([str(executable), '-I', '-B', check.name], cwd=root, check=True, timeout=45)
+    check.unlink()
     check_service(root, False)
     moved = folder / '再次迁移 after writing'
     root.rename(moved)

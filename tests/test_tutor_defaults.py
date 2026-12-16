@@ -86,19 +86,14 @@ class DefaultTutorTests(unittest.TestCase):
         self.assertEqual(saved['fields'], fields)
         self.assertFalse(self.request('/api/tutor/bootstrap')['configured'])
 
-    def test_optional_installer_targets_only_course_environment(self):
-        environment = self.root / '.teach-runtime'
-        executable = environment / ('Scripts/python.exe' if server.os.name == 'nt' else 'bin/python')
-        executable.parent.mkdir(parents=True)
-        executable.touch()
-        with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), patch.object(server.subprocess, 'run') as run, \
-                patch.object(server, 'usable_runtime', return_value=True):
+    def test_legacy_install_flag_exits_without_install_or_start(self):
+        with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), \
+                patch.object(subprocess, 'Popen', side_effect=AssertionError), \
+                patch.object(server, 'ThreadingHTTPServer', side_effect=AssertionError), \
+                patch('sys.stderr'), self.assertRaises(SystemExit) as exit_status:
             server.main()
-        self.assertEqual(run.call_args_list[0].args[0][0], str(executable))
-        self.assertIn('keyring==25.7.0', run.call_args_list[0].args[0])
-        self.assertEqual(run.call_args_list[0].kwargs['timeout'], 60)
-        self.assertEqual(run.call_args_list[1].args[0], [str(executable), '-c', 'import keyring'])
-        self.assertFalse(self.request('/api/tutor/bootstrap')['configured'])
+        self.assertEqual(exit_status.exception.code, 2)
+        self.assertFalse((self.root / '.teach-runtime').exists())
 
     def test_supplement_reuses_sync_and_keeps_context_and_history_separate(self):
         slug = '0001-s01-review'
@@ -123,67 +118,18 @@ class DefaultTutorTests(unittest.TestCase):
         self.assertEqual(self.request('/api/tutor/history/0001-intro', token=token)['messages'][0]['content'], 'Formal history')
         self.assertFalse((self.root / '.tutor-settings.json').exists())
 
-    def test_optional_installer_failure_does_not_start_model_or_claim_success(self):
-        with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), \
-                patch('venv.EnvBuilder') as builder, \
-                patch.object(server.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'synthetic-pip')), \
-                self.assertRaises(SystemExit) as error:
-            server.main()
-        self.assertEqual(error.exception.code, 1)
-        builder.return_value.create.assert_called_once_with(self.root / '.teach-runtime')
-        self.assertFalse((self.root / '.tutor-settings.json').exists())
-
-    def test_direct_python_reuses_installed_course_environment(self):
-        environment = self.root / '.teach-runtime'
-        executable = environment / ('Scripts/python.exe' if server.os.name == 'nt' else 'bin/python')
-        executable.parent.mkdir(parents=True)
-        executable.touch()
-        with patch.object(sys, 'argv', ['serve_course.py', '--no-browser', '--port', '0']), patch.object(server.os, 'execv') as execute, \
-                patch.object(server, 'usable_runtime', return_value=True):
-            server.use_course_environment()
-        self.assertEqual(execute.call_args.args, (str(executable), [str(executable), '-X', 'utf8', '-B', str(self.root / 'serve_course.py'), '--no-browser', '--port', '0']))
-        with patch.object(sys, 'prefix', str(environment)), patch.object(server.os, 'execv') as execute:
-            server.use_course_environment()
-        execute.assert_not_called()
-
-    def test_direct_python_without_course_environment_does_not_install(self):
-        with patch.object(server.os, 'execv') as execute, patch.object(server.subprocess, 'run') as run:
-            server.use_course_environment()
-        execute.assert_not_called()
-        run.assert_not_called()
-
-    def test_automatic_preparation_installs_once_then_restarts_with_arguments(self):
+    def test_start_ignores_copied_interpreter_and_does_not_install_or_reexec(self):
         executable = self.root / '.teach-runtime' / ('Scripts/python.exe' if server.os.name == 'nt' else 'bin/python')
-        with patch.object(server, 'keyring_ready', return_value=False), \
-                patch.object(server, 'install_keyring', return_value=executable) as install, \
-                patch.object(server.os, 'execv') as execute, \
-                patch.object(sys, 'argv', ['serve_course.py', '--no-browser', '--port', '54321']):
-            server.prepare_runtime()
-        install.assert_called_once()
-        self.assertEqual(execute.call_args.args[1][-3:], ['--no-browser', '--port', '54321'])
-
-    def test_prepared_environment_is_not_installed_again(self):
-        with patch.object(server, 'keyring_ready', return_value=True), \
-                patch.object(server, 'install_keyring') as install, patch.object(server.os, 'execv') as execute:
-            server.prepare_runtime()
-        install.assert_not_called()
-        execute.assert_not_called()
-
-    def test_preparation_timeout_allows_reading_without_claiming_ready(self):
-        with patch.object(server, 'keyring_ready', return_value=False), \
-                patch.object(server, 'install_keyring', side_effect=subprocess.TimeoutExpired('synthetic-pip', 60)), \
-                patch.object(server.os, 'execv') as execute, patch('builtins.print') as output:
-            server.prepare_runtime()
-        execute.assert_not_called()
-        self.assertIn('preparation failed', str(output.call_args_list[-1]))
-
-    def test_default_start_prepares_runtime_but_explicit_session_skips(self):
-        for args, count in [(['serve_course.py', '--no-browser'], 1),
-                            (['serve_course.py', '--no-browser', '--session-only'], 0)]:
-            with self.subTest(args=args), patch.object(sys, 'argv', args), \
-                    patch.object(server, 'prepare_runtime') as prepare, patch.object(server, 'ThreadingHTTPServer'):
+        executable.parent.mkdir(parents=True)
+        executable.write_bytes(b'ignored')
+        for options in ([], ['--session-only']):
+            with self.subTest(options=options), patch.object(sys, 'argv', ['serve_course.py', '--no-browser', *options]), \
+                    patch.object(server.os, 'execv', side_effect=AssertionError), \
+                    patch.object(subprocess, 'Popen', side_effect=AssertionError), \
+                    patch.object(server, 'ThreadingHTTPServer') as http:
                 server.main()
-            self.assertEqual(prepare.call_count, count)
+                http.assert_called_once_with(('127.0.0.1', 0), server.CourseHandler)
+        self.assertEqual(executable.read_bytes(), b'ignored')
 
     def test_unconfigured_chat_is_rejected_without_writing_or_calling_provider(self):
         token = self.request('/api/tutor/bootstrap')['token']

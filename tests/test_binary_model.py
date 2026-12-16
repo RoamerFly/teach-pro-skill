@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 NODE = shutil.which("node")
-INTERACTIVE = Path(__file__).resolve().parents[1] / "assets" / "interactive.js"
+INTERACTIVE = Path(__file__).resolve().parents[1] / "teach-pro" / "assets" / "interactive.js"
 
 
 @unittest.skipUnless(NODE, "Node is required for the JavaScript model tests")

@@ -15,6 +15,8 @@ SKILL = Path(__file__).resolve().parents[1] / 'teach-pro'
 sys.path.insert(0, str(SKILL / 'scripts'))
 import portable_course as portable
 import launchers
+sys.path.insert(0, str(SKILL.parent / 'scripts'))
+import prepare_runtime_cache as prep
 from render_planned_course import render_with_report
 
 
@@ -56,13 +58,13 @@ class PortableCourseTests(unittest.TestCase):
         self.cache.mkdir()
         archive = self.cache / portable.SOURCES[0][0].rsplit('/', 1)[1]
         archive.write_bytes(b'wrong archive')
-        with patch.object(portable, 'urlopen', side_effect=AssertionError), self.assertRaisesRegex(ValueError, 'SHA-256'):
+        with patch('urllib.request.urlopen', side_effect=AssertionError), self.assertRaisesRegex(ValueError, 'SHA-256'):
             render_with_report(self.source, self.course, runtime='windows-x64', cache=self.cache)
         self.assertFalse(self.course.exists())
         self.assertEqual(archive.read_bytes(), b'wrong archive')
 
     def test_system_mode_is_offline_and_does_not_bundle_any_environment(self):
-        with patch.object(portable, 'urlopen', side_effect=AssertionError):
+        with patch('urllib.request.urlopen', side_effect=AssertionError):
             course, result = render_with_report(self.source, self.course, runtime='system')
         self.assertEqual(result['runtime'], 'system')
         self.assertFalse((course / '.teach-portable').exists())
@@ -103,14 +105,68 @@ class PortableCourseTests(unittest.TestCase):
         import hashlib
         url = 'https://example.invalid/runtime.tar.gz'
         digest = hashlib.sha256(b'valid').hexdigest()
-        with patch.object(portable.time, 'sleep'), patch.object(
-                portable, 'urlopen', side_effect=[OSError('EOF'), io.BytesIO(b'valid')]) as get:
-            self.assertEqual(portable.cached_bytes(self.cache, url, digest), b'valid')
+        with patch.object(prep.time, 'sleep'), patch.object(
+                prep, 'urlopen', side_effect=[OSError('EOF'), io.BytesIO(b'valid')]) as get:
+            prep.prepare_archive(self.cache, url, digest)
             self.assertEqual(get.call_count, 2)
             self.assertEqual(portable.cached_bytes(self.cache, url, digest), b'valid')
             with self.assertRaisesRegex(ValueError, 'SHA-256'):
                 portable.cached_bytes(self.cache, url, '0' * 64)
             self.assertEqual(get.call_count, 2)
+
+    def test_packaging_and_startup_have_no_process_or_download_api(self):
+        import ast
+        for name in ('scripts/portable_course.py', 'scripts/render_planned_course.py', 'assets/serve_course.py'):
+            tree = ast.parse((SKILL / name).read_text('utf-8'))
+            banned = {'subprocess', 'venv', 'pip', 'urllib.request', 'requests', 'http.client'}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    self.assertTrue(banned.isdisjoint(alias.name for alias in node.names), name)
+                elif isinstance(node, ast.ImportFrom):
+                    self.assertNotIn(node.module, banned, name)
+                elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                    self.assertNotIn(node.func.attr, ('execv', 'execve', 'system', 'popen', 'urlopen'), name)
+
+    def test_download_mismatch_leaves_no_file(self):
+        with patch.object(prep, 'urlopen', return_value=io.BytesIO(b'wrong')), self.assertRaisesRegex(ValueError, 'SHA-256'):
+            prep.prepare_archive(self.cache, 'https://example.invalid/data.zip', '0' * 64)
+        self.assertFalse(self.cache.exists())
+
+    def test_missing_cache_has_no_network_or_process_side_effect(self):
+        with patch('urllib.request.urlopen', side_effect=AssertionError), \
+                patch.object(subprocess, 'Popen', side_effect=AssertionError), \
+                patch.object(portable, 'host_target', return_value='windows-x64'), \
+                contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(FileNotFoundError, 'local runtime cache'):
+                render_with_report(self.source, self.course, runtime='windows-x64', cache=self.cache)
+            self.assertFalse(self.course.exists())
+            _, report = render_with_report(self.source, self.course, runtime='auto', cache=self.cache)
+            self.assertEqual(report['runtime'], 'system')
+            self.assertFalse(self.cache.exists())
+
+    def test_local_build_never_executes_bundled_code(self):
+        import hashlib
+        from zipfile import ZipFile
+        self.cache.mkdir()
+        fixture = self.cache / 'fake.zip'
+        with patch('urllib.request.urlopen', side_effect=AssertionError), \
+                patch.object(subprocess, 'Popen', side_effect=AssertionError):
+            for complete in (False, True):
+                with ZipFile(fixture, 'w') as bundle:
+                    bundle.writestr('python.exe', b'inert fixture')
+                    if complete:
+                        for name in ('python314.dll', 'python314.zip', 'Lib/site-packages/keyring/__init__.py',
+                                     'Lib/site-packages/win32ctypes/__init__.py'):
+                            bundle.writestr(name, b'fixture')
+                pins = [('https://example.invalid/fake.zip', hashlib.sha256(fixture.read_bytes()).hexdigest())]
+                with patch.object(portable, 'SOURCES', pins):
+                    if not complete:
+                        with self.assertRaisesRegex(ValueError, 'Incomplete portable runtime'):
+                            render_with_report(self.source, self.course, runtime='windows-x64', cache=self.cache)
+                        self.assertFalse(self.course.exists())
+                    else:
+                        _, report = render_with_report(self.source, self.course, runtime='windows-x64', cache=self.cache)
+                        self.assertEqual(report['runtime'], 'windows-x64')
 
     def test_archive_excludes_launchers_but_templates_generate_each_entry(self):
         self.assertFalse(any(p.suffix in {'.cmd', '.command', '.sh', '.bat', '.ps1'} for p in SKILL.rglob('*')))
@@ -125,6 +181,8 @@ class PortableCourseTests(unittest.TestCase):
                 self.assertEqual(result['launcher'], launchers.FILES[target.split('-')[0]])
                 data = files[0].read_bytes()
                 self.assertIn(b'.teach-portable', data)
+                self.assertNotIn(b'.teach-runtime', data)
+                self.assertNotIn(b'pip install', data)
                 self.assertEqual(b'\r\n' in data, target.startswith('windows'))
                 if not target.startswith('windows') and os.name != 'nt':
                     self.assertTrue(os.access(files[0], os.X_OK))

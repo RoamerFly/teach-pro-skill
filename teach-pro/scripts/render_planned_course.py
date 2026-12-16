@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import re
 import tempfile
-import subprocess
 import sys
 
 from build_example import SKILL, install_runtime, render
@@ -173,7 +172,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
     parser.add_argument('--runtime', choices=('auto', 'system', *TARGETS), default='auto',
-                        help='auto tries native portable Python; explicit targets require a verified bundle')
+                        help='auto uses verified local archives or system Python; explicit targets require a complete local cache')
     parser.add_argument('--runtime-cache', type=Path, help='verified Python and wheel archive cache')
     args = parser.parse_args()
     try:
@@ -183,5 +182,5 @@ if __name__ == '__main__':
                 if warning['code'] == 'PLAN_DEPTH_REVIEW':
                     print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f'{type(error).__name__}: {error}\n')

@@ -56,6 +56,8 @@
 
 任选一种方式安装。升级前请备份原 Skill 和课程目录。
 
+**体验主分支**　[下载当前 Skill 包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，包含离线构建与按需准备便携缓存的改动。
+
 **下载正式版**　解压 [1.3.2 安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip)，将包含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent，或复制到它的技能目录。
 
 **命令行安装**　在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的环境中安装 Node.js 22.20+，运行以下命令并选择目标 Agent。
@@ -161,13 +163,23 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 本地服务仅面向单用户本机使用。课内答疑与课程生成相互独立，更新 Skill 不会自动更新已生成的课程。
 
-便携课程包含密钥存储依赖。记住密钥还需要新电脑的系统凭据服务。系统版启动器自动检查，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
+便携课程包含 keyring。系统版沿用本机环境，启动时不安装依赖。记住密钥还需要可用的系统凭据服务。缺少依赖时，取消“记住此设备”即可使用本次会话。
 
 ## 已有课程升级
 
+### 准备便携缓存（可选）
+
+直接阅读网页或使用系统 Python 3.10+ 时可跳过。需要在另一台同系统、同架构的电脑上免安装启动时，由课程制作者在完整仓库根目录运行一次 [缓存准备工具](./scripts/prepare_runtime_cache.py)。
+
+```sh
+python -B scripts/prepare_runtime_cache.py
+```
+
+这个独立工具只下载并核验固定版本的归档，不解压或运行它们。工具位于仓库，未随 Skill 分发。缓存可复用，课程构建只从本地读取文件，重新校验 SHA-256 后装配。运行课程由使用者主动发起。
+
 ### 给已有课程补齐便携环境
 
-升级 Skill 后，已生成的课程仍保留原来的启动文件。如果换机时遇到 `No Python at`，请先备份课程，在有 Python 3.10+ 的电脑上进入新版 `teach-pro/` 目录，运行下面的命令。将引号中的路径换成包含 `index.html` 的课程目录。
+升级 Skill 后，已生成的课程仍保留原来的启动文件。如果换机时遇到 `No Python at`，请先备份课程并准备上述缓存，在有 Python 3.10+ 的电脑上进入新版 `teach-pro/` 目录，运行下面的命令。将引号中的路径换成包含 `index.html` 的课程目录。
 
 ```sh
 python -B scripts/portable_course.py "课程目录"
@@ -179,11 +191,11 @@ python -B scripts/portable_course.py "课程目录"
 
 ### 生成新课时选择环境
 
-Agent 根据目标电脑选择[启动模板](./teach-pro/templates/launchers.md)，只在课程中生成对应入口。Skill 安装包保留 Markdown 模板和 Python 工具。每门课程共用一份运行环境，首次下载后校验并缓存。
+Agent 根据目标电脑选择[启动模板](./teach-pro/templates/launchers.md)，只在课程中生成对应入口。Skill 安装包保留 Markdown 模板和 Python 工具。每门课程共用一份运行环境。
 
 | 选项 | 适用场景 |
 | --- | --- |
-| `--runtime auto` | 默认模式。按本机系统和架构尝试准备便携环境，准备失败时提示并使用系统 Python。 |
+| `--runtime auto` | 默认模式。从本地缓存装配匹配的便携环境，缓存不可用时提示并使用系统 Python。 |
 | `--runtime windows-x64` | Windows x64，严格要求便携环境。 |
 | `--runtime macos-arm64` / `macos-x64` | macOS Apple 芯片 / Intel，在对应平台准备。 |
 | `--runtime linux-arm64` / `linux-x64` | Linux ARM64 / x86-64，要求 glibc 2.28+。 |

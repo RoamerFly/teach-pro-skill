@@ -28,7 +28,6 @@
 ├─ learner-chats/              # 可选：每课原始聊天 JSON；不入版本控制或发布
 ├─ .tutor-settings.json        # 可选：本地非密钥设置；不入发布包
 ├─ .teach-portable/            # 便携课程随附，含解释器、依赖和许可
-├─ .teach-runtime/             # 可选：keyring 隔离环境；本机安装，不入发布包
 ├─ lessons/                    # 正式课与关联补充网页
 │  ├─ 0001-*.html
 │  ├─ 0001-s01-*.html          # 按需补充，不占正式课序号
