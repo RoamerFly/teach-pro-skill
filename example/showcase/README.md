@@ -1,9 +1,16 @@
-# 在线展示
+# 认识 UI 组件与交互设计
 
-运行 `python scripts/build_public_demo.py <新输出目录> --ref HEAD` 构建 GitHub Pages 页面、课程预览与下载包。
+[展示首页](https://roamerfly.github.io/teach-pro-skill/) · [进入教材](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/) · [离线网页包](https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip)
 
-展示包含智鉴 Agent 课程、统计学自适应案例、架构图、界面截图与 TeleAgent 高数 60 秒演示。下载课程保留本地启动器与运行组件。
+[课程源码](./modern-ui-ux-handbook/)包含 19 节正式课、67 节补充课、531 个中英文术语与用法条目。直接打开 `modern-ui-ux-handbook/index.html` 即可学习。`lessons/` 存放课页，`assets/` 存放交互脚本、术语索引和样式对照图。静态教材仅使用浏览器端功能。
 
-当前课程截图同步1.2.2：图解阅读、作业弹窗、实际两轮课内答疑和模型／上下文设置。README、首页截图展示及课程预览复用同一套图片。截图来源与验收见[更新记录](../../evals/records/2026-12-07-showcase-refresh.md)。
+## 在本地构建展示站
 
-封面是`cover.html`与`assets/course-preview.png`组合导出的图片。更新截图后，使用Playwright与Chromium运行`node scripts/render_showcase_cover.cjs`重新导出；可用`TEACH_PRO_BROWSER`指定浏览器。导出同时更新版本化封面、兼容文件名与`cover-source.json`。公开构建会核对封面及输入摘要，避免内嵌画面落后于课程截图。
+在仓库根目录运行以下命令，输出目录须为新目录。
+
+```sh
+python scripts/build_public_demo.py _site --ref HEAD
+python -m http.server 8000 --directory _site
+```
+
+访问 [本地展示页](http://localhost:8000/)。构建脚本从指定 Git 提交读取展示页、[预览图](../../docs/handbook/)、课程和 Skill，校验本地链接并生成两个独立下载包。课程 ZIP 与网站使用同一份静态文件。构建清单见 `build-audit.json`。

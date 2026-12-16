@@ -48,9 +48,8 @@ class ReadmeVisualTests(unittest.TestCase):
 
     def test_showcase_images_have_descriptive_alt_text(self):
         images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', README)
-        legacy = {'workflow.png', 'course-preview.png', 'homework-preview.png',
-                  'tutor-preview.png', 'settings-preview.png'}
-        self.assertTrue(legacy.issubset({Path(path).name for _, path in images}))
+        self.assertEqual({Path(path).name for _, path in images},
+                         {p.name for p in (ROOT / 'docs/handbook').glob('*.png')})
         for alt, path in images:
             self.assertGreater(len(alt), 12)
             self.assertTrue((ROOT / path).is_file())
@@ -132,17 +131,14 @@ class ReadmeVisualTests(unittest.TestCase):
         self.assertIn(f'{len(names)} 个中英文术语', README)
         self.assertIn(f'{len(names)} 组中英文用语', index)
 
-    def test_online_course_and_video_links_are_present(self):
-        for suffix in ('/', '/#video', '/#experience'):
-            self.assertIn('https://roamerfly.github.io/teach-pro-skill' + suffix, README)
-
-    def test_model_settings_preview_is_collapsed(self):
-        self.assertIn('<summary>查看统一模型与上下文设置界面</summary>', README)
-        details = next(block for block in README.split('<details>')[1:] if '<summary>查看统一模型与上下文设置界面</summary>' in block).split('</details>', 1)[0]
-        self.assertIn('settings-preview.png', details)
-
-    def test_showcase_keeps_skill_identity_and_actual_capture_label(self):
-        self.assertIn('自适应教学 Skill', README)
-        self.assertIn('实际两轮回答', README)
+    def test_only_ui_course_is_featured(self):
+        base = 'https://roamerfly.github.io/teach-pro-skill/'
+        for suffix in ('/', '/downloads/modern-ui-ux-handbook.zip'):
+            self.assertIn(base.rstrip('/') + suffix, README)
+        for file in ('README.md', 'teach-pro/README.md', 'example/showcase/README.md', 'example/showcase/index.html'):
+            text = (ROOT / file).read_text(encoding='utf-8')
+            self.assertIn('modern-ui-ux-handbook', text)
+            self.assertNotRegex(text, r'智鉴|统计学|高等数学|agent-security|/calculus/|/adaptive/|demo\.mp4')
+        self.assertIn('Chrome 实际运行页面', README)
 
 if __name__ == '__main__': unittest.main()

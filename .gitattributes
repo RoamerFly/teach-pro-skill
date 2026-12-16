@@ -14,4 +14,3 @@
 
 # Preserve byte identity of the verified distribution, including mixed EOLs.
 teach-pro/** -text whitespace=cr-at-eol
-example/agent-security/assets/** -text whitespace=cr-at-eol

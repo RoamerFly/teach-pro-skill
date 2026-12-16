@@ -4,36 +4,40 @@
 
 学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
 
-[下载 1.3.2 正式版](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [快速开始](#快速开始) · [在线体验一门课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/) · [观看操作演示](https://roamerfly.github.io/teach-pro-skill/#video) · [已有课程升级](#已有课程升级)
+[下载 1.3.2 正式版](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [快速开始](#快速开始) · [在线体验一门课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/) · [下载离线教材](https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip) · [已有课程升级](#已有课程升级)
 
 ## 从一句话开始
 
-> 我想学统计学，读懂校园消费调查。我会四则运算，每周有两小时，喜欢先看图再算。
+> 我想认识常见的 UI 组件和交互方式。以后跟 AI 做软件时，我希望能叫出它们的名字，说清楚点了以后应该发生什么。
 
-1. **找到起点。** 教学 Agent 先了解你会什么，再安排学习路线。第一课从四个人的消费金额讲起。10、20、30、100 元这四个数的均值是 40 元，中位数是 25 元。
-2. **边看边试。** 把 100 元改成 1,000 元，中位数仍是 25 元。保留原来的四个人，再加一位消费 1,000 元的同学，中位数却变成了 30 元。看一眼排序图，就能找到这两次排在中间的数。
-3. **带着作答提问。** 写下自己的解释，再点「问 AI」追问「为什么加一个人，结果就变了？」启用课内答疑后，模型能结合当前教材和刚填的答案回应。
-4. **按表现续课。** 下次回到课程目录，告诉 Agent「继续上课」。它会读取已同步的记录，决定哪些内容可以加快，哪些值得换个例子再讲一遍。
+学途智伴会根据学习目标决定讲什么、怎么讲。以《认识 UI 组件与交互设计》为例，第一课从一个选择开始。**同样是带箭头的按钮，点文字和点箭头，结果一样吗？**
 
-| 同一节课的两种作答 | 接下来怎么教 |
+| 想要的操作 | 组件名称 | 可以直接发给 AI 的需求 |
+| --- | --- | --- |
+| 平时一键保存，偶尔另存副本 | 分裂按钮 · Split Button | 点左侧「保存」立即存草稿，点右侧箭头展开「另存副本」和「下载」。 |
+| 每次都要先选下载格式 | 菜单按钮 · Menu Button | 点「下载」只展开格式列表，选定 PNG 或 JPG 后再开始下载。 |
+
+[亲手试这两种按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [查看课程介绍](https://roamerfly.github.io/teach-pro-skill/) · [浏览课程源码](./example/showcase/modern-ui-ux-handbook/)
+
+### 怎样根据作答继续教学
+
+在本地跟课时，假设题目是「分享前每次都要选链接或图片，该用哪种按钮？」
+
+- **能解释为什么要先选择**，下一课可以直接进入单选与多选，练习如何表达互斥和并列关系。
+- **看到小箭头就选分裂按钮**，可以补一段对照实验，分别点主按钮和箭头，观察是否会立即执行。主线继续推进，相关难点还可以分成多节补充课。
+
+以上是续课思路示例。在线教材可以直接体验这些组件。要根据自己的作答生成后续课程，请在本地使用 Skill。
+
+### 六种学习方式
+
+| 学习方式 | 用同一门课举例 |
 | --- | --- |
-| 能解释替换和新增怎样影响中间位置 | 第二课用点图比较消费的分散程度，减少计算提示，换一组数据让你独立判断。 |
-| 算对了原题，却认为再加一个大数也一定不影响中位数 | 增加一节补充课，用奇偶两组数据对照。第二课照常推进，并把计算过程拆开示范。 |
-
-这是[校园消费统计案例](./teach-pro/references/examples/statistics-adaptive/README.md)里的两组模拟作答。**正式课推进学习主线，同一课可以有多节补充课**，分别回应不同疑问，按需选读。
-
-## 你可以怎样用它
-
-| 想做什么 | 可以直接这样说 |
-| --- | --- |
-| 系统学一门课 | 从零开始教我高等数学，先讲函数、极限与连续，做成一本能按顺序读的网页教材。 |
-| 精读资料 | 带我读这篇论文，按原文顺序讲解关键图表，把每个结论对应到文中的证据。 |
-| 长期跟课 | 我每天有一小时，想系统学习交互设计。今天先学第一课，以后根据我的练习继续。 |
-| 解决疑问 | 为什么有的程序关窗后还在下载？用一个能操作的例子讲清隐藏窗口和退出应用的区别。 |
-| 备考训练 | 按这份考试范围带我复习，把做错的题换个条件，再让我试一次。 |
-| 项目实践 | 带我做一个记账工具。先演示怎样录入一笔支出，再教我检查月度统计是否正确。 |
-
-[试一试按钮的不同操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [体验关窗与后台下载](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) · [查看高数学习全过程](./example/calculus/README.md)
+| 系统学习 | 从按钮、输入和导航开始，按使用场景带我认识常见 UI 组件。 |
+| 文档精读 | 陪我读这份组件库文档，对照实例解释每种按钮的用途。 |
+| 长期跟课 | 我每天有一小时，今天先学按钮，以后根据我的作答继续。 |
+| 专项答疑 | 为什么关掉窗口后还在下载？让我试试隐藏窗口和退出应用的区别。 |
+| 备考训练 | 遮住组件名称让我辨认，再把认错的组件换个场景考一次。 |
+| 项目实践 | 带我给桌面编辑器设计工具栏，最后整理成一段能交给 AI 的开发需求。 |
 
 ## 快速开始
 
@@ -60,7 +64,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 在一个可以保存文件的目录中启用「学途智伴」，选用上面的示例，或者只说一句话。
 
 ```text
-我想学习大学课程：高等数学。
+我想学 UI 组件与交互设计，希望能用专业术语向 AI 描述我想做的界面。
 ```
 
 只给出学科时，Agent 会询问影响教学起点的目标与基础。已经想好学习范围、时间或希望做出的成果，也可以一起说清楚。
@@ -79,16 +83,14 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 ## 一门课里有什么
 
-- **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[体验四类交互](./teach-pro/references/examples/interactive/README.md) · [浏览图解示例](./teach-pro/template-library/showcases/README.md)
-- **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看完整课节](./teach-pro/references/examples/agent-loop/README.md)
+- **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[试试微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab)
+- **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看按钮课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html)
 - **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
 - **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.2.md#桌面使用与升级)
 
 ### 工作流程
 
 教学 Agent 负责规划、生成和续课。课程网页负责展示、练习和记录，选配的答疑模型负责课内讨论。即使暂时没有配置答疑模型，也可以在本地学习和保存作答。
-
-![学途智伴工作流程架构：学员、教学 AI、网页课程、本地学习记录与续课相互连接](./example/showcase/assets/workflow.png)
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
@@ -132,60 +134,9 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 </details>
 
-截图来自 Chrome 实际运行页面。操作在网页内模拟，示例不会修改你的文件。在线版支持浏览器作答和组合需求，离线课程包另有本地同步与可选课内答疑。[查看展示源码](./example/showcase/modern-ui-ux-handbook/)
+截图来自 Chrome 实际运行页面。在线版和[离线网页包](https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip)均可阅读、操作实验和组合开发需求。下载后完整解压，打开 `modern-ui-ux-handbook/index.html`。下方的文件同步和课内答疑适用于用 Skill 创建并启动本地服务的课程。
 
-## 更多课程示例
-
-[在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [课程构建与验收](./teach-pro/AUTHORING.md)
-
-- [校园消费统计](./teach-pro/references/examples/statistics-adaptive/README.md)提供上文两种作答的完整教材和续课依据。在 Skill 根目录运行 `python scripts/build_adaptive_example.py <新目录>` 可重现预先编写的案例。
-- [高等数学](./example/calculus/README.md)来自 TeleAgent 的真实运行，展示零基础访谈、网页学习、作答与正式课、补充课接续。
-- [交互设计](./teach-pro/references/examples/interface-design/README.md)提供可操作的搜索原型和表单保存示例，带你分析目标、操作、状态、反馈与恢复。
-- [智鉴 Agent](./example/agent-security/README.md)包含入门评估、三节正式课、一节补充课与一手阅读中心。示例采用合成学习场景，内容经人工校核。
-
-<details>
-<summary>查看智鉴 Agent 的本地启动方式和示例截图</summary>
-
-```sh
-git clone --depth 1 https://github.com/RoamerFly/teach-pro-skill.git
-cd teach-pro-skill/example/agent-security
-```
-
-进入示例目录后，用对应平台的启动器打开课程。
-
-### 图解与练习
-
-以下截图来自智鉴 Agent 示例课程，界面以实际安装的课程为准。左侧目录用于切换课节，正文穿插图解，点击题旁按钮即可打开作业弹窗。
-
-![智鉴 Agent 第一课实录：左侧课程导航、顶部课内答疑入口与消息流程图解](./example/showcase/assets/course-preview.png)
-
-<details>
-<summary>查看本课作业弹窗</summary>
-
-题干与回答放在同一工作区，左侧切换题目，课堂保留简洁的作答入口。下图填写了模拟学员的解释，展示作答后的实际界面。
-
-![智鉴 Agent 本课作业实录：完整题干、模拟学员回答和左侧题目切换](./example/showcase/assets/homework-preview.png)
-
-</details>
-
-### 多轮课内答疑
-
-围绕当前课连续提问，也可联系之前的课程；正文与提供商返回的思考分别流式显示。支持复制、修改问题、重新生成和左右切换版本，停止生成后保留已收到内容。输入区可选择本次模型与思考程度，并上传、粘贴或拖入图片及文本附件。下图为本次补拍时，使用模拟学员问题获得的 DeepSeek 实际两轮回答。
-
-![课内答疑实录：从消息上下文追问多轮聊天与工具型 Agent 的区别](./example/showcase/assets/tutor-preview.png)
-
-<details>
-<summary>查看统一模型与上下文设置界面</summary>
-
-服务预设、遮蔽密钥、获取模型、测试连接与设备记忆集中在“课程设置”。上下文设置可选择整门教材或当前课、参考答案、资源导学和对话记忆，连接后回到当前课继续提问。
-
-![统一上下文设置：教材范围、本课记忆轮数、参考答案和资源导学](./example/showcase/assets/settings-preview.png)
-
-</details>
-
-[观看完整操作演示](https://roamerfly.github.io/teach-pro-skill/#video) · [下载课程与 Skill](https://roamerfly.github.io/teach-pro-skill/#experience)
-
-</details>
+[课程源码](./example/showcase/modern-ui-ux-handbook/) · [展示页与构建说明](./example/showcase/README.md)
 
 ## AI 答疑与本地保存
 
@@ -243,7 +194,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 - [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./teach-pro/CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
 - [Skill 使用说明](./teach-pro/README.md) · [1.3.2 全部功能与用法](./docs/releases/1.3.2.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
 - [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/LOCAL-SYNC-SPEC.md) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
-- [评测方案与合成案例](./evals/README.md)
+- [教学质量评测方法](./evals/README.md)
 
 <details>
 <summary>开发者资料 · 目录结构与构建发布</summary>
@@ -252,7 +203,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       认识 UI 组件与交互设计、智鉴 Agent、高等数学与在线展示
+example/       《认识 UI 组件与交互设计》课程源码与展示页
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查

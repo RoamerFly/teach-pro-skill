@@ -1,7 +1,7 @@
 // Course-local Back consumes page visits; anchors and reloads do not become pages.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
-const root=path.resolve(__dirname,'../example/agent-security'),qa=path.resolve(process.env.PAGE_BACK_QA_DIR||'../competition-work/page-back-browser');
+const root=require('./helpers/archived-course.cjs')(),qa=path.resolve(process.env.PAGE_BACK_QA_DIR||'../competition-work/page-back-browser');
 const first='lessons/0001-llm-to-agent-api-call.html',second='lessons/0002-react-reasoning-loop.html',supplement='lessons/0002-s01-injection-without-thought.html';
 const server=http.createServer((req,res)=>{
   const relative=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname).slice(1)||'index.html',file=path.resolve(root,relative);

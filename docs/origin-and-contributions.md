@@ -6,7 +6,7 @@
 
 ## 我们改进了什么
 
-以一个学统计的学生为例。他能算出这组数据的中位数，却认为加入任何一个大数都不会改变中位数。学途智伴会引导教学 Agent 把「这道题算对了」和「能解释新情形」分开判断。下一课可以继续学习数据的分散程度，同时用一节补充课对照替换和新增两种操作。具体教材和两组模拟作答见[校园消费统计案例](../teach-pro/references/examples/statistics-adaptive/README.md)。
+在[按钮课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)里，学习者能叫出分裂按钮的名字，还要判断什么场景需要默认动作。如果他把每次都要先选格式的下载操作也做成一键执行，教学 Agent 可以用一节补充课对比主按钮与菜单的点击结果，再让他独立设计分享入口。
 
 | 环节 | Teach Pro 的具体工作 | 实现与依据 |
 | --- | --- | --- |

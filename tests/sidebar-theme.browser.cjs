@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 async function main() {
-  const course = path.resolve(process.argv[2] || 'example/ai-agent-security-intelligence');
+  const course = process.argv[2] ? path.resolve(process.argv[2]) : require('./helpers/archived-course.cjs')();
   const output = process.argv[3] ? path.resolve(process.argv[3]) : null;
   if (output) fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ headless: true,

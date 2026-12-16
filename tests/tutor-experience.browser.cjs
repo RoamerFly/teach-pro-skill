@@ -16,7 +16,7 @@ const wait = (page, fn) => page.waitForFunction(fn, undefined, { timeout: 15000 
 test('Tutor modal, configuration, retries and local history work through the runtime', { timeout: 180000 }, async () => {
   fs.mkdirSync(qa, { recursive: true });
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'teach-tutor-ui-'));
-  const demo = path.join(repo, 'example/agent-security');
+  const demo = require('./helpers/archived-course.cjs')();
   fs.cpSync(demo, root, { recursive: true, filter: file => !['learner-chats', 'learner-submissions', '.tutor-settings.json', '.teach-runtime', '__pycache__'].includes(path.relative(demo, file).split(path.sep)[0]) });
   const calls = [], attempts = new Map(), settingsMeasurements = [], composerMeasurements = [];
   const upstream = http.createServer((request, response) => {

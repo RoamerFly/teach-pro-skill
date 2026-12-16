@@ -1,10 +1,10 @@
-name: Publish competition showcase
+name: Publish UI course showcase
 on:
   push:
     branches: [main]
     paths:
       - 'example/showcase/**'
-      - 'example/agent-security/**'
+      - 'docs/handbook/**'
       - 'teach-pro/**'
       - 'scripts/build_public_demo.py'
       - 'scripts/build_release.py'

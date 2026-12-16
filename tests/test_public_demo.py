@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import io
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('public_demo', ROOT / 'scripts/build_public_demo.py')
@@ -24,8 +26,32 @@ class PublicDemoTests(unittest.TestCase):
         with self.assertRaises(ValueError): MODULE.validate({'index.html': b'<a href="/course/">go</a>'})
     def test_external_links_allowed(self):
         MODULE.validate({'index.html': b'<a href="https://example.com/">go</a>'})
-    def test_adapter_is_only_in_showcase(self):
-        self.assertFalse((ROOT / 'teach-pro/assets/preview.js').exists())
-        self.assertIn('downloaded course retains its original runtime', (ROOT / 'example/showcase/assets/preview.js').read_text(encoding='utf-8'))
+    def test_only_ui_course_is_published_and_downloaded(self):
+        source = {MODULE.SHOWCASE + name: (None, b'content') for name in (
+            'index.html', MODULE.COURSE + 'index.html', MODULE.COURSE + 'assets/lesson.js',
+            'other/index.html', 'assets/demo.mp4', 'cover.html')}
+        public = MODULE.select_showcase(source)
+        paths = {MODULE.COURSE + 'index.html', MODULE.COURSE + 'assets/lesson.js'}
+        self.assertEqual(set(public), paths | {'index.html'})
+        with ZipFile(io.BytesIO(MODULE.course_archive(public))) as archive:
+            self.assertEqual(set(archive.namelist()), paths)
+            for name in paths:
+                self.assertEqual(archive.read(name), public[name])
+
+    def test_course_private_files_are_rejected_before_archiving(self):
+        with self.assertRaises(ValueError):
+            MODULE.course_archive({MODULE.COURSE + 'learner-chats/private.js': b'data'})
+
+    def test_intro_experiments_have_real_targets(self):
+        folder = ROOT / MODULE.SHOWCASE
+        links = MODULE.Links()
+        links.feed((folder / 'index.html').read_text(encoding='utf-8'))
+        for link in links.paths:
+            if not link.startswith(MODULE.COURSE):
+                continue
+            page, _, anchor = link.partition('#')
+            body = (folder / page).read_text(encoding='utf-8')
+            if anchor:
+                self.assertIn(f'id="{anchor}"', body)
 
 if __name__ == '__main__': unittest.main()
