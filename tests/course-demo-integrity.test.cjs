@@ -25,7 +25,7 @@ test('Fresh course builds include the current runtime and masked API key field',
   const demo = path.join(temp,'course');
   try {
     execFileSync(process.env.TEACH_PRO_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
-      ['-X','utf8','-B',path.join(repo,'teach-pro/scripts/build_example.py'),demo,'--stage','lesson'], {windowsHide:true});
+      ['-X','utf8','-B',path.join(repo,'scripts/build_example.py'),demo,'--stage','lesson'], {windowsHide:true});
     for(const file of ['style.css','course.js','sync.js','tutor.js','tutor-settings.js','tutor-markdown.js'])assert.deepEqual(fs.readFileSync(path.join(demo,'assets',file)),fs.readFileSync(path.join(repo,'teach-pro/assets',file)));
     for(const file of ['serve_course.py','tutor_chat.py','credential_store.py'])assert.deepEqual(fs.readFileSync(path.join(demo,file)),fs.readFileSync(path.join(repo,'teach-pro/assets',file)));
     const entry = {win32:'cmd',darwin:'command',linux:'sh'}[process.platform];

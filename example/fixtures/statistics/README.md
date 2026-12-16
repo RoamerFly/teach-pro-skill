@@ -1,8 +1,8 @@
 # 校园消费统计 · 最小输入输出示例
 
-用于理解 Teach Pro 的典型调用与交付边界。学生、答案及页面均为合成夹具，不是学员成绩或 TeleAgent 新生成结果。教学规则仍以 [SKILL.md](../../../SKILL.md) 为准。
+用于理解 Teach Pro 的典型调用与交付边界。学生、答案及页面均为合成夹具，不是学员成绩或 TeleAgent 新生成结果。教学规则仍以 [SKILL.md](../../../teach-pro/SKILL.md) 为准。
 
-需要查看更完整的讲解、两种作答的续课结果及文件证据对应时，使用[完整自适应案例](../statistics-adaptive/README.md)；本最小示例继续用于快速组件复现。
+需要查看更完整的讲解、两种作答的续课结果及文件证据对应时，使用[完整自适应案例](../../../teach-pro/references/examples/statistics-adaptive/README.md)；本最小示例继续用于快速组件复现。
 
 ## 从一句话开始
 
@@ -35,19 +35,19 @@
 | 认为“只要有很大的数字，中位数就一定等于均值”，并要求下一课 | 一节新的正式课配套第 1 课补充页，换例纠正与复核；不以旧题训练取代正式课。 |
 | 只说“看完了，懂了，继续” | 保持能力待验证，安排短检查或补充，同时提供完整新正式课，不记为已掌握。 |
 
-正式课示例命名 `lessons/0002-spread.html`，关联补充页 `lessons/0001-s01-outlier-check.html`；没有实际生成就不添加可点击链接。参照 [正式与补充课规则](../../../LESSON-DELIVERY-POLICY.md)。
+正式课示例命名 `lessons/0002-spread.html`，关联补充页 `lessons/0001-s01-outlier-check.html`；没有实际生成就不添加可点击链接。参照 [正式与补充课规则](../../../teach-pro/LESSON-DELIVERY-POLICY.md)。
 
 ## 离线复现与检查
 
-在 Skill 根目录运行，需要 Python 3.10+，输出目录必须尚不存在：
+在仓库根目录运行，需要 Python 3.10+，输出目录必须尚不存在：
 
 ```sh
 python scripts/build_example.py <新的输出目录> --stage assessment
-python scripts/check_course.py <输出目录> --json
+python teach-pro/scripts/check_course.py <输出目录> --json
 ```
 
 换一个新输出目录，加 `--stage lesson` 可构建四页的首课结果；默认 assessment 只有三页，不生成正式课。打开 `index.html` 即可阅读；需要文件同步时使用输出目录中的启动器。无需配置模型，不自动联网。
 
-页面内容来自 [评估题面](./assessment-questions.html)与[首课正文](./lesson-body.html)，组装现有共享模板、样式、交互和服务；没有第二套 Runtime。片段本身不作为独立课程页打开。构建器不运行教学 AI，静态检查通过不能证明上述教学决策已由某个宿主执行。
+页面内容来自 [共用评估题面](../../../teach-pro/references/examples/statistics-adaptive/assessment-questions.html)与[首课正文](./lesson-body.html)，组装现有共享模板、样式、交互和服务；没有第二套 Runtime。片段本身不作为独立课程页打开。构建器不运行教学 AI，静态检查通过不能证明上述教学决策已由某个宿主执行。
 
 验收时实际选择错误项、检查反馈、改选正确项，再填写解释并刷新确认恢复；从启动器打开后核对 learner-submissions 文件。源包不包含学员原始记录、聊天或密钥。

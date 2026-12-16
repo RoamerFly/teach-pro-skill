@@ -10,7 +10,7 @@ except ImportError:
     sync_playwright = None
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ASSETS = Path(__file__).resolve().parents[1] / "teach-pro/assets"
 PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport"
 content="width=device-width, initial-scale=1"></head>

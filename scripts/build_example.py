@@ -3,18 +3,11 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import re
-import shutil
-from launchers import write_entry
+from example_paths import FIXTURES, SKILL
+from course_runtime import install_runtime, render
 
-SKILL = Path(__file__).resolve().parents[1]
-EXAMPLE = SKILL / 'references/examples/statistics'
+EXAMPLE = FIXTURES / 'statistics'
 LESSON = '0001-mean-and-median.html'
-
-
-def render(template: str, values: dict[str, str]) -> str:
-    text = (SKILL / 'templates' / template).read_text(encoding='utf-8')
-    return re.sub(r'\{\{([A-Z_]+)\}\}', lambda match: values.get(match[1], ''), text)
 
 
 def with_statistics_lab(body: str) -> str:
@@ -22,23 +15,6 @@ def with_statistics_lab(body: str) -> str:
     lab = (SKILL / 'references/examples/interactive/statistics.html').read_text(encoding='utf-8')
     marker = '<section id="boundary">'
     return body.replace(marker, lab + '\n' + marker, 1) if marker in body else lab + body
-
-
-def install_runtime(output: Path, course_slug: str, system=None) -> None:
-    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', course_slug):
-        raise ValueError('Expected a dash-case course slug')
-    assets = output / 'assets'
-    assets.mkdir()
-    for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
-        shutil.copy2(SKILL / 'assets' / name, assets / name)
-    shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-    for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py'):
-        shutil.copy2(SKILL / 'assets' / name, output / name)
-    write_entry(output, system)
-    shutil.copy2(SKILL / 'templates/course.gitignore', output / '.gitignore')
-    settings = (SKILL / 'assets/course-settings.html').read_text(encoding='utf-8')
-    settings = settings.replace('<body class="settings-page">', f'<body class="settings-page" data-course-key="{course_slug}">')
-    (output / 'settings.html').write_text(settings, encoding='utf-8')
 
 
 def build(output: Path, stage: str = 'assessment') -> Path:
@@ -57,7 +33,7 @@ def build(output: Path, stage: str = 'assessment') -> Path:
         'MISSION_HTML': '<p>用自己的话解释调查中的典型消费数字，并选择合适的统计量。</p>',
         'REVIEW_AND_NEXT_HTML': '<p>先完成入门评估，回顾均值与中位数的计算和含义。</p>',
         'ROADMAP_HTML': '<article class="phase-card"><span class="phase-number">01</span><h3>描述数据</h3><p>均值、中位数与分布；后续主题依据作答决定。</p></article>',
-        'ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA': (EXAMPLE / 'assessment-questions.html').read_text(encoding='utf-8'),
+        'ASSESSMENT_QUESTIONS_WITH_LABELED_TEXTAREAS_AND_COLLAPSED_CRITERIA': (SKILL / 'references/examples/statistics-adaptive/assessment-questions.html').read_text(encoding='utf-8'),
         'LESSON_LABEL': '第 1 课', 'LESSON_TITLE': '均值与中位数',
         'LESSON_DESCRIPTION': '理解两个典型数字，并解释极端值在什么条件下影响它们。',
         'LESSON_NUMBER': '0001', 'LESSON_KIND': 'formal', 'COURSE_PHASE': '描述数据',

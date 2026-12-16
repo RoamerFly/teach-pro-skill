@@ -28,7 +28,7 @@ const fixtures=`
  <p>图中蓝色部分占整体的多少？</p><svg viewBox="0 0 200 60" role="img" aria-label="200单位横条的前100单位为蓝色"><rect width="200" height="60" fill="#d9e0eb"/><rect width="100" height="60" fill="#3157d5"/></svg>
  <div class="quiz-options"><label><input type="radio" name="rich-image-choice" value="half">一半</label><label><input type="radio" name="rich-image-choice" value="all">全部</label></div><div data-quiz-feedback></div></div></section>`;
 (async()=>{try{
- fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_example.py',course,'--stage','lesson'],{cwd:repo,windowsHide:true});
+ fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','scripts/build_example.py',course,'--stage','lesson'],{cwd:repo,windowsHide:true});
  const filename=path.join(course,'lessons/0001-mean-and-median.html');fs.writeFileSync(filename,fs.readFileSync(filename,'utf8').replace('</article>',fixtures+'</article>'));
  runtime=spawn(python,['-X','utf8','-B','-u','serve_course.py','--session-only','--no-browser','--port','0'],{cwd:course,windowsHide:true});runtime.stderr.resume();
  const base=await new Promise((resolve,reject)=>{let log='';const timer=setTimeout(()=>reject(Error('startup timeout')),10000);runtime.stdout.on('data',d=>{log+=d;const m=log.match(/Course ready: (http:\/\/127\.0\.0\.1:\d+)\//);if(m){clearTimeout(timer);resolve(m[1]);}});runtime.once('error',reject);});

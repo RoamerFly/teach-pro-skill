@@ -33,6 +33,11 @@ def check_zip_size(size):
 def validate_skill_files(files):
     """Keep the source layout, metadata and relative references intact."""
     import posixpath
+    for name in files:
+        if name in {'teach-pro/CHANGELOG.md', 'teach-pro/assets/teach-pro.png'} or name.startswith((
+                'teach-pro/tests/', 'teach-pro/scripts/test_', 'teach-pro/scripts/build_',
+                'teach-pro/references/examples/reconstructed/', 'teach-pro/references/examples/statistics/')):
+            raise ValueError('Repository-only file in Skill: ' + name)
     if len(files) > MAX_MEMBERS:
         raise ValueError('Skill exceeds 300 files')
     if sum(len(data) for _, data in files.values()) > MAX_SKILL_BYTES:

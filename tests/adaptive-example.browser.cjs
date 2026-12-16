@@ -8,7 +8,6 @@ const {spawn, execFileSync} = require('node:child_process');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const repo = path.resolve(__dirname, '..');
-const skill = process.env.EXAMPLE_SKILL_ROOT || path.join(repo, 'teach-pro');
 const python = process.env.TEACH_PRO_PYTHON || 'C:/Users/浪客飞/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe';
 const qa = path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/adaptive-example-browser-qa');
 const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread-and-distance'];
@@ -36,7 +35,7 @@ const names = ['0001-mean-and-median', '0001-s01-median-positions', '0002-spread
     });
   });
   try {
-    execFileSync(python, ['-X', 'utf8', '-B', path.join(skill, 'scripts/build_adaptive_example.py'), output], {windowsHide: true});
+    execFileSync(python, ['-X', 'utf8', '-B', path.join(repo, 'scripts/build_adaptive_example.py'), output], {windowsHide: true});
     browser = await chromium.launch({headless: true, executablePath: process.env.TEACH_PRO_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
     const context = await browser.newContext(); const errors = [], remote = [];
     const isolate = context => context.route('**/*', route => {

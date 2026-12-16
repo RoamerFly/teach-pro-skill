@@ -7,6 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'teach-pro'
+sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(SKILL / 'scripts'))
 from build_interactive_example import build
 from check_course import check_course, TeachingBalance

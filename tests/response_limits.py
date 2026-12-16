@@ -1,6 +1,6 @@
 """Offline response regressions. No real credentials, providers or learner files.
 
-python scripts/test_response_limits.py [--runtime /path/to/tutor_chat.py]
+python tests/response_limits.py [--runtime /path/to/tutor_chat.py]
 """
 from pathlib import Path
 import argparse
@@ -14,7 +14,7 @@ import unittest
 from unittest.mock import patch
 
 parser = argparse.ArgumentParser(add_help=False)
-parser.add_argument('--runtime', type=Path, default=Path(__file__).resolve().parents[1]/'assets/tutor_chat.py')
+parser.add_argument('--runtime', type=Path, default=Path(__file__).resolve().parents[1]/'teach-pro/assets/tutor_chat.py')
 args, rest = parser.parse_known_args()
 sys.path.insert(0, str(args.runtime.parent))
 spec = importlib.util.spec_from_file_location('tutor_response_under_test', args.runtime)

@@ -216,7 +216,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ## 文档与反馈
 
-- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./teach-pro/CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
+- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
 - [Skill 使用说明](./teach-pro/README.md) · [1.3.2 全部功能与用法](./docs/releases/1.3.2.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
 - [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/LOCAL-SYNC-SPEC.md) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
 - [教学质量评测方法](./evals/README.md)

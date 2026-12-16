@@ -8,7 +8,7 @@ const qa=path.resolve(process.env.DEPTH_QA_DIR||'../competition-work/lesson-dept
 const errors=[],failed=[],remote=[];
 (async()=>{try{
  fs.mkdirSync(qa,{recursive:true});
- for(const [builder,out] of [['build_deep_example.py',deep],['build_interactive_example.py',interactive]])execFileSync(python,['-X','utf8','-B','teach-pro/scripts/'+builder,out],{cwd:repo,windowsHide:true});
+ for(const [builder,out] of [['build_deep_example.py',deep],['build_interactive_example.py',interactive]])execFileSync(python,['-X','utf8','-B','scripts/'+builder,out],{cwd:repo,windowsHide:true});
  const source=path.join(interactive,'lessons/0001-mean-and-median.html');
  const legacy='<section id="legacy"><p>旧页预测：原样本5、9、13、21、52，把52替换为520后，中位数怎样变化？</p><div data-homework data-homework-optional><label for="legacy-prediction">探索前预测（选填）</label><textarea id="legacy-prediction" data-save-key="legacy-prediction"></textarea></div></section>';
  const fullLabel='<section id="label-only"><div data-homework data-homework-optional><label for="label-prediction">先预测：起点4，学习率0.5，更新后到哪里？</label><textarea id="label-prediction" data-save-key="label-prediction"></textarea></div></section>';

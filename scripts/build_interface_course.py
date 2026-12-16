@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 import argparse
-from launchers import FILES, host_system
 from html import escape
 import json
 from pathlib import Path
 import re
 import shutil
 from build_example import SKILL, build as build_base, render
+from launchers import FILES, host_system
 
 SOURCE = SKILL / 'references/examples/interface-design'
 LESSON = '0001-actions-states-and-feedback.html'

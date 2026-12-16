@@ -17,7 +17,7 @@ async function checkParagraphEdges(page) {
 (async()=>{try{
  fs.mkdirSync(qa,{recursive:true});
  for(const [builder,out] of [['build_deep_example.py','agent'],['build_interactive_example.py','interactive']])
-  execFileSync(python,['-X','utf8','-B','teach-pro/scripts/'+builder,path.join(temp,out)],{cwd:repo,windowsHide:true});
+  execFileSync(python,['-X','utf8','-B','scripts/'+builder,path.join(temp,out)],{cwd:repo,windowsHide:true});
  browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
  const context=await browser.newContext();await context.route('**/*',r=>{if(/^https?:/.test(r.request().url())){requests.push(r.request().url());return r.abort();}return r.continue();});
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));

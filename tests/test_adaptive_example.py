@@ -10,14 +10,14 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'teach-pro/scripts/build_adaptive_example.py'
+SCRIPT = ROOT / 'scripts/build_adaptive_example.py'
 sys.path.insert(0, str(SCRIPT.parent))
 try:
     spec = importlib.util.spec_from_file_location('adaptive_example', SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 finally:
-    sys.path.pop(0)
+    sys.path.remove(str(SCRIPT.parent))
 
 
 def mad(values):
@@ -33,7 +33,7 @@ class AdaptiveExampleTests(unittest.TestCase):
             for branch, count in (('start', 5), ('case-a', 6), ('case-b', 7)):
                 course = output / branch
                 result = subprocess.run([sys.executable, '-X', 'utf8', '-B',
-                                         str(SCRIPT.parent / 'check_course.py'), str(course), '--json'],
+                                         str(module.SKILL / 'scripts/check_course.py'), str(course), '--json'],
                                         capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(json.loads(result.stdout)['pages_checked'], count)

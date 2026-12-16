@@ -23,7 +23,7 @@ metadata:
 | 考试训练 | 按指定范围和考试要求练习，解释错因并给变式 | [练习预算及反馈](EXERCISE-FORMAT.md)；建课时加共用入口 |
 | 项目实践 | 先示范最小闭环，再练习实际操作和检验成果 | 新课共用入口；需要实践时明确环境、前提与可检验产物 |
 
-**新课共用入口**　正式课先核对[课节容量与讲解深度](DAILY-LESSON-FORMAT.md#正式课的容量与讲解深度)，再读[作者入口](AUTHORING.md#新课入口)和[知识规划](KNOWLEDGE-PLANNING-SPEC.md)，交付前按[教学门禁](TEACHING-QUALITY-GATES.md)实读、实算、实操作。编题时读取[练习格式](EXERCISE-FORMAT.md)，需要手写页面或调整组件时查阅[HTML 契约](HTML-OUTPUT-SPEC.md)对应部分。只在涉及互动实现时读[交互契约](INTERACTIVE-TEACHING-SPEC.md)，选取[设计索引](template-library/INDEX.md)中一两个相关条目。需要原创作者代码时读[局部组件协议](template-library/extension/author.md)。安装、图库构建及全包回归见 [README](./README.md)，用于维护 Skill。备查：[版本记录](./CHANGELOG.md)、[附带依赖来源](./assets/vendor/README.md)、[统计学最小示例](./references/examples/statistics/README.md)。
+**新课共用入口**　正式课先核对[课节容量与讲解深度](DAILY-LESSON-FORMAT.md#正式课的容量与讲解深度)，再读[作者入口](AUTHORING.md#新课入口)和[知识规划](KNOWLEDGE-PLANNING-SPEC.md)，交付前按[教学门禁](TEACHING-QUALITY-GATES.md)实读、实算、实操作。编题时读取[练习格式](EXERCISE-FORMAT.md)，需要手写页面或调整组件时查阅[HTML 契约](HTML-OUTPUT-SPEC.md)对应部分。只在涉及互动实现时读[交互契约](INTERACTIVE-TEACHING-SPEC.md)，选取[设计索引](template-library/INDEX.md)中一两个相关条目。需要原创作者代码时读[局部组件协议](template-library/extension/author.md)。需要对照不同作答如何影响续课时，参阅[自适应示例](./references/examples/statistics-adaptive/README.md)。安装与启动见 [README](./README.md)，依赖来源见[本地排版依赖](./assets/vendor/README.md)。
 
 ## 选择相称的工程路径
 

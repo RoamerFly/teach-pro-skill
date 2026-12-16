@@ -17,7 +17,7 @@ async function set(page,selector,value){await page.locator(selector).evaluate((e
 async function exportFields(page){const wait=page.waitForEvent('download');await recordTools(page);await page.locator('[data-save-export]').click();const download=await wait;return JSON.parse(fs.readFileSync(await download.path(),'utf8')).fields;}
 (async()=>{
  try{
-  fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_interactive_example.py',course],{cwd:repo,windowsHide:true});
+  fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','scripts/build_interactive_example.py',course],{cwd:repo,windowsHide:true});
   const base=await start();await new Promise(resolve=>mock.listen(0,'127.0.0.1',resolve));
   browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});

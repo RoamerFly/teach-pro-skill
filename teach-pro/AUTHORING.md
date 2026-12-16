@@ -59,11 +59,11 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 
 ## 看不同主题怎样落地
 
-在 Skill 目录运行 `python scripts/build_representative_courses.py ../representative-courses`，打开生成目录的 `index.html`。统计课替换末值比较中心和离散；梯度下降逐步代入；二分查找回看边界；文档深读从合成报告原文推导矩阵；英语从时间与语境辨析时态。[课程作者材料](./references/examples/reconstructed/README.md)
+从[厨房配比](./references/examples/recipe-ratios/course.json)看完整作者目录，从[逐步操作与原文点读](./references/examples/interactive/README.md)选择交互方式。需要组织完整课节时参阅[贯穿案例](./references/examples/agent-loop/README.md)。续课时参考[两份作答的不同安排](./references/examples/statistics-adaptive/README.md)，依据本课实际记录决定下一步。
 
 ## 验收
 
-按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，按[桌面验收范围](./TEACHING-QUALITY-GATES.md#桌面验收范围)核对常用窗口、800×650 分屏与浏览器缩放。实际操作初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -B -X utf8 scripts/check_course.py "<课程目录>" --strict-plans --strict-exercises --json`。发布 Skill 时另跑整包测试与图库；普通建课验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
+按 [教学质量门槛](./TEACHING-QUALITY-GATES.md) 从空白起点读一遍，再独立算出题目答案。把一个边界条件代入交互，与静态示范比较。检查构建报告并打开完整桌面课页，按[桌面验收范围](./TEACHING-QUALITY-GATES.md#桌面验收范围)核对常用窗口、800×650 分屏与浏览器缩放。实际操作初态、一步变化和边界。手工修改已生成页面后，再对该课程运行 `python -B -X utf8 scripts/check_course.py "<课程目录>" --strict-plans --strict-exercises --json`。验证本课实际用到的路径。无浏览器时记录交互和视觉待实测。
 
 作者可以在正文的知识锚点插入局部图解标记，并在 views/课节ID/ 中提供同名数据文件。渲染器将状态编译为可离线阅读的图文，仅在有图解的页面引用增强脚本。文件格式、示例及计划字段见[作者接入说明](template-library/INDEX.md)。
 

@@ -14,7 +14,7 @@ const course = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teach-immersive-
   const errors = [], layouts = [];
   try {
     fs.mkdirSync(qa, {recursive: true});
-    execFileSync(process.env.TEACH_PRO_PYTHON || 'python', ['-X', 'utf8', '-B', 'teach-pro/scripts/build_interface_course.py', course], {cwd: repo, windowsHide: true});
+    execFileSync(process.env.TEACH_PRO_PYTHON || 'python', ['-X', 'utf8', '-B', 'scripts/build_interface_course.py', course], {cwd: repo, windowsHide: true});
     browser = await chromium.launch({headless: true, executablePath: process.env.TEACH_PRO_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
     const context = await browser.newContext();
     const page = await context.newPage();

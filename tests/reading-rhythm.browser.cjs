@@ -5,7 +5,7 @@ const repo=path.resolve(__dirname,'..'),python=process.env.TEACH_PRO_PYTHON||'py
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'teach-reading-')),qa=path.resolve(process.env.READING_QA_DIR||'../competition-work/reading-rhythm-browser');
 let browser;const errors=[],remote=[],layouts=[];
 (async()=>{try{
- fs.mkdirSync(qa,{recursive:true});for(const [builder,out] of [['build_deep_example.py','agent'],['build_interactive_example.py','interactive']])execFileSync(python,['-X','utf8','-B','teach-pro/scripts/'+builder,path.join(temp,out)],{cwd:repo,windowsHide:true});
+ fs.mkdirSync(qa,{recursive:true});for(const [builder,out] of [['build_deep_example.py','agent'],['build_interactive_example.py','interactive']])execFileSync(python,['-X','utf8','-B','scripts/'+builder,path.join(temp,out)],{cwd:repo,windowsHide:true});
  const file=path.join(temp,'agent/lessons/0001-agent-loop-and-runtime.html'),gradient=fs.readFileSync(path.join(temp,'interactive/lessons/0002-gradient-descent.html'),'utf8');
  const peer=gradient.slice(gradient.indexOf('<section id="gradient-update"'),gradient.indexOf('<section id="gradient-lab"'));
  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</article>',peer+'</article>'));

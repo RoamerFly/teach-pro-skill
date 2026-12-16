@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import re
+import sys
 import tempfile
 import unittest
 
@@ -10,7 +11,6 @@ SKILL = ROOT / 'teach-pro'
 
 
 def load(name, file):
-    import sys
     spec = importlib.util.spec_from_file_location(name, file)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
@@ -18,7 +18,8 @@ def load(name, file):
     return module
 
 
-builder = load('example_builder', SKILL / 'scripts/build_example.py')
+sys.path.insert(0, str(ROOT / 'scripts'))
+builder = load('example_builder', ROOT / 'scripts/build_example.py')
 checker = load('example_checker', SKILL / 'scripts/check_course.py')
 
 
@@ -69,10 +70,10 @@ class SkillExampleTests(unittest.TestCase):
 
     def test_all_example_sources_and_dependency_provenance_are_discoverable(self):
         entry = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        for target in ('./README.md', './CHANGELOG.md', './assets/vendor/README.md', './references/examples/statistics/README.md'):
+        for target in ('./README.md', './assets/vendor/README.md', './references/examples/statistics-adaptive/README.md'):
             self.assertIn(f']({target})', entry)
-        example = (builder.EXAMPLE / 'README.md').read_text(encoding='utf-8')
-        for target in ('./assessment-questions.html', './lesson-body.html'):
+        example = (SKILL / 'references/examples/statistics-adaptive/README.md').read_text(encoding='utf-8')
+        for target in ('assessment-questions.html', 'first-lesson.html', 'second-lesson.html', 'supplement.html'):
             self.assertIn(f']({target})', example)
 
 

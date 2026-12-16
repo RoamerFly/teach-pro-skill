@@ -9,7 +9,7 @@ const calls=[],errors=[],failures=[],remote=[];
 const upstream=http.createServer((req,res)=>{let raw='';req.on('data',d=>raw+=d);req.on('end',()=>{calls.push(JSON.parse(raw));res.setHeader('Content-Type','text/event-stream');res.end('data: '+JSON.stringify({choices:[{delta:{content:'收到作业弹窗中的最新回答。'},finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n');});});
 async function start(){runtime=spawn(python,['-X','utf8','-B','-u','serve_course.py','--session-only','--no-browser','--port','0'],{cwd:course,windowsHide:true});runtime.stderr.resume();return new Promise((resolve,reject)=>{let text='';const timer=setTimeout(()=>reject(Error('startup timeout')),10000);runtime.once('error',reject);runtime.stdout.on('data',d=>{text+=d;const m=text.match(/Course ready: (http:\/\/127\.0\.0\.1:\d+)\//);if(m){clearTimeout(timer);resolve(m[1]);}});});}
 (async()=>{try{
- fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_interactive_example.py',course],{cwd:repo,windowsHide:true});
+ fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','scripts/build_interactive_example.py',course],{cwd:repo,windowsHide:true});
  const base=await start();await new Promise(r=>upstream.listen(0,'127.0.0.1',r));
  browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});

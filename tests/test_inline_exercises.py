@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'teach-pro/scripts'))
 from build_example import build as build_minimal
 from build_adaptive_example import build as build_adaptive

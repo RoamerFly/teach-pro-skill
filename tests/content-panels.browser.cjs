@@ -6,7 +6,7 @@ const repo=path.resolve(__dirname,'..'),python=process.env.TEACH_PRO_PYTHON||'py
 const course=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'teach-panels-')),'course'),qa=path.resolve(process.env.PANELS_QA_DIR||'../competition-work/content-panels-browser');
 let browser;const errors=[],requests=[],layouts=[];
 (async()=>{try{
- fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_interface_course.py',course],{cwd:repo,windowsHide:true});
+ fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','scripts/build_interface_course.py',course],{cwd:repo,windowsHide:true});
  const lessonPath=path.join(course,'lessons/0001-actions-states-and-feedback.html');fs.writeFileSync(lessonPath,fs.readFileSync(lessonPath,'utf8').replace('<div data-homework-response><label for="ui-design-answer">','<section class="answer" data-content-panel data-panel-title="额外核对"><h3>额外核对</h3><p>答案哨兵不应进入题干</p></section><div data-homework-response><label for="ui-design-answer">'));
  const file=pathToFileURL(lessonPath).href;
  browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});

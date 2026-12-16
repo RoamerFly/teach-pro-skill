@@ -8,7 +8,6 @@ const {spawn,execFileSync}=require('node:child_process');
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const repo=path.resolve(__dirname,'..');
-const skill=process.env.EXAMPLE_SKILL_ROOT || path.join(repo,'teach-pro');
 const python=process.env.TEACH_PRO_PYTHON || 'C:/Users/浪客飞/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe';
 const qa=path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/skill-example-qa');
 (async()=>{
@@ -25,7 +24,7 @@ const qa=path.resolve(process.env.EXAMPLE_QA_DIR || '../competition-work/skill-e
   runtime.stdout.on('data',chunk=>{text+=chunk;const match=text.match(/Course ready: (http:\/\/127\.0\.0\.1:\d+)\//);if(match){clearTimeout(timer);resolve(match[1]);}});
  });
  try {
-  execFileSync(python,['-X','utf8','-B',path.join(skill,'scripts/build_example.py'),course,'--stage','lesson'],{windowsHide:true});
+  execFileSync(python,['-X','utf8','-B',path.join(repo,'scripts/build_example.py'),course,'--stage','lesson'],{windowsHide:true});
   browser=await chromium.launch({headless:true,executablePath:process.env.TEACH_PRO_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
   const context=await browser.newContext(),errors=[],remote=[];
   await context.route('**/*',route=>{

@@ -47,6 +47,12 @@ class BuildReleaseTests(unittest.TestCase):
                 sha, name = line.split('  ',1)
                 self.assertEqual(sha, hashlib.sha256((output/name).read_bytes()).hexdigest())
 
+    def test_rejects_reintroduced_development_and_brand_assets(self):
+        for path in ('CHANGELOG.md', 'assets/teach-pro.png', 'scripts/test_scene_contracts.py',
+                     'scripts/build_example.py', 'tests/regression.py', 'references/examples/reconstructed/binary.html'):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'Repository-only file'):
+                release.validate_skill_files({**self.files, 'teach-pro/' + path: (None, b'example')})
+
     def test_import_limits_and_front_matter(self):
         entry = 'teach-pro/SKILL.md'
         base = {entry: (None, b'---\r\nname: teach-pro\r\ndescription: demo\r\n---\r\n')}

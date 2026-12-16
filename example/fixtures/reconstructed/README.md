@@ -9,7 +9,7 @@
 - binary.html：有序条件、闭区间不变式、Python 代码与单元素边界。
 - english.html：具体语境中的一般过去时与现在完成时；点读比较形式和焦点。
 
-在 Skill 目录执行：
+在仓库根目录执行以下命令。
 
 ```sh
 python scripts/build_representative_courses.py ../representative-courses

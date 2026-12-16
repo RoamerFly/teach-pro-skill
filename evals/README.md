@@ -6,11 +6,26 @@
 
 ```sh
 python -X utf8 -B -m unittest discover -s tests -p "test_*.py"
-python -X utf8 -B teach-pro/scripts/test_response_limits.py
+python -X utf8 -B tests/response_limits.py
 node --test tests/course-demo-integrity.test.cjs
 ```
 
-检查覆盖课程结构、题后输入、启动器、作答同步、上下文、流式对话、分支与附件、凭据适配、双版本打包、校验值和引用完整性。跨平台检查由 `.github/workflows/release.yml` 执行。
+检查覆盖课程结构、题后输入、启动器、作答同步、上下文、流式对话、分支与附件、凭据适配、统一安装包、校验值和引用完整性。跨平台检查由 `.github/workflows/release.yml` 执行。
+
+## 固定示例与开发工具
+
+从仓库根目录运行下列命令，输出目录需为新目录。示例由预写素材构建，用于复现页面和检查运行行为。可用环境变量 `EXAMPLE_SKILL_ROOT` 指向已解压的 `teach-pro/`，默认使用当前仓库的 Skill。
+
+```sh
+python scripts/build_example.py ../assessment --stage assessment
+python scripts/build_adaptive_example.py ../adaptive
+python scripts/build_interactive_example.py ../interactive
+python scripts/build_deep_example.py ../agent-loop
+python scripts/build_interface_course.py ../interface
+python scripts/build_representative_courses.py ../representative
+```
+
+[五门课程材料](../example/fixtures/reconstructed/README.md)和[最小页面样例](../example/fixtures/statistics/README.md)用于开发验收。维护画廊时运行 `python scripts/build_gallery.py` 会重建所选 Skill 下的展示页，提交前检查差异。
 
 ## 教学行为检查
 

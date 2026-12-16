@@ -6,7 +6,9 @@ import sys
 import tempfile
 import unittest
 
-SKILL = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / 'teach-pro'
+sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(SKILL / "scripts"))
 from learning_views import compile_views
 from local_components import assemble

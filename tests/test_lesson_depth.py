@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'teach-pro/scripts'))
 from build_deep_example import build, LESSON
 from check_course import check_course, inspect_html

@@ -2,11 +2,10 @@
 from html import escape
 import json
 import re
-from pathlib import Path
+from example_paths import SKILL
 from scene_v2 import compile_scene
 
-ROOT = Path(__file__).resolve().parents[1]
-LIB = ROOT / "template-library"
+LIB = SKILL / "template-library"
 
 
 def page(title, content, prefix="../../", styles=(), scripts=()):

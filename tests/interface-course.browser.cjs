@@ -9,7 +9,7 @@ const qa=path.resolve(process.env.INTERFACE_QA_DIR||'../competition-work/interfa
 const errors=[],remote=[],failed=[],calls=[],layouts=[];let runtime,browser;
 const mock=http.createServer((req,res)=>{let body='';req.on('data',d=>body+=d);req.on('end',()=>{calls.push(JSON.parse(body));res.setHeader('Content-Type','text/event-stream');res.end('data: '+JSON.stringify({choices:[{delta:{content:'根据你对保存流程的分析，先核对状态与反馈，再确认恢复入口。'},finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n');});});
 (async()=>{try{
- fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','teach-pro/scripts/build_interface_course.py',course],{cwd:repo,windowsHide:true});
+ fs.mkdirSync(qa,{recursive:true});execFileSync(python,['-X','utf8','-B','scripts/build_interface_course.py',course],{cwd:repo,windowsHide:true});
  runtime=spawn(python,['-X','utf8','-B','-u','serve_course.py','--session-only','--no-browser','--port','0'],{cwd:course,windowsHide:true});runtime.stderr.resume();
  const base=await new Promise((resolve,reject)=>{let log='';const timer=setTimeout(()=>reject(Error('startup timeout')),10000);runtime.stdout.on('data',d=>{log+=d;const m=log.match(/Course ready: (http:\/\/127\.0\.0\.1:\d+)\//);if(m){clearTimeout(timer);resolve(m[1]);}});runtime.once('error',reject);});
  await new Promise(r=>mock.listen(0,'127.0.0.1',r));

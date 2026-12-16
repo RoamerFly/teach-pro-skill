@@ -9,7 +9,7 @@ import re
 import tempfile
 import sys
 
-from build_example import SKILL, install_runtime, render
+from course_runtime import SKILL, install_runtime, render
 from check_course import check_course
 from portable_course import TARGETS, attach
 from launchers import FILES, host_system
