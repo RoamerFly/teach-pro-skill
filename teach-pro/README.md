@@ -8,8 +8,6 @@
 
 要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.2.3 版的历史验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
 
-本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按 1.3.0 版教学规则正文字符量加权估算，74.7% 新增、22.2% 实质改写、3.1% 语义保留。15 份运行层源码共 6,259 行，单独统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.3.2/evals/records/2026-12-12-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
-
 围绕知识选择学习方式：改变参数看规律、逐步运行看过程、对照结果找条件，或在原文中标注证据。必要讲解与示范完整保留；课堂保留题干和作答按钮，回答与反馈集中在作业大弹窗。设计与扩展见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)，可运行的四类样例见 [交互示例](./references/examples/interactive/README.md)。
 
 填写练习后直接提问，课内 AI 会结合当前课最新作答回答；修改和清空后再次提问，采用当时的页面输入。已有课程更新答疑组件后，重启课程启动器并刷新网页，继续使用原作答、聊天和模型配置。
@@ -135,3 +133,5 @@ python scripts/upgrade_assets.py <课程目录> --rollback <返回的备份ID>
 升级后重启课程服务，刷新网页并核对既有作答。旧课使用共享运行时的交互可获得相应修复。若旧课存在共享答案入口、题干缺失或反馈初态暴露等作者结构问题，备份课文后按 [练习格式](./EXERCISE-FORMAT.md) 逐题迁移，并复核正常作答、无脚本和打印。
 
 完整正式课深度示例见 [安全Agent循环](./references/examples/agent-loop/README.md)，以贯穿案例、过程记录、情境回放和一项综合作业展示充实的教学单元。
+
+[项目来源与改进说明](https://github.com/RoamerFly/teach-pro-skill/blob/main/docs/origin-and-contributions.md) · [上游 MIT 许可](./UPSTREAM-LICENSE)

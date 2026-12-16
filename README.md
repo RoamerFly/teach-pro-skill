@@ -1,14 +1,94 @@
 # 学途智伴 · Teach Pro
 
-**1.3.2 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2) · [已有课程升级](#已有课程升级)
+**让 AI 把你想学的内容做成一门能接着学的课。**
 
-学途智伴是一套自适应教学 Skill。说出想学的主题，教学 Agent 会根据你的基础设计路线，生成带图解和实验的网页教材。下次继续时，它会读取本地作答和疑难记录，安排新课或补讲。
+学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
 
-学途智伴以 [mattpocock/skills](https://github.com/mattpocock/skills) 中的 [teach Skill](https://github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach) 为基座，沿用目标驱动、逐课生成 HTML 和根据学习记录续课的思路。我们根据**入门诊断、先修知识和实际作答**安排课程，用正式课推进主线，用补充课讲透难点，并实现了**可扩展的交互实验、本地作答同步和课内 AI 答疑**。
+[下载 1.3.2 正式版](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [快速开始](#快速开始) · [在线体验一门课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/) · [观看操作演示](https://roamerfly.github.io/teach-pro-skill/#video) · [已有课程升级](#已有课程升级)
 
-**改写规模**　将 1.3.0 的 24 份教学规则文档与基座逐段对照，按正文字符量加权估算，**74.7% 新增、22.2% 实质改写、3.1% 语义保留**。翻译和同义改述计入保留。另有 15 份运行层源码，共 6,259 行，单独统计。[逐项对照与复算方法](./evals/records/2026-12-12-upstream-content-comparison.md) · [1.2.2 历史对照](./evals/records/2026-12-04-upstream-content-comparison.md) · [上游 MIT 许可](./teach-pro/UPSTREAM-LICENSE)
+## 从一句话开始
 
-**1.3.2 更新**　Windows x64 课程可自带 Python，换机后完整解压即可启动。启动器会跳过已失效的旧环境，修复 `No Python at` 报错。[已有课程如何迁移](#已有课程升级) · [查看更新说明](./docs/releases/1.3.2.md)
+> 我想学统计学，读懂校园消费调查。我会四则运算，每周有两小时，喜欢先看图再算。
+
+1. **找到起点。** 教学 Agent 先了解你会什么，再安排学习路线。第一课从四个人的消费金额讲起。10、20、30、100 元这四个数的均值是 40 元，中位数是 25 元。
+2. **边看边试。** 把 100 元改成 1,000 元，中位数仍是 25 元。保留原来的四个人，再加一位消费 1,000 元的同学，中位数却变成了 30 元。看一眼排序图，就能找到这两次排在中间的数。
+3. **带着作答提问。** 写下自己的解释，再点「问 AI」追问「为什么加一个人，结果就变了？」启用课内答疑后，模型能结合当前教材和刚填的答案回应。
+4. **按表现续课。** 下次回到课程目录，告诉 Agent「继续上课」。它会读取已同步的记录，决定哪些内容可以加快，哪些值得换个例子再讲一遍。
+
+| 同一节课的两种作答 | 接下来怎么教 |
+| --- | --- |
+| 能解释替换和新增怎样影响中间位置 | 第二课用点图比较消费的分散程度，减少计算提示，换一组数据让你独立判断。 |
+| 算对了原题，却认为再加一个大数也一定不影响中位数 | 增加一节补充课，用奇偶两组数据对照。第二课照常推进，并把计算过程拆开示范。 |
+
+这是[校园消费统计案例](./teach-pro/references/examples/statistics-adaptive/README.md)里的两组模拟作答。**正式课推进学习主线，同一课可以有多节补充课**，分别回应不同疑问，按需选读。
+
+## 你可以怎样用它
+
+| 想做什么 | 可以直接这样说 |
+| --- | --- |
+| 系统学一门课 | 从零开始教我高等数学，先讲函数、极限与连续，做成一本能按顺序读的网页教材。 |
+| 精读资料 | 带我读这篇论文，按原文顺序讲解关键图表，把每个结论对应到文中的证据。 |
+| 长期跟课 | 我每天有一小时，想系统学习交互设计。今天先学第一课，以后根据我的练习继续。 |
+| 解决疑问 | 为什么有的程序关窗后还在下载？用一个能操作的例子讲清隐藏窗口和退出应用的区别。 |
+| 备考训练 | 按这份考试范围带我复习，把做错的题换个条件，再让我试一次。 |
+| 项目实践 | 带我做一个记账工具。先演示怎样录入一笔支出，再教我检查月度统计是否正确。 |
+
+[试一试按钮的不同操作](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [体验关窗与后台下载](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) · [查看高数学习全过程](./example/calculus/README.md)
+
+## 快速开始
+
+### 安装 Skill
+
+任选一种方式安装。升级前请备份原 Skill 和课程目录。
+
+**下载正式版**　解压 [1.3.2 安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip)，将包含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent，或复制到它的技能目录。
+
+**命令行安装**　在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的环境中安装 Node.js 22.20+，运行以下命令并选择目标 Agent。
+
+```sh
+npx skills add RoamerFly/teach-pro-skill --skill teach-pro
+```
+
+**让 AI 帮你安装**　把这段话发给能操作本地文件和执行命令的 Agent。
+
+```text
+帮我安装“学途智伴”Skill。仓库是 https://github.com/RoamerFly/teach-pro-skill，技能目录是 teach-pro/。安装到当前 Agent 的技能目录后，请确认能识别和调用 teach-pro。
+```
+
+### 创建课程
+
+在一个可以保存文件的目录中启用「学途智伴」，选用上面的示例，或者只说一句话。
+
+```text
+我想学习大学课程：高等数学。
+```
+
+只给出学科时，Agent 会询问影响教学起点的目标与基础。已经想好学习范围、时间或希望做出的成果，也可以一起说清楚。
+
+### 运行课程
+
+**Windows x64 便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
+
+| 平台 | 启动方式 |
+| --- | --- |
+| Windows | 双击 `start-course.cmd` |
+| macOS | 双击 `start-course.command` |
+| Linux | 运行 `sh start-course.sh` |
+
+直接阅读或操作教材，打开 `index.html` 即可。**要接着学**，请用启动脚本打开课程，作答、疑难和聊天会保存到课程目录。换到新会话后，让教学 Agent 打开同一目录，告诉它「根据我的作答继续下一课」。
+
+## 一门课里有什么
+
+- **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[体验四类交互](./teach-pro/references/examples/interactive/README.md) · [浏览图解示例](./teach-pro/template-library/showcases/README.md)
+- **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看完整课节](./teach-pro/references/examples/agent-loop/README.md)
+- **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
+- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[查看实测范围](./docs/releases/1.2.3.md)
+
+### 工作流程
+
+教学 Agent 负责规划、生成和续课。课程网页负责展示、练习和记录，选配的答疑模型负责课内讨论。即使暂时没有配置答疑模型，也可以在本地学习和保存作答。
+
+![学途智伴工作流程架构：学员、教学 AI、网页课程、本地学习记录与续课相互连接](./example/showcase/assets/workflow.png)
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
@@ -17,6 +97,16 @@
 [![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
 **[第 1 课 · 按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)**　试试分裂按钮和菜单按钮，看看点左侧是直接保存，还是展开选项。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
+
+| [第 11 课 · 退出交互](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
+| --- | --- |
+| [![模拟关窗，选择隐藏、退出或取消，比较下载进度](./docs/handbook/studio-scene11.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [![在时间轴上对比缓出和弹簧回弹，观察圆点是否越过终点](./docs/handbook/studio-scene15.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
+| 选择隐藏，模拟经过一秒，再从托盘恢复。 | 拖动时间轴，比较哪种效果适合精确刻度。 |
+
+还可以试试[抽屉与模态框](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0006-overlays.html#more)、[对话分支与停止生成](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0018-assistant-ui.html#try-assistant-ui)和[批量改名与部分失败重试](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0019-handoff.html#try-handoff)。
+
+<details>
+<summary>展开更多实拍与在线实验，查看按钮、复杂组件、开源组件库对照和视觉特效</summary>
 
 [![第一课的分裂按钮、菜单按钮和图标按钮，配有用途和开发例句](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
 
@@ -40,121 +130,28 @@
 | [![切换五种渐变路径，移动色标观察过渡位置](./docs/handbook/studio-lab-gradients.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0014-s01-gradients.html#try-gradients) | [![调节液面高度并切换软团外框，比较两层运动](./docs/handbook/studio-lab-liquid.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-s02-liquid.html#try-liquid) |
 | 试试把线性渐变换成锥形渐变，观察颜色如何绕中心排列。 | 调到 42%，切换软团并播放。留意外框、液面和读数分别怎样变化。 |
 
-| [第 11 课 · 退出交互](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
-| --- | --- |
-| [![模拟关窗，选择隐藏、退出或取消，比较下载进度](./docs/handbook/studio-scene11.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [![在时间轴上对比缓出和弹簧回弹，观察圆点是否越过终点](./docs/handbook/studio-scene15.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
-| 选择隐藏，模拟经过一秒，再从托盘恢复。 | 拖动时间轴，比较哪种效果适合精确刻度。 |
-
-还可以试试[抽屉与模态框](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0006-overlays.html#more)、[对话分支与停止生成](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0018-assistant-ui.html#try-assistant-ui)和[批量改名与部分失败重试](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0019-handoff.html#try-handoff)。
+</details>
 
 截图来自 Chrome 实际运行页面。操作在网页内模拟，示例不会修改你的文件。在线版支持浏览器作答和组合需求，离线课程包另有本地同步与可选课内答疑。[查看展示源码](./example/showcase/modern-ui-ux-handbook/)
-
-## 用途与价值
-
-**六种学习方式，一个安装包。** 从零系统学习、逐章精读文档、长期跟课、解决具体疑问、备考训练和项目实践都可以直接用自然语言发起。课程把图解、参数实验、练习和课内答疑放在一起，下一次学习可以接着本地记录继续。
-
-课程面向 Windows、Linux 和 macOS 桌面浏览器。全屏阅读时可收起目录与顶部工具栏，左右分屏时可一边看讲解一边操作。支持浏览器缩放、键盘操作和深浅主题。[查看功能基线的实测环境与验证范围](./docs/releases/1.2.3.md)。
-
-系统学习需要持续回答：已经能够完成什么、哪些问题尚未解决、下一步应该学什么。课程、笔记、练习与 AI 对话分散时，学习者还需自行整理进度、重建上下文和安排课程。
-
-学途智伴将评估、逐课讲解、作答与续课组织在同一个课程工作区，让下一次教学接着上一次的实际表现推进。
-
-- **接续学习**：本地保存目标、课程状态与学习记录，新会话读取后继续教学。
-- **按表现安排下一步**：结合解释、应用、迁移和疑难调整目标、难度与练习支架。
-- **主线与难点协同**：正式课推进新目标，独立补充课处理具体难点，分别记录。
-
-学习者主要负责阅读、作答和提问，教学 AI 维护路线与进度，减少反复说明背景和自行编排课程的负担。
-
-## 工作流程
-
-访谈与评估确定起点，网页课程承载讲解与练习，本地记录连接前后两次教学。学员请求继续时，教学 AI 读取作答与疑难，安排下一节正式课及按需补充课。
-
-![学途智伴工作流程架构：学员、教学 AI、网页课程、本地学习记录与续课相互连接](./example/showcase/assets/workflow.png)
-
-Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成与续课，课内答疑模型负责当前课的讨论。
-
-## 核心特性
-
-例如，学员能说出“托盘菜单”，却把“隐藏窗口”和“退出应用”混为一谈。续课时可以用[下载器关窗演示](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing)核对任务进度，再进入暂停、重试和断点续传。
-
-- **自适应教学**：建立学员画像与学习路线，依据学习证据选择下一课。
-- **主线与补充**：每次续课推进一节正式课。同一课可配多节补充课，按独立难点和扩展主题安排，作答与聊天分开保存。
-- **完整课节**：以一项核心能力串起机制、推导、完整示范、交互和应用。[安全Agent循环示范](./teach-pro/references/examples/agent-loop/README.md)。
-- **图解教学**：根据知识关系选择静态图、参数实验或逐步演示，可复用、改编、组合已有组件，也可为当前课程编写专属组件。
-- **交互式理解**：参数实验、逐步演示、对照与原文标注服务不同知识；支持回退、复位和静态讲解。题目旁一键打开作业弹窗，作答状态自动更新。[运行交互样例](./teach-pro/references/examples/interactive/README.md)。
-- **舒适阅读**：居中单栏与连续阅读背景，穿插图解、代码和局部交互；同色系导航、顶部与正文建立层次，侧栏和顶部可独立收起，返回与换课保持状态。
-- **资源导学**：精选一手阅读与视频，标明学习位置、用途和任务。
-- **本地学习记录**：自动保存作答、疑难与聊天，供课程生成 AI 参考。
-- **课内 AI 答疑**：冻结标题栏一键打开大弹窗，紧凑输入、真实流式回复、多轮交流与 Markdown 排版。
-
-## 快速开始
-
-### 安装 Skill
-
-下载 [1.3.2 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
-
-**快速安装**
-
-在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的 Agent 环境中，安装 Node.js 22.20+ 后运行：
-
-```sh
-npx skills add RoamerFly/teach-pro-skill --skill teach-pro
-```
-
-按提示选择目标 Agent，默认安装到当前项目。
-
-**让 AI 帮你安装**
-
-也可以向具备文件操作与命令执行能力的 AI 发送：
-
-```text
-帮我安装“学途智伴”Skill 的当前统一版，仓库地址是 https://github.com/RoamerFly/teach-pro-skill，技能目录是 teach-pro/。请安装到当前 Agent 的技能目录，并确认可以识别和调用 teach-pro。
-```
-
-### 创建课程
-
-在对话中选择“学途智伴”技能，直接说出想学的内容：
-
-```text
-我想学习大学课程：高等数学。
-```
-
-只给出学科时，Skill 会询问影响起点的目标与基础；明确要求从零系统讲懂时，直接交付连贯教程。已有明确目标和基础时，也可以一并说明。
-
-在课程网页中学习、作答和提问；需要继续时，回到课程工作区请求下一课。教学 Agent 会读取已同步的学习记录，处理疑难并调整后续课程。
-
-### 运行课程
-
-**Windows x64 便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
-
-| 平台 | 启动方式 |
-| --- | --- |
-| Windows | 双击 `start-course.cmd` |
-| macOS | 双击 `start-course.command` |
-| Linux | 运行 `sh start-course.sh` |
-
-启动后，作答和聊天会保存到课程目录。直接打开 `index.html` 可静态阅读；自动文件保存与 AI 答疑需要本地服务。
 
 ## 更多课程示例
 
 [在线课程与操作演示](https://roamerfly.github.io/teach-pro-skill/) · [课程构建与验收](./teach-pro/AUTHORING.md)
 
-[校园消费统计自适应案例](./teach-pro/references/examples/statistics-adaptive/README.md)展示同一首课的两组模拟作答，以及对应的支持调整与正式／补充交付。在 Skill 根目录运行 `python scripts/build_adaptive_example.py <新目录>`，即可查看完整图解、练习、资源导学和决策依据；这是可复现教学案例，不是模型现场生成。
+- [校园消费统计](./teach-pro/references/examples/statistics-adaptive/README.md)提供上文两种作答的完整教材和续课依据。在 Skill 根目录运行 `python scripts/build_adaptive_example.py <新目录>` 可重现预先编写的案例。
+- [高等数学](./example/calculus/README.md)来自 TeleAgent 的真实运行，展示零基础访谈、网页学习、作答与正式课、补充课接续。
+- [交互设计](./teach-pro/references/examples/interface-design/README.md)提供可操作的搜索原型和表单保存示例，带你分析目标、操作、状态、反馈与恢复。
+- [智鉴 Agent](./example/agent-security/README.md)包含入门评估、三节正式课、一节补充课与一手阅读中心。示例采用合成学习场景，内容经人工校核。
 
-[比赛 Demo：智鉴 Agent](./example/agent-security/README.md) 包含入门评估、三节正式课、一节关联补充课、一手阅读中心与统一模型设置。展示主线推进、按需补充与本地学习记录的衔接。
+<details>
+<summary>查看智鉴 Agent 的本地启动方式及 1.2.2 历史界面</summary>
 
 ```sh
 git clone --depth 1 https://github.com/RoamerFly/teach-pro-skill.git
 cd teach-pro-skill/example/agent-security
 ```
 
-随后使用对应平台的启动器打开课程。示例采用合成学习场景，内容经人工校核。
-
-[高等数学课程示例](./example/calculus/README.md) 来自 TeleAgent 的真实运行，展示零基础访谈、网页学习、作答与正式课、补充课接续。
-
-[交互设计课程示例](./teach-pro/references/examples/interface-design/README.md)围绕目标、操作、状态、反馈与恢复建立分析框架，配有本地搜索原型、表单保存带读与跨场景比较。学习路线覆盖交互原理、常见模式、任务组织与案例分析。
-
-## 智鉴 Agent · 历史界面预览
+进入示例目录后，用对应平台的启动器打开课程。
 
 ### 图解与练习
 
@@ -187,6 +184,8 @@ cd teach-pro-skill/example/agent-security
 </details>
 
 [观看完整操作演示](https://roamerfly.github.io/teach-pro-skill/#video) · [下载课程与 Skill](https://roamerfly.github.io/teach-pro-skill/#experience)
+
+</details>
 
 ## AI 答疑与本地保存
 
@@ -239,6 +238,16 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 更新后重启课程服务并刷新页面。
 
+## 文档与反馈
+
+- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./teach-pro/CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
+- [Skill 使用说明](./teach-pro/README.md) · [1.3.2 全部功能与用法](./docs/releases/1.3.2.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
+- [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/LOCAL-SYNC-SPEC.md) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
+- [评测方案与合成案例](./evals/README.md) · [历史实施记录](./IMPLEMENTATION-REPORT.md) · [历史测试与截图](./TEST-REPORT.md)
+
+<details>
+<summary>开发者资料 · 目录结构与构建发布</summary>
+
 ## 项目结构
 
 ```text
@@ -252,7 +261,7 @@ tests/         运行、页面与发布回归检查
 
 ## 构建与发布
 
-从当前 Git 提交构建唯一的统一 Skill 包：
+在仓库根目录运行以下命令，从当前 Git 提交构建 Skill 包。
 
 ```sh
 python scripts/build_release.py dist --ref HEAD --extract
@@ -264,19 +273,6 @@ python scripts/build_release.py dist --ref HEAD --extract
 
 正式发布需项目负责人授权。确认版本、回归结果和安装包摘要后，GitHub Release 只上传核验过的 Skill ZIP，或手动运行发布工作流并显式启用 publish。推送代码或标签不会自动发布。
 
-## 文档与反馈
-
-- [Skill 使用说明](./teach-pro/README.md)
-- [1.3.2 全部功能与用法](./docs/releases/1.3.2.md)
-- [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
-- [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
-- [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)
-- [AI 答疑规范](./teach-pro/LOCAL-TUTOR-SPEC.md)
-- [评测方案与合成案例](./evals/README.md)
-- [更新记录](./teach-pro/CHANGELOG.md)
+</details>
 
 由 [RoamerFly](https://github.com/RoamerFly) 维护。问题反馈与改进建议请提交 [Issue](https://github.com/RoamerFly/teach-pro-skill/issues)。
-
-**教学视觉决策。** 新课、精读和续课先确定需要看见的对象、变化与不变量，再决定使用正文、静态示范或互动。按需查阅[开放式设计索引](teach-pro/template-library/INDEX.md)，可复用、改造、组合或直接创作课程局部图解。用可核算的状态检查图、读数与解释，正文保留完整推理。
-
-图解支持连续参数、多视图联动和课程自定义组件。示范可离线打开，旧课按原作答键继续学习。[浏览精品图解](teach-pro/template-library/showcases/README.md) · [历史实施记录](IMPLEMENTATION-REPORT.md) · [历史测试与截图](TEST-REPORT.md)

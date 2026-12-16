@@ -7,19 +7,32 @@ ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
 
 class ReadmeVisualTests(unittest.TestCase):
-    def test_upstream_credit_and_comparison_are_visible_in_intro(self):
-        intro = README.partition('\n## ')[0]
-        visible = re.sub(r'<details\b[^>]*>.*?(?:</details>|\Z)', '', intro, flags=re.I | re.S)
-        self.assertIn('github.com/mattpocock/skills/', visible)
-        self.assertIn('/skills/productivity/teach', visible)
-        self.assertIn('upstream-content-comparison.md', visible)
-        for category in ('新增', '实质改写', '语义保留'):
-            self.assertRegex(visible, rf'\d+(?:\.\d+)?%\s*{category}')
+    def test_skill_intro_and_dedicated_project_history(self):
+        path = 'docs/origin-and-contributions.md'
+        visible = re.sub(r'<details\b[^>]*>.*?(?:</details>|\Z)', '', README, flags=re.I | re.S)
+        self.assertIn('自适应教学 Skill', visible.partition('\n## ')[0])
+        self.assertIn(f'](./{path})', visible)
+        package_readme = (ROOT / 'teach-pro/README.md').read_text(encoding='utf-8')
+        self.assertIn(f'github.com/RoamerFly/teach-pro-skill/blob/main/{path}', package_readme)
+        for intro in (README, package_readme):
+            self.assertNotIn('upstream-content-comparison', intro)
+            self.assertNotIn('74.7%', intro)
+        history = (ROOT / path).read_text(encoding='utf-8')
+        self.assertIn('github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach', history)
+        self.assertIn('](../teach-pro/UPSTREAM-LICENSE)', history)
+        for date in ('2026-12-04', '2026-12-12'):
+            for ext in ('md', 'json'):
+                self.assertIn(f'](../evals/records/{date}-upstream-content-comparison.{ext})', history)
+        row = next(line for line in history.splitlines() if line.startswith('| [1.3.0]'))
+        self.assertIn('74.7% | 22.2% | 3.1%', row)
+        self.assertIn('新增 | 实质改写 | 语义保留', history)
 
     def test_all_local_links_and_images_exist(self):
-        for target in re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)\)', README):
-            if ':' not in target and not target.startswith('#'):
-                self.assertTrue((ROOT / target.split('#', 1)[0]).exists(), target)
+        for page in ('README.md', 'docs/origin-and-contributions.md', 'teach-pro/README.md'):
+            source = ROOT / page
+            for target in re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)\)', source.read_text(encoding='utf-8')):
+                if ':' not in target and not target.startswith('#'):
+                    self.assertTrue((source.parent / target.split('#', 1)[0]).exists(), f'{page}: {target}')
 
     def test_showcase_images_have_descriptive_alt_text(self):
         images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', README)
