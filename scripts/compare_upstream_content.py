@@ -15,7 +15,7 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RECORD = ROOT / 'evals/records/2026-11-29-upstream-content-comparison.json'
+DEFAULT_RECORD = ROOT / 'evals/records/upstream-content-comparison.json'
 OMIT = {'README.md', 'CHANGELOG.md', 'VERSION.md'}
 CATEGORIES = ('added', 'rewritten', 'retained')
 

@@ -1,4 +1,5 @@
 """Check repository README presentation without changing teaching resources."""
+import json
 from pathlib import Path
 import re
 import unittest
@@ -7,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
 
 class ReadmeVisualTests(unittest.TestCase):
-    def test_skill_intro_and_dedicated_project_history(self):
+    def test_skill_intro_and_current_contributions(self):
         path = 'docs/origin-and-contributions.md'
         visible = re.sub(r'<details\b[^>]*>.*?(?:</details>|\Z)', '', README, flags=re.I | re.S)
         self.assertIn('自适应教学 Skill', visible.partition('\n## ')[0])
@@ -16,16 +17,27 @@ class ReadmeVisualTests(unittest.TestCase):
         self.assertIn(f'github.com/RoamerFly/teach-pro-skill/blob/main/{path}', package_readme)
         for intro in (README, package_readme):
             self.assertNotIn('upstream-content-comparison', intro)
-            self.assertNotIn('74.7%', intro)
-        history = (ROOT / path).read_text(encoding='utf-8')
-        self.assertIn('github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach', history)
-        self.assertIn('](../teach-pro/UPSTREAM-LICENSE)', history)
-        for date in ('2026-12-04', '2026-12-12'):
-            for ext in ('md', 'json'):
-                self.assertIn(f'](../evals/records/{date}-upstream-content-comparison.{ext})', history)
-        row = next(line for line in history.splitlines() if line.startswith('| [1.3.0]'))
-        self.assertIn('74.7% | 22.2% | 3.1%', row)
-        self.assertIn('新增 | 实质改写 | 语义保留', history)
+            self.assertNotIn('语义保留', intro)
+        overview = (ROOT / path).read_text(encoding='utf-8')
+        self.assertIn('github.com/mattpocock/skills/tree/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach', overview)
+        self.assertIn('](../teach-pro/UPSTREAM-LICENSE)', overview)
+        record = 'evals/records/upstream-content-comparison.json'
+        self.assertIn(f'](../{record})', overview)
+        data = json.loads((ROOT / record).read_text(encoding='utf-8'))
+        version_file = (ROOT / 'teach-pro/VERSION.md').read_text(encoding='utf-8')
+        version = re.search(r'Version: (\S+)', version_file).group(1)
+        self.assertEqual(data['project']['ref'], f'v{version}')
+        self.assertEqual(set(re.findall(r'\b\d+\.\d+\.\d+\b', overview)), {version})
+        self.assertIn(f"/tree/{data['project']['commit']}/teach-pro", overview)
+        self.assertEqual(overview.count('upstream-content-comparison'), 1)
+        rows = data['units']['project']
+        total = sum(unit['normalized_characters'] for unit in rows)
+        self.assertIn(f'{total:,} 个有效字符', overview)
+        for label, category in [('新增', 'added'), ('实质改写', 'rewritten'), ('语义保留', 'retained')]:
+            sizes = [u['normalized_characters'] for u in rows if u['category'] == category]
+            share = 100 * sum(sizes) / total
+            self.assertIn(f'| {label} | {len(sizes)} | {sum(sizes):,} | **{share:.2f}%** |', overview)
+        self.assertIn(f"{sum(data['runtime']['by_file'].values()):,} 行", overview)
 
     def test_all_local_links_and_images_exist(self):
         for page in ('README.md', 'docs/origin-and-contributions.md', 'teach-pro/README.md'):

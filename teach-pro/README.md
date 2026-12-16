@@ -6,7 +6,7 @@
 
 如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。Windows x64 便携课程自带 Python。其他课程的本地服务使用 Python 3.10 或更高版本。
 
-要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.2.3 版的历史验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
+要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看桌面使用与升级说明](https://github.com/RoamerFly/teach-pro-skill/blob/v1.3.2/docs/releases/1.3.2.md#桌面使用与升级)。
 
 围绕知识选择学习方式：改变参数看规律、逐步运行看过程、对照结果找条件，或在原文中标注证据。必要讲解与示范完整保留；课堂保留题干和作答按钮，回答与反馈集中在作业大弹窗。设计与扩展见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)，可运行的四类样例见 [交互示例](./references/examples/interactive/README.md)。
 

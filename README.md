@@ -82,7 +82,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 - **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[体验四类交互](./teach-pro/references/examples/interactive/README.md) · [浏览图解示例](./teach-pro/template-library/showcases/README.md)
 - **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看完整课节](./teach-pro/references/examples/agent-loop/README.md)
 - **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
-- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[查看实测范围](./docs/releases/1.2.3.md)
+- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.2.md#桌面使用与升级)
 
 ### 工作流程
 
@@ -144,7 +144,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 - [智鉴 Agent](./example/agent-security/README.md)包含入门评估、三节正式课、一节补充课与一手阅读中心。示例采用合成学习场景，内容经人工校核。
 
 <details>
-<summary>查看智鉴 Agent 的本地启动方式及 1.2.2 历史界面</summary>
+<summary>查看智鉴 Agent 的本地启动方式和示例截图</summary>
 
 ```sh
 git clone --depth 1 https://github.com/RoamerFly/teach-pro-skill.git
@@ -155,7 +155,7 @@ cd teach-pro-skill/example/agent-security
 
 ### 图解与练习
 
-以下为 **1.2.2 历史界面截图**。统一编号的课程导航、带课号的冻结标题栏与居中阅读区围绕当前目标组织；图解穿插讲解，题旁入口打开作业弹窗，理解后留下作答记录。
+以下截图来自智鉴 Agent 示例课程，界面以实际安装的课程为准。左侧目录用于切换课节，正文穿插图解，点击题旁按钮即可打开作业弹窗。
 
 ![智鉴 Agent 第一课实录：左侧课程导航、顶部课内答疑入口与消息流程图解](./example/showcase/assets/course-preview.png)
 
@@ -164,7 +164,7 @@ cd teach-pro-skill/example/agent-security
 
 题干与回答放在同一工作区，左侧切换题目，课堂保留简洁的作答入口。下图填写了模拟学员的解释，展示作答后的实际界面。
 
-![1.2.2 本课作业实录：完整题干、模拟学员回答和左侧题目切换](./example/showcase/assets/homework-preview.png)
+![智鉴 Agent 本课作业实录：完整题干、模拟学员回答和左侧题目切换](./example/showcase/assets/homework-preview.png)
 
 </details>
 
@@ -243,7 +243,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 - [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./teach-pro/CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
 - [Skill 使用说明](./teach-pro/README.md) · [1.3.2 全部功能与用法](./docs/releases/1.3.2.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
 - [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/LOCAL-SYNC-SPEC.md) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
-- [评测方案与合成案例](./evals/README.md) · [历史实施记录](./IMPLEMENTATION-REPORT.md) · [历史测试与截图](./TEST-REPORT.md)
+- [评测方案与合成案例](./evals/README.md)
 
 <details>
 <summary>开发者资料 · 目录结构与构建发布</summary>
