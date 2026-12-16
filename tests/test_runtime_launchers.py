@@ -1,4 +1,4 @@
-"""Exercise the shipped launcher with the interpreter running this test suite."""
+"""Exercise the generated launcher with the interpreter running this test suite."""
 import json
 import os
 from pathlib import Path
@@ -13,13 +13,17 @@ import venv
 ASSETS = Path(__file__).resolve().parents[1] / 'teach-pro/assets'
 
 
+sys.path.insert(0, str(ASSETS.parent / 'scripts'))
+import launchers
+
+
 class RuntimeLauncherTests(unittest.TestCase):
     def test_current_python_starts_course_and_preserves_arguments(self):
-        launchers = ('start-course.cmd',) if os.name == 'nt' else ('start-course.sh', 'start-course.command')
-        for name in launchers:
+        entries = ('start-course.cmd',) if os.name == 'nt' else ('start-course.sh', 'start-course.command')
+        for name in entries:
             with self.subTest(launcher=name), tempfile.TemporaryDirectory(prefix='teach-launcher-') as temporary:
                 course = Path(temporary)
-                shutil.copyfile(ASSETS / name, course / name)
+                launchers.write_entry(course, next(k for k, v in launchers.FILES.items() if v == name))
                 (course / 'serve_course.py').write_text(
                     'import json, sys\nfrom pathlib import Path\n'
                     'Path("launch.json").write_text(json.dumps({"version": list(sys.version_info[:2]), '

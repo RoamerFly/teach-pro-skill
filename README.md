@@ -71,7 +71,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 ### 运行课程
 
-**Windows x64 便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
+**三端便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
 
 | 平台 | 启动方式 |
 | --- | --- |
@@ -150,31 +150,33 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 本地服务仅面向单用户本机使用。课内答疑与课程生成相互独立，更新 Skill 不会自动更新已生成的课程。
 
-Windows x64 便携课程已包含密钥存储依赖。系统版启动器自动检查，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
+便携课程包含密钥存储依赖。记住密钥还需要新电脑的系统凭据服务。系统版启动器自动检查，首次缺少时联网安装到课程专用 `.teach-runtime/`，准备完成后直接打开课程；后续启动复用环境，不改全局 Python，无需手动安装参数。准备失败仍可阅读，取消记住选项可使用会话答疑；离线启动可加 `--session-only` 跳过准备。
 
 ## 已有课程升级
 
-### 给 Windows x64 课程补齐便携环境
+### 给已有课程补齐便携环境
 
 升级 Skill 后，已生成的课程仍保留原来的启动文件。如果换机时遇到 `No Python at`，请先备份课程，在有 Python 3.10+ 的电脑上进入新版 `teach-pro/` 目录，运行下面的命令。将引号中的路径换成包含 `index.html` 的课程目录。
 
 ```sh
-python -B scripts/portable_windows.py "课程目录"
+python -B scripts/portable_course.py "课程目录"
 ```
 
-1. 工具为标准课程添加 `.teach-portable/` 并更新 Windows 启动器，保留教材、作答和服务脚本。遇到自定义启动器或已有便携目录时，工具会停下提示检查。
+1. 工具为标准课程添加 `.teach-portable/` 并按本机系统生成或更新对应的启动入口，保留教材、作答和服务脚本。遇到自定义启动器或已有便携目录时，工具会停下提示检查。
 2. 关闭课程服务，复制课程目录，确认带上 `.teach-portable/`。跳过旧的 `.teach-runtime/`。个人换机前可另行导出浏览器学习记录，分享给别人时移除个人作答、聊天和模型设置。
-3. 在新电脑完整解压，双击 `start-course.cmd`。保存的密钥绑定原设备与课程位置，使用在线答疑时请重新配置。
+3. 同系统、同架构的新电脑上完整解压，运行上表对应入口。macOS 和 Linux 建议用 tar 保留执行权限。保存的密钥绑定原设备与课程位置，使用在线答疑时请重新配置。
 
 ### 生成新课时选择环境
 
-Windows 上的标准构建命令默认尝试准备便携版。首次构建下载约 12.8 MB，校验后缓存。便携环境每门课约占 25 MB，压缩后约 13 MB，所有课节共用。Skill 安装包只包含准备工具。
+Agent 根据目标电脑选择[启动模板](./teach-pro/templates/launchers.md)，只在课程中生成对应入口。Skill 安装包保留 Markdown 模板和 Python 工具。每门课程共用一份运行环境，首次下载后校验并缓存。
 
 | 选项 | 适用场景 |
 | --- | --- |
-| `--runtime auto` | 默认模式。在 Windows 上尝试准备便携环境，准备失败时提示并使用系统 Python。 |
-| `--runtime windows-x64` | 目标电脑没有 Python 或需要离线启动。便携环境准备失败时停止构建。 |
-| `--runtime system` | 使用本机 Python 3.10+，适合已有环境或纯网页展示。macOS 和 Linux 默认使用此方式。 |
+| `--runtime auto` | 默认模式。按本机系统和架构尝试准备便携环境，准备失败时提示并使用系统 Python。 |
+| `--runtime windows-x64` | Windows x64，严格要求便携环境。 |
+| `--runtime macos-arm64` / `macos-x64` | macOS Apple 芯片 / Intel，在对应平台准备。 |
+| `--runtime linux-arm64` / `linux-x64` | Linux ARM64 / x86-64，要求 glibc 2.28+。 |
+| `--runtime system` | 使用本机 Python 3.10+，适合已有环境或纯网页展示。 |
 
 [查看构建命令、离线缓存与换机验证](./teach-pro/AUTHORING.md#换机与离线启动)
 

@@ -43,7 +43,7 @@ def check_member(name, data):
     if (not name or path.is_absolute() or '..' in path.parts or '\\' in name or '\x00' in name
             or re.match(r'^[A-Za-z]:', name) or FORBIDDEN.intersection(path.parts)
             or any(part.startswith('.env') for part in path.parts)
-            or path.suffix.lower() in {'.pyc', '.pyo', '.key', '.pem'}):
+            or path.suffix.lower() in {'.pyc', '.pyo', '.key', '.pem', '.bat', '.cmd', '.sh', '.command', '.ps1'}):
         raise ValueError('Excluded archive path: ' + name)
     if SECRET.search(data):
         raise ValueError('Credential-like content in: ' + name)

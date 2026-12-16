@@ -1,0 +1,50 @@
+name: Portable course migration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teach-pro/**'
+      - 'tests/portable_migration.py'
+      - '.github/workflows/portable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -X utf8 -B tests/portable_migration.py build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: course-${{ matrix.os }}
+          path: course.tar.gz
+          compression-level: 0
+          retention-days: 1
+  restore:
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: course-${{ matrix.os }}
+      - run: python -X utf8 -B tests/portable_migration.py verify

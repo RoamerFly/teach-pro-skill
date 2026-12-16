@@ -13,7 +13,8 @@ import venv
 
 SKILL = Path(__file__).resolve().parents[1] / 'teach-pro'
 sys.path.insert(0, str(SKILL / 'scripts'))
-import portable_windows as portable
+import portable_course as portable
+import launchers
 from render_planned_course import render_with_report
 
 
@@ -39,8 +40,9 @@ class PortableCourseTests(unittest.TestCase):
             python.write_text('#!/bin/sh\nexit 97\n', 'ascii')
             python.chmod(0o755)
             launches = [['sh', 'start-course.sh'], ['sh', 'start-course.command']]
-        for name in ('serve_course.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
-            shutil.copyfile(SKILL / 'assets' / name, self.course / name)
+        shutil.copyfile(SKILL / 'assets/serve_course.py', self.course / 'serve_course.py')
+        for system in launchers.FILES:
+            launchers.write_entry(self.course, system)
         env = dict(os.environ, PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ['PATH'])
         for cmd in launches + [[sys.executable, 'serve_course.py']]:
             with self.subTest(cmd=cmd):
@@ -78,16 +80,18 @@ class PortableCourseTests(unittest.TestCase):
     def test_existing_course_preserves_custom_launcher_and_portable_install(self):
         render_with_report(self.source, self.course, runtime='system')
         f = self.course / 'start-course.cmd'
+        if not f.exists():
+            launchers.write_entry(self.course, 'windows')
         original = f.read_bytes()
         f.write_bytes(b'custom command')
         with self.assertRaisesRegex(ValueError, 'Custom launcher'):
-            portable.add_to_existing(self.course)
+            portable.add_to_existing(self.course, target='windows-x64')
         self.assertEqual(f.read_bytes(), b'custom command')
         f.write_bytes(original)
         runtime = self.course / '.teach-portable'
         runtime.mkdir()
         with self.assertRaises(FileExistsError):
-            portable.add_to_existing(self.course)
+            portable.add_to_existing(self.course, target='windows-x64')
         self.assertEqual(f.read_bytes(), original)
 
     def test_cache_must_be_outside_output(self):

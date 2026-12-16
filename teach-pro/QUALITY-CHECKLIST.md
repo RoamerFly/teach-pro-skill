@@ -81,7 +81,7 @@
 - [ ] 已先复用 `assets/` 中现有组件；可跨课程页复用的新 CSS/JS/组件没有被重复内联。
 - [ ] 所有内部链接均留在当前课程工作区。
 - [ ] 本地服务只监听回环地址，限制静态文件和提交 API；学员原始答案被版本控制忽略。
-- [ ] Windows x64 便携交付含完整 `.teach-portable/`，在解压移位的副本上隔离系统 Python，验证实际启动、作答写入与恢复。
+- [ ] 目标系统的便携交付含完整 `.teach-portable/`，在解压移位的副本上隔离系统 Python，验证实际启动、作答写入与恢复。
 - [ ] 课程根目录有合并后的 `.gitignore`，排除 `learner-submissions/`、`learner-chats/`、`.tutor-settings.json`、`.teach-runtime/`、`.teach-portable/` 与 Python 缓存；未覆盖用户已有规则。
 - [ ] Windows、Linux、macOS 启动器均位于课程根目录；静态模式提示不指向某一系统专用文件；无图形环境能用 `--no-browser` 获取本机 URL。
 - [ ] 首页、标题和导航明确正式/补充分类，补充挂在关联正式课下；保存 ID 与聊天按页隔离，正式课序号和计数不包含补充页。

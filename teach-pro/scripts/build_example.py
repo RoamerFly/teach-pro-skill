@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 import re
 import shutil
+from launchers import write_entry
 
 SKILL = Path(__file__).resolve().parents[1]
 EXAMPLE = SKILL / 'references/examples/statistics'
@@ -23,7 +24,7 @@ def with_statistics_lab(body: str) -> str:
     return body.replace(marker, lab + '\n' + marker, 1) if marker in body else lab + body
 
 
-def install_runtime(output: Path, course_slug: str) -> None:
+def install_runtime(output: Path, course_slug: str, system=None) -> None:
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', course_slug):
         raise ValueError('Expected a dash-case course slug')
     assets = output / 'assets'
@@ -31,10 +32,9 @@ def install_runtime(output: Path, course_slug: str) -> None:
     for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
         shutil.copy2(SKILL / 'assets' / name, assets / name)
     shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-    for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py', 'start-course.cmd', 'start-course.sh', 'start-course.command'):
+    for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py'):
         shutil.copy2(SKILL / 'assets' / name, output / name)
-        if name.endswith(('.sh', '.command')):
-            (output / name).chmod(0o755)
+    write_entry(output, system)
     shutil.copy2(SKILL / 'templates/course.gitignore', output / '.gitignore')
     settings = (SKILL / 'assets/course-settings.html').read_text(encoding='utf-8')
     settings = settings.replace('<body class="settings-page">', f'<body class="settings-page" data-course-key="{course_slug}">')

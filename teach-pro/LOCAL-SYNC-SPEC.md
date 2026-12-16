@@ -17,7 +17,7 @@
 
 ## 实现与边界
 
-- 可复用资产：`assets/course.js` 负责浏览器副本，`assets/sync.js` 负责本地服务同步；课程根目录复制 `assets/serve_course.py` 为 `serve_course.py`，并复制 `assets/start-course.cmd`、`assets/start-course.sh` 和 `assets/start-course.command`。三个启动器统一调用同一个服务，无平台分叉逻辑。
+- 可复用资产：`assets/course.js` 负责浏览器副本，`assets/sync.js` 负责本地服务同步；课程根目录复制 `assets/serve_course.py` 为 `serve_course.py`，按[启动模板](templates/launchers.md)为实际目标系统生成一个课程入口。
 - 服务仅监听 `127.0.0.1`，每次使用空闲端口；只提供课程页面、白名单中的静态资产，以及当前课程输入的窄 API。若课程有本地视频，只允许 `media/` 中的视频、字幕与海报等明确媒体类型，并支持视频字节范围请求；不得把整个工作区、内部 Markdown、学习记录、密钥或提交文件当静态资源开放。
 - API 只接受同源 JSON、限制页面名、字段名、大小和可写目录，原子写入，拒绝跨源请求与任意路径。它是本机单用户教学辅助，不得部署到公网或当生产服务器。
 - `learner-submissions/` 含学员原文；生成课程时将 `templates/course.gitignore` 复制为根目录 `.gitignore`，已有文件则只合并缺失规则，不能覆盖用户规则。它还忽略聊天、非密钥设置、本机 `.teach-runtime/`、便携 `.teach-portable/` 和 Python 缓存；不自动提交版本控制或发送到第三方。提示学员勿输入真实密钥、敏感个人资料或未授权内容。

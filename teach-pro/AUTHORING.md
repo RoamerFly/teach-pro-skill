@@ -11,13 +11,21 @@ python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 
 ### 换机与离线启动
 
-标准构建命令在 Windows 默认尝试把 x64 版 Python 和凭据依赖放入课程根目录的 `.teach-portable/`。首次从 python.org 和 PyPI 文件服务下载并按固定 SHA-256 检验，后续复用已验证的本地缓存。构建报告的 `runtime` 为 `windows-x64` 表示已附带解释器。自动模式下载失败会在标准错误中说明原因，`system` 表示目标机需要 Python 3.10+ 才能启动本地服务。macOS、Linux 和直接调用渲染库的默认模式为 `system`。
+根据学习者实际使用的系统和架构选择入口。目标未指定时，标准构建命令检测生成机，按[默认模板](templates/launchers.md)只生成一个启动文件，写入课程根目录。Skill 包内保留 Markdown 和 Python 构建工具。手工建课时由 AI 选取对应代码块，保留参数透传和相对路径，Unix 入口赋予执行权限。
 
-**交付 Windows x64 便携课程**时，在标准构建命令后加 `--runtime windows-x64`。该模式在运行环境准备失败时停止交付。离线构建可加 `--runtime-cache "<已有校验包目录>"` 指向预先备好的安装文件，缓存置于课程外。Windows 默认缓存为 `%LOCALAPPDATA%/TeachPro/downloads`。纯网页展示和已有系统环境可显式用 `--runtime system`。
+| 目标设备 | 严格构建参数 | 课程入口 |
+| --- | --- | --- |
+| Windows x64 | `--runtime windows-x64` | `start-course.cmd` |
+| macOS Apple 芯片、Intel | `--runtime macos-arm64`、`--runtime macos-x64` | `start-course.command` |
+| Linux glibc 2.28+，ARM64、x86-64 | `--runtime linux-arm64`、`--runtime linux-x64` | `sh start-course.sh` |
 
-已有标准课程可在 Skill 目录执行 `python -B scripts/portable_windows.py "<已有课程目录>"`。该工具保留课程内容、服务脚本和作答，补齐便携目录并更新已识别的 Windows 启动器。遇到自定义启动器时先比对并保留课程专属逻辑。
+在目标平台和架构上构建，同系统、同架构且兼容该 Python 发行包的机器之间可迁移。Windows 使用 python.org 嵌入包，macOS 和 Linux 使用 [python-build-standalone](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215)，凭据依赖取自 PyPI。下载文件逐个校验 SHA-256。默认缓存为 Windows 的 `%LOCALAPPDATA%/TeachPro/downloads` 或 Unix 的 `~/.cache/TeachPro/downloads`。离线构建用 `--runtime-cache "<课程外缓存目录>"` 指向已备好的完整缓存。
 
-压缩时带上整个 `.teach-portable/` 目录、启动器、课程服务和教材。排除依赖原电脑路径的 `.teach-runtime/`、个人配置、答案与聊天。解压至另一目录，隔离系统 Python 后运行 `start-course.cmd --no-browser`，打开终端给出的地址，在测试副本上核对阅读、答疑设置页、作答写入和重启恢复。旧设备保存的密钥在新设备上重新配置。
+标准命令的 `--runtime auto` 尝试准备本机便携版，失败时输出原因并回退为 `system`。核对 JSON 报告，`runtime` 为目标名才表示便携环境已附加。承诺离线迁移时用表中严格参数，失败即停止。纯网页展示或已有 Python 3.10+ 时可选 `--runtime system`。直接调用渲染库默认使用 `system`。
+
+已有标准课程可在 Skill 根目录执行 `python -B scripts/portable_course.py "<已有课程目录>"`，按本机构建并更新相应标准入口，保留课程内容、服务和作答。自定义启动器或已有便携目录会触发保护提示。
+
+换机前停止服务。复制课程时带上隐藏目录 `.teach-portable/` 和课程入口，跳过依赖旧路径的 `.teach-runtime/`。macOS 和 Linux 建议用 tar 归档，保留执行权限。分享前移除个人配置、答案与聊天。移位后隔离系统 Python，运行入口并加 `--no-browser`，检查首页、设置、提交和重启恢复。密钥在新设备上重新配置，记住密钥依赖已解锁的系统钥匙串或 Linux Secret Service。
 
 ### 构建报告
 

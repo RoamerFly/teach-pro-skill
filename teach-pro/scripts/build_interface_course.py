@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from launchers import FILES, host_system
 from html import escape
 import json
 from pathlib import Path
@@ -84,7 +85,7 @@ def build(output: Path, learner: dict | None = None) -> Path:
         'RESOURCES.md': '# 资源核对\n\n2026-12-01核对NN/G Ten Usability Heuristics、Visibility of System Status及Microsoft Commanding basics，作为通用交互原理阅读；窗口选看案例参考Microsoft Dialog controls、Notification Area与Apple HIG Windows。官方NNgroup视频MXuk-fdbr0A核对标题与公开说明，未观看完整视频，页面未编造精确片段时间。窗口与任务原型为本课教学设计，暂停/恢复规则不是平台统一规定。当前Microsoft对话框文档用于按钮与决策表达；涉及旧Windows内容的通知区域文档按概念用途引用。\n',
         'GLOSSARY.md': '# 课程术语\n\n待学习：UI、Interaction Design、UX、用户目标、状态、反馈、任务流程、空状态、心智模型、系统状态可见性、用户控制与恢复。窗口行为术语见可选案例。英文、解释与例子见第一课；尚无掌握判断。\n',
         'NOTES.md': '# 教学偏好与续课\n\n'+preference+'\n每次读取learner-submissions、当前课疑难和可得聊天，再决定下一课。术语配常见英文、原型或状态图及具体使用场景；课内解释完整，少量综合任务。\n',
-        'README.md': '# '+TITLE+'\n\n打开index.html开始；Windows双击start-course.cmd可自动同步作答。macOS运行start-course.command，Linux执行sh start-course.sh。课程服务需要Python3.10+。直接打开HTML可阅读和操作，当前浏览器保存作答。AI连接在课程设置中按需配置。\n'
+        'README.md': '# '+TITLE+'\n\n打开index.html开始；运行 '+FILES[host_system()]+' 可同步作答，系统版课程需要 Python 3.10+。直接打开HTML可阅读和操作，当前浏览器保存作答。AI连接在课程设置中按需配置。\n'
     }
     for name, text in records.items(): (course / name).write_text(text, encoding='utf-8')
     (course / '.teach-course.json').write_text(json.dumps({'title': TITLE, 'slug': 'interface-interaction-design', 'created': '2026-12-01', 'visual_theme': 'studio', 'current_lesson': '0001', 'entry': 'index.html'}, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

@@ -12,7 +12,8 @@ import sys
 
 from build_example import SKILL, install_runtime, render
 from check_course import check_course
-from portable_windows import attach
+from portable_course import TARGETS, attach
+from launchers import FILES, host_system
 from learning_views import compile_views
 from local_components import assemble
 import shutil
@@ -82,7 +83,8 @@ def render_with_report(source, target, *, runtime='system', cache=None):
     with tempfile.TemporaryDirectory(prefix='.teach-render-', dir=target.parent) as temp:
         course = Path(temp) / 'course'
         course.mkdir()
-        install_runtime(course, slug)
+        system = runtime.split('-')[0] if runtime in TARGETS else host_system()
+        install_runtime(course, slug, system)
         for folder in ('lessons', 'lesson-plans'):
             (course / folder).mkdir()
         common = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE=title, COURSE_SLUG=slug,
@@ -159,6 +161,7 @@ def render_with_report(source, target, *, runtime='system', cache=None):
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
+        result['launcher'] = FILES[system]
         result['runtime'] = attach(course, runtime, cache)
         course.rename(target)
     return target, result
@@ -169,8 +172,8 @@ if __name__ == '__main__':
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
-    parser.add_argument('--runtime', choices=('auto', 'windows-x64', 'system'), default='auto',
-                        help='auto bundles Windows x64 on Windows; windows-x64 requires a portable build')
+    parser.add_argument('--runtime', choices=('auto', 'system', *TARGETS), default='auto',
+                        help='auto tries native portable Python; explicit targets require a verified bundle')
     parser.add_argument('--runtime-cache', type=Path, help='verified Python and wheel archive cache')
     args = parser.parse_args()
     try:

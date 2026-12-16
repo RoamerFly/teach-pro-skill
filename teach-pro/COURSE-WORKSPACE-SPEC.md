@@ -18,16 +18,16 @@
 ├─ index.html                  # 学习者入口
 ├─ settings.html               # 默认提供；统一课程设置，AI 按需配置
 ├─ serve_course.py             # 本机自动同步服务；有本地执行环境时提供
-├─ start-course.cmd            # Windows 启动器；复制到课程根目录
-├─ start-course.sh             # Linux 启动器；复制到课程根目录
-├─ start-course.command        # macOS 启动器；复制到课程根目录
+├─ start-course.cmd            # 仅 Windows 生成
+├─ start-course.sh             # 仅 Linux 生成
+├─ start-course.command        # 仅 macOS 生成
 ├─ .gitignore                  # 合并 templates/course.gitignore；保护学员原文与配置
 ├─ learner-submissions/        # 学员原始答案；本地生成，不入版本控制
 ├─ tutor_chat.py               # 默认配套：课内答疑服务模块
 ├─ credential_store.py         # 三端系统凭据接口；密钥存储在课程目录之外
 ├─ learner-chats/              # 可选：每课原始聊天 JSON；不入版本控制或发布
 ├─ .tutor-settings.json        # 可选：本地非密钥设置；不入发布包
-├─ .teach-portable/            # Windows x64 便携课程随附，含解释器、依赖和许可
+├─ .teach-portable/            # 便携课程随附，含解释器、依赖和许可
 ├─ .teach-runtime/             # 可选：keyring 隔离环境；本机安装，不入发布包
 ├─ lessons/                    # 正式课与关联补充网页
 │  ├─ 0001-*.html
