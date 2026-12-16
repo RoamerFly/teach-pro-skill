@@ -1,6 +1,6 @@
 # 学途智伴 · Teach Pro
 
-**1.3.1 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.1/Teach-Pro-1.3.1-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.1) · [已有课程升级](#已有课程升级)
+**1.3.2 正式版**　[下载安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip) · [全部功能与用法](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2) · [已有课程升级](#已有课程升级)
 
 学途智伴是一套自适应教学 Skill。说出想学的主题，教学 Agent 会根据你的基础设计路线，生成带图解和实验的网页教材。下次继续时，它会读取本地作答和疑难记录，安排新课或补讲。
 
@@ -8,7 +8,7 @@
 
 **改写规模**　将 1.3.0 的 24 份教学规则文档与基座逐段对照，按正文字符量加权估算，**74.7% 新增、22.2% 实质改写、3.1% 语义保留**。翻译和同义改述计入保留。另有 15 份运行层源码，共 6,259 行，单独统计。[逐项对照与复算方法](./evals/records/2026-12-12-upstream-content-comparison.md) · [1.2.2 历史对照](./evals/records/2026-12-04-upstream-content-comparison.md) · [上游 MIT 许可](./teach-pro/UPSTREAM-LICENSE)
 
-**1.3.1 更新**　按学习目标选择讲法，课内答疑结合选文与刚写的答案直接举例。主课可配多节补充课。桌面预览能对照当前窗口和整页截图，检查分屏时的阅读布局。[查看更新明细](./docs/releases/1.3.1.md)
+**1.3.2 更新**　Windows x64 课程可自带 Python，换机后完整解压即可启动。启动器会跳过已失效的旧环境，修复 `No Python at` 报错。[已有课程如何迁移](#已有课程升级) · [查看更新说明](./docs/releases/1.3.2.md)
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
@@ -91,7 +91,7 @@ Skill 提供教学规则、模板与本地工具；宿主教学 AI 负责生成�
 
 ### 安装 Skill
 
-下载 [1.3.1 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.1/Teach-Pro-1.3.1-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
+下载 [1.3.2 正式安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip)，解压后将包含 `SKILL.md` 的完整 `teach-pro/` 目录导入支持 Skill 的 Agent，或复制到宿主指定的技能目录。启用后显式调用“学途智伴”。升级前请备份原 Skill 和课程目录。
 
 **快速安装**
 
@@ -204,16 +204,40 @@ Windows x64 便携课程已包含密钥存储依赖。系统版启动器自动�
 
 ## 已有课程升级
 
-安装新版 Skill 后，新生成课程使用新版模板。已有课程可用包内工具预览并更新八个共享界面资产（包含本次折叠恢复所需的 `tutor.js`）；工具保留原课文、作答、聊天与设置，并生成可回滚备份。
-新建课程使用当前模板。已有课程可用包内工具先预览共享资源的变动，确认范围后再应用。升级工具保留课文、作答、聊天与设置，并生成可回滚备份。
-在 Skill 根目录运行：
+### 给 Windows x64 课程补齐便携环境
+
+升级 Skill 后，已生成的课程仍保留原来的启动文件。如果换机时遇到 `No Python at`，请先备份课程，在有 Python 3.10+ 的电脑上进入新版 `teach-pro/` 目录，运行下面的命令。将引号中的路径换成包含 `index.html` 的课程目录。
 
 ```sh
-python scripts/upgrade_assets.py <课程目录>
-python scripts/upgrade_assets.py <课程目录> --apply
+python -B scripts/portable_windows.py "课程目录"
 ```
 
-更新后重启课程服务并刷新页面。课程专属原型与讲解由教学 Agent 结合当前课程补充。
+1. 工具为标准课程添加 `.teach-portable/` 并更新 Windows 启动器，保留教材、作答和服务脚本。遇到自定义启动器或已有便携目录时，工具会停下提示检查。
+2. 关闭课程服务，复制课程目录，确认带上 `.teach-portable/`。跳过旧的 `.teach-runtime/`。个人换机前可另行导出浏览器学习记录，分享给别人时移除个人作答、聊天和模型设置。
+3. 在新电脑完整解压，双击 `start-course.cmd`。保存的密钥绑定原设备与课程位置，使用在线答疑时请重新配置。
+
+### 生成新课时选择环境
+
+Windows 上的标准构建命令默认尝试准备便携版。首次构建下载约 12.8 MB，校验后缓存。便携环境每门课约占 25 MB，压缩后约 13 MB，所有课节共用。Skill 安装包只包含准备工具。
+
+| 选项 | 适用场景 |
+| --- | --- |
+| `--runtime auto` | 默认模式。在 Windows 上尝试准备便携环境，准备失败时提示并使用系统 Python。 |
+| `--runtime windows-x64` | 目标电脑没有 Python 或需要离线启动。便携环境准备失败时停止构建。 |
+| `--runtime system` | 使用本机 Python 3.10+，适合已有环境或纯网页展示。macOS 和 Linux 默认使用此方式。 |
+
+[查看构建命令、离线缓存与换机验证](./teach-pro/AUTHORING.md#换机与离线启动)
+
+### 更新共享界面资源
+
+在 Skill 根目录先预览变更，再按需应用。该工具会生成可回滚备份，保留原课文、作答、聊天与设置。
+
+```sh
+python scripts/upgrade_assets.py "课程目录"
+python scripts/upgrade_assets.py "课程目录" --apply
+```
+
+更新后重启课程服务并刷新页面。
 
 ## 项目结构
 
@@ -243,7 +267,7 @@ python scripts/build_release.py dist --ref HEAD --extract
 ## 文档与反馈
 
 - [Skill 使用说明](./teach-pro/README.md)
-- [1.3.1 全部功能与用法](./docs/releases/1.3.1.md)
+- [1.3.2 全部功能与用法](./docs/releases/1.3.2.md)
 - [课程工作区规范](./teach-pro/COURSE-WORKSPACE-SPEC.md)
 - [资源选择策略](./teach-pro/RESOURCE-SELECTION-POLICY.md)
 - [本地同步规范](./teach-pro/LOCAL-SYNC-SPEC.md)

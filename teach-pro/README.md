@@ -2,13 +2,13 @@
 
 在 Windows、Linux 和 macOS 桌面浏览器中打开课程的 `index.html`，即可离线阅读和操作。可以全屏学习，也可以左右分屏，对照教材完成练习。页面支持浏览器缩放、键盘操作和深浅主题。
 
-面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.3.1**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
+面向系统学习、备考和技能提升的长期自适应教学 Skill。当前正式版本为 **1.3.2**，详见[更新记录](./CHANGELOG.md)。可以从零直接读完整交互教程，也可以由长期私教依据本地作答与疑难安排正式课和补充课。作者入口见 [课程构建与验收](./AUTHORING.md)。
 
 如已安装旧版，先完整备份原 Skill 目录，再用本 ZIP 中的完整目录替换。首次安装时，把包含 `SKILL.md` 的整个 `teach-pro/` 目录导入兼容 Skills 的宿主，或放入该宿主指定的 Skills 目录。启用后显式调用学途智伴，说明范围以及想要问答、完整教材或长期续课。宿主导入方式以其实际入口为准。Windows x64 便携课程自带 Python。其他课程的本地服务使用 Python 3.10 或更高版本。
 
 要将作答写入课程目录或启用课内答疑，请运行下方对应系统的启动脚本。打印旧课的开放题时，先在预览中核对题目和作答区域。[查看 1.2.3 版的历史验证范围](https://github.com/RoamerFly/teach-pro-skill/blob/v1.2.3/docs/releases/1.2.3.md)。
 
-本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按 1.3.0 版教学规则正文字符量加权估算，74.7% 新增、22.2% 实质改写、3.1% 语义保留。15 份运行层源码共 6,259 行，单独统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.3.1/evals/records/2026-12-12-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
+本技能以 [mattpocock/skills 的 teach Skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) 为基座，完善访谈评估、证据驱动续课与正式/补充课协同，并实现交互式网页、作答同步和课内答疑运行层。按 1.3.0 版教学规则正文字符量加权估算，74.7% 新增、22.2% 实质改写、3.1% 语义保留。15 份运行层源码共 6,259 行，单独统计。[对应与复算记录](https://github.com/RoamerFly/teach-pro-skill/blob/v1.3.2/evals/records/2026-12-12-upstream-content-comparison.md)，上游许可见 [UPSTREAM-LICENSE](./UPSTREAM-LICENSE)。
 
 围绕知识选择学习方式：改变参数看规律、逐步运行看过程、对照结果找条件，或在原文中标注证据。必要讲解与示范完整保留；课堂保留题干和作答按钮，回答与反馈集中在作业大弹窗。设计与扩展见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)，可运行的四类样例见 [交互示例](./references/examples/interactive/README.md)。
 
@@ -60,6 +60,8 @@
 | macOS | 双击 `start-course.command`；若系统阻止打开，可在终端运行 `sh start-course.command` |
 
 无图形浏览器、WSL 或远程环境可运行 `python3 serve_course.py --no-browser`，再按终端显示的本机 URL 打开；Windows 也可用 `py -3 serve_course.py --no-browser`。服务只监听 `127.0.0.1`，不是可直接部署公网的服务器。直接打开 HTML 可离线阅读，浏览器允许本地存储时可在当前配置中保存作答。通过课程设置导出 JSON，可带走浏览器中的记录。通过本地服务学习时，作答可同步到课程目录的 `learner-submissions/`，教学 Agent 才能从文件读取。长期备份时关闭课程服务并复制整个课程目录，另外保留浏览器导出的 JSON。用同一工作区继续学习，并核对恢复后的作答和进度。
+
+已有标准课程可在装有 Python 3.10+ 的电脑上进入本 Skill 根目录，执行 `python -B scripts/portable_windows.py "课程目录"`。工具会更新 Windows 启动器并添加独立运行环境。每门课程共用一份，约 25 MB。
 
 换机前按[便携课程说明](./AUTHORING.md#换机与离线启动)确认课程内含 `.teach-portable/`。复制时保留该目录，跳过依赖原电脑路径的 `.teach-runtime/`。
 

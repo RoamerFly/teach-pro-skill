@@ -1,8 +1,8 @@
 # Version
 
-- Version: 1.3.1
+- Version: 1.3.2
 - Package: Stable
-- Release date: 2026-12-15
+- Release date: 2026-12-16
 - Edition: Unified Skill · continuous reading · interactive lessons · persistent navigation
 - Invocation: explicit only (`agents/openai.yaml` sets `allow_implicit_invocation: false`)
 - Primary output: learner-facing HTML
@@ -19,4 +19,4 @@
 - Generation cadence: one formal lesson per continuation, with optional related lessons grouped by distinct learning needs
 - Learner input: browser autosave plus workspace-local sync; JSON export remains a fallback
 
-1.3.1 支持 v1 声明直接构建。v2 声明与课程局部组件按页装配。
+1.3.2 支持 v1 声明直接构建。v2 声明与课程局部组件按页装配。
