@@ -1,4 +1,4 @@
-name: Publish UI course showcase
+name: Publish Teach Pro homepage
 on:
   push:
     branches: [main]

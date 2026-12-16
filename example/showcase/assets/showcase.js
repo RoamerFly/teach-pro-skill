@@ -39,3 +39,76 @@ widget.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => { if (!widget.contains(event.target)) setOpen(false); });
 widget.addEventListener('focusout', event => { if (!widget.contains(event.relatedTarget)) setOpen(false); });
+
+const learningPaths = {
+  guided: ['跟着示范能做，独立开始时不知道先做哪一步。', '补充课 · 回到第一步', '拆开关键步骤，先一起做，再独立试一次。', '用更短的例子引入新内容，保留必要提示。'],
+  transfer: ['原题答对了，条件一变，仍然照搬原步骤。', '补充课 · 对照两个条件', '把两道题并排放，标出哪一步需要换方法。', '继续新内容，先用一道变式检查能否举一反三。'],
+  ready: ['能独立解决新问题，还能解释选择这个方法的原因。', '复习安排 · 暂不补课', '把已掌握的内容留到后面穿插复习。', '直接进入新目标，减少提示，增加独立实践。']
+};
+const plans = [
+  '我想学习「{topic}」。请先了解我的目标和基础，安排学习路线，生成第一课的网页教材。以后根据我的作答和疑问继续教学。',
+  '请从零系统讲解「{topic}」。按知识之间的依赖关系编写完整网页教材，每个重要概念都用例子解释，合适的地方配上图解和交互演示。',
+  '请带我精读我提供的「{topic}」相关资料。按原文顺序解释重点，把图表、术语和结论对应到具体段落，再整理成可查阅的教材。',
+  '我想弄明白「{topic}」。先直接回答，再用一个完整例子讲清原因，最后换个条件让我看出区别。',
+  '我要复习「{topic}」。根据我提供的考试范围和题型，先用少量练习定位薄弱点，讲清错因，再用变式题检验。',
+  '我想通过实践掌握「{topic}」。请设计一个能完成的小项目，先演示核心步骤，再让我独立操作，最后一起检查成果。'
+];
+let selected = 0;
+function showPrompt() {
+  const topic = el('goal').value.trim() || '在这里填入你的学习主题';
+  el('request').value = '@teach-pro ' + plans[selected].replace('{topic}', () => topic);
+  el('request').parentElement.querySelector('[role=status]').textContent = '';
+}
+function highlight(node) {
+  node.classList.remove('updated');
+  requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('updated')));
+}
+for (const button of document.querySelectorAll('[data-level]')) {
+  button.onclick = () => {
+    const path = learningPaths[button.dataset.level];
+    for (const item of document.querySelectorAll('[data-level]')) item.setAttribute('aria-pressed', String(button === item));
+    ['signal', 'support', 'why', 'next'].forEach((id, i) => { el(id).textContent = path[i]; });
+    document.querySelector('.focus .node').textContent = button.dataset.level === 'ready' ? '✓' : '＋';
+    highlight(document.querySelector('.route'));
+  };
+}
+for (const button of document.querySelectorAll('[data-plan]')) {
+  button.onclick = () => {
+    selected = Number(button.dataset.plan);
+    for (const item of document.querySelectorAll('[data-plan]')) item.setAttribute('aria-pressed', String(button === item));
+    showPrompt();
+    highlight(document.querySelector('.composer'));
+  };
+}
+el('goal').addEventListener('input', showPrompt);
+showPrompt();
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.onclick = async () => {
+    const target = el(button.dataset.copy);
+    const status = button.dataset.copy === 'cli' ? el('cli-result') : button.nextElementSibling;
+    if (target === el('request') && !el('goal').value.trim()) {
+      status.textContent = '请先填写学习主题';
+      el('goal').focus();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(target.value || target.textContent);
+      status.textContent = '已复制';
+    } catch {
+      if (target.select) target.select();
+      else window.getSelection().selectAllChildren(target);
+      status.textContent = '已选中文字，请手动复制';
+    }
+  };
+}
+const navToggle = el('nav-toggle');
+navToggle.onclick = () => navToggle.setAttribute('aria-expanded', String(navToggle.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!navToggle.contains(event.target)) navToggle.setAttribute('aria-expanded', 'false');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.focus();
+  }
+});

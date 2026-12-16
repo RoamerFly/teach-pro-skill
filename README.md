@@ -17,7 +17,7 @@
 | 平时一键保存，偶尔另存副本 | 分裂按钮 · Split Button | 点左侧「保存」立即存草稿，点右侧箭头展开「另存副本」和「下载」。 |
 | 每次都要先选下载格式 | 菜单按钮 · Menu Button | 点「下载」只展开格式列表，选定 PNG 或 JPG 后再开始下载。 |
 
-[亲手试这两种按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [查看课程介绍](https://roamerfly.github.io/teach-pro-skill/) · [浏览课程源码](./example/showcase/modern-ui-ux-handbook/)
+[亲手试这两种按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [了解学途智伴如何教学](https://roamerfly.github.io/teach-pro-skill/) · [浏览课程源码](./example/showcase/modern-ui-ux-handbook/)
 
 ### 怎样根据作答继续教学
 
@@ -203,7 +203,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       《认识 UI 组件与交互设计》课程源码与展示页
+example/       学途智伴展示页与《认识 UI 组件与交互设计》案例源码
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查

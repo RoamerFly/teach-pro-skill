@@ -42,6 +42,22 @@ class PublicDemoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.course_archive({MODULE.COURSE + 'learner-chats/private.js': b'data'})
 
+    def test_homepage_leads_with_skill_and_keeps_course_in_case_section(self):
+        page = (ROOT / MODULE.SHOWCASE / 'index.html').read_text(encoding='utf-8')
+        intro, case = page.split('<section class="block case" id="labs">')
+        self.assertIn('学途智伴 · 自适应教学 Skill', intro)
+        self.assertIn('href="downloads/teach-pro.zip"', intro)
+        self.assertNotIn(MODULE.COURSE, intro)
+        self.assertEqual(intro.count('data-level="'), 3)
+        self.assertEqual(intro.count('data-plan="'), 6)
+        self.assertIn('href="modern-ui-ux-handbook/index.html"', case)
+        self.assertIn('href="downloads/modern-ui-ux-handbook.zip"', case)
+        links = MODULE.Links()
+        links.feed(page)
+        for link in links.paths:
+            if link.startswith('#'):
+                self.assertIn(f'id="{link[1:]}"', page)
+
     def test_intro_experiments_have_real_targets(self):
         folder = ROOT / MODULE.SHOWCASE
         links = MODULE.Links()
