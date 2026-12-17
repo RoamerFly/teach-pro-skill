@@ -88,6 +88,12 @@ textarea{background:var(--paper);resize:vertical;border-color:var(--line);min-he
 .composer .actions{margin:20px 0 0}
 .composer [role=status],#cli-result{font-size:15px;color:var(--teal)}
 .case{background:#f6f9f6}
+.lab-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
+.lab-previews a{display:grid;grid-template-rows:1fr auto auto;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:10px 10px 16px}
+.lab-previews a:is(:hover,:focus-visible){border-color:var(--teal)}
+.lab-previews img{width:100%;height:auto;align-self:center;border-radius:10px}
+.lab-previews span{margin:12px 12px 0;font-size:20px}
+.lab-previews small{color:var(--muted);font-size:16px;font-weight:400;margin-inline:12px}
 .case h2{font-size:clamp(28px,3vw,44px)}
 .stats{margin-top:24px;gap:18px;padding:0;list-style:none;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 .stats b{font-size:24px;color:var(--teal)}

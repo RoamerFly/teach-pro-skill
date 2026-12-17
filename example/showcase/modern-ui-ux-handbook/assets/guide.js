@@ -5,6 +5,21 @@ const library=window.patternIndex,bag=new Set(),lookup=new Map(library.map(x=>[x
 try{for(const name of JSON.parse(localStorage.getItem(key)||'[]'))if(lookup.has(name))bag.add(name)}catch{}
 const dialog=$('.compose'),box=dialog.querySelector('textarea'),list=dialog.querySelector('.picked')
 const prompt=x=>'使用'+x.zh+'（'+x.en+'）。'+x.prompt
+// The local tutor initializes the toolbar before this course adds its own action.
+const actions=$('.lesson-toolbar-actions')
+if(actions && !actions.querySelector('.bundle')){
+ const button=document.createElement('button')
+ button.type='button';button.className='bundle';actions.append(button)
+}
+const hero=$('.course-hero h1')
+if(hero){
+ const edition=document.createElement('span')
+ edition.className='studio-edition';edition.textContent='Teach Pro 1.3.3'
+ hero.before(edition)
+}
+function notice(text,state='success'){
+ document.dispatchEvent(new CustomEvent('teach:notice',{detail:{text,state}}))
+}
 function sync(){
  try{localStorage.setItem(key,JSON.stringify([...bag]))}catch{}
  all('.bundle').forEach(b=>b.textContent='组合需求 · '+bag.size)
@@ -12,17 +27,35 @@ function sync(){
 }
 function compose(){
  list.replaceChildren()
- for(const n of bag){let b=document.createElement('button');b.textContent=lookup.get(n).zh+' ×';b.onclick=()=>{bag.delete(n);sync();compose()};list.append(b)}
+ for(const n of bag){let b=document.createElement('button');b.textContent=lookup.get(n).zh+' ×';b.onclick=()=>{bag.delete(n);sync();compose();notice('已移除'+lookup.get(n).zh)};list.append(b)}
  box.value=bag.size?'请按以下要求修改当前界面，沿用项目样式。\n'+[...bag].map((n,i)=>(i+1)+'. '+prompt(lookup.get(n))).join('\n')+'\n请检查要求之间有无冲突，并列出验证每项交互的步骤。':'在例子下方点击“加入需求”，可以跨课收集。'
  dialog.querySelector('.copyall').disabled=!bag.size
 }
+const timers=new WeakMap()
 async function copy(s,b){
- try{await navigator.clipboard.writeText(s)}
- catch{window.prompt('手动复制这段需求',s);return}
- const old=b.dataset.original||b.textContent;b.dataset.original=old;b.textContent='已复制';setTimeout(()=>b.textContent=old,1400)
+ if(b.getAttribute('aria-busy')==='true')return
+ clearTimeout(timers.get(b))
+ const old=b.dataset.original||b.textContent
+ b.dataset.original=old;b.setAttribute('aria-busy','true');b.textContent='复制中…'
+ try{
+  await navigator.clipboard.writeText(s)
+  b.textContent='✓ 已复制'
+  notice('已复制到剪贴板')
+ }catch{
+  b.textContent=old
+  window.prompt('请选中文字，手动复制',s)
+  notice('浏览器未授权自动复制，请手动复制','error')
+ }finally{
+  b.removeAttribute('aria-busy')
+  timers.set(b,setTimeout(()=>{b.textContent=old},1800))
+ }
 }
+window.uiStudioCopy=copy
+all('.scene-box .reset').forEach(b=>b.addEventListener('click',()=>{
+ if(b.closest('[data-interactive]')?.getAttribute('aria-invalid')!=='true')notice('已重置当前实验')
+}))
 all('.copy-case').forEach(b=>{b.hidden=false;b.onclick=()=>copy(b.previousElementSibling.textContent,b)})
-all('.bundle').forEach(b=>{b.hidden=false;b.onclick=()=>{compose();dialog.showModal()}})
+all('.bundle').forEach(b=>{b.hidden=false;b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{compose();dialog.showModal()}})
 dialog.querySelector('.close-compose').onclick=()=>dialog.close()
 dialog.querySelector('.copyall').onclick=e=>copy(box.value,e.currentTarget)
 all('.deck').forEach(deck=>{
@@ -34,7 +67,7 @@ all('.pattern').forEach(e=>{
  e.querySelector('.answer').onclick=()=>{e.querySelector('.name').hidden=false;e.querySelector('.answer').hidden=true}
  e.querySelector('.helpers').hidden=false
  e.querySelector('[data-copy]').onclick=ev=>copy(prompt(lookup.get(word)),ev.currentTarget)
- e.querySelector('[data-add]').onclick=()=>{if(bag.has(word))bag.delete(word);else bag.add(word);sync()}
+ e.querySelector('[data-add]').onclick=()=>{if(bag.has(word))bag.delete(word);else bag.add(word);sync();notice((bag.has(word)?'已加入需求':'已移出需求')+' · 共 '+bag.size+' 项')}
 })
 sync()
 if($('#term-search')){

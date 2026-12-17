@@ -127,11 +127,11 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
-**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节正式课、67 节补充课，531 个中英文术语与用法条目（含 24 组组件库实例）。先看一个操作怎样改变界面，再看图认名，把选中的例子组合成一段 AI 开发需求。
+**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节正式课、67 节补充课，531 个中英文术语与用法条目（含 24 组组件库实例）。这门课已同步到 Teach Pro 1.3.3，原有课文、图例和实验全部保留。
 
 [![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
-**[第 1 课 · 按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)**　试试分裂按钮和菜单按钮，看看点左侧是直接保存，还是展开选项。点「遮住术语练习」试着自己说出组件名，点「复制给 AI」带走开发例句。
+**[第 1 课 · 按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions)**　试试分裂按钮和菜单按钮，看看点左侧是直接保存，还是展开选项。点「遮住术语练习」试着自己说出组件名。点击「复制给 AI」会显示「已复制」，也可以跨课点「加入需求」，再从顶部「组合需求」一次复制。
 
 | [第 11 课 · 退出交互](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0011-windowing.html#try-windowing) | [第 15 课 · 微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab) |
 | --- | --- |
@@ -143,7 +143,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 <details>
 <summary>展开更多实拍与在线实验，查看按钮、复杂组件、开源组件库对照和视觉特效</summary>
 
-[![第一课的分裂按钮、菜单按钮和图标按钮，配有用途和开发例句](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
+[![第一课的按钮图例与开发例句，分裂按钮已加入需求并复制成功](./docs/handbook/studio-words.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#basics)
 
 **按钮怎么说给 AI？** 第 1 课用 12 个例子讲常用按钮，另有 5 节补充课、36 个例子。按需要选读[操作入口](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s01-commands.html#try-commands)、[外观与材质](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s02-looks.html#try-looks)、[状态与防误触](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s03-safety.html#try-safety)、[动效反馈](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s04-press.html#try-press)或[组件库对照](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-s05-libbuttons.html#try-libbuttons)。例如，给「开始阅读」换成玻璃表面，切到暗底，选圆角矩形，再复制这组需求。
 

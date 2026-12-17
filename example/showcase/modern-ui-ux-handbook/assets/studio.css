@@ -140,3 +140,6 @@
 
 .scene .timelinebox header{display:grid;grid-template-columns:16% repeat(8,10%);text-align:left;margin-bottom:9px}.timelinebox header span{font-weight:600;text-align:center}.timelinebox b{transform:translateX(-50%);font-size:23px;line-height:1}
 .scene .treeboard .rail,.scene .treeboard [data-part=kids] label{display:flex;max-width:480px;margin:0 auto;justify-content:flex-start;border-bottom:1px solid var(--rule);padding:8px 4px}.scene .treeboard [data-part=kids] label{padding-left:42px}.treeboard b{margin-left:auto;font-variant-numeric:tabular-nums}
+.studio-edition{display:inline-block;font-size:.84rem;letter-spacing:.045em;font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.lesson-toolbar-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.lesson-toolbar-actions .bundle{white-space:nowrap}

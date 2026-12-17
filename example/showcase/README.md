@@ -6,7 +6,7 @@
 
 ## 使用案例 · 认识 UI 组件与交互设计
 
-[课程源码](./modern-ui-ux-handbook/)包含 19 节正式课、67 节补充课、531 个中英文术语与用法条目。直接打开 `modern-ui-ux-handbook/index.html` 即可学习。`lessons/` 存放课页，`assets/` 存放交互脚本、术语索引和样式对照图。静态教材仅使用浏览器端功能。
+示例课程使用 Teach Pro 1.3.3 的网页运行资源。[课程源码](./modern-ui-ux-handbook/)包含 19 节正式课、67 节补充课、531 个中英文术语与用法条目。直接打开 `modern-ui-ux-handbook/index.html` 即可学习。`lessons/` 存放课页，`assets/` 存放交互脚本、术语索引和样式对照图。静态教材仅使用浏览器端功能。
 
 ## 在本地构建展示站
 

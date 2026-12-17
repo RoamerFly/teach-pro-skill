@@ -16,7 +16,7 @@
   // Keep the promise handled even when an empty conversation never renders Markdown.
   ready.catch(() => {});
   const escape = text => String(text).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-  async function render(target, text) {
+  async function render(target, text, onCopy) {
     await ready;
     const renderer = new window.marked.Renderer();
     renderer.html = token => escape(token.text);
@@ -50,10 +50,15 @@
       const language = document.createElement('span');
       language.textContent = pre.querySelector('code')?.className.match(/language-([\w+-]+)/)?.[1] || '代码';
       const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = '复制代码';
+      copy.className = 'tutor-copy-code';
+      copy.setAttribute('aria-label', '复制代码');
+      let timer;
       copy.addEventListener('click', async () => {
+        if (onCopy) return onCopy(pre.textContent, copy);
+        clearTimeout(timer);
         try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = '已复制'; }
         catch { copy.textContent = '请选中代码复制'; }
-        setTimeout(() => { copy.textContent = '复制代码'; }, 1800);
+        timer = setTimeout(() => { copy.textContent = '复制代码'; }, 1800);
       });
       tools.append(language, copy); pre.before(wrapper); wrapper.append(tools, pre);
     });
