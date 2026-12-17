@@ -3,7 +3,7 @@
   <h1>学途智伴 · Teach Pro</h1>
   <p>你的长期 AI 私教，根据每次作答和疑问调整下一课。</p>
   <p>
-    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip">下载 1.3.2 正式版</a>
+    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.3/Teach-Pro-1.3.3-skill.zip">下载 1.3.3 正式版</a>
     ·
     <a href="#快速开始">快速开始</a>
     ·
@@ -17,6 +17,8 @@
 
 学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
 
+**[1.3.3 更新](./docs/releases/1.3.3.md)**　长期跟学会先确认可用时间，长课按你的节奏设置停点。作答时能看清答案存在哪里，复制回答、记录实验和中断生成也有即时反馈。[给已有课程更新界面](#更新共享界面资源)
+
 ## 从一句话开始
 
 > 我想认识常见的 UI 组件和交互方式。以后跟 AI 做软件时，我希望能叫出它们的名字，说清楚点了以后应该发生什么。
@@ -29,6 +31,18 @@
 | 每次都要先选下载格式 | 菜单按钮 · Menu Button | 点「下载」只展开格式列表，选定 PNG 或 JPG 后再开始下载。 |
 
 [亲手试这两种按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [了解学途智伴如何教学](https://roamerfly.github.io/teach-pro-skill/) · [浏览课程源码](./example/showcase/modern-ui-ux-handbook/)
+
+### 学习画像怎样影响一节课
+
+第一次请它长期带学时，Agent 会先用你已经说过的信息，再补问缺少的部分。**可用时间会在第一轮确认**。时间不固定可以直接说，也可以先开讲，之后再补充。
+
+| 你告诉它什么 | 它怎样安排课程 |
+| --- | --- |
+| 现有基础、学习用途 | 从你能独立完成的操作开始，选与你的实际任务有关的案例。 |
+| 目标深度和成果、教学偏好 | 想叫出组件名，就多看实例和对照。想交付界面，就练习描述状态和操作结果。 |
+| 每次可用时间、节奏和期限 | 按时间拆分长课，标明每次学到哪里，结合期限安排复习。 |
+
+例如你说「工作日每次只有 20 分钟，想学会向 AI 描述工具栏」，第一段可以先辨认两种按钮，下一段再写出保存和另存的交互要求。**时间决定每次学多少，实际作答帮助判断哪些内容已经掌握。**
 
 ### 怎样根据作答继续教学
 
@@ -56,9 +70,9 @@
 
 任选一种方式安装。升级前请备份原 Skill 和课程目录。
 
-**体验主分支**　[下载当前 Skill 包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，包含离线构建与按需准备便携缓存的改动。
+**下载正式版**　解压 [1.3.3 安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.3/Teach-Pro-1.3.3-skill.zip)，将包含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent，或复制到它的技能目录。
 
-**下载正式版**　解压 [1.3.2 安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.2/Teach-Pro-1.3.2-skill.zip)，将包含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent，或复制到它的技能目录。
+**体验主分支**　[下载主分支构建包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，用于体验最近提交的变化。
 
 **命令行安装**　在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的环境中安装 Node.js 22.20+，运行以下命令并选择目标 Agent。
 
@@ -80,7 +94,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 我想学 UI 组件与交互设计，希望能用专业术语向 AI 描述我想做的界面。
 ```
 
-只给出学科时，Agent 会询问影响教学起点的目标与基础。已经想好学习范围、时间或希望做出的成果，也可以一起说清楚。
+想持续跟学，可以补一句「请长期带我学，根据我的作答安排下一课」。如果只想弄懂某个操作，直接提问即可。
 
 ### 运行课程
 
@@ -99,7 +113,13 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 - **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[试试微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab)
 - **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看按钮课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html)
 - **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
-- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.2.md#桌面使用与升级)
+- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.3.md#桌面使用与升级)
+
+### 怎样确认操作成功
+
+- **作业和实验**　「实验数据已填入本课记录」表示数据已填进作业。「已保存到浏览器」表示留在当前浏览器。看到「已写入课程目录」后，教学 Agent 才能从该目录读取这次提交。保存失败时请先导出备份。
+- **课内答疑**　复制问题、回答或代码后会看到对勾和确认文字。切换版本、添加附件和停止生成时会显示进度。停止请求失败后可以重试。
+- **模型设置**　获取模型、测试连接和保存设置时，按钮直接显示当前操作，处理完再恢复。
 
 ### 工作流程
 
@@ -212,12 +232,12 @@ python scripts/upgrade_assets.py "课程目录"
 python scripts/upgrade_assets.py "课程目录" --apply
 ```
 
-更新后重启课程服务并刷新页面。
+更新后重启课程服务并刷新页面。界面升级保留原有教学内容。需要补充学习画像时，在原课程目录告诉教学 Agent「请更新我的学习时间和偏好，按新的节奏继续上课」。
 
 ## 文档与反馈
 
-- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./CHANGELOG.md) · [1.3.2 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.2)
-- [Skill 使用说明](./teach-pro/README.md) · [1.3.2 全部功能与用法](./docs/releases/1.3.2.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
+- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./CHANGELOG.md) · [1.3.3 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.3)
+- [Skill 使用说明](./teach-pro/README.md) · [1.3.3 更新与升级指南](./docs/releases/1.3.3.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
 - [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/LOCAL-SYNC-SPEC.md) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
 - [教学质量评测方法](./evals/README.md)
 

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "baseline": {
     "repository": "https://github.com/mattpocock/skills",
     "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
@@ -8,8 +8,8 @@
   },
   "project": {
     "repository": "https://github.com/RoamerFly/teach-pro-skill",
-    "ref": "v1.3.2",
-    "commit": "456a464e31458dfc8a1c95da80a65e6f1d524741",
+    "ref": "v1.3.3",
+    "commit": "327181eac20afcee0813d67660a8569cae222c70",
     "directory": "teach-pro"
   },
   "scope": {
@@ -26,70 +26,70 @@
   },
   "summary": {
     "baseline_blocks": 102,
-    "project_blocks": 815,
-    "denominator_characters": 63123,
+    "project_blocks": 834,
+    "denominator_characters": 64897,
     "categories": {
       "added": {
-        "blocks": 538,
-        "characters": 47206,
-        "percentage": 74.7842
+        "blocks": 546,
+        "characters": 47809,
+        "percentage": 73.669
       },
       "rewritten": {
-        "blocks": 209,
-        "characters": 14062,
-        "percentage": 22.2771
+        "blocks": 220,
+        "characters": 15233,
+        "percentage": 23.4726
       },
       "retained": {
         "blocks": 68,
         "characters": 1855,
-        "percentage": 2.9387
+        "percentage": 2.8584
       }
     },
     "exact_duplicate_extra_characters": 4
   },
   "runtime": {
     "files": 15,
-    "physical_lines": 6281,
+    "physical_lines": 6451,
     "baseline_files": 0,
     "rule": "Direct assets/*.py, *.js, *.css only; excludes vendor, templates, tests, examples, startup and build scripts. Physical lines include comments and blanks. Kept separate from prose percentages.",
     "by_file": {
-      "course.js": 674,
+      "course.js": 720,
       "credential_store.py": 93,
-      "homework.css": 53,
-      "homework.js": 246,
+      "homework.css": 60,
+      "homework.js": 278,
       "interactive.css": 184,
-      "interactive.js": 691,
+      "interactive.js": 698,
       "learning-view.css": 105,
-      "learning-view.js": 184,
-      "serve_course.py": 323,
-      "style.css": 1799,
+      "learning-view.js": 187,
+      "serve_course.py": 230,
+      "style.css": 1834,
       "sync.js": 137,
-      "tutor-markdown.js": 62,
-      "tutor-settings.js": 197,
-      "tutor.js": 257,
+      "tutor-markdown.js": 67,
+      "tutor-settings.js": 215,
+      "tutor.js": 367,
       "tutor_chat.py": 1276
     }
   },
   "annotation_update": {
-    "unchanged_raw_blocks": 708,
-    "changed_or_new_blocks_reviewed": 107,
-    "method": "Reused labels only for identical path and raw SHA-256. Changed and added units evaluated against the pinned upstream snapshot."
+    "unchanged_raw_blocks": 794,
+    "changed_or_new_blocks_reviewed": 40,
+    "method": "Reused labels only for identical path and raw SHA-256. Reviewed changed units against pinned upstream. Source commit precedes release metadata only; VERSION.md does not enter the measure."
   },
   "documents": [
     {
       "path": "teach-pro/SKILL.md",
-      "blocks": 23,
-      "characters": 2952,
+      "blocks": 25,
+      "characters": 3401,
       "categories": {
         "added": {
           "blocks": 5,
-          "characters": 733,
-          "percentage": 24.8306
+          "characters": 1038,
+          "percentage": 30.5204
         },
         "rewritten": {
-          "blocks": 18,
-          "characters": 2219,
-          "percentage": 75.1694
+          "blocks": 20,
+          "characters": 2363,
+          "percentage": 69.4796
         },
         "retained": {
           "blocks": 0,
@@ -100,18 +100,18 @@
     },
     {
       "path": "teach-pro/AUTHORING.md",
-      "blocks": 25,
-      "characters": 4020,
+      "blocks": 31,
+      "characters": 4660,
       "categories": {
         "added": {
-          "blocks": 23,
-          "characters": 3672,
-          "percentage": 91.3433
+          "blocks": 26,
+          "characters": 3777,
+          "percentage": 81.0515
         },
         "rewritten": {
-          "blocks": 2,
-          "characters": 348,
-          "percentage": 8.6567
+          "blocks": 5,
+          "characters": 883,
+          "percentage": 18.9485
         },
         "retained": {
           "blocks": 0,
@@ -145,22 +145,22 @@
     {
       "path": "teach-pro/DAILY-LESSON-FORMAT.md",
       "blocks": 47,
-      "characters": 2894,
+      "characters": 2916,
       "categories": {
         "added": {
           "blocks": 21,
           "characters": 731,
-          "percentage": 25.2592
+          "percentage": 25.0686
         },
         "rewritten": {
           "blocks": 24,
-          "characters": 2119,
-          "percentage": 73.2205
+          "characters": 2141,
+          "percentage": 73.4225
         },
         "retained": {
           "blocks": 2,
           "characters": 44,
-          "percentage": 1.5204
+          "percentage": 1.5089
         }
       }
     },
@@ -254,18 +254,18 @@
     },
     {
       "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-      "blocks": 38,
-      "characters": 4385,
+      "blocks": 39,
+      "characters": 4642,
       "categories": {
         "added": {
-          "blocks": 26,
-          "characters": 3212,
-          "percentage": 73.2497
+          "blocks": 27,
+          "characters": 3469,
+          "percentage": 74.7307
         },
         "rewritten": {
           "blocks": 12,
           "characters": 1173,
-          "percentage": 26.7503
+          "percentage": 25.2693
         },
         "retained": {
           "blocks": 0,
@@ -298,23 +298,23 @@
     },
     {
       "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-      "blocks": 5,
-      "characters": 213,
+      "blocks": 15,
+      "characters": 1084,
       "categories": {
         "added": {
-          "blocks": 0,
-          "characters": 0,
-          "percentage": 0.0
+          "blocks": 4,
+          "characters": 401,
+          "percentage": 36.9926
         },
         "rewritten": {
-          "blocks": 3,
-          "characters": 180,
-          "percentage": 84.507
+          "blocks": 9,
+          "characters": 650,
+          "percentage": 59.9631
         },
         "retained": {
           "blocks": 2,
           "characters": 33,
-          "percentage": 15.493
+          "percentage": 3.0443
         }
       }
     },
@@ -365,17 +365,17 @@
     {
       "path": "teach-pro/LOCAL-SYNC-SPEC.md",
       "blocks": 16,
-      "characters": 1919,
+      "characters": 1839,
       "categories": {
         "added": {
           "blocks": 15,
-          "characters": 1864,
-          "percentage": 97.1339
+          "characters": 1784,
+          "percentage": 97.0092
         },
         "rewritten": {
           "blocks": 1,
           "characters": 55,
-          "percentage": 2.8661
+          "percentage": 2.9908
         },
         "retained": {
           "blocks": 0,
@@ -387,17 +387,17 @@
     {
       "path": "teach-pro/LOCAL-TUTOR-SPEC.md",
       "blocks": 49,
-      "characters": 8784,
+      "characters": 8387,
       "categories": {
         "added": {
           "blocks": 48,
-          "characters": 8647,
-          "percentage": 98.4403
+          "characters": 8250,
+          "percentage": 98.3665
         },
         "rewritten": {
           "blocks": 1,
           "characters": 137,
-          "percentage": 1.5597
+          "percentage": 1.6335
         },
         "retained": {
           "blocks": 0,
@@ -431,22 +431,22 @@
     {
       "path": "teach-pro/QUALITY-CHECKLIST.md",
       "blocks": 109,
-      "characters": 5876,
+      "characters": 5872,
       "categories": {
         "added": {
           "blocks": 74,
-          "characters": 4350,
-          "percentage": 74.03
+          "characters": 4346,
+          "percentage": 74.0123
         },
         "rewritten": {
           "blocks": 26,
           "characters": 1268,
-          "percentage": 21.5793
+          "percentage": 21.594
         },
         "retained": {
           "blocks": 9,
           "characters": 258,
-          "percentage": 4.3907
+          "percentage": 4.3937
         }
       }
     },
@@ -541,11 +541,11 @@
     {
       "path": "teach-pro/TEACHING-QUALITY-GATES.md",
       "blocks": 36,
-      "characters": 3070,
+      "characters": 3086,
       "categories": {
         "added": {
           "blocks": 36,
-          "characters": 3070,
+          "characters": 3086,
           "percentage": 100.0
         },
         "rewritten": {
@@ -750,16 +750,16 @@
     "R145": "复盘以掌握证据而非接触或完成数量为依据。",
     "R146": "后续教学影响扩展为记录阶段路线调整原因。",
     "R158": "将使命确定扩展为区分系统学习领域与用户举例，保留目标驱动并改变课程范围判断。",
-    "R151": "将短小单点课改为完整核心能力单元，增加机制、前置、贯穿示范、条件对照和容量规划。",
-    "R154": "在知识先行、交互练习和即时反馈基础上，明确表示选择、预测操作观察和授课与练习分量。",
-    "R152": "在真实理解才写记录的原则上，补充提示条件、独立迁移、探索与正式作答的区分。",
-    "R157": "在一手来源和资源注释基础上，规定优先级、导学任务、产出及按需阅读入口。",
+    "R151": "把课时要求细化为个人时间约束、预算拆分与自然停点。",
+    "R154": "运行时按钮、答疑和学习记录反馈以及配套回归。",
+    "R152": "教学工作区增加结构化访谈输入、模式校验或独立质量检查。",
+    "R157": "继承逐课构建和复用原则，增加容量核验、实例选择与教学质量复核。",
     "R160": "新增编号导航、布局、主题、弹窗、沉浸状态和恢复等具体界面协议；基座未提供对应协议。",
     "R159": "新增网页原字段、事件、文件同步和答疑快照之间的数据契约。",
-    "R153": "新增完整题干复制、作业弹窗、红绿入口、原控件移动及稳定字段协议。",
-    "R150": "新增交互组件、计算与状态模型、注册、持久化、静态回退和浏览器验收协议。",
-    "R156": "新增按特定学科组织的交互表示、状态分析与案例教学规则。",
-    "R155": "新增将教学实践指南具体用于图文邻近和示范组合的产品设计依据。",
+    "R153": "三端便携环境、课程构建、缓存校验与迁移要求。",
+    "R150": "沿用确认教学使命和起点的原则，细化为六项访谈、具体应用与证据判断。",
+    "R156": "新增可用时间、具体节奏及结构化分段校验。",
+    "R155": "扩展学习档案和偏好记录，区分学习时间变化与作答证据对续课的影响。",
     "R164": "目标访谈增加可跳过诊断、先修证据与自述分层。",
     "R167": "新增作者目录、命令、局部加载与成品检查流程。",
     "R170": "把单节短课组织原则扩展成依赖排序、长章覆盖和分批衔接的规则。",
@@ -1612,9 +1612,9 @@
         "path": "teach-pro/SKILL.md",
         "start": 11,
         "end": 11,
-        "normalized_characters": 164,
-        "text_sha256": "3ad22fc070c96edd3458074d1666dec2e1821cc3665df5bf99d222fa9dadbb98",
-        "reason": "R164",
+        "normalized_characters": 153,
+        "text_sha256": "d70477da2bf5cd76e273c7a2973ead1160b77510c7b4545865abcdf04b1863c8",
+        "reason": "R150",
         "category": "rewritten",
         "baseline_units": [
           "B01-034",
@@ -1627,6 +1627,37 @@
         "path": "teach-pro/SKILL.md",
         "start": 15,
         "end": 15,
+        "normalized_characters": 215,
+        "text_sha256": "c8dc60a67e17748657c99c9548112a5197507d211f89943eb674c296e151653a",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-034",
+          "B01-038",
+          "B03-011"
+        ]
+      },
+      {
+        "id": "P01-003",
+        "path": "teach-pro/SKILL.md",
+        "start": 17,
+        "end": 17,
+        "normalized_characters": 122,
+        "text_sha256": "f15d9c2a4d100bbae6353563fdaa6e152f92e91b3fe3c75a2a6854fa3bf4975a",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-038",
+          "B01-039",
+          "B01-040",
+          "B01-064"
+        ]
+      },
+      {
+        "id": "P01-004",
+        "path": "teach-pro/SKILL.md",
+        "start": 21,
+        "end": 21,
         "normalized_characters": 94,
         "text_sha256": "a1eb221142c5cfd699e348a144b09a6cadcedb6908663b5b5f6ab3e109e531e0",
         "reason": "R167",
@@ -1634,10 +1665,10 @@
         "baseline_units": []
       },
       {
-        "id": "P01-003",
+        "id": "P01-005",
         "path": "teach-pro/SKILL.md",
-        "start": 19,
-        "end": 19,
+        "start": 25,
+        "end": 25,
         "normalized_characters": 37,
         "text_sha256": "cae91ffdc0c030be1a3aaf793a1d8e2638b5e35c3fefed4ad3878f6e2bed0001",
         "reason": "R170",
@@ -1649,10 +1680,10 @@
         ]
       },
       {
-        "id": "P01-004",
+        "id": "P01-006",
         "path": "teach-pro/SKILL.md",
-        "start": 20,
-        "end": 20,
+        "start": 26,
+        "end": 26,
         "normalized_characters": 59,
         "text_sha256": "7fb6e653c50a1e82eb0fcf0721b0c1aff83277e8811985f4cf50d50b9c016301",
         "reason": "R177",
@@ -1664,10 +1695,10 @@
         ]
       },
       {
-        "id": "P01-005",
+        "id": "P01-007",
         "path": "teach-pro/SKILL.md",
-        "start": 21,
-        "end": 21,
+        "start": 27,
+        "end": 27,
         "normalized_characters": 62,
         "text_sha256": "a905475784b08d9690a751c5481c730e8b6fc7c888cb84b2b9dcbb1f663e2584",
         "reason": "R069",
@@ -1680,10 +1711,10 @@
         ]
       },
       {
-        "id": "P01-006",
+        "id": "P01-008",
         "path": "teach-pro/SKILL.md",
-        "start": 22,
-        "end": 22,
+        "start": 28,
+        "end": 28,
         "normalized_characters": 47,
         "text_sha256": "460241697180a2f787bd3be153f108508d9b3145a5c2f0062e8cd3a26d1c45dd",
         "reason": "R168",
@@ -1693,10 +1724,10 @@
         ]
       },
       {
-        "id": "P01-007",
+        "id": "P01-009",
         "path": "teach-pro/SKILL.md",
-        "start": 23,
-        "end": 23,
+        "start": 29,
+        "end": 29,
         "normalized_characters": 41,
         "text_sha256": "c1e4ff02d1a53cc08dc50d05726256f48692364c2a895ba60f213d39fbbd951a",
         "reason": "R165",
@@ -1707,10 +1738,10 @@
         ]
       },
       {
-        "id": "P01-008",
+        "id": "P01-010",
         "path": "teach-pro/SKILL.md",
-        "start": 24,
-        "end": 24,
+        "start": 30,
+        "end": 30,
         "normalized_characters": 49,
         "text_sha256": "9f36763c76e5767aa5fe67cb8ae386edc92af32a5b4dda2aa354aec54a59c9ae",
         "reason": "R163",
@@ -1721,21 +1752,24 @@
         ]
       },
       {
-        "id": "P01-009",
+        "id": "P01-011",
         "path": "teach-pro/SKILL.md",
-        "start": 26,
-        "end": 26,
-        "normalized_characters": 187,
-        "text_sha256": "5badace7f5d434b21d22a0efab0ad9af4a8f9e5cedc971d4bd7e397d660044bc",
-        "reason": "R167",
-        "category": "added",
-        "baseline_units": []
+        "start": 32,
+        "end": 32,
+        "normalized_characters": 183,
+        "text_sha256": "bb22e7475641eb307e36cadc0af5b67e551936211081231333c3edaf5ac37a6a",
+        "reason": "R157",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-023",
+          "B01-025"
+        ]
       },
       {
-        "id": "P01-010",
+        "id": "P01-012",
         "path": "teach-pro/SKILL.md",
-        "start": 30,
-        "end": 30,
+        "start": 36,
+        "end": 36,
         "normalized_characters": 224,
         "text_sha256": "fc5afb9b6a75a660a9376cef024d1b0d20a1fac1b269b7cdaed706a2dbf6ff75",
         "reason": "R167",
@@ -1743,10 +1777,10 @@
         "baseline_units": []
       },
       {
-        "id": "P01-011",
+        "id": "P01-013",
         "path": "teach-pro/SKILL.md",
-        "start": 34,
-        "end": 34,
+        "start": 40,
+        "end": 40,
         "normalized_characters": 108,
         "text_sha256": "554b15eeb329fceb92a3b5e7ced6b187c919a2064cd2437363399e7819b48205",
         "reason": "R003",
@@ -1757,10 +1791,10 @@
         ]
       },
       {
-        "id": "P01-012",
+        "id": "P01-014",
         "path": "teach-pro/SKILL.md",
-        "start": 36,
-        "end": 36,
+        "start": 42,
+        "end": 42,
         "normalized_characters": 115,
         "text_sha256": "71f2e959a9e686b78c41c4df16fe34aeca44ecc903b16ee2ae00314f01c88f61",
         "reason": "R002",
@@ -1771,10 +1805,10 @@
         ]
       },
       {
-        "id": "P01-013",
+        "id": "P01-015",
         "path": "teach-pro/SKILL.md",
-        "start": 38,
-        "end": 38,
+        "start": 44,
+        "end": 44,
         "normalized_characters": 138,
         "text_sha256": "59af61c0312618e3bc6e3b69a6a5591f504261c5657f079ebd377a43e29c7220",
         "reason": "R171",
@@ -1787,10 +1821,10 @@
         ]
       },
       {
-        "id": "P01-014",
+        "id": "P01-016",
         "path": "teach-pro/SKILL.md",
-        "start": 40,
-        "end": 40,
+        "start": 46,
+        "end": 46,
         "normalized_characters": 108,
         "text_sha256": "aa89a2c3f22b05d19675180ae46835dc555258158326958e97fedb6129fffc8d",
         "reason": "R170",
@@ -1802,10 +1836,10 @@
         ]
       },
       {
-        "id": "P01-015",
+        "id": "P01-017",
         "path": "teach-pro/SKILL.md",
-        "start": 42,
-        "end": 42,
+        "start": 48,
+        "end": 48,
         "normalized_characters": 145,
         "text_sha256": "965682cdb6c1843510bd433532c269e92e974c107a6848e6178ed29aa85cacd0",
         "reason": "R173",
@@ -1816,10 +1850,10 @@
         ]
       },
       {
-        "id": "P01-016",
+        "id": "P01-018",
         "path": "teach-pro/SKILL.md",
-        "start": 44,
-        "end": 44,
+        "start": 50,
+        "end": 50,
         "normalized_characters": 117,
         "text_sha256": "accb3f334e8b02a231794ba92d14edab48d07df833aee16d630e7f58ef6b0025",
         "reason": "R176",
@@ -1831,46 +1865,12 @@
         ]
       },
       {
-        "id": "P01-017",
-        "path": "teach-pro/SKILL.md",
-        "start": 48,
-        "end": 48,
-        "normalized_characters": 202,
-        "text_sha256": "9ad128f48c739a4e4d44e3ce37293d5161534cbbc1beb43b31ed02f024db3a02",
-        "reason": "R172",
-        "category": "rewritten",
-        "baseline_units": [
-          "B01-039",
-          "B01-040",
-          "B01-041",
-          "B03-006",
-          "B03-007"
-        ]
-      },
-      {
-        "id": "P01-018",
-        "path": "teach-pro/SKILL.md",
-        "start": 50,
-        "end": 50,
-        "normalized_characters": 193,
-        "text_sha256": "eee6846b6de1dd12a66ad952cd8e402a3dc8e3f09ce2811bd1537d02b61e7204",
-        "reason": "R172",
-        "category": "rewritten",
-        "baseline_units": [
-          "B01-039",
-          "B01-040",
-          "B01-041",
-          "B03-006",
-          "B03-007"
-        ]
-      },
-      {
         "id": "P01-019",
         "path": "teach-pro/SKILL.md",
-        "start": 52,
-        "end": 52,
-        "normalized_characters": 117,
-        "text_sha256": "6c1062148302c0022f1173e52236908df9fedce4a059ff00ed43a4f21fa72939",
+        "start": 54,
+        "end": 54,
+        "normalized_characters": 202,
+        "text_sha256": "9ad128f48c739a4e4d44e3ce37293d5161534cbbc1beb43b31ed02f024db3a02",
         "reason": "R172",
         "category": "rewritten",
         "baseline_units": [
@@ -1886,6 +1886,39 @@
         "path": "teach-pro/SKILL.md",
         "start": 56,
         "end": 56,
+        "normalized_characters": 236,
+        "text_sha256": "c27ad0125b3349d9a0960df3481923004b94f16b8858b8fc4efab5b1c21387c9",
+        "reason": "R155",
+        "category": "rewritten",
+        "baseline_units": [
+          "B03-006",
+          "B03-010",
+          "B03-014",
+          "B01-039"
+        ]
+      },
+      {
+        "id": "P01-021",
+        "path": "teach-pro/SKILL.md",
+        "start": 58,
+        "end": 58,
+        "normalized_characters": 117,
+        "text_sha256": "6c1062148302c0022f1173e52236908df9fedce4a059ff00ed43a4f21fa72939",
+        "reason": "R172",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-039",
+          "B01-040",
+          "B01-041",
+          "B03-006",
+          "B03-007"
+        ]
+      },
+      {
+        "id": "P01-022",
+        "path": "teach-pro/SKILL.md",
+        "start": 62,
+        "end": 62,
         "normalized_characters": 122,
         "text_sha256": "c1bd205fff7db90fe7b2d2682d6a769d2081ff2587a1ca15eef653683f9843da",
         "reason": "R162",
@@ -1893,10 +1926,10 @@
         "baseline_units": []
       },
       {
-        "id": "P01-021",
+        "id": "P01-023",
         "path": "teach-pro/SKILL.md",
-        "start": 58,
-        "end": 58,
+        "start": 64,
+        "end": 64,
         "normalized_characters": 106,
         "text_sha256": "cb0591c7b30d95a445b9ec622260676218810fb067f67688c29872681d386412",
         "reason": "R001",
@@ -1904,25 +1937,21 @@
         "baseline_units": []
       },
       {
-        "id": "P01-022",
+        "id": "P01-024",
         "path": "teach-pro/SKILL.md",
-        "start": 60,
-        "end": 60,
-        "normalized_characters": 408,
-        "text_sha256": "575be3a48b5d9a4369e92a599d7812cac8ea9a8ce28e247560f5711cbb820343",
-        "reason": "R178",
-        "category": "rewritten",
-        "baseline_units": [
-          "B01-002",
-          "B01-026",
-          "B01-043"
-        ]
+        "start": 66,
+        "end": 66,
+        "normalized_characters": 492,
+        "text_sha256": "527bbf7689213644eb8453bbfb8151bb8080e3e5cd0ac97352922f44e652c3cf",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
       },
       {
-        "id": "P01-023",
+        "id": "P01-025",
         "path": "teach-pro/SKILL.md",
-        "start": 62,
-        "end": 62,
+        "start": 68,
+        "end": 68,
         "normalized_characters": 109,
         "text_sha256": "e032bf5a31fdaab91236f77b5c88711aa455c969c62f8ece43974a61f8286ea6",
         "reason": "R178",
@@ -1947,52 +1976,120 @@
       {
         "id": "P02-002",
         "path": "teach-pro/AUTHORING.md",
-        "start": 14,
-        "end": 14,
-        "normalized_characters": 228,
-        "text_sha256": "9653a0aa3b0dc055182eb261d1d52a1c053603a22d524a9cf650171c0fa47f5e",
-        "reason": "R147",
+        "start": 12,
+        "end": 12,
+        "normalized_characters": 145,
+        "text_sha256": "6495b67ab573117c265989bd0053e98d281216ed94cfe90f6a9faf571d0aba91",
+        "reason": "R152",
         "category": "added",
         "baseline_units": []
       },
       {
         "id": "P02-003",
         "path": "teach-pro/AUTHORING.md",
-        "start": 16,
-        "end": 16,
-        "normalized_characters": 195,
-        "text_sha256": "2faf42f59666e9193e18f3dec281502e2585e9487a215ab35c1e9be1d5dd1793",
-        "reason": "R147",
-        "category": "added",
-        "baseline_units": []
+        "start": 14,
+        "end": 14,
+        "normalized_characters": 225,
+        "text_sha256": "1d5a8464db90f70bc391be91a6590ab088b4ec54c7a258e8f5baa8ef84b3b8c0",
+        "reason": "R151",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-025"
+        ]
       },
       {
         "id": "P02-004",
         "path": "teach-pro/AUTHORING.md",
         "start": 18,
         "end": 18,
-        "normalized_characters": 125,
-        "text_sha256": "3aa5d998263dfa78ac0fa0631d4b6ec3330d6ef113df540955b04ec700d8ce57",
-        "reason": "R147",
+        "normalized_characters": 132,
+        "text_sha256": "13ef503663f3173012d265da034245fb39f3db8744eb1285bd0cda3cdc12c7d6",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
       {
         "id": "P02-005",
         "path": "teach-pro/AUTHORING.md",
-        "start": 20,
-        "end": 20,
-        "normalized_characters": 180,
-        "text_sha256": "cba176c962dc211a9e75f7187da65ab098b02ef8ade611d28595bfb3d1e1b81c",
-        "reason": "R147",
+        "start": 22,
+        "end": 22,
+        "normalized_characters": 46,
+        "text_sha256": "5eec1333b8cafb4ae9ae04ffa2e41872ecef2b17e93127c4f3dc94fcbbf4ac57",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
       {
         "id": "P02-006",
         "path": "teach-pro/AUTHORING.md",
+        "start": 23,
+        "end": 23,
+        "normalized_characters": 77,
+        "text_sha256": "c87fc49e1fa3be54954c1a4d6e7ce72a8ac8ffe423b5e8929171be53230d5a79",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-007",
+        "path": "teach-pro/AUTHORING.md",
         "start": 24,
         "end": 24,
+        "normalized_characters": 84,
+        "text_sha256": "3878efc84203ffa158826dfd6bd93eae2e06aba8c6449cced3b36b83222bcb32",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-008",
+        "path": "teach-pro/AUTHORING.md",
+        "start": 26,
+        "end": 26,
+        "normalized_characters": 310,
+        "text_sha256": "aacd26f981f0a415f422c89f6763dfe1cdd931d9cbfe106246f1d51cdf472f66",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-009",
+        "path": "teach-pro/AUTHORING.md",
+        "start": 28,
+        "end": 28,
+        "normalized_characters": 154,
+        "text_sha256": "1294067bb34623fe2016aa48bc348f87b310aa7d5652b361aacb244990a7f4ff",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-010",
+        "path": "teach-pro/AUTHORING.md",
+        "start": 30,
+        "end": 30,
+        "normalized_characters": 110,
+        "text_sha256": "330d4a3dcd7f42cb13e07a8e681af4c8f3e65860a38e8352e12f6509218e05f9",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-011",
+        "path": "teach-pro/AUTHORING.md",
+        "start": 32,
+        "end": 32,
+        "normalized_characters": 215,
+        "text_sha256": "a79f7a606da6236696c60fe76770d7c03d0653240fcc4ff987613eb412e0819a",
+        "reason": "R153",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P02-012",
+        "path": "teach-pro/AUTHORING.md",
+        "start": 36,
+        "end": 36,
         "normalized_characters": 179,
         "text_sha256": "565b54bcbf3c554e758064d4eac993d6c762d5e2f96d80eedd2138a0abb9bcca",
         "reason": "R167",
@@ -2000,10 +2097,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-007",
+        "id": "P02-013",
         "path": "teach-pro/AUTHORING.md",
-        "start": 28,
-        "end": 28,
+        "start": 40,
+        "end": 40,
         "normalized_characters": 152,
         "text_sha256": "09eefd8a95a7e6af330a6180446ae131b20bb075b342f31cab8b5c42228b817e",
         "reason": "R166",
@@ -2011,10 +2108,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-008",
+        "id": "P02-014",
         "path": "teach-pro/AUTHORING.md",
-        "start": 30,
-        "end": 30,
+        "start": 42,
+        "end": 42,
         "normalized_characters": 167,
         "text_sha256": "6050ac26c0d412c7b6267b18402687bfd06564407b8c461eb948f3cb7851c059",
         "reason": "R173",
@@ -2025,10 +2122,10 @@
         ]
       },
       {
-        "id": "P02-009",
+        "id": "P02-015",
         "path": "teach-pro/AUTHORING.md",
-        "start": 32,
-        "end": 32,
+        "start": 44,
+        "end": 44,
         "normalized_characters": 100,
         "text_sha256": "e5a5bf1988c4c089bbf510eb3f9ad22cb8b84fa060f9355254415aa648986811",
         "reason": "R166",
@@ -2036,10 +2133,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-010",
+        "id": "P02-016",
         "path": "teach-pro/AUTHORING.md",
-        "start": 34,
-        "end": 34,
+        "start": 46,
+        "end": 46,
         "normalized_characters": 163,
         "text_sha256": "210d93a506174efd28ab24f7fb192b98dc310c1a2883013576537fd31a4c2a05",
         "reason": "R166",
@@ -2047,10 +2144,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-011",
+        "id": "P02-017",
         "path": "teach-pro/AUTHORING.md",
-        "start": 37,
-        "end": 37,
+        "start": 49,
+        "end": 49,
         "normalized_characters": 83,
         "text_sha256": "4f85aa88f8800762ee58383494259165ed59cae8dbded60426906c3ccec41bb5",
         "reason": "R167",
@@ -2058,10 +2155,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-012",
+        "id": "P02-018",
         "path": "teach-pro/AUTHORING.md",
-        "start": 41,
-        "end": 41,
+        "start": 53,
+        "end": 53,
         "normalized_characters": 181,
         "text_sha256": "cb52cffad8a1caa8227fb95caa935e70852c70393488f4d9df56ec8168c9802b",
         "reason": "R177",
@@ -2073,10 +2170,10 @@
         ]
       },
       {
-        "id": "P02-013",
+        "id": "P02-019",
         "path": "teach-pro/AUTHORING.md",
-        "start": 42,
-        "end": 42,
+        "start": 54,
+        "end": 54,
         "normalized_characters": 213,
         "text_sha256": "6e00b526d828a8c5e3471b60da963b78ad2531ef3d4488defd0e4d3813d41f31",
         "reason": "R167",
@@ -2084,10 +2181,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-014",
+        "id": "P02-020",
         "path": "teach-pro/AUTHORING.md",
-        "start": 43,
-        "end": 43,
+        "start": 55,
+        "end": 55,
         "normalized_characters": 330,
         "text_sha256": "d536c36bd33cc92092f7da88958edc6b302f300cf838021d88549a6873748761",
         "reason": "R167",
@@ -2095,10 +2192,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-015",
+        "id": "P02-021",
         "path": "teach-pro/AUTHORING.md",
-        "start": 44,
-        "end": 44,
+        "start": 56,
+        "end": 56,
         "normalized_characters": 120,
         "text_sha256": "931d322c95ea099f55066e5217f7b08c12ab8b7ded04789710ee596c106f719d",
         "reason": "R167",
@@ -2106,43 +2203,49 @@
         "baseline_units": []
       },
       {
-        "id": "P02-016",
+        "id": "P02-022",
         "path": "teach-pro/AUTHORING.md",
-        "start": 50,
-        "end": 50,
-        "normalized_characters": 230,
-        "text_sha256": "6dbe7b95950086e7ca9e7dfe293a6820b330eb9679d74bedd7fc61047a84b501",
-        "reason": "R167",
+        "start": 62,
+        "end": 62,
+        "normalized_characters": 209,
+        "text_sha256": "da9e4b1dfc6732b4653e9f0aac8d3280b4f648eedccae78e7bbb389c4ed136ac",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
       {
-        "id": "P02-017",
+        "id": "P02-023",
         "path": "teach-pro/AUTHORING.md",
-        "start": 54,
-        "end": 54,
-        "normalized_characters": 165,
-        "text_sha256": "5173e5405e6bcdbf91d53159cb5bd04b2fc8965b4685b649de684def5d5da39e",
-        "reason": "R167",
-        "category": "added",
-        "baseline_units": []
+        "start": 66,
+        "end": 66,
+        "normalized_characters": 75,
+        "text_sha256": "0ff96e25d0687c135ad5d7d47756e2a789688de401a63a4454355ad4710b623b",
+        "reason": "R157",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-030",
+          "B01-031"
+        ]
       },
       {
-        "id": "P02-018",
+        "id": "P02-024",
         "path": "teach-pro/AUTHORING.md",
-        "start": 58,
-        "end": 58,
-        "normalized_characters": 257,
-        "text_sha256": "544ec70480a6c9b311e1acf24e6895476a96216703590c54853f54181235be3e",
-        "reason": "R167",
-        "category": "added",
-        "baseline_units": []
+        "start": 70,
+        "end": 70,
+        "normalized_characters": 235,
+        "text_sha256": "d0dff37d1b356a76b573880bea8879cea91692ac7a9c42ead6857f4c2914a975",
+        "reason": "R157",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-047",
+          "B01-049"
+        ]
       },
       {
-        "id": "P02-019",
+        "id": "P02-025",
         "path": "teach-pro/AUTHORING.md",
-        "start": 60,
-        "end": 60,
+        "start": 72,
+        "end": 72,
         "normalized_characters": 97,
         "text_sha256": "2b8312d48a86086fae8dd07ccc7bd84da45906dd64be7afcbc959e3a96d8e938",
         "reason": "R166",
@@ -2150,10 +2253,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-020",
+        "id": "P02-026",
         "path": "teach-pro/AUTHORING.md",
-        "start": 62,
-        "end": 62,
+        "start": 74,
+        "end": 74,
         "normalized_characters": 44,
         "text_sha256": "7d2cf16fbcebfc9d8f99c19e4f386b938d63a0672bda300fa0ddf5d7b8ab3aab",
         "reason": "R166",
@@ -2161,10 +2264,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-021",
+        "id": "P02-027",
         "path": "teach-pro/AUTHORING.md",
-        "start": 67,
-        "end": 67,
+        "start": 79,
+        "end": 79,
         "normalized_characters": 183,
         "text_sha256": "154c87fb38d3912450cb5b6ec83107d15425ff09159443f5e1496db1a441c76d",
         "reason": "R167",
@@ -2172,10 +2275,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-022",
+        "id": "P02-028",
         "path": "teach-pro/AUTHORING.md",
-        "start": 73,
-        "end": 73,
+        "start": 85,
+        "end": 85,
         "normalized_characters": 109,
         "text_sha256": "290d8f0e8ea9da67b2f83d2f6f4ff90d730e468d139c38acbfbaaa736d346d99",
         "reason": "R167",
@@ -2183,10 +2286,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-023",
+        "id": "P02-029",
         "path": "teach-pro/AUTHORING.md",
-        "start": 84,
-        "end": 84,
+        "start": 96,
+        "end": 96,
         "normalized_characters": 66,
         "text_sha256": "3eaf95b186402331d963df3244fb321340f1de400a1acc6805284bff5ca71f95",
         "reason": "R167",
@@ -2194,10 +2297,10 @@
         "baseline_units": []
       },
       {
-        "id": "P02-024",
+        "id": "P02-030",
         "path": "teach-pro/AUTHORING.md",
-        "start": 86,
-        "end": 86,
+        "start": 98,
+        "end": 98,
         "normalized_characters": 180,
         "text_sha256": "e6d453ae7721fdf6198cfe4354b1cf58a6dce1f0456b2cf73ae2e9656458e4f8",
         "reason": "R167",
@@ -2205,13 +2308,13 @@
         "baseline_units": []
       },
       {
-        "id": "P02-025",
+        "id": "P02-031",
         "path": "teach-pro/AUTHORING.md",
-        "start": 88,
-        "end": 88,
-        "normalized_characters": 148,
-        "text_sha256": "a6fe8f2026c3f5a7d912c23968466d9e6454bdf5576877ae6c24fec6c17b27dc",
-        "reason": "R167",
+        "start": 100,
+        "end": 100,
+        "normalized_characters": 151,
+        "text_sha256": "97936772327ff0e021d48e78f50527c409f3947549c2d0b32fe0f2a3f312fffe",
+        "reason": "R152",
         "category": "added",
         "baseline_units": []
       },
@@ -2229,8 +2332,8 @@
       {
         "id": "P03-002",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 59,
-        "end": 59,
+        "start": 58,
+        "end": 58,
         "normalized_characters": 20,
         "text_sha256": "619f774d0f027b7f56ec3aff150ad7bac7432ff47815eef750b39b6d81bff46e",
         "reason": "R004",
@@ -2243,8 +2346,8 @@
       {
         "id": "P03-003",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 60,
-        "end": 60,
+        "start": 59,
+        "end": 59,
         "normalized_characters": 107,
         "text_sha256": "2f6955af8a424f88ef44e5d8fef7f8d56beba5d5389b2f8bb5fa000a01bd10c4",
         "reason": "R004",
@@ -2257,8 +2360,8 @@
       {
         "id": "P03-004",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 61,
-        "end": 61,
+        "start": 60,
+        "end": 60,
         "normalized_characters": 40,
         "text_sha256": "ba1e8870fbf215956b61ed78b2c1bef7d089c9209f4843861427ddfe149eec71",
         "reason": "R005",
@@ -2271,8 +2374,8 @@
       {
         "id": "P03-005",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 62,
-        "end": 62,
+        "start": 61,
+        "end": 61,
         "normalized_characters": 43,
         "text_sha256": "764a4405e5a96aeafe5e5768100b1caee7a71059f912657cb25d31ff2d8a956b",
         "reason": "R006",
@@ -2286,8 +2389,8 @@
       {
         "id": "P03-006",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 63,
-        "end": 63,
+        "start": 62,
+        "end": 62,
         "normalized_characters": 120,
         "text_sha256": "0794433f22e2c0bf9d85fa0ce8e503f9b3fa4ea6e4455e7967ab57f67d238be4",
         "reason": "R007",
@@ -2297,8 +2400,8 @@
       {
         "id": "P03-007",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 64,
-        "end": 64,
+        "start": 63,
+        "end": 63,
         "normalized_characters": 25,
         "text_sha256": "a6a3edc5826c76d5bd9d23151b06f3e6332acbf705adb372a3eb05257861f7cf",
         "reason": "R007",
@@ -2308,8 +2411,8 @@
       {
         "id": "P03-008",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 65,
-        "end": 65,
+        "start": 64,
+        "end": 64,
         "normalized_characters": 40,
         "text_sha256": "4b2c0b028ee0389ae5ac9d208eb1a6a9930242cc6f7259fa86ad6bd98976d00c",
         "reason": "R007",
@@ -2319,8 +2422,8 @@
       {
         "id": "P03-009",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 69,
-        "end": 69,
+        "start": 68,
+        "end": 68,
         "normalized_characters": 139,
         "text_sha256": "d172aa815693dd4186536ef341aed055918abe64803fa1b90a93a41e441e2079",
         "reason": "R007",
@@ -2330,8 +2433,8 @@
       {
         "id": "P03-010",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 70,
-        "end": 70,
+        "start": 69,
+        "end": 69,
         "normalized_characters": 26,
         "text_sha256": "328e77a7a7487fe099d10497c71d429330b131bdddf6955400326ee2d5ef5f56",
         "reason": "R008",
@@ -2343,8 +2446,8 @@
       {
         "id": "P03-011",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 71,
-        "end": 71,
+        "start": 70,
+        "end": 70,
         "normalized_characters": 99,
         "text_sha256": "7ba137383ec37e3057d2e7a2a2ba780f70a373800e80b0e246f1f4f920d52244",
         "reason": "R007",
@@ -2354,8 +2457,8 @@
       {
         "id": "P03-012",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 72,
-        "end": 72,
+        "start": 71,
+        "end": 71,
         "normalized_characters": 37,
         "text_sha256": "2de456b99f57b8adccad8d1e653321503b273dcbe30d167af6e4e10e020b1041",
         "reason": "R009",
@@ -2367,8 +2470,8 @@
       {
         "id": "P03-013",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 73,
-        "end": 73,
+        "start": 72,
+        "end": 72,
         "normalized_characters": 38,
         "text_sha256": "3a1cdf22ac3750c28734fad30ec43b526e6b74abb662ffba4359eb945aaca070",
         "reason": "R009",
@@ -2380,8 +2483,8 @@
       {
         "id": "P03-014",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 74,
-        "end": 74,
+        "start": 73,
+        "end": 73,
         "normalized_characters": 17,
         "text_sha256": "3dae3c912d1db34b942383643e81ed2bdc56c4560c1b0986430cd27b7dc82b9e",
         "reason": "R007",
@@ -2391,8 +2494,8 @@
       {
         "id": "P03-015",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 78,
-        "end": 78,
+        "start": 77,
+        "end": 77,
         "normalized_characters": 10,
         "text_sha256": "87b95cbfe5969f7331d97b2d9cbddaca94987fb5be1b86a977da374c648a064e",
         "reason": "R007",
@@ -2402,8 +2505,8 @@
       {
         "id": "P03-016",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 80,
-        "end": 80,
+        "start": 79,
+        "end": 79,
         "normalized_characters": 19,
         "text_sha256": "ea0de1d95958e8e091ec965d5b8513d428d5bca9240748c42bee5e4db04ef4d1",
         "reason": "R007",
@@ -2413,8 +2516,8 @@
       {
         "id": "P03-017",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 81,
-        "end": 81,
+        "start": 80,
+        "end": 80,
         "normalized_characters": 30,
         "text_sha256": "da2ee5c8493d1211d7ad1354c6e8679c36ee884ecf657f53d1ad4fe96da08301",
         "reason": "R007",
@@ -2424,8 +2527,8 @@
       {
         "id": "P03-018",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 82,
-        "end": 82,
+        "start": 81,
+        "end": 81,
         "normalized_characters": 33,
         "text_sha256": "739a42ce25a467a496e4d63cf76933f90a802d0d275fcb0d06ec97013ad864f1",
         "reason": "R007",
@@ -2435,8 +2538,8 @@
       {
         "id": "P03-019",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 83,
-        "end": 83,
+        "start": 82,
+        "end": 82,
         "normalized_characters": 30,
         "text_sha256": "c2ff6c25253be5365245c681cd5f7d81d3ee44c5ad9371f8460cff5ed6e60b45",
         "reason": "R010",
@@ -2449,8 +2552,8 @@
       {
         "id": "P03-020",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 84,
-        "end": 84,
+        "start": 83,
+        "end": 83,
         "normalized_characters": 17,
         "text_sha256": "a7a8f9fe83b9042a4a385818beea5b53c58c5fc110aa97e79fc7ab44b8df7f71",
         "reason": "R011",
@@ -2463,8 +2566,8 @@
       {
         "id": "P03-021",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 88,
-        "end": 88,
+        "start": 87,
+        "end": 87,
         "normalized_characters": 35,
         "text_sha256": "3b1e873d878b5fd4645557481a240bd58371cd3fac9a267e55f26089c4b22983",
         "reason": "R012",
@@ -2477,8 +2580,8 @@
       {
         "id": "P03-022",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 89,
-        "end": 89,
+        "start": 88,
+        "end": 88,
         "normalized_characters": 90,
         "text_sha256": "19a18222c293f38aedd324c47990f3559487073b8238a8e50a87d8c8a4e4fb80",
         "reason": "R159",
@@ -2488,8 +2591,8 @@
       {
         "id": "P03-023",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 90,
-        "end": 90,
+        "start": 89,
+        "end": 89,
         "normalized_characters": 88,
         "text_sha256": "f8c078f2532f88a60637bec15b0be939b5d9877ed09cafc24e6130418fc15f4c",
         "reason": "R013",
@@ -2502,8 +2605,8 @@
       {
         "id": "P03-024",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 91,
-        "end": 91,
+        "start": 90,
+        "end": 90,
         "normalized_characters": 35,
         "text_sha256": "8917b4d34285642130c4828769a2ca870b01a45bcdea52f04febc436dac815cd",
         "reason": "R007",
@@ -2513,8 +2616,8 @@
       {
         "id": "P03-025",
         "path": "teach-pro/COURSE-WORKSPACE-SPEC.md",
-        "start": 92,
-        "end": 92,
+        "start": 91,
+        "end": 91,
         "normalized_characters": 44,
         "text_sha256": "b3d3d336e00a4c7b9ffab4cfa3e8ebe091d78580bddb66f4a6e313379e7d352e",
         "reason": "R014",
@@ -2601,14 +2704,12 @@
         "path": "teach-pro/DAILY-LESSON-FORMAT.md",
         "start": 15,
         "end": 15,
-        "normalized_characters": 171,
-        "text_sha256": "72a0e7a2b845f10209b76a3a10432cad13f38385e0d798c5be755abe0d44e350",
-        "reason": "R170",
+        "normalized_characters": 193,
+        "text_sha256": "e7cd959d9c0e02ad450c6b2bee16a3a8be60d328cc2807305c4020eaa189c047",
+        "reason": "R151",
         "category": "rewritten",
         "baseline_units": [
-          "B01-023",
-          "B01-025",
-          "B01-042"
+          "B01-025"
         ]
       },
       {
@@ -5735,6 +5836,17 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 16,
         "end": 16,
+        "normalized_characters": 257,
+        "text_sha256": "2c36eb1ee1a132dd19e217399b312ad7ce53d4e1dedb3a3b1950eea20d25aaa9",
+        "reason": "R154",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P09-008",
+        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
+        "start": 18,
+        "end": 18,
         "normalized_characters": 144,
         "text_sha256": "2b89686c61517b1f7900d999967afa7243a1d67432b746091a9e3afaa41eb802",
         "reason": "R154",
@@ -5746,10 +5858,10 @@
         ]
       },
       {
-        "id": "P09-008",
+        "id": "P09-009",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 18,
-        "end": 18,
+        "start": 20,
+        "end": 20,
         "normalized_characters": 125,
         "text_sha256": "2c9a7d4e555120c611b37e34fb90f96948c89dc4f31ec5756e2f44aab05add26",
         "reason": "R173",
@@ -5760,23 +5872,12 @@
         ]
       },
       {
-        "id": "P09-009",
-        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 22,
-        "end": 22,
-        "normalized_characters": 144,
-        "text_sha256": "12c2f6269cf052e6dc88d147ffe1d1f19296abfdb5a2f954b6df553c657e0f8e",
-        "reason": "R150",
-        "category": "added",
-        "baseline_units": []
-      },
-      {
         "id": "P09-010",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 26,
-        "end": 26,
-        "normalized_characters": 264,
-        "text_sha256": "2778725d2243d2d3b48b5d7add41d70804062a447344728194af64d7b96afd11",
+        "start": 24,
+        "end": 24,
+        "normalized_characters": 144,
+        "text_sha256": "12c2f6269cf052e6dc88d147ffe1d1f19296abfdb5a2f954b6df553c657e0f8e",
         "reason": "R150",
         "category": "added",
         "baseline_units": []
@@ -5786,6 +5887,17 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 28,
         "end": 28,
+        "normalized_characters": 264,
+        "text_sha256": "2778725d2243d2d3b48b5d7add41d70804062a447344728194af64d7b96afd11",
+        "reason": "R150",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P09-012",
+        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
+        "start": 30,
+        "end": 30,
         "normalized_characters": 107,
         "text_sha256": "e617ccefa50b0065147042d248c41bc52395680a0f6fc7d985bc98e61ae9716f",
         "reason": "R154",
@@ -5797,10 +5909,10 @@
         ]
       },
       {
-        "id": "P09-012",
+        "id": "P09-013",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 30,
-        "end": 30,
+        "start": 32,
+        "end": 32,
         "normalized_characters": 392,
         "text_sha256": "0147230a5bf5ea636488ad8edb797cd8bddb25990bc0d4bd285fdcc34cdba595",
         "reason": "R150",
@@ -5808,10 +5920,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-013",
+        "id": "P09-014",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 32,
-        "end": 32,
+        "start": 34,
+        "end": 34,
         "normalized_characters": 141,
         "text_sha256": "0e393865355285d221a128def6819806a7da23924f211a321023e462fb960d3f",
         "reason": "R152",
@@ -5822,10 +5934,10 @@
         ]
       },
       {
-        "id": "P09-014",
+        "id": "P09-015",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 34,
-        "end": 34,
+        "start": 36,
+        "end": 36,
         "normalized_characters": 57,
         "text_sha256": "8482e133500d27ea515589b6542f0b16d2e3dc1e38ded4618d9a55aca9fcef6d",
         "reason": "R155",
@@ -5833,10 +5945,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-015",
+        "id": "P09-016",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 36,
-        "end": 36,
+        "start": 38,
+        "end": 38,
         "normalized_characters": 99,
         "text_sha256": "503a97615877d633099b1bdc02084f90a245dfd66d112cf00485f167d0942d21",
         "reason": "R150",
@@ -5844,10 +5956,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-016",
+        "id": "P09-017",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 45,
-        "end": 45,
+        "start": 47,
+        "end": 47,
         "normalized_characters": 108,
         "text_sha256": "737dbcc832d451945de29b794d11a8f3adc222c15dbb7dd5e17752a8e01484a3",
         "reason": "R150",
@@ -5855,10 +5967,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-017",
+        "id": "P09-018",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 49,
-        "end": 49,
+        "start": 51,
+        "end": 51,
         "normalized_characters": 199,
         "text_sha256": "89f0e7fdcc76e2a586e6bf9f00bde20d105cc04733f6799eb009cb2dd0bcd91d",
         "reason": "R169",
@@ -5869,10 +5981,10 @@
         ]
       },
       {
-        "id": "P09-018",
+        "id": "P09-019",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 53,
-        "end": 53,
+        "start": 55,
+        "end": 55,
         "normalized_characters": 122,
         "text_sha256": "d1341ec34068c4fde429ad8584ac309b3b08568be721afa3088f9597e6aeeb86",
         "reason": "R150",
@@ -5880,10 +5992,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-019",
+        "id": "P09-020",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 54,
-        "end": 54,
+        "start": 56,
+        "end": 56,
         "normalized_characters": 101,
         "text_sha256": "784b0edeee0c77b469ae7e595e1c4c6c07bb0a9b4888a501bd68342c2573db1f",
         "reason": "R150",
@@ -5891,10 +6003,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-020",
+        "id": "P09-021",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 55,
-        "end": 55,
+        "start": 57,
+        "end": 57,
         "normalized_characters": 157,
         "text_sha256": "122b7e46a8ee2d937cbac174e7d5c3c5df3ab19a906bb1c4cfc5eebab3b943b0",
         "reason": "R150",
@@ -5902,10 +6014,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-021",
+        "id": "P09-022",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 56,
-        "end": 56,
+        "start": 58,
+        "end": 58,
         "normalized_characters": 83,
         "text_sha256": "4eee2a7ba52ebf10c4214238ad1fffe16056483eeac2a422704a68ba0d7f7461",
         "reason": "R150",
@@ -5913,10 +6025,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-022",
+        "id": "P09-023",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 57,
-        "end": 57,
+        "start": 59,
+        "end": 59,
         "normalized_characters": 94,
         "text_sha256": "37ce8ae55caaaa8e5a3fdc45921a451a6b8a7e2162173bffc18d87830a51a508",
         "reason": "R150",
@@ -5924,10 +6036,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-023",
+        "id": "P09-024",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 58,
-        "end": 58,
+        "start": 60,
+        "end": 60,
         "normalized_characters": 54,
         "text_sha256": "13471761bfc6654a35a0a683570cbf230bfae85fd5036303a8af1e8b9b7012c3",
         "reason": "R152",
@@ -5939,24 +6051,13 @@
         ]
       },
       {
-        "id": "P09-024",
-        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 62,
-        "end": 62,
-        "normalized_characters": 125,
-        "text_sha256": "c276f40f53b624b3da7957c0eb8e2e39ad477abca1356a8e91d2ee6e34502a77",
-        "reason": "R150",
-        "category": "added",
-        "baseline_units": []
-      },
-      {
         "id": "P09-025",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 64,
         "end": 64,
-        "normalized_characters": 170,
-        "text_sha256": "9bde285a7289a5a8d63691a1d88d68ebf190993371f6033f0b24ead325d0fc9a",
-        "reason": "R161",
+        "normalized_characters": 125,
+        "text_sha256": "c276f40f53b624b3da7957c0eb8e2e39ad477abca1356a8e91d2ee6e34502a77",
+        "reason": "R150",
         "category": "added",
         "baseline_units": []
       },
@@ -5965,19 +6066,19 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 66,
         "end": 66,
-        "normalized_characters": 124,
-        "text_sha256": "ba0ae27d1f198e0ee20e744800e6a52f74886d44e1c657de82422b825377b2b8",
-        "reason": "R150",
+        "normalized_characters": 170,
+        "text_sha256": "9bde285a7289a5a8d63691a1d88d68ebf190993371f6033f0b24ead325d0fc9a",
+        "reason": "R161",
         "category": "added",
         "baseline_units": []
       },
       {
         "id": "P09-027",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 70,
-        "end": 70,
-        "normalized_characters": 129,
-        "text_sha256": "c19c78cc9bac8e18deb191c8ead379e3de95990df9b62a7bd00f384790ffa83b",
+        "start": 68,
+        "end": 68,
+        "normalized_characters": 124,
+        "text_sha256": "ba0ae27d1f198e0ee20e744800e6a52f74886d44e1c657de82422b825377b2b8",
         "reason": "R150",
         "category": "added",
         "baseline_units": []
@@ -5987,6 +6088,17 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 72,
         "end": 72,
+        "normalized_characters": 129,
+        "text_sha256": "c19c78cc9bac8e18deb191c8ead379e3de95990df9b62a7bd00f384790ffa83b",
+        "reason": "R150",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P09-029",
+        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
+        "start": 74,
+        "end": 74,
         "normalized_characters": 193,
         "text_sha256": "a524c32b77814a051d1e8a133b94f36b2142d5e8a062d0234f2092ec8eedfb9d",
         "reason": "R175",
@@ -5994,10 +6106,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-029",
+        "id": "P09-030",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 76,
-        "end": 76,
+        "start": 78,
+        "end": 78,
         "normalized_characters": 165,
         "text_sha256": "632cce805f87233c08ace94c2d374a0ce7c2e826a51f755e6cdb1f3e16029dbe",
         "reason": "R160",
@@ -6005,10 +6117,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-030",
+        "id": "P09-031",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 80,
-        "end": 80,
+        "start": 82,
+        "end": 82,
         "normalized_characters": 143,
         "text_sha256": "6d1837be7e205e473f3123a22b0d1d306f9aa381284504f982df7be2910e79cc",
         "reason": "R166",
@@ -6016,10 +6128,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-031",
+        "id": "P09-032",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 84,
-        "end": 84,
+        "start": 86,
+        "end": 86,
         "normalized_characters": 59,
         "text_sha256": "82e15c17946dd3a73e24d5a100001e56b3f87f61743d07d0e0c0eeacb85a75a3",
         "reason": "R166",
@@ -6027,10 +6139,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-032",
+        "id": "P09-033",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 85,
-        "end": 85,
+        "start": 87,
+        "end": 87,
         "normalized_characters": 53,
         "text_sha256": "64b594335e8dc28aee06833f5af287ee2aa00ae98883d0a45fb7a4321fd00e33",
         "reason": "R166",
@@ -6038,10 +6150,10 @@
         "baseline_units": []
       },
       {
-        "id": "P09-033",
+        "id": "P09-034",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 86,
-        "end": 86,
+        "start": 88,
+        "end": 88,
         "normalized_characters": 81,
         "text_sha256": "1fc5a8f258b49c6f9b71a95a82ae4c9132d3767ec0283c642f33757d5d76a1f5",
         "reason": "R166",
@@ -6049,23 +6161,12 @@
         "baseline_units": []
       },
       {
-        "id": "P09-034",
-        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 87,
-        "end": 87,
-        "normalized_characters": 56,
-        "text_sha256": "e4ea281f45bc869a140ecc7e805bfee3611072f924e0e4560508cf225252f967",
-        "reason": "R166",
-        "category": "added",
-        "baseline_units": []
-      },
-      {
         "id": "P09-035",
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
-        "start": 88,
-        "end": 88,
-        "normalized_characters": 64,
-        "text_sha256": "fe54af5989569938fd1bfd2636a274327dbafce3b62f83a7c3ecb4c9ed245539",
+        "start": 89,
+        "end": 89,
+        "normalized_characters": 56,
+        "text_sha256": "e4ea281f45bc869a140ecc7e805bfee3611072f924e0e4560508cf225252f967",
         "reason": "R166",
         "category": "added",
         "baseline_units": []
@@ -6075,8 +6176,8 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 90,
         "end": 90,
-        "normalized_characters": 101,
-        "text_sha256": "1a38453c7f0e4b5fbe42af90c8eadfaa7e89fba3f6dc81356426fcd30460977f",
+        "normalized_characters": 64,
+        "text_sha256": "fe54af5989569938fd1bfd2636a274327dbafce3b62f83a7c3ecb4c9ed245539",
         "reason": "R166",
         "category": "added",
         "baseline_units": []
@@ -6086,8 +6187,8 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 92,
         "end": 92,
-        "normalized_characters": 68,
-        "text_sha256": "573d3d7818c626ab0ba53c1ad8ef75343b69b55700a7756a4d05ae454483af96",
+        "normalized_characters": 101,
+        "text_sha256": "1a38453c7f0e4b5fbe42af90c8eadfaa7e89fba3f6dc81356426fcd30460977f",
         "reason": "R166",
         "category": "added",
         "baseline_units": []
@@ -6097,6 +6198,17 @@
         "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
         "start": 94,
         "end": 94,
+        "normalized_characters": 68,
+        "text_sha256": "573d3d7818c626ab0ba53c1ad8ef75343b69b55700a7756a4d05ae454483af96",
+        "reason": "R166",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P09-039",
+        "path": "teach-pro/INTERACTIVE-TEACHING-SPEC.md",
+        "start": 96,
+        "end": 96,
         "normalized_characters": 60,
         "text_sha256": "f30324063157f39aa0f59f2f703a46ce0936eb59460f57108d9c860216564365",
         "reason": "R166",
@@ -6540,8 +6652,137 @@
       {
         "id": "P11-001",
         "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-        "start": 49,
-        "end": 49,
+        "start": 5,
+        "end": 5,
+        "normalized_characters": 123,
+        "text_sha256": "b7f8ea811ac0f8179409f6aaed64ac4af69642cfebd025f4689e4b404088a00a",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-034",
+          "B01-038",
+          "B03-011"
+        ]
+      },
+      {
+        "id": "P11-002",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 9,
+        "end": 9,
+        "normalized_characters": 43,
+        "text_sha256": "df0e45fdcd1cd365a51fe8b73f64b953970188b4f4451eec944f20d6539d6141",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B03-011"
+        ]
+      },
+      {
+        "id": "P11-003",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 10,
+        "end": 10,
+        "normalized_characters": 23,
+        "text_sha256": "1580df44927f6e5af57f8c3c169f8ff080767f746157dad4a0f1c6afeef0a439",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-033",
+          "B01-034"
+        ]
+      },
+      {
+        "id": "P11-004",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 11,
+        "end": 11,
+        "normalized_characters": 40,
+        "text_sha256": "92a899efc6037bd8ba8d1b3d76bb6efe94de7aeacaf07354d2feccd7837f4735",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-033",
+          "B01-034"
+        ]
+      },
+      {
+        "id": "P11-005",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 12,
+        "end": 12,
+        "normalized_characters": 43,
+        "text_sha256": "8543732fdbb8104ece67b54c5b0a46d1a478891933a49e74455532b87b065b72",
+        "reason": "R156",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P11-006",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 13,
+        "end": 13,
+        "normalized_characters": 33,
+        "text_sha256": "89ccb2318fc67303d8b5b5ff3392a536043710e98a7aef5c0ec8500df5d10405",
+        "reason": "R156",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P11-007",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 14,
+        "end": 14,
+        "normalized_characters": 46,
+        "text_sha256": "33c0306ba6d6dc1424a9afdd84f11fb05733d06fc2026b36a291d7f398611540",
+        "reason": "R150",
+        "category": "rewritten",
+        "baseline_units": [
+          "B01-064"
+        ]
+      },
+      {
+        "id": "P11-008",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 16,
+        "end": 16,
+        "normalized_characters": 120,
+        "text_sha256": "e27160f6936566addddedadb158c6a5b0a158a006c95b60e883f4bbb44698dab",
+        "reason": "R152",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P11-009",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 31,
+        "end": 31,
+        "normalized_characters": 205,
+        "text_sha256": "faa8e54bb117b215af3cbe3c117037f6e5d52c999fc2377f77f0447dddc906d9",
+        "reason": "R156",
+        "category": "added",
+        "baseline_units": []
+      },
+      {
+        "id": "P11-010",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 35,
+        "end": 35,
+        "normalized_characters": 195,
+        "text_sha256": "9a06c73bf3e6bcada4da47e36dbca3bf4d21df016ae2b0381be01564279cfc87",
+        "reason": "R155",
+        "category": "rewritten",
+        "baseline_units": [
+          "B03-006",
+          "B03-010",
+          "B03-014",
+          "B01-039"
+        ]
+      },
+      {
+        "id": "P11-011",
+        "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
+        "start": 83,
+        "end": 83,
         "normalized_characters": 82,
         "text_sha256": "b65f97457c0275f2408c9fac28a7d62fe26d4f71e78d16d533c37f563ff75864",
         "reason": "R057",
@@ -6553,10 +6794,10 @@
         ]
       },
       {
-        "id": "P11-002",
+        "id": "P11-012",
         "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-        "start": 50,
-        "end": 50,
+        "start": 84,
+        "end": 84,
         "normalized_characters": 82,
         "text_sha256": "e2f22e105224afe2d070aea08556b9ce8eb22ee3b84a8737750c72fe30f7b2ad",
         "reason": "R057",
@@ -6568,10 +6809,10 @@
         ]
       },
       {
-        "id": "P11-003",
+        "id": "P11-013",
         "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-        "start": 51,
-        "end": 51,
+        "start": 85,
+        "end": 85,
         "normalized_characters": 14,
         "text_sha256": "55be70185c87f3fe7153e5a23c68150fcc0f707c108b24e92c6eccd8e5d0362a",
         "reason": "R058",
@@ -6583,10 +6824,10 @@
         ]
       },
       {
-        "id": "P11-004",
+        "id": "P11-014",
         "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-        "start": 52,
-        "end": 52,
+        "start": 86,
+        "end": 86,
         "normalized_characters": 19,
         "text_sha256": "e4bcb2b331e5ef55d5da7a857dd7f7f4af68f032e19ac971460a8129404afe2a",
         "reason": "R059",
@@ -6596,10 +6837,10 @@
         ]
       },
       {
-        "id": "P11-005",
+        "id": "P11-015",
         "path": "teach-pro/LEARNER-PROFILE-FORMAT.md",
-        "start": 53,
-        "end": 53,
+        "start": 87,
+        "end": 87,
         "normalized_characters": 16,
         "text_sha256": "3fc90a0aff3668007ebc8e1ca29b3e62e4f1f4f1a78f9f6eb452c3faf0feaab8",
         "reason": "R057",
@@ -7130,9 +7371,9 @@
         "path": "teach-pro/LOCAL-SYNC-SPEC.md",
         "start": 20,
         "end": 20,
-        "normalized_characters": 198,
-        "text_sha256": "e5e918336659d44b2ba7abd5e0a8ef12f9ba5b0d952f36d6c0af56cb35e57f3b",
-        "reason": "R072",
+        "normalized_characters": 118,
+        "text_sha256": "942b9d54458e97b919bda064231dc2006052f297b223b3a94efbef50777b81f5",
+        "reason": "R154",
         "category": "added",
         "baseline_units": []
       },
@@ -7229,9 +7470,9 @@
         "path": "teach-pro/LOCAL-TUTOR-SPEC.md",
         "start": 7,
         "end": 7,
-        "normalized_characters": 197,
-        "text_sha256": "b6c036a2ba0f964f92f08aaf5e65fa0a24f165e86aa9ddb3f7b04cc2abd7e88a",
-        "reason": "R074",
+        "normalized_characters": 194,
+        "text_sha256": "3e1cd5139b4410198db9098769e3d36c17b4b73d7267cf9a3735b71e452aa492",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
@@ -7240,9 +7481,9 @@
         "path": "teach-pro/LOCAL-TUTOR-SPEC.md",
         "start": 8,
         "end": 8,
-        "normalized_characters": 373,
-        "text_sha256": "705e23533ca21fedb89daee22483f3a3f4b6e5c8cbd24237172aace73ddcd4f7",
-        "reason": "R147",
+        "normalized_characters": 120,
+        "text_sha256": "a663398d0d24d04beea3195fde78c0a0c5a052f2971ed1257001aecbd25af03d",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
@@ -7350,9 +7591,9 @@
         "path": "teach-pro/LOCAL-TUTOR-SPEC.md",
         "start": 22,
         "end": 22,
-        "normalized_characters": 395,
-        "text_sha256": "53acdc90065ab5495e4a35335838a872f73017f6f52e2a9b7d9e410d056584fe",
-        "reason": "R074",
+        "normalized_characters": 427,
+        "text_sha256": "58b4625721f8e2344947e803a54deaa07b0ad17e69c37b10b176fbe63eb061f1",
+        "reason": "R154",
         "category": "added",
         "baseline_units": []
       },
@@ -7740,9 +7981,9 @@
         "path": "teach-pro/LOCAL-TUTOR-SPEC.md",
         "start": 85,
         "end": 85,
-        "normalized_characters": 238,
-        "text_sha256": "2af65c1aa97b76aecfe6b11b077dced5b6ac1428fc409262c7d0e63a7754f87e",
-        "reason": "R074",
+        "normalized_characters": 65,
+        "text_sha256": "bcaeb8dfba41560dadb16ce264beb9e0f5ba58a4f279514bdef47906f59697da",
+        "reason": "R154",
         "category": "added",
         "baseline_units": []
       },
@@ -8612,9 +8853,9 @@
         "path": "teach-pro/QUALITY-CHECKLIST.md",
         "start": 84,
         "end": 84,
-        "normalized_characters": 69,
-        "text_sha256": "07b7d040d9d7353f2e34a7af9e0e9d3de72b04426320fe61fcc656ccf71a44fe",
-        "reason": "R147",
+        "normalized_characters": 75,
+        "text_sha256": "e47b8435ec0732586cbf04eae2e3626a344d53f48a782727074840826de0e7be",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
@@ -8634,9 +8875,9 @@
         "path": "teach-pro/QUALITY-CHECKLIST.md",
         "start": 86,
         "end": 86,
-        "normalized_characters": 76,
-        "text_sha256": "bffb09985efd82595782ad47a0f5c4401ba5523d2a0f1079e8d28eb191a160d3",
-        "reason": "R082",
+        "normalized_characters": 66,
+        "text_sha256": "cbcb9bf55db6d4f3b2cf892335b21fa630a6cad29e05aa80acba642048d1e053",
+        "reason": "R153",
         "category": "added",
         "baseline_units": []
       },
@@ -10893,9 +11134,9 @@
         "path": "teach-pro/TEACHING-QUALITY-GATES.md",
         "start": 9,
         "end": 9,
-        "normalized_characters": 49,
-        "text_sha256": "249f645f530eb4849e5ef104a9bac8b082c5af2c9cddfb7ad7ac371ab85f0974",
-        "reason": "R175",
+        "normalized_characters": 65,
+        "text_sha256": "783d8a4b7ff0d7699630d5acb1d30ccbcab429f6504afed2ede848fdd2112165",
+        "reason": "R152",
         "category": "added",
         "baseline_units": []
       },
