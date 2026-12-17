@@ -454,6 +454,7 @@
     const submit = quiz.querySelector('[data-quiz-submit]');
     const feedback = quiz.querySelector('[data-quiz-feedback]');
     if (!submit || !feedback) return;
+    feedback.setAttribute?.('role', 'status');
     quiz.addEventListener('change', () => {
       feedback.className = 'quiz-feedback';
       feedback.textContent = '';
@@ -464,6 +465,7 @@
       if (!selected) {
         feedback.className = 'quiz-feedback is-visible is-wrong';
         feedback.textContent = '请先选择一个答案。';
+        feedback.scrollIntoView?.({ block: 'nearest' });
         return;
       }
 
@@ -487,6 +489,7 @@
         reason.textContent = explanation;
         feedback.append(reason);
       }
+      feedback.scrollIntoView?.({ block: 'nearest' });
     });
   });
 
@@ -505,7 +508,33 @@
     }
   };
   const saveStatus = document.querySelector('[data-save-status]');
-  const status = (message) => { if (saveStatus) saveStatus.textContent = message; };
+  const status = (message, state = '') => {
+    if (!saveStatus) return;
+    saveStatus.textContent = message;
+    if (saveStatus.dataset) saveStatus.dataset.state = state;
+  };
+  // Menus close on selection. Keep the outcome visible without moving focus.
+  let notice, noticeTimer;
+  const announce = (text, state = 'success') => {
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.className = 'course-notice';
+      notice.setAttribute('role', 'status');
+    }
+    clearTimeout(noticeTimer);
+    const target = document.querySelector('dialog[open]') || document.body;
+    if (notice.parentNode !== target) target.append(notice);
+    const repeated = notice.textContent === text;
+    notice.dataset.state = state;
+    notice.textContent = text;
+    if (repeated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      notice.animate?.([{ opacity: .5 }, { opacity: 1 }], 180);
+    }
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, state === 'error' ? 4800 : 2400);
+  };
+  document.addEventListener('teach:notice', event => {
+    if (event.detail?.text) announce(event.detail.text, event.detail.state);
+  });
   const updatedKey = `${storagePrefix}:${pageId}:updated-at`;
   const fieldTimesKey = `${storagePrefix}:${pageId}:field-updated-at`;
   const markUpdated = (keys, now) => {
@@ -516,7 +545,7 @@
     storage.setItem(fieldTimesKey, JSON.stringify(times));
     storage.setItem(updatedKey, now);
   };
-  if (!storage && saveFields.length) status('当前浏览器无法本地保存；请查看课程目录同步状态或下载备份');
+  if (!storage && saveFields.length) status('当前浏览器无法本地保存，请检查目录同步或下载备份', 'error');
   if (storage) {
     try {
       saveFields.forEach((field) => {
@@ -535,8 +564,8 @@
       if (value) storage.setItem(key, value); else storage.removeItem(key);
       const now = new Date();
       markUpdated([field.dataset.saveKey], now.toISOString());
-      status(`浏览器副本已保存 · ${now.toLocaleString()}`);
-    } catch { status('浏览器副本保存失败；请查看课程目录同步状态或下载备份'); }
+      status(`浏览器副本已保存 · ${now.toLocaleString()}`, 'saved');
+    } catch { status('浏览器副本保存失败，请检查目录同步或下载备份', 'error'); }
   }));
   saveFields.filter(isChoiceGroup).forEach((field) => field.addEventListener('change', () => {
     if (!storage) return;
@@ -546,21 +575,24 @@
       if (value) storage.setItem(key, value); else storage.removeItem(key);
       const now = new Date();
       markUpdated([field.dataset.saveKey], now.toISOString());
-      status(`浏览器副本已保存 · ${now.toLocaleString()}`);
-    } catch { status('浏览器副本保存失败；请查看课程目录同步状态或下载备份'); }
+      status(`浏览器副本已保存 · ${now.toLocaleString()}`, 'saved');
+    } catch { status('浏览器副本保存失败，请检查目录同步或下载备份', 'error'); }
   }));
   document.querySelectorAll('[data-save-clear]').forEach((button) => button.addEventListener('click', () => {
     if (!window.confirm('确定清空本页答案与疑难记录吗？')) return;
+    let failed = !storage;
     saveFields.forEach((field) => {
-      if (storage) { try { storage.removeItem(`${storagePrefix}:${field.dataset.saveKey}`); } catch {} }
+      if (storage) { try { storage.removeItem(`${storagePrefix}:${field.dataset.saveKey}`); } catch { failed = true; } }
       setFieldValue(field, '');
     });
     document.querySelectorAll('[data-quiz-feedback]').forEach((feedback) => {
       feedback.className = 'quiz-feedback';
       feedback.textContent = '';
     });
-    if (storage) { try { markUpdated(saveFields.map((field) => field.dataset.saveKey), new Date().toISOString()); } catch {} }
-    status('已清空本页答案');
+    if (storage) { try { markUpdated(saveFields.map((field) => field.dataset.saveKey), new Date().toISOString()); } catch { failed = true; } }
+    const text = failed ? '页面已清空，浏览器副本可能仍有记录' : '已清空本页学习记录';
+    status(text, failed ? 'error' : '');
+    announce(text, failed ? 'error' : 'success');
     document.dispatchEvent(new CustomEvent('teach:answers-cleared'));
   }));
   document.querySelectorAll('[data-save-export]').forEach((button) => button.addEventListener('click', () => {
@@ -568,13 +600,19 @@
     if (storage) { try { savedAt = storage.getItem(updatedKey); } catch {} }
     const payload = { course: storagePrefix, page: pageId, exported_at: new Date().toISOString(), saved_at: savedAt, fields: {} };
     saveFields.forEach((field) => { payload.fields[field.dataset.saveKey] = fieldValue(field); });
-    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${storagePrefix}-${pageId}-answers.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status('备份已下载；课程目录同步成功时无需上传');
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = storagePrefix + '-' + pageId + '-answers.json';
+      link.click();
+      announce('已发起学习记录下载');
+    } catch {
+      announce('下载未启动，请重试或手动复制答案', 'error');
+    } finally {
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
   }));
   // Compact at rest, grow with the actual answer, including restored and cleared values.
   const answerAreas = [...document.querySelectorAll('textarea[data-save-key]')];

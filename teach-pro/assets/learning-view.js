@@ -177,7 +177,10 @@ if (window.TeachInteractive) TeachInteractive.register("scene", (root, c) => {
       });
     }
   }
-  button(actions,"复位",()=>{stop();choose(0);});
+  button(actions,"复位",()=>{
+    stop();choose(0);
+    if (!live.hidden) document.dispatchEvent(new CustomEvent('teach:notice', {detail:{text:'已恢复初始视图'}}));
+  });
   live.after(group); examples.forEach(el=>el.hidden=true);
   c.cleanup(()=>{stop();inputs={...initial};active=0;render(false);group.remove();examples.forEach(el=>el.hidden=false);});
   render();

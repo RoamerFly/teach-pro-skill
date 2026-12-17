@@ -14,7 +14,7 @@
       <label for="stats-base">固定的记录 / 元</label><input id="stats-base" data-input="values" value="10, 20, 20, 30" type="text">
       <label for="stats-tail">最后一笔：<output data-output="outlier">70</output> 元</label><input id="stats-tail" data-input="outlier" type="range" min="0" max="1000" step="10" value="70">
       <p>拖动时同时观察排序、中间位置和均值的位置。也可修改固定记录，测试偶数人数或最后一笔进入中间的情况。</p>
-      <div class="lab-actions"><button type="button" data-interactive-action data-action="reset" disabled>恢复原数据</button><button type="button" data-interactive-action data-action="record" disabled>记录这次结果</button></div>
+      <div class="lab-actions"><button type="button" data-interactive-action data-action="reset" data-reset-notice="已恢复原数据" disabled>恢复原数据</button><button type="button" data-interactive-action data-action="record" disabled>记录这次结果</button></div>
     </div>
   </div>
   <p data-interactive-error role="status" hidden></p>

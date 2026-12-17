@@ -109,12 +109,29 @@
     showProtocol();
   }
   kind.addEventListener('change', applyPreset);
-  async function act(fn) {
-    if (busy) return;
+  async function act(button, label, fn) {
+    if (busy || !online) return;
+    const original = button.textContent;
+    button.setAttribute('aria-busy', 'true');
+    button.textContent = label;
     busy = true; controls();
     try { await fn(); } catch (error) { say(error.message || '请求失败', 'error'); }
-    finally { busy = false; controls(); }
+    finally {
+      button.textContent = original;
+      button.removeAttribute('aria-busy');
+      busy = false; controls();
+      if (button.isConnected && !button.disabled && !button.hidden && document.activeElement === document.body) button.focus({preventScroll: true});
+      const box = status.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) {
+        document.dispatchEvent(new CustomEvent('teach:notice', { detail: { text: status.textContent, state: status.dataset.state } }));
+      }
+    }
   }
+  form.addEventListener('invalid', event => {
+    const group = event.target.closest('details');
+    if (group) group.open = true;
+    say(event.target === model ? '请选择模型，或手动填写模型 ID。' : event.target.validationMessage, 'error');
+  }, true);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!online || busy) return;
@@ -126,7 +143,7 @@
     data.context_resources = form.elements.context_resources.checked;
     data.history_turns = data.history_turns === 'all' ? null : Number(data.history_turns);
     data.remember_key = remember.checked;
-    act(async () => {
+    act(form.querySelector('button[type="submit"]'), '保存中…', async () => {
       say('正在保存设置…', 'busy');
       try {
         const result = await api('config', data);
@@ -142,7 +159,7 @@
   }
   form.addEventListener('input', edited);
   form.addEventListener('change', edited);
-  fetchModels.addEventListener('click', () => act(async () => {
+  fetchModels.addEventListener('click', () => act(fetchModels, '获取中…', async () => {
     const data = { kind: kind.value, base_url: form.elements.base_url.value.trim(), mode: form.elements.mode.value,
       api_key: form.elements.api_key.value };
     say('正在获取模型列表…', 'busy');
@@ -152,18 +169,19 @@
     say(result.models?.length ? '已获取 ' + result.models.length + ' 个模型，选择后保存。' : '列表为空，可手动填写模型 ID。', result.models?.length ? 'success' : 'ready');
     data.api_key = '';
   }));
-  test.addEventListener('click', () => act(async () => {
+  test.addEventListener('click', () => act(test, '测试中…', async () => {
     say('正在测试连接…', 'busy');
     const result = await api('test', {}); say(result.message, 'success');
   }));
-  disconnect.addEventListener('click', () => act(async () => {
+  disconnect.addEventListener('click', () => act(disconnect, '断开中…', async () => {
     say('正在断开连接…', 'busy');
     const result = await api('disconnect', {}); configured = false; form.elements.api_key.value = ''; hideKey();
     showCurrent(result); say('连接已断开。', 'success');
   }));
   forget.addEventListener('click', () => {
     if (!window.confirm('删除本机保存的密钥并断开连接？')) return;
-    act(async () => {
+    act(forget, '删除中…', async () => {
+      say('正在删除本机密钥…', 'busy');
       const result = await api('forget', { confirm: true }); configured = false;
       form.elements.api_key.value = ''; remember.checked = true; hideKey();
       showCurrent(result); say('已删除本机密钥。', 'success');

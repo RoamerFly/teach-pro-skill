@@ -175,6 +175,9 @@
       listen(el, event, e => {
         if (invalidateResults && el.disabled && el.matches(stateActions)) return;
         run(e);
+        if (event === 'click' && el.dataset.action === 'reset' && root.getAttribute('aria-invalid') === 'false') {
+          doc.dispatchEvent(new CustomEvent('teach:notice', { detail: { text: el.dataset.resetNotice || '已重置当前实验' } }));
+        }
       });
     });
     const report = text => {
@@ -183,6 +186,10 @@
       field.value = text;
       field.dispatchEvent(new Event('input', { bubbles: true }));
       field.dispatchEvent(new Event('change', { bubbles: true }));
+      const failed = doc.querySelector('[data-save-status]')?.dataset.state === 'error';
+      const detail = failed ? { text: '实验记录已填入，浏览器保存失败，请检查同步或下载备份', state: 'error' }
+        : { text: '实验数据已填入本课记录' };
+      doc.dispatchEvent(new CustomEvent('teach:notice', { detail }));
     };
     // Exploration storage is separate from formal answers; no click counts or trajectories become evidence.
     const key = `teach-exploration:${doc.body.dataset.courseKey || 'course'}:${location.pathname}:${root.id}`;

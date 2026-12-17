@@ -29,7 +29,21 @@ def verify(browser, url, out, theme):
     pre.locator('.copy-code').click()
     expect(pre.locator('.copy-code')).to_have_text('✓ 已复制')
     assert page.evaluate('navigator.clipboard.readText()') == '12 / 2 * 5'
+    # Simulate clicking copy while the reopened dialog is refreshing identical history.
+    expect(page.locator('.tutor-message')).to_have_count(2)
+    page.evaluate('''() => {
+        const original = window.fetch;
+        window.fetch = async (...args) => {
+            const response = await original(...args);
+            if (String(args[0]).includes('/api/tutor/history/')) {
+                window.fetch = original;
+                await new Promise(resolve => window.releaseHistory = resolve);
+            }
+            return response;
+        };
+    }''')
     page.locator('.tutor-open').click()
+    page.wait_for_function("typeof window.releaseHistory === 'function'")
     status = page.locator('.tutor-notice')
     def check(label, expected, hint):
         b = page.get_by_role('button', name=label, exact=True)
@@ -42,7 +56,11 @@ def verify(browser, url, out, theme):
         assert copied.replace('\r\n', '\n') == expected, repr(copied)
         assert page.locator('.tutor-dialog').evaluate('d=>d.scrollWidth<=d.clientWidth')
         return b
-    check('复制问题', question, '问题已复制')
+    first = check('复制问题', question, '问题已复制')
+    page.evaluate('window.releaseHistory()')
+    page.wait_for_timeout(150)
+    expect(first).to_have_attribute('data-copied', 'true')
+    expect(first).to_be_focused()
     reply = check('复制回答', answer, '回答已复制')
     expect(reply.locator('rect')).to_have_count(0)
     expect(page.locator('[data-copied=true]')).to_have_count(1)

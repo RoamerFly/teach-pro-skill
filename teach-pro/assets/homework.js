@@ -14,10 +14,28 @@
   const dialog = main.querySelector('[data-homework-dialog]') || doc.createElement('dialog');
   dialog.className = 'homework-dialog'; dialog.dataset.homeworkDialog = '';
   dialog.setAttribute('aria-labelledby', 'homework-title');
-  dialog.innerHTML = `<header class="homework-header"><div><p class="homework-course"></p><h2 id="homework-title">本课作业</h2></div><button type="button" class="homework-close" aria-label="关闭作业"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="homework-workspace"><nav class="homework-list" aria-label="作业题目"></nav><div class="homework-panels"></div></div><footer class="homework-footer"><div><button type="button" data-homework-previous>上一题</button><button type="button" data-homework-next>下一题</button> <button type="button" data-homework-reset>重置本题</button></div><p data-homework-error role="status" hidden></p><button type="button" class="homework-finish">完成并返回课堂</button></footer>`;
+  dialog.innerHTML = `<header class="homework-header"><div><p class="homework-course"></p><h2 id="homework-title">本课作业</h2></div><span class="homework-save" role="status"></span><button type="button" class="homework-close" aria-label="关闭作业"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="homework-workspace"><nav class="homework-list" aria-label="作业题目"></nav><div class="homework-panels"></div></div><footer class="homework-footer"><div><button type="button" data-homework-previous>上一题</button><button type="button" data-homework-next>下一题</button> <button type="button" data-homework-reset>重置本题</button></div><p data-homework-error role="status" hidden></p><button type="button" class="homework-finish">完成并返回课堂</button></footer>`;
   if (!dialog.isConnected) main.append(dialog);
   dialog.querySelector('.homework-course').textContent = main.querySelector('h1')?.textContent || doc.title;
   const list = dialog.querySelector('.homework-list'), panels = dialog.querySelector('.homework-panels');
+  const saved = dialog.querySelector('.homework-save');
+  const local = main.querySelector('[data-save-status]');
+  const error = dialog.querySelector('[data-homework-error]');
+  const updateSave = () => {
+    const state = local?.parentNode.querySelector('.sync-status')?.dataset.state;
+    const failed = local?.dataset.state === 'error';
+    const synced = state === 'saved', syncing = state === 'pending';
+    const offline = state === 'offline' && location.protocol === 'http:' && location.hostname === '127.0.0.1';
+    const text = synced ? '已写入课程目录' : syncing ? '正在同步…'
+      : failed ? '浏览器保存失败，请下载备份' : local?.dataset.state === 'saved'
+        ? (offline ? '已存浏览器，目录未同步' : '已保存到浏览器') : '';
+    if (saved.textContent !== text) saved.textContent = text;
+    saved.dataset.state = synced ? 'saved' : syncing ? 'pending' : failed ? 'error' : offline ? 'offline' : 'saved';
+  };
+  if (local) {
+    new MutationObserver(updateSave).observe(local.parentNode, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
+    updateSave();
+  }
   const tasks = [], assigned = new Set(); let current = 0, opener = null;
   const value = field => field.matches('[data-quiz]') ? field.querySelector('input:checked')?.value || '' : field.value || '';
   const complete = task => task.fields.length > 0 && task.fields.every(field => value(field).trim().length > 0);
@@ -26,7 +44,8 @@
     tasks.forEach((task, i) => { task.panel.classList.toggle('is-current', i === index); task.tab.setAttribute('aria-current', i === index ? 'step' : 'false'); });
     dialog.querySelector('[data-homework-previous]').disabled = index === 0;
     dialog.querySelector('[data-homework-next]').disabled = index === tasks.length - 1;
-    dialog.querySelector('[data-homework-error]').hidden = true;
+    error.hidden = true;
+    if (dialog.open) tasks[index].tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     dialog.querySelector('[data-homework-reset]').hidden = tasks[index].note || tasks[index].record;
     dialog.querySelector('.homework-finish').textContent = tasks[index].record || tasks[index].note ? '返回课堂' : '完成并返回课堂';
     dialog.querySelector('.homework-panels').scrollTop = 0;
@@ -188,6 +207,7 @@
     task.panel = panel; task.tab = tab; task.button = button; const index = tasks.length; tasks.push(task);
     button.addEventListener('click', () => {
       opener = button; show(index); dialog.showModal();
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       doc.dispatchEvent(new CustomEvent('teach:answers-restored'));
       const field = task.fields.find(f => !f.readOnly) || task.fields[0];
       (field.matches('[data-quiz]') ? field.querySelector('input') : field)?.focus({ preventScroll: true });
@@ -209,7 +229,7 @@
       const tools = doc.createElement('details'); tools.className = 'record-tools';
       const summary = doc.createElement('summary'); summary.textContent = '记录工具';
       actions.before(tools); tools.append(summary, actions);
-      tools.addEventListener('click', event => { if (event.target.closest('button')) tools.open = false; });
+      tools.addEventListener('click', event => { if (event.target.closest('button')) { tools.open = false; summary.focus({ preventScroll: true }); } });
       doc.addEventListener('click', event => { if (!tools.contains(event.target)) tools.open = false; });
       tools.addEventListener('keydown', event => { if (event.key === 'Escape' && tools.open) { event.preventDefault(); event.stopPropagation(); tools.open = false; summary.focus(); } });
     }
@@ -230,17 +250,29 @@
         field.dispatchEvent(new Event('input', { bubbles: true }));
       }
     }
-    dialog.querySelector('[data-homework-error]').hidden = true;
+    error.dataset.state = 'reset';
+    error.textContent = '本题已重置';
+    error.hidden = false;
+    panels.scrollTop = 0;
     refresh();
   });
+  for (const type of ['input', 'change']) panels.addEventListener(type, () => { error.hidden = true; });
   dialog.querySelector('.homework-finish').addEventListener('click', () => {
     const task = tasks[current];
     if (!task.record && !task.note && !task.optional && !complete(task)) {
-      const error = dialog.querySelector('[data-homework-error]'); error.textContent = '请先完成这道题，或点右上角关闭后稍后继续。'; error.hidden = false;
-      task.fields.find(f => !value(f).trim())?.focus(); return;
+      error.dataset.state = 'error'; error.textContent = '请先完成这道题，或点右上角关闭后稍后继续。'; error.hidden = false;
+      const missing = task.fields.find(f => !value(f).trim());
+      (missing?.matches('[data-quiz]') ? missing.querySelector('input:not(:disabled)') : missing)?.focus();
+      return;
     }
     dialog.close();
   });
-  dialog.addEventListener('close', () => { refresh(); opener?.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => {
+    refresh();
+    opener?.focus({ preventScroll: true });
+    if (saved.dataset.state === 'error') {
+      doc.dispatchEvent(new CustomEvent('teach:notice', { detail: { text: saved.textContent, state: 'error' } }));
+    }
+  });
   for (const event of ['input', 'change', 'teach:answers-restored', 'teach:answers-cleared']) doc.addEventListener(event, refresh);
 })();

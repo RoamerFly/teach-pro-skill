@@ -103,11 +103,12 @@
     const send=find('button[type="submit"]'),generating=busy&&!!requestId;
     send.disabled=generating?(stopping||stopWanted):!online||!configured||busy||uploading||(!prompt.value.trim()&&!attachments.length);
     send.innerHTML=icon(generating?'stop':'send');send.title=generating?'停止生成':'发送问题';send.setAttribute('aria-label',send.title);send.classList.toggle('is-stop',generating);
-    for(const q of ['[data-tutor-clear]','[data-tutor-export]'])find(q).disabled=busy||!record.messages.length;
+    for(const q of ['[data-tutor-clear]','[data-tutor-export]'])find(q).disabled=busy||uploading||!record.messages.length;
     find('[data-tutor-connect]').hidden=online;find('[data-tutor-connect]').disabled=busy;
-    for(const el of dialog.querySelectorAll('[data-tutor-retry],[data-tutor-continue],[data-tutor-branch],[data-tutor-edit],[data-tutor-regenerate]'))el.disabled=busy||!online||(!el.dataset.tutorBranch&&!configured)||el.dataset.edge==='true';
+    for(const el of dialog.querySelectorAll('[data-tutor-retry],[data-tutor-continue],[data-tutor-branch],[data-tutor-edit],[data-tutor-regenerate]'))el.disabled=busy||uploading||!online||(!el.dataset.tutorBranch&&!configured)||el.dataset.edge==='true';
     for(const el of [modelPicker,effortPicker,find('[data-tutor-models]'),find('[data-tutor-attach]')])el.disabled=busy||uploading||!online||!configured;
-    find('.tutor-question').setAttribute('aria-busy',String(busy));
+    for(const el of dialog.querySelectorAll('.tutor-edit button, .tutor-edit textarea, .tutor-attachment button'))el.disabled=busy||uploading;
+    find('.tutor-question').setAttribute('aria-busy',String(busy||uploading));
   }
   async function api(route,body){
     const options={credentials:'omit',cache:'no-store',headers:{'X-Teach-Token':token}};
@@ -130,7 +131,7 @@
     if(!items.some(m=>m.id===pickedModel))pickedModel=saved.model||'';modelPicker.value=pickedModel;capabilities();
   }
   modelPicker.addEventListener('change',()=>{pickedModel=modelPicker.value;pickedEffort='auto';capabilities();find('[data-tutor-model]').textContent=pickedModel;});effortPicker.addEventListener('change',()=>{pickedEffort=effortPicker.value;});
-  find('[data-tutor-models]').addEventListener('click',async()=>{if(busy)return;busy=true;controls();try{await api('models',{kind:configuration.kind,base_url:configuration.base_url,mode:configuration.mode});await refreshConfig();say();notify('模型列表已刷新');}catch(e){say(e.message,true);}finally{busy=false;controls();}});
+  find('[data-tutor-models]').addEventListener('click',async()=>{if(busy||uploading)return;busy=true;controls();progress('正在刷新模型…');try{await api('models',{kind:configuration.kind,base_url:configuration.base_url,mode:configuration.mode});await refreshConfig();say();notify('模型列表已刷新');}catch(e){say(e.message,true);}finally{progress('');busy=false;controls();}});
   async function imageUrl(item){if(!imageCache.has(item.id))imageCache.set(item.id,(async()=>{const r=await fetch('/api/tutor/attachment/'+encodeURIComponent(item.id),{headers:{'X-Teach-Token':token},cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('图片无法读取');return URL.createObjectURL(await r.blob());})());return imageCache.get(item.id);}
   function showAttachments(parent,items,remove){
     parent.replaceChildren();parent.hidden=!items.length;
@@ -144,10 +145,10 @@
   async function upload(files,target='composer'){
     if(!files.length||busy||uploading)return;const previous=target==='edit'?editing?.attachments||[]:attachments;
     if(files.length+previous.length>8||[...files,...previous].reduce((sum,f)=>sum+(f.size||f.bytes||0),0)>20*1024*1024){say('本次可添加 8 个附件，总大小 20 MB。',true);return;}
-    uploading=true;controls();try{
+    uploading=true;controls();progress('正在添加附件…');try{
       const payload=[];for(const file of files){const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});payload.push({name:file.name,data});}
-      const result=await api('upload',{files:payload});if(target==='edit'&&editing){editing.attachments.push(...result.attachments);await render(record);}else{attachments.push(...result.attachments);draftAttachments();}say();
-    }catch(e){say(e.message||'附件上传失败',true);}finally{uploading=false;find('[data-tutor-files]').value='';controls();}
+      const result=await api('upload',{files:payload});if(target==='edit'&&editing){editing.attachments.push(...result.attachments);await render(record);}else{attachments.push(...result.attachments);draftAttachments();}say();notify('已添加附件');
+    }catch(e){say(e.message||'附件上传失败',true);}finally{progress('');uploading=false;find('[data-tutor-files]').value='';controls();}
   }
   find('[data-tutor-attach]').addEventListener('click',()=>chooseFiles());find('[data-tutor-files]').addEventListener('change',e=>upload([...e.target.files],fileTarget));
   dialog.addEventListener('paste',e=>{if(e.clipboardData?.files.length){e.preventDefault();upload([...e.clipboardData.files],e.target.closest('.tutor-edit')?'edit':'composer');}});
@@ -172,11 +173,19 @@
     resetCopy?.();
     resetCopy = null;
   }
+  let pendingNotice = '';
+  function progress(text) {
+    pendingNotice = text;
+    if (!text && notice.dataset.state !== 'busy') return;
+    clearTimeout(noticeTimer);
+    notice.dataset.state = 'busy';
+    notice.textContent = text;
+  }
   function notify(text, failed = false) {
     clearTimeout(noticeTimer);
     notice.dataset.state = failed ? 'error' : 'success';
     notice.textContent = text;
-    noticeTimer = setTimeout(() => { notice.textContent = ''; }, failed ? 4200 : 2000);
+    noticeTimer = setTimeout(() => { if (pendingNotice) progress(pendingNotice); else notice.textContent = ''; }, failed ? 4200 : 2000);
   }
   dialog.addEventListener('close', () => {
     copyRevision++;
@@ -254,9 +263,13 @@
     }
     if(revision!==rendering)return;log.replaceChildren(fragment);if(follow)latest();else{log.scrollTop=position;jump.hidden=false;}controls();
   }
-  async function switchBranch(id){if(busy||uploading)return;editing=null;busy=true;controls();try{await render(await api('branch/'+lesson,{message_id:id}));say();}catch(e){say(e.message,true);}finally{busy=false;controls();}}
+  async function switchBranch(id){if(busy||uploading)return;editing=null;busy=true;controls();progress('正在切换版本…');try{await render(await api('branch/'+lesson,{message_id:id}));say();notify('已切换对话版本');}catch(e){say(e.message,true);}finally{progress('');busy=false;controls();}}
   async function refreshConfig(){const r=await api('bootstrap');token=r.token;configured=r.configured;const version=JSON.stringify([token,configured,r.settings]),changed=configVersion!==null&&configVersion!==version;configVersion=version;pickers(r.settings||{});find('[data-tutor-model]').textContent=configured?pickedModel:'未连接模型';find('[data-tutor-model]').dataset.connected=String(configured);return changed;}
-  async function stop(){if(!requestId||stopping)return;stopWanted=true;if(!requestAccepted){controls();return;}stopping=true;controls();try{await api('stop/'+lesson,{request_id:requestId});}catch(e){if(busy&&!e.message.includes('已结束'))say(e.message,true);}finally{stopping=false;controls();}}
+  async function stop(){if(!requestId||stopping)return;stopWanted=true;progress('正在停止…');if(!requestAccepted){controls();return;}stopping=true;controls();
+    const id=requestId;
+    try{await api('stop/'+lesson,{request_id:id});}
+    catch(e){if(id===requestId&&!e.message.includes('已结束')){stopWanted=false;progress('');say(e.message,true);}}
+    finally{if(id===requestId){stopping=false;controls();}}}
   function answerSnapshot(){
     const fields={};
     for(const field of main.querySelectorAll('[data-save-key]')){
@@ -267,15 +280,20 @@
     return {fields};
   }
   async function send(message,options={}){
-    if(busy||uploading||(!message.trim()&&!(options.attachments||attachments).length))return;
+    if(busy||uploading)return;
+    if(!message.trim()&&!(options.attachments||attachments).length){
+      say('请填写问题或添加附件。',true);
+      (options.edit_id ? find('.tutor-edit textarea') : prompt)?.focus();
+      return;
+    }
     const operation=Object.keys(options).some(k=>k.endsWith('_id')),sentFiles=options.attachments??(operation?[]:attachments.map(a=>a.id)),sentSelection=options.selection??(operation?'':selection);
-    busy=true;requestId=crypto.randomUUID();stopping=false;stopWanted=false;requestAccepted=false;controls();let body,thoughtBody,thoughtDetails,draft='',thoughtDraft='',timer,painting=Promise.resolve(),active=true,accepted=false,firstThought=0,bodyStarted=false;
+    busy=true;requestId=crypto.randomUUID();stopping=false;stopWanted=false;requestAccepted=false;controls();progress('正在发送…');let body,thoughtBody,thoughtDetails,draft='',thoughtDraft='',timer,painting=Promise.resolve(),active=true,accepted=false,firstThought=0,bodyStarted=false;
     const paint=()=>{timer=null;const text=draft,thinking=thoughtDraft;painting=painting.then(async()=>{if(!active||!body?.isConnected)return;const follow=nearBottom(),position=log.scrollTop;try{if(text)await format(body,text);else body.textContent=thinking?'':'···';if(thinking){thoughtDetails.hidden=false;await format(thoughtBody,thinking);}}catch{body.textContent=text;thoughtBody.textContent=thinking;}if(follow)latest();else{log.scrollTop=position;jump.hidden=false;}});};
     try{
-      await refreshConfig();if(!configured)throw new Error('先在课程设置中连接模型。');say();if(stopWanted)return;
+      await refreshConfig();if(!configured)throw new Error('先在课程设置中连接模型。');say();if(stopWanted){notify('已取消发送');return;}
       await streamChat({message,selection:sentSelection,selection_section:options.selection_section??(sentSelection?selectionSection:''),attachments:sentFiles,model:modelPicker.value,reasoning_effort:effortPicker.value||'auto',request_id:requestId,expected_leaf:record.active_leaf??null,...options,answer_snapshot:answerSnapshot()},async(event,data)=>{
         if(event==='pending'){
-          accepted=true;requestAccepted=true;if(options.edit_id)editing=null;await render(data);
+          accepted=true;requestAccepted=true;if(!stopWanted)progress('');if(options.edit_id)editing=null;await render(data);
           if(!operation){if(prompt.value===message){prompt.value='';grow();}attachments=[];draftAttachments();selection='';selectionSection='';showSelection();}
           const box=document.createElement('article');box.className='tutor-message is-assistant is-streaming';const label=document.createElement('div');label.className='tutor-message-label';label.textContent='答疑 AI';thoughtDetails=reasoningBlock('',requestId);thoughtBody=thoughtDetails.lastElementChild;body=document.createElement('div');body.textContent='···';box.append(label,thoughtDetails,body);log.append(box);if(nearBottom())latest();if(stopWanted)await stop();
         }else if(event==='delta'||event==='reasoning'){
@@ -287,7 +305,7 @@
       });
     }catch(e){clearTimeout(timer);active=false;await painting;try{const restored=await api('history/'+lesson);await render(restored);accepted||=visible(restored).some(m=>m.role==='user'&&m.content===message);}catch{}
       const tail=visible(record).at(-1);say(tail&&['incomplete','stopped'].includes(tail.status)?'':e.message||'连接中断',true);
-    }finally{clearTimeout(timer);active=false;busy=false;requestId='';stopping=false;stopWanted=false;requestAccepted=false;controls();}
+    }finally{clearTimeout(timer);active=false;progress('');busy=false;requestId='';stopping=false;stopWanted=false;requestAccepted=false;controls();}
   }
   function grow(){prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,96)+'px';}
   prompt.addEventListener('input',()=>{grow();controls();});prompt.addEventListener('compositionstart',()=>composing=true);prompt.addEventListener('compositionend',()=>composing=false);
@@ -296,16 +314,54 @@
   function showSelection(){find('.tutor-selection').hidden=!selection;find('[data-selection-text]').textContent=selection;}
   function captureSelection(){const selected=window.getSelection();if(selected?.rangeCount&&main?.contains(selected.anchorNode)&&main.contains(selected.focusNode)&&!entry.contains(selected.anchorNode)&&!dialog.contains(selected.anchorNode)){const text=selected.toString().trim();if(text){selection=text.slice(0,2000);const n=selected.getRangeAt(0).commonAncestorContainer,e=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;selectionSection=e?.closest('[id]')?.id||'';}}showSelection();}
   let dialogReturnFocus;
-  async function open(){if(dialog.open)return;dialogReturnFocus=document.activeElement===document.body?null:document.activeElement;captureSelection();dialog.showModal();grow();prompt.focus({preventScroll:true});if(online&&!busy)try{await refreshConfig();await render(await api('history/'+lesson),true);say();}catch(e){say(e.message,true);}controls();}
+  async function open(){
+    if(dialog.open)return;
+    dialogReturnFocus=document.activeElement===document.body?null:document.activeElement;
+    captureSelection();dialog.showModal();
+    if(pendingNotice)progress(pendingNotice);
+    grow();prompt.focus({preventScroll:true});
+    if(online&&!busy&&!uploading)try{
+      const revision=rendering, changed=await refreshConfig();
+      const history=await api('history/'+lesson);
+      // Keep focus, edit drafts and copy confirmations when reopening unchanged history.
+      if(dialog.open&&!busy&&!uploading&&revision===rendering){
+        if((changed&&!record.messages.length)||JSON.stringify(history)!==JSON.stringify(record)){
+          await render(history,true);
+        }
+        say();
+      }
+    }catch(e){say(e.message,true);}
+    controls();
+  }
   opener.addEventListener('pointerdown',captureSelection);opener.addEventListener('click',open);find('[data-tutor-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{find('.tutor-more').open=false;const target=dialogReturnFocus?.isConnected&&dialogReturnFocus.getClientRects().length?dialogReturnFocus:entry.classList.contains('is-collapsed')?toolbarToggle:opener;target.focus({preventScroll:true});});dialog.addEventListener('cancel',e=>{if(find('.tutor-more').open){e.preventDefault();find('.tutor-more').open=false;find('.tutor-more summary').focus();}});
   dialog.addEventListener('click',e=>{if(!e.target.closest('.tutor-more'))find('.tutor-more').open=false;});find('[data-tutor-unselect]').addEventListener('click',()=>{selection='';selectionSection='';showSelection();prompt.focus();});jump.addEventListener('click',latest);log.addEventListener('scroll',()=>{if(nearBottom())jump.hidden=true;});
-  find('[data-tutor-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=lesson+'-chat.json';a.click();notify('已发起聊天记录下载');setTimeout(()=>URL.revokeObjectURL(url),1000);find('.tutor-more').open=false;});
-  find('[data-tutor-clear]').addEventListener('click',async()=>{find('.tutor-more').open=false;if(busy||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();notify('已清空本课聊天');}catch(e){say(e.message,true);}finally{busy=false;controls();}});
+  function closeMenu(){
+    find('.tutor-more').open=false;
+    find('.tutor-more summary').focus({preventScroll:true});
+  }
+  find('[data-tutor-export]').addEventListener('click',()=>{
+    closeMenu();
+    let url;
+    try{
+      url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download=lesson+'-chat.json';a.click();
+      notify('已发起聊天记录下载');
+    }catch{notify('下载未启动，请重试或复制消息',true);}
+    finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  });
+  find('[data-tutor-clear]').addEventListener('click',async()=>{closeMenu();if(busy||uploading||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();progress('正在清空聊天…');try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();notify('已清空本课聊天');}catch(e){say(e.message,true);}finally{progress('');busy=false;controls();}});
   const nav=document.querySelector('[data-toc]');if(nav){const li=document.createElement('li'),a=document.createElement('a');a.href='#lesson-tutor';a.textContent='课内 AI 答疑';li.append(a);nav.append(li);a.addEventListener('click',e=>{e.preventDefault();open();});}
   window.addEventListener('hashchange',()=>{if(location.hash==='#lesson-tutor')open();});
   async function start(){controls();if(location.protocol!=='http:'||location.hostname!=='127.0.0.1'){say('运行课程启动器后，即可使用 AI 答疑。',true);await render(record);return;}try{await refreshConfig();online=true;await render(await api('history/'+lesson),true);say();}catch(e){online=false;say('课程服务未连接：'+e.message,true);await render(record);}controls();}
-  find('[data-tutor-connect]').addEventListener('click',start);window.addEventListener('focus',async()=>{if(!online||busy)return;try{await refreshConfig();controls();}catch(e){configured=false;say(e.message,true);controls();}});
+  find('[data-tutor-connect]').addEventListener('click',async()=>{
+    closeMenu();
+    if(busy)return;
+    busy=true;progress('正在重新连接…');
+    try{await start();if(online)notify('已连接课程服务');}
+    finally{progress('');busy=false;controls();}
+  });
+  window.addEventListener('focus',async()=>{if(!online||busy)return;try{await refreshConfig();controls();}catch(e){configured=false;say(e.message,true);controls();}});
   window.addEventListener('beforeunload',()=>{for(const value of imageCache.values())value.then(URL.revokeObjectURL).catch(()=>{});});
   start().then(()=>{if(location.hash==='#lesson-tutor')open();});
 })();

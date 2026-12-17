@@ -27,7 +27,7 @@
   };
 
   if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') {
-    say('仅浏览器保存；从课程启动器打开后，AI 才能自动读取', 'offline');
+    say('通过课程启动器打开，即可同步到课程目录', 'offline');
     return;
   }
 
@@ -69,7 +69,7 @@
       if (!dirty.size) say('已写入课程目录 · AI 下次对话可直接读取', 'saved');
     } catch {
       ready = false;
-      say('课程目录同步失败；答案仍保存在浏览器，可下载备份', 'offline'); retry();
+      say('课程目录同步失败，可下载备份', 'offline'); retry();
     } finally {
       writing = false;
       if (ready && dirty.size) schedule(0);
@@ -112,7 +112,7 @@
         say(saved.saved_at ? '已从课程目录恢复 · AI 下次对话可直接读取' : '课程目录已连接；填写后自动同步给 AI', saved.saved_at ? 'saved' : 'ready');
       }
     } catch {
-      say('课程目录不可用；答案仅保存在浏览器，可下载备份', 'offline'); retry();
+      say('课程目录不可用，可下载备份', 'offline'); retry();
     } finally { restoring = false; }
   }
   function edited(field, delay) {
@@ -125,7 +125,7 @@
     field.addEventListener('change', () => edited(field, 0));
   });
   // Only course.js emits this event, after the learner confirms clearing.
-  document.addEventListener('teach:answers-cleared', () => { fields.forEach(mark); retries = 0; stopRetry(); schedule(0); });
+  document.addEventListener('teach:answers-cleared', () => { fields.forEach(mark); if (ready) say('正在写入课程目录…', 'pending'); retries = 0; stopRetry(); schedule(0); });
   const reconnect = () => { if (!ready && !restoring && !writing) { retries = 0; stopRetry(); restore(); } };
   window.addEventListener('focus', reconnect); window.addEventListener('online', reconnect);
   window.addEventListener('pagehide', () => {

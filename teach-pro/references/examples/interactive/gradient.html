@@ -33,7 +33,7 @@
       <label for="gradient-rate">学习率 η：<output data-output="rate">0.2</output></label><input id="gradient-rate" type="range" data-input="rate" min="0" max="1.5" step="0.05" value="0.2">
       <label for="gradient-curvature">曲率 a</label><select id="gradient-curvature" data-input="curvature"><option value="1">1：L(x)=x²</option><option value="2">2：L(x)=2x²</option></select>
       <p class="lab-caption">更改参数会从所选起点重新开始。</p>
-      <div class="lab-actions"><button disabled type="button" data-interactive-action data-action="step">执行一步</button><button disabled type="button" data-interactive-action data-action="back">回退</button><button disabled type="button" data-interactive-action data-action="reset">重置轨迹</button><button disabled type="button" data-interactive-action data-action="record">记录这次结果</button></div>
+      <div class="lab-actions"><button disabled type="button" data-interactive-action data-action="step">执行一步</button><button disabled type="button" data-interactive-action data-action="back">回退</button><button disabled type="button" data-interactive-action data-action="reset" data-reset-notice="已重置迭代轨迹">重置轨迹</button><button disabled type="button" data-interactive-action data-action="record">记录这次结果</button></div>
       <p data-output="behavior" aria-live="polite">观察每一步的位置与损失。</p>
     </div>
   </div>

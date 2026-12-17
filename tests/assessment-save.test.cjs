@@ -39,7 +39,7 @@ function fixture(initial = new Map()) {
   const saveStatus = { textContent: '', parentNode: { appendChild() {} } };
   const document = {
     documentElement: { dataset: { theme: 'auto' } },
-    body: { dataset: { courseKey: 'transformer-attention' } },
+    body: { dataset: { courseKey: 'transformer-attention' }, append(node) { this.notice = node; } },
     getElementById: () => null,
     querySelector: (selector) => selector === '[data-save-status]' ? saveStatus : null,
     querySelectorAll: (selector) => ({
@@ -64,7 +64,7 @@ test('choice answer saves, restores, and clears in browser storage', () => {
     document: page.document,
     window: { localStorage: page.storage, confirm: () => true }, CustomEvent,
     location: { pathname: '/practice/entry-assessment.html' },
-    setTimeout() {},
+    setTimeout() {}, clearTimeout() {},
   });
   page.choices[1].checked = true;
   page.emit('group', 'change');
@@ -75,10 +75,11 @@ test('choice answer saves, restores, and clears in browser storage', () => {
     document: reopened.document,
     window: { localStorage: reopened.storage, confirm: () => true }, CustomEvent,
     location: { pathname: '/practice/entry-assessment.html' },
-    setTimeout() {},
+    setTimeout() {}, clearTimeout() {},
   });
   assert.equal(reopened.choices[1].checked, true);
   reopened.emit('clear', 'click');
+  assert.match(reopened.document.body.notice.textContent, /已清空本页/);
   assert.equal(reopened.choices.some((choice) => choice.checked), false);
   assert.equal(page.values.has('transformer-attention:entry-q3'), false);
 });
