@@ -352,15 +352,23 @@
     button.type = 'button';
     button.className = 'copy-code';
     button.textContent = '复制';
+    button.setAttribute('aria-live', 'polite');
+    let timer;
     button.addEventListener('click', async () => {
-      const code = pre.querySelector('code')?.innerText || pre.innerText;
+      if (button.hasAttribute('aria-busy')) return;
+      clearTimeout(timer);
+      const code = pre.querySelector('code')?.innerText ??
+        [...pre.childNodes].filter(node => node !== button).map(node => node.textContent).join('');
+      button.setAttribute('aria-busy', 'true');
       try {
         await navigator.clipboard.writeText(code);
-        button.textContent = '已复制';
+        button.textContent = '✓ 已复制';
       } catch {
-        button.textContent = '复制失败';
+        button.textContent = '请手动复制';
+      } finally {
+        button.removeAttribute('aria-busy');
       }
-      setTimeout(() => { button.textContent = '复制'; }, 1400);
+      timer = setTimeout(() => { button.textContent = '复制'; }, 2000);
     });
     pre.appendChild(button);
   });

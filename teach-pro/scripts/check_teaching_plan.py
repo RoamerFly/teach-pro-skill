@@ -23,6 +23,24 @@ def finite_number(value):
         return False
 
 
+def schedule(key, budget, total, limit=None):
+    """Preserve total teaching time, splitting at authored stopping points only."""
+    sessions = budget.get('sessions', [{'minutes': total, 'stop': '完成本课'}])
+    if not isinstance(sessions, list) or not sessions:
+        raise ValueError(f'{key} 的 budget.sessions 需要列出分段安排')
+    parts = []
+    for part in sessions:
+        minutes = part.get('minutes') if isinstance(part, dict) else None
+        if not finite_number(minutes) or minutes <= 0 or not isinstance(part.get('stop'), str) or not part['stop'].strip():
+            raise ValueError(f'{key} 的每段需要正数 minutes 和学习停点 stop')
+        if limit and minutes > limit:
+            raise ValueError(f'{key} 超出单次可用时间，请保留教学内容，拆课或用 budget.sessions 分段')
+        parts.append(f"{minutes:g} 分钟 · {part['stop'].strip()}")
+    if not math.isclose(sum(part['minutes'] for part in sessions), total, rel_tol=0, abs_tol=1e-6):
+        raise ValueError(f'{key} 分段总时长与教学、探索、评估预算之和不符')
+    return parts
+
+
 class Anchors(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
@@ -533,6 +551,11 @@ def check_teaching_plans(course, strict=False):
                 if assessment < formal_minutes:
                     error('$.budget.assessment_minutes', 'PLAN_BUDGET', '评估预算少于所有题目（含诊断/预测）耗时总计')
                 total = sum(values)
+                if 'sessions' in budget:
+                    try:
+                        schedule(file, budget, total)
+                    except ValueError as exc:
+                        error('$.budget.sessions', 'PLAN_SESSIONS', str(exc))
                 count = sum(item.get('kind') == 'formal' for item in exercises.values())
                 if plan.get('mode') != 'exam' and not reason and (assessment / total > .15 or count > (8 if plan.get('delivery') == 'multi-chapter' else 3)):
                     emit(file, '$.budget', 'PLAN_BUDGET_REVIEW', '教学型模式正式作答超过 15% 或推荐题量；精简重复任务，必要例外须写明理由', True)

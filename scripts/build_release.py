@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MD_LINK = re.compile(r"(\[[^\]\n]*\]\()([^\s)]+)(\))")
-FORBIDDEN = {'learner-submissions', 'learner-chats', 'learner-attachments', '.teach-runtime',
+FORBIDDEN = {'learner.json', 'LEARNER-PROFILE.md', 'learning-records', 'learner-submissions', 'learner-chats', 'learner-attachments', '.teach-runtime',
              '.teach-portable', '.teach-asset-backups', '.tutor-settings.json', '__pycache__', '.git', 'node_modules'}
 SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
 

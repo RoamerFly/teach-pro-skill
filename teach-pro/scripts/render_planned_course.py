@@ -15,6 +15,7 @@ from portable_course import TARGETS, attach
 from launchers import FILES, host_system
 from learning_views import compile_views
 from local_components import assemble
+from learner_profile import interview, learning_files
 import shutil
 
 
@@ -39,7 +40,7 @@ def render_course(source, target):
     return course
 
 
-def render_with_report(source, target, *, runtime='system', cache=None):
+def render_with_report(source, target, *, runtime='system', cache=None, coaching=False):
     source = Path(source).resolve()
     target = Path(target).absolute()
     if cache is not None and Path(cache).resolve().is_relative_to(target.resolve()):
@@ -57,6 +58,11 @@ def render_with_report(source, target, *, runtime='system', cache=None):
         return path.read_text(encoding='utf-8-sig')
 
     manifest = json.loads(read('course.json'))
+    learner = None
+    if (source / 'learner.json').is_file():
+        learner = interview(json.loads(read('learner.json')))
+    elif coaching:
+        raise ValueError('长期私教首次建课需 learner.json，确认可用时间等六项，允许明确跳过')
     title = plain(manifest['title'])
     description = plain(manifest['description'])
     slug = manifest['slug']
@@ -115,10 +121,12 @@ def render_with_report(source, target, *, runtime='system', cache=None):
             write(destination, without_entry('reference.html', values))
         if (source / 'BUILD-RECORD.md').is_file():
             write(course / 'BUILD-RECORD.md', read('BUILD-RECORD.md'))
+        plans = []
         view_runtime_installed = False
         for i, (key, module) in enumerate(zip(ids, modules)):
             plan_text = read('lesson-plans/'+key+'.json')
             plan = json.loads(plan_text)
+            plans.append(plan)
             toc = []
             for chapter in plan['chapters']:
                 anchor = chapter['anchor'].lstrip('#')
@@ -133,6 +141,10 @@ def render_with_report(source, target, *, runtime='system', cache=None):
                           LESSON_CONTENT_HTML=compile_views(body, key, read), COURSE_NAVIGATION=nav('./'),
                           CURRENT_PAGE_NAV=''.join(toc), MENTAL_MODEL_HTML='<p>'+plain(module['takeaway'])+'</p>',
                           REVIEW_PLAN_HTML='<p>'+plain(module['review'])+'</p>')
+            sessions = plan.get('budget', {}).get('sessions') if isinstance(plan.get('budget'), dict) else None
+            if isinstance(sessions, list) and len(sessions) > 1:
+                stops = ''.join('<li>' + plain(part['stop']) + '</li>' for part in sessions if isinstance(part, dict))
+                values['ORIENTATION_AND_OBJECTIVES_HTML'] += '<strong>分次学习</strong><ol>' + stops + '</ol>'
             if i:
                 values['PREVIOUS_LESSON_LINK'] = f'<a href="./{ids[i-1]}.html">{labels[ids[i-1]]}</a>'
             if i+1 < len(ids):
@@ -149,15 +161,23 @@ def render_with_report(source, target, *, runtime='system', cache=None):
             write(course / 'lessons' / (key+'.html'), page)
             write(course / 'lesson-plans' / (key+'.json'), plan_text)
         write(course / 'COURSE.md', '# '+manifest['title']+'\n\n'+manifest['description']+'\n')
-        write(course / 'MISSION.md', manifest['description']+'\n')
-        write(course / 'ROADMAP.md', '\n'.join(module['id']+' · '+module['title'] for module in modules)+'\n')
-        write(course / 'LEARNER-PROFILE.md', '起点及来源见各课计划的 starting_point。\n')
         for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
-                           ('NOTES',''), ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
+                           ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
             write(course / (name+'.md'), text+'\n')
         result = check_course(course, strict_plans=True, strict_exercises=True)
         if result['issues']:
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
+        long_term = any(plan['mode'] == 'long-term' for plan in plans)
+        if coaching and not long_term:
+            raise ValueError('--coaching 要求教学计划标明 long-term')
+        files, pending = learning_files(manifest, plans, learner)
+        for name, text in files.items():
+            write(course / (name + '.md'), text)
+        result['intake'] = {'recorded': learner is not None, 'pending': pending,
+                            'session_limit_checked': bool(learner and learner['session_minutes'])}
+        if long_term and not learner:
+            result['plan_warnings'].append({'file': 'learner.json', 'line': 1, 'location': '$', 'code': 'INTAKE_MISSING',
+                                            'message': '未提供首次访谈，学习时间待确认。新建长期私教请用 --coaching 和 learner.json。'})
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
         result['launcher'] = FILES[system]
@@ -170,16 +190,17 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--coaching', action='store_true', help='require a long-term plan and an explicit learner interview')
     parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
     parser.add_argument('--runtime', choices=('auto', 'system', *TARGETS), default='auto',
                         help='auto uses verified local archives or system Python; explicit targets require a complete local cache')
     parser.add_argument('--runtime-cache', type=Path, help='verified Python and wheel archive cache')
     args = parser.parse_args()
     try:
-        course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache)
+        course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache, coaching=args.coaching)
         if not args.json:
             for warning in report['plan_warnings']:
-                if warning['code'] == 'PLAN_DEPTH_REVIEW':
+                if warning['code'] in ('PLAN_DEPTH_REVIEW', 'INTAKE_MISSING'):
                     print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
     except (OSError, ValueError, KeyError, TypeError) as error:

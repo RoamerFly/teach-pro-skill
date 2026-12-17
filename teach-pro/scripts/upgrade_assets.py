@@ -12,7 +12,7 @@ SKILL = Path(__file__).resolve().parents[1]
 NAMES = ('style.css', 'course.js', 'sync.js', 'interactive.js', 'interactive.css', 'homework.js', 'homework.css', 'tutor.js')
 
 
-OPTIONAL = ('learning-view.js', 'learning-view.css')
+OPTIONAL = ('tutor-markdown.js', 'learning-view.js', 'learning-view.css')
 
 
 def digest(data):

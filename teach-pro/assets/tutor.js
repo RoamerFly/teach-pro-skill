@@ -84,9 +84,9 @@
     const observer = new MutationObserver(updateImmersion);
     observer.observe(shell, { attributes: true, attributeFilter: ['class'] });
   }
-  const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+({copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',edit:'<path d="m15 4 5 5M4 20l4-1L21 6l-5-5L3 14Z"/>',retry:'<path d="M20 8a8 8 0 1 0 0 8M20 2v6h-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',attach:'<path d="M8 12v5a4 4 0 0 0 8 0V6a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V7"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',send:'<path d="m6 11 6-6 6 6M12 5v15"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',file:'<path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16h6"/>'}[name]||'')+'</svg>';
+  const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+({check:'<path d="m4 12 5 5L20 6"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',edit:'<path d="m15 4 5 5M4 20l4-1L21 6l-5-5L3 14Z"/>',retry:'<path d="M20 8a8 8 0 1 0 0 8M20 2v6h-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',attach:'<path d="M8 12v5a4 4 0 0 0 8 0V6a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V7"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',send:'<path d="m6 11 6-6 6 6M12 5v15"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',file:'<path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16h6"/>'}[name]||'')+'</svg>';
   const dialog=document.createElement('dialog');dialog.id='tutor-dialog';dialog.className='tutor-dialog';dialog.setAttribute('aria-labelledby','tutor-title');
-  dialog.innerHTML=`<header class="tutor-header"><div class="tutor-heading"><span class="tutor-eyebrow">本课的学习对话</span><h2 id="tutor-title">课内答疑</h2></div><span class="tutor-connection" data-tutor-model></span><details class="tutor-more"><summary aria-label="更多操作">···</summary><div class="tutor-menu"><a data-tutor-settings>课程设置</a><button type="button" data-tutor-connect hidden>重新连接</button><button type="button" data-tutor-export>导出聊天记录</button><button type="button" data-tutor-clear>清空本课聊天</button></div></details><button type="button" class="tutor-icon" data-tutor-close aria-label="关闭答疑">×</button></header>
+  dialog.innerHTML=`<header class="tutor-header"><div class="tutor-heading"><span class="tutor-eyebrow">本课的学习对话</span><h2 id="tutor-title">课内答疑</h2></div><div class="tutor-notice" role="status" aria-live="polite" aria-atomic="true"></div><span class="tutor-connection" data-tutor-model></span><details class="tutor-more"><summary aria-label="更多操作">···</summary><div class="tutor-menu"><a data-tutor-settings>课程设置</a><button type="button" data-tutor-connect hidden>重新连接</button><button type="button" data-tutor-export>导出聊天记录</button><button type="button" data-tutor-clear>清空本课聊天</button></div></details><button type="button" class="tutor-icon" data-tutor-close aria-label="关闭答疑">×</button></header>
   <div class="tutor-conversation"><div class="tutor-messages" role="log" aria-label="本课答疑记录" aria-live="off"></div><button type="button" class="tutor-jump" hidden>查看最新消息 ↓</button></div>
   <form class="tutor-question"><div class="tutor-selection" hidden><span data-selection-text></span><button type="button" class="tutor-icon" data-tutor-unselect aria-label="移除引用">×</button></div><div class="tutor-composer"><div data-tutor-attachments class="tutor-attachments" hidden></div><label class="tutor-prompt-label" for="tutor-message">继续提问</label><div class="tutor-input-row"><textarea id="tutor-message" maxlength="4000" rows="1" placeholder="哪里还没想明白？" aria-label="向本课 AI 提问"></textarea><button type="submit" class="tutor-send" aria-label="发送问题">${icon('send')}</button></div><div class="tutor-composer-tools"><button type="button" class="tutor-icon" data-tutor-attach title="添加图片或文本附件" aria-label="添加附件">${icon('attach')}</button><input type="file" data-tutor-files multiple accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.xml,.yaml,.yml,.log" hidden><select data-tutor-model-select aria-label="本次答疑模型"></select><button type="button" class="tutor-icon" data-tutor-models title="获取模型列表" aria-label="获取模型列表">${icon('retry')}</button><select data-tutor-effort aria-label="思考程度"></select></div></div><p class="tutor-status" role="status" aria-live="polite" hidden></p></form>`;
   document.body.append(dialog);
@@ -130,7 +130,7 @@
     if(!items.some(m=>m.id===pickedModel))pickedModel=saved.model||'';modelPicker.value=pickedModel;capabilities();
   }
   modelPicker.addEventListener('change',()=>{pickedModel=modelPicker.value;pickedEffort='auto';capabilities();find('[data-tutor-model]').textContent=pickedModel;});effortPicker.addEventListener('change',()=>{pickedEffort=effortPicker.value;});
-  find('[data-tutor-models]').addEventListener('click',async()=>{if(busy)return;busy=true;controls();try{await api('models',{kind:configuration.kind,base_url:configuration.base_url,mode:configuration.mode});await refreshConfig();say();}catch(e){say(e.message,true);}finally{busy=false;controls();}});
+  find('[data-tutor-models]').addEventListener('click',async()=>{if(busy)return;busy=true;controls();try{await api('models',{kind:configuration.kind,base_url:configuration.base_url,mode:configuration.mode});await refreshConfig();say();notify('模型列表已刷新');}catch(e){say(e.message,true);}finally{busy=false;controls();}});
   async function imageUrl(item){if(!imageCache.has(item.id))imageCache.set(item.id,(async()=>{const r=await fetch('/api/tutor/attachment/'+encodeURIComponent(item.id),{headers:{'X-Teach-Token':token},cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('图片无法读取');return URL.createObjectURL(await r.blob());})());return imageCache.get(item.id);}
   function showAttachments(parent,items,remove){
     parent.replaceChildren();parent.hidden=!items.length;
@@ -164,7 +164,57 @@
     }if(!finished||buffer.trim())throw new Error('回答中断，可重新回答。');}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
   }
   function button(name,label,action){const b=document.createElement('button');b.type='button';b.className='tutor-icon-action';b.innerHTML=icon(name);b.title=label;b.setAttribute('aria-label',label);b.addEventListener('click',action);return b;}
-  async function copy(text,b){try{await navigator.clipboard.writeText(text);b.dataset.copied='true';b.title='已复制';setTimeout(()=>{b.dataset.copied='';b.title=b.getAttribute('aria-label');},1500);}catch{say('无法访问剪贴板，可选中文字复制。',true);}}
+  // Separate transient confirmations from connection and generation errors.
+  const notice = find('.tutor-notice');
+  let noticeTimer, copyRevision = 0, copyTimer, resetCopy;
+  function clearCopy() {
+    clearTimeout(copyTimer);
+    resetCopy?.();
+    resetCopy = null;
+  }
+  function notify(text, failed = false) {
+    clearTimeout(noticeTimer);
+    notice.dataset.state = failed ? 'error' : 'success';
+    notice.textContent = text;
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, failed ? 4200 : 2000);
+  }
+  dialog.addEventListener('close', () => {
+    copyRevision++;
+    clearCopy();
+    clearTimeout(noticeTimer);
+    notice.textContent = '';
+  });
+  async function copy(text, control) {
+    if (control.hasAttribute('aria-busy')) return;
+    const revision = ++copyRevision;
+    const code = control.classList.contains('tutor-copy-code');
+    const label = control.getAttribute('aria-label');
+    const subject = code ? '代码' : label === '复制问题' ? '问题' : '回答';
+    clearCopy();
+    function reset() {
+      delete control.dataset.copied;
+      if (code) control.textContent = label;
+      else control.innerHTML = icon('copy');
+      control.title = label;
+    }
+    control.setAttribute('aria-busy', 'true');
+    try {
+      await navigator.clipboard.writeText(text);
+      if (revision !== copyRevision || !dialog.open) return;
+      control.dataset.copied = 'true';
+      if (code) control.textContent = '已复制';
+      else control.innerHTML = icon('check');
+      control.title = '已复制';
+      resetCopy = reset;
+      copyTimer = setTimeout(clearCopy, 2000);
+      notify(subject + '已复制');
+    } catch {
+      if (revision === copyRevision && dialog.open) notify('复制失败，请选中' + subject + '后手动复制', true);
+    } finally {
+      control.removeAttribute('aria-busy');
+    }
+  }
+  const format = async (target, text) => (await markdown).render(target, text, copy);
   function reasoningBlock(text,id,seconds){const d=document.createElement('details');d.className='tutor-reasoning';d.hidden=!text;d.open=reasoningOpen.get(id)||false;const h=document.createElement('summary');h.textContent='已思考'+(seconds?' · '+seconds+' 秒':'');const content=document.createElement('div');content.className='tutor-reasoning-body';content.textContent=text;d.append(h,content);d.addEventListener('toggle',()=>reasoningOpen.set(id,d.open));return d;}
   function branchTools(message,tools,data){
     if(!message.id)return;const siblings=data.messages.filter(m=>m.role===message.role&&(m.parent_id??null)===(message.parent_id??null));if(siblings.length<2)return;
@@ -182,12 +232,16 @@
         const buttons=document.createElement('div');buttons.className='tutor-edit-actions';buttons.append(button('attach','为修改的问题添加附件',()=>chooseFiles('edit')));
         const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消';cancel.addEventListener('click',()=>{editing=null;render(record);});const submit=document.createElement('button');submit.type='button';submit.textContent='发送';submit.className='button--primary';submit.addEventListener('click',()=>{if(editing&&!busy&&!uploading)send(editing.text,{edit_id:editing.id,attachments:editing.attachments.map(a=>a.id),selection:message.selection||'',selection_section:message.selection_context?.section||''});});buttons.append(cancel,submit);edit.append(area,files,buttons);box.append(edit);
       }else{
-        if(message.reasoning){const thought=reasoningBlock(message.reasoning,message.id,message.diagnostics?.reasoning_ms?Math.max(1,Math.round(message.diagnostics.reasoning_ms/1000)):null);try{await(await markdown).render(thought.lastElementChild,message.reasoning);}catch{}box.append(thought);}
+        if(message.reasoning){const thought=reasoningBlock(message.reasoning,message.id,message.diagnostics?.reasoning_ms?Math.max(1,Math.round(message.diagnostics.reasoning_ms/1000)):null);try{await format(thought.lastElementChild,message.reasoning);}catch{}box.append(thought);}
         const body=document.createElement('div');body.className='tutor-message-body';body.textContent=message.content;box.append(body);
-        if(message.role==='assistant'){try{await(await markdown).render(body,message.content);}catch{body.className='tutor-plain';}}
+        if(message.role==='assistant'){try{await format(body,message.content);}catch{body.className='tutor-plain';}}
         if(message.attachments?.length){const files=document.createElement('div');files.className='tutor-attachments';showAttachments(files,message.attachments);box.append(files);}
         if(message.status!=='complete'&&!(message.status==='pending'&&busy)&&(message.role==='assistant'||!items.some(m=>m.role==='assistant'&&m.reply_to===message.id))){const note=document.createElement('p');note.className='tutor-message-note';note.textContent=message.status==='stopped'?'已停止生成':message.error||message.note||'回答尚未完成';box.append(note);}
-        const tools=document.createElement('div');tools.className='tutor-message-tools';const duplicate=button('copy',message.role==='assistant'?'复制回答':'复制问题',()=>copy(message.content,duplicate));tools.append(duplicate);
+        const tools=document.createElement('div');tools.className='tutor-message-tools';
+        if (message.content) {
+          const duplicate = button('copy', message.role === 'assistant' ? '复制回答' : '复制问题', () => copy(message.content, duplicate));
+          tools.append(duplicate);
+        }
         if(message.role==='user'&&message.id){const edit=button('edit','修改问题',()=>{editing={id:message.id,text:message.content,attachments:[...(message.attachments||[])]};render(record).then(()=>{const input=log.querySelector('.tutor-edit textarea');input?.focus({preventScroll:true});});});edit.dataset.tutorEdit=message.id;tools.append(edit);}
         if(message.role==='assistant'&&message.id){const regenerate=button('retry','重新生成',()=>send(items.find(m=>m.id===message.reply_to)?.content||'重新回答',{regenerate_id:message.id}));regenerate.dataset.tutorRegenerate=message.id;tools.append(regenerate);}
         if(message===items.at(-1)&&message.role==='assistant'&&['incomplete','stopped'].includes(message.status)&&message.content&&message.reply_to){const resume=document.createElement('button');resume.type='button';resume.className='tutor-text-action';resume.dataset.tutorContinue=message.reply_to;resume.textContent='继续回答';resume.addEventListener('click',()=>send('请继续回答',{continue_id:message.reply_to}));tools.append(resume);}
@@ -216,7 +270,7 @@
     if(busy||uploading||(!message.trim()&&!(options.attachments||attachments).length))return;
     const operation=Object.keys(options).some(k=>k.endsWith('_id')),sentFiles=options.attachments??(operation?[]:attachments.map(a=>a.id)),sentSelection=options.selection??(operation?'':selection);
     busy=true;requestId=crypto.randomUUID();stopping=false;stopWanted=false;requestAccepted=false;controls();let body,thoughtBody,thoughtDetails,draft='',thoughtDraft='',timer,painting=Promise.resolve(),active=true,accepted=false,firstThought=0,bodyStarted=false;
-    const paint=()=>{timer=null;const text=draft,thinking=thoughtDraft;painting=painting.then(async()=>{if(!active||!body?.isConnected)return;const follow=nearBottom(),position=log.scrollTop;try{if(text)await(await markdown).render(body,text);else body.textContent=thinking?'':'···';if(thinking){thoughtDetails.hidden=false;await(await markdown).render(thoughtBody,thinking);}}catch{body.textContent=text;thoughtBody.textContent=thinking;}if(follow)latest();else{log.scrollTop=position;jump.hidden=false;}});};
+    const paint=()=>{timer=null;const text=draft,thinking=thoughtDraft;painting=painting.then(async()=>{if(!active||!body?.isConnected)return;const follow=nearBottom(),position=log.scrollTop;try{if(text)await format(body,text);else body.textContent=thinking?'':'···';if(thinking){thoughtDetails.hidden=false;await format(thoughtBody,thinking);}}catch{body.textContent=text;thoughtBody.textContent=thinking;}if(follow)latest();else{log.scrollTop=position;jump.hidden=false;}});};
     try{
       await refreshConfig();if(!configured)throw new Error('先在课程设置中连接模型。');say();if(stopWanted)return;
       await streamChat({message,selection:sentSelection,selection_section:options.selection_section??(sentSelection?selectionSection:''),attachments:sentFiles,model:modelPicker.value,reasoning_effort:effortPicker.value||'auto',request_id:requestId,expected_leaf:record.active_leaf??null,...options,answer_snapshot:answerSnapshot()},async(event,data)=>{
@@ -246,8 +300,8 @@
   opener.addEventListener('pointerdown',captureSelection);opener.addEventListener('click',open);find('[data-tutor-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{find('.tutor-more').open=false;const target=dialogReturnFocus?.isConnected&&dialogReturnFocus.getClientRects().length?dialogReturnFocus:entry.classList.contains('is-collapsed')?toolbarToggle:opener;target.focus({preventScroll:true});});dialog.addEventListener('cancel',e=>{if(find('.tutor-more').open){e.preventDefault();find('.tutor-more').open=false;find('.tutor-more summary').focus();}});
   dialog.addEventListener('click',e=>{if(!e.target.closest('.tutor-more'))find('.tutor-more').open=false;});find('[data-tutor-unselect]').addEventListener('click',()=>{selection='';selectionSection='';showSelection();prompt.focus();});jump.addEventListener('click',latest);log.addEventListener('scroll',()=>{if(nearBottom())jump.hidden=true;});
-  find('[data-tutor-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=lesson+'-chat.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);find('.tutor-more').open=false;});
-  find('[data-tutor-clear]').addEventListener('click',async()=>{find('.tutor-more').open=false;if(busy||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();}catch(e){say(e.message,true);}finally{busy=false;controls();}});
+  find('[data-tutor-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=lesson+'-chat.json';a.click();notify('已发起聊天记录下载');setTimeout(()=>URL.revokeObjectURL(url),1000);find('.tutor-more').open=false;});
+  find('[data-tutor-clear]').addEventListener('click',async()=>{find('.tutor-more').open=false;if(busy||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();notify('已清空本课聊天');}catch(e){say(e.message,true);}finally{busy=false;controls();}});
   const nav=document.querySelector('[data-toc]');if(nav){const li=document.createElement('li'),a=document.createElement('a');a.href='#lesson-tutor';a.textContent='课内 AI 答疑';li.append(a);nav.append(li);a.addEventListener('click',e=>{e.preventDefault();open();});}
   window.addEventListener('hashchange',()=>{if(location.hash==='#lesson-tutor')open();});
   async function start(){controls();if(location.protocol!=='http:'||location.hostname!=='127.0.0.1'){say('运行课程启动器后，即可使用 AI 答疑。',true);await render(record);return;}try{await refreshConfig();online=true;await render(await api('history/'+lesson),true);say();}catch(e){online=false;say('课程服务未连接：'+e.message,true);await render(record);}controls();}

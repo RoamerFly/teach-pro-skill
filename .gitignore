@@ -1,4 +1,7 @@
 # Learner data and local model configuration must never be published.
+learner.json
+LEARNER-PROFILE.md
+learning-records/
 learner-submissions/
 learner-chats/
 .tutor-settings.json

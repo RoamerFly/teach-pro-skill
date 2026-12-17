@@ -17,7 +17,7 @@ SOURCE = ROOT / 'example/showcase'
 COURSE = 'modern-ui-ux-handbook/'
 PREVIEWS = 'docs/handbook/'
 SHOWCASE = 'example/showcase/'
-FORBIDDEN = {'learner-submissions', 'learner-chats', '.teach-runtime', '.teach-portable', '.teach-asset-backups', '.git', '__pycache__', '.tutor-settings.json', '.env'}
+FORBIDDEN = {'learner.json', 'LEARNER-PROFILE.md', 'learning-records', 'learner-submissions', 'learner-chats', '.teach-runtime', '.teach-portable', '.teach-asset-backups', '.git', '__pycache__', '.tutor-settings.json', '.env'}
 SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
 
 def snapshot(ref):

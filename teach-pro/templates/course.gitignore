@@ -7,3 +7,12 @@ __pycache__/
 *.pyc
 
 .teach-asset-backups/
+
+# Local teaching records
+learner.json
+LEARNER-PROFILE.md
+NOTES.md
+MISSION.md
+ROADMAP.md
+learning-records/
+ENTRY-ASSESSMENT.md
