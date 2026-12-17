@@ -3,16 +3,19 @@ import argparse
 import hashlib
 import io
 import json
+import posixpath
+from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MD_LINK = re.compile(r"(\[[^\]\n]*\]\()([^\s)]+)(\))")
 FORBIDDEN = {'learner.json', 'LEARNER-PROFILE.md', 'learning-records', 'learner-submissions', 'learner-chats', 'learner-attachments', '.teach-runtime',
              '.teach-portable', '.teach-asset-backups', '.tutor-settings.json', '__pycache__', '.git', 'node_modules'}
-SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}')
+SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[a-zA-Z0-9_]{22,}|AKIA[A-Z0-9]{16}\b|AIza[\w-]{35}\b')
 
 
 def digest(data):
@@ -30,9 +33,62 @@ def check_zip_size(size):
         raise ValueError('Compressed Skill exceeds 10 MB')
 
 
+# Entry references are relative to the Skill root. Authoring commands run there too.
+ENTRY_FILE = re.compile(r'(?<![\w./-])[\w./-]+\.(?:py|md|json|html|css|js|png|svg|txt|sh|cmd|command|ps1|exe|zip)\b', re.ASCII | re.I)
+TOOL_FILE = re.compile(
+    r'(?<![\w./-])(?:[\w./-]+\.py|(?:scripts|assets|templates|template-library|references)/[\w./-]+\.[\w]+)\b',
+    re.ASCII | re.I,
+)
+# These three modules are copied to the course root and run there.
+COURSE_MODULES = {'serve_course.py', 'tutor_chat.py', 'credential_store.py'}
+
+
+class ExampleLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paths = []
+
+    def handle_starttag(self, tag, attrs):
+        self.paths.extend(value for key, value in attrs if key in ('src', 'href', 'poster') and value)
+
+
+def validate_references(files):
+    headings = {}
+    for name, (_, data) in files.items():
+        if name.endswith('.md'):
+            text = data.decode('utf-8')
+            targets = [m[2] for m in MD_LINK.finditer(text)]
+            body = re.sub(r'https?://[^\s)]+', '', MD_LINK.sub('', text))
+            entry = name == 'teach-pro/SKILL.md'
+            for path in (ENTRY_FILE if entry else TOOL_FILE).findall(body):
+                if not entry and path in COURSE_MODULES:
+                    path = 'assets/' + path
+                if path.startswith('/') or posixpath.normpath('teach-pro/' + path) not in files:
+                    raise ValueError(f'Unresolved Skill file in {name}: {path}')
+        elif name.endswith('.html') and name.startswith(('teach-pro/template-library/', 'teach-pro/references/')):
+            # Renderer templates use the generated course layout, not their source location.
+            parser = ExampleLinks()
+            parser.feed(data.decode('utf-8'))
+            targets = parser.paths
+        else:
+            continue
+        for target in targets:
+            url = urlsplit(target)
+            if url.scheme in ('https', 'http', 'mailto', 'data'):
+                continue
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(url.path))) if url.path else name
+            if resolved not in files or not resolved.startswith('teach-pro/') or url.netloc:
+                raise ValueError(f'Broken package link in {name}: {target}')
+            if url.fragment and resolved.endswith('.md'):
+                if resolved not in headings:
+                    titles = re.findall(r'^#{1,6}[ \t]+(.+)$', files[resolved][1].decode('utf-8'), re.M)
+                    headings[resolved] = {re.sub(r'[^\w -]', '', t.lower()).strip().replace(' ', '-') for t in titles}
+                if unquote(url.fragment) not in headings[resolved]:
+                    raise ValueError(f'Broken heading in {name}: {target}')
+
+
 def validate_skill_files(files):
     """Keep the source layout, metadata and relative references intact."""
-    import posixpath
     for name in files:
         if name in {'teach-pro/CHANGELOG.md', 'teach-pro/assets/teach-pro.png'} or name.startswith((
                 'teach-pro/tests/', 'teach-pro/scripts/test_', 'teach-pro/scripts/build_',
@@ -53,16 +109,7 @@ def validate_skill_files(files):
     for field in ('name', 'description'):
         if not re.search(r'^' + field + r': \S', header, re.M):
             raise ValueError('Missing Skill field: ' + field)
-    for name, (_, data) in files.items():
-        if not name.startswith('teach-pro/') or not name.endswith('.md'):
-            continue
-        for match in MD_LINK.finditer(data.decode('utf-8')):
-            target = match[2].split('#', 1)[0]
-            if not target or ':' in target or target.startswith('/') or '*' in target:
-                continue
-            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
-            if resolved not in files:
-                raise ValueError('Broken package Markdown link: ' + name + ' -> ' + target)
+    validate_references(files)
 
 
 def check_member(name, data):

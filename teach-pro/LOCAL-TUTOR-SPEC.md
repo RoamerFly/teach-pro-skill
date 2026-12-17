@@ -4,7 +4,7 @@
 
 ## 部署与更新
 
-- 课程根目录：复制 assets 中的 `serve_course.py`、`tutor_chat.py`、`credential_store.py`，并按[启动模板](templates/launchers.md)生成目标系统的入口。Windows 双击 cmd，macOS 双击 command，Linux 用 `sh start-course.sh`；无图形浏览器时用 `python3 serve_course.py --no-browser`。发布保留 sh/command 的可执行权限。
+- 将 Skill 中的 `assets/serve_course.py`、`assets/tutor_chat.py`、`assets/credential_store.py` 复制到课程根目录，并按[启动模板](templates/launchers.md)生成目标系统的入口。Windows 双击 cmd，macOS 双击 command，Linux 用 `sh start-course.sh`；无图形浏览器时用 `python3 serve_course.py --no-browser`。发布保留 sh/command 的可执行权限。
 - 课程由学员主动启动。入口优先使用[随课便携环境](./AUTHORING.md#换机与离线启动)，其次使用系统 Python 3.10+。服务沿用启动时的解释器，跳过旧虚拟环境。系统凭据保存使用已有的 keyring 与系统凭据服务。缺少依赖时，可取消“记住此设备”使用本次会话。启动过程不安装依赖。
 - 多课程总入口也在启动各课服务前完成同一环境准备流程。可复用一门课程的隔离环境，让总入口及子进程使用该解释器；依赖只准备一次，每课仍保留独立模块、凭据绑定与学习目录。导入`serve_course`只加载模块，不会运行其主入口的准备逻辑；总入口须显式接入准备与重启，并传递端口、浏览器和会话参数。验收总入口实际启动的每门课，确认bootstrap的系统凭据可用及保存／重启恢复成功。
 - 网页 assets：复制 `style.css`、`course.js`、`sync.js`、`interactive.css`、`interactive.js`、`homework.js`、`homework.css`、`tutor.js`、`tutor-settings.js`、`tutor-markdown.js` 和完整 `vendor/`，包括固定发行脚本与许可证。Tutor入口仍只需加载 `../assets/tutor.js`；它加载本地排版组件，不依赖 CDN 或 npm。互动的静态规则就近写入正文，预声明记录字段参与即时作答快照；作业弹窗中的原控件保持在main内，未打开的题也一并采集，非当前面板用CSS切换而非hidden属性排除；探索与正式作答的契约见 [交互教学规范](./INTERACTIVE-TEACHING-SPEC.md)。
@@ -24,7 +24,7 @@
 
 ## 服务与响应
 
-预设只维护在 `tutor_chat.py` 的 KINDS，由 bootstrap 提供；kind 决定默认地址和兼容参数，不另维护前端地址表。
+模型预设集中维护在 `assets/tutor_chat.py` 的 `KINDS` 中，前端通过 bootstrap 获取默认地址和兼容参数。
 
 | kind | 默认 base_url | 模式 | 输出参数 |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ DeepSeek `deepseek-flash` / `deepseek-v4-pro` 默认显式关闭思考，深入�
 
 ## 后台约束与验收
 
-Key 不进入 HTML、localStorage、聊天、日志或课程配置；`.tutor-settings.json` 只存非密钥参数及记住/启用状态。`credential_store.py` 统一通过 keyring 的 set/get/delete 接口使用本机系统凭据服务：Windows Credential Locker、macOS Keychain、Linux Secret Service/KWallet。不自行维护三套加密实现，仅允许内置系统后端；链式后端也不得回退到明文文件、远程服务或空后端。Linux 仍需运行并解锁桌面密钥环及对应 D-Bus 支持。没有库或系统后端时保持默认选项可切换，显示简短修复提示；保存/解锁失败明确报错，不静默改为会话模式、不降级为明文或声称已保存。
+Key 不进入 HTML、localStorage、聊天、日志或课程配置；`.tutor-settings.json` 只存非密钥参数及记住/启用状态。课程根目录的 `credential_store.py` 统一通过 keyring 的 set/get/delete 接口使用本机系统凭据服务：Windows Credential Locker、macOS Keychain、Linux Secret Service/KWallet。不自行维护三套加密实现，仅允许内置系统后端；链式后端也不得回退到明文文件、远程服务或空后端。Linux 仍需运行并解锁桌面密钥环及对应 D-Bus 支持。没有库或系统后端时保持默认选项可切换，显示简短修复提示；保存/解锁失败明确报错，不静默改为会话模式、不降级为明文或声称已保存。
 
 凭据按课程绝对路径隔离，并绑定 kind、完整 base_url 和 mode；复制课程或更改目的地不会恢复原 Key。课程移动后需重新配置，旧凭据可从原位置设置页或系统凭据管理器删除。启动恢复只读本机存储，不测试模型或发送课程；恢复失败保留课程阅读，提示重新输入。不在代码中放固定解密密码，不把密钥传入命令行参数；系统保护不保证当前用户会话被控制后的保密。原始作答、聊天、配置、设备凭据、`.teach-runtime/` 和缓存不入 Git 或提交包。接口、后端和 Linux 环境条件见 [keyring 官方文档](https://keyring.readthedocs.io/en/stable/)。
 

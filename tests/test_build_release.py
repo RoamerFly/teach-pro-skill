@@ -76,6 +76,32 @@ class BuildReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'delimiters'):
             release.validate_skill_files({entry: (None, b'name: teach-pro\ndescription: text')})
 
+    def test_package_checks_entry_filenames_commands_anchors_and_example_assets(self):
+        for name, addition in [
+            ('SKILL.md', ' `preview_course.py`'),
+            ('SKILL.md', ' NOTES.md'),
+            ('SKILL.md', ' [section](AUTHORING.md#missing-heading)'),
+            ('AUTHORING.md', ' python scripts/missing.py course'),
+            ('AUTHORING.md', ' assets/missing.css'),
+            ('AUTHORING.md', ' python teach-pro/scripts/check_course.py course'),
+            ('template-library/showcases/index.html', '<img src="missing.png">'),
+        ]:
+            with self.subTest(name=name, addition=addition):
+                path = 'teach-pro/' + name
+                info, data = self.files[path]
+                with self.assertRaisesRegex(ValueError, 'Unresolved|Broken'):
+                    release.validate_skill_files({**self.files, path: (info, data + addition.encode())})
+        for missing in ('scripts/preview_course.py', 'assets/serve_course.py'):
+            files = dict(self.files)
+            del files['teach-pro/' + missing]
+            with self.assertRaisesRegex(ValueError, 'Unresolved|Broken'):
+                release.validate_skill_files(files)
+
+    def test_rejects_more_credential_formats(self):
+        for value in [b'github_pat_' + b'x'*48, b'AKIA' + b'X'*16, b'AIza' + b'x'*35]:
+            with self.assertRaisesRegex(ValueError, 'Credential-like'):
+                release.check_member('teach-pro/example.md', value)
+
     def test_same_source_builds_identical_archives(self):
         with tempfile.TemporaryDirectory() as temporary:
             first = release.build_files(self.files, Path(temporary)/'a', 'source')

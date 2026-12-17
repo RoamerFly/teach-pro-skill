@@ -25,7 +25,7 @@
 | macOS | 双击 `start-course.command`，也可在终端运行 `sh start-course.command` |
 | Linux | 运行 `sh start-course.sh` |
 
-便携版使用课程内的 `.teach-portable/`。系统版需要 Python 3.10+。若未自动打开浏览器，可运行 `python3 serve_course.py --no-browser`，Windows 使用 `py -3 serve_course.py --no-browser`，再打开终端显示的本机地址。
+便携版使用课程内的 `.teach-portable/`。系统版需要 Python 3.10+。若未自动打开浏览器，可在生成后的课程根目录运行 `python3 serve_course.py --no-browser`，Windows 使用 `py -3 serve_course.py --no-browser`，再打开终端显示的本机地址。
 
 在课程设置中连接模型即可提问。记住密钥需有 keyring 和可用的系统凭据服务，缺少依赖时可取消“记住此设备”。换机后重新配置密钥。
 
