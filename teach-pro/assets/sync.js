@@ -88,6 +88,7 @@
       } catch {}
       if (!times || typeof times !== 'object' || Array.isArray(times)) times = {};
       const newer = (time) => Boolean(time && (!saved.saved_at || Date.parse(time) > Date.parse(saved.saved_at)));
+      const changed = [];
       const legacyNewer = !Object.keys(times).length && newer(localUpdated);
       for (const field of fields) {
         const key = field.dataset.saveKey;
@@ -95,6 +96,7 @@
         if (!dirty.has(key) && (newer(times[key]) || (legacyNewer && fieldValue(field)))) mark(field);
         if (dirty.has(key)) continue;
         if (typeof saved.fields[key] === 'string') {
+          if (fieldValue(field) !== saved.fields[key]) changed.push(key);
           setFieldValue(field, saved.fields[key]);
           if (saved.saved_at) times[key] = saved.saved_at;
           try { window.localStorage.setItem(`${course}:${key}`, fieldValue(field)); } catch {}
@@ -104,7 +106,7 @@
         window.localStorage.setItem(timesKey, JSON.stringify(times));
         if (!dirty.size && saved.saved_at) window.localStorage.setItem(updatedKey, saved.saved_at);
       } catch {}
-      document.dispatchEvent(new CustomEvent('teach:answers-restored'));
+      document.dispatchEvent(new CustomEvent('teach:answers-restored', { detail: { changed } }));
       ready = true; stopRetry();
       if (dirty.size) schedule(0);
       else {

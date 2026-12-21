@@ -9,7 +9,7 @@
   <p data-interactive-error hidden role="status"></p>
   <p>完整示范：第一次mid=3，值7小于11，low改为4；第二次mid=5，值11等于目标，返回位置5。若low&gt;high，所有候选都已排除，查找结束。重复值存在时，本过程返回找到的一个位置。</p>
   <p>排除的依据来自排序：当中点值7小于目标11，位置0到3的所有值都至多为7，因此下一次只需看位置4到6。更新为mid+1把刚比较过的位置也移出候选区间，每次都会减少候选数。可视区中“本步比较”描述刚检查的位置，“候选”描述下一步仍需搜索的范围；沿着这两个状态读，就能把算法与数组变化对应起来。</p>
-  <label for="binary-record">已提交的实验数据</label><textarea id="binary-record" readonly rows="2" data-experiment-record data-save-key="lesson-0003-binary-record"></textarea>
+  <label for="binary-record">实验记录</label><textarea id="binary-record" readonly rows="2" data-experiment-record data-save-key="lesson-0003-binary-record"></textarea>
   <noscript><p>纸笔替代：目标8时，比较7、11、9，最后low=4、high=3，区间为空。</p></noscript>
 </section>
 <section id="binary-transfer" data-exercise="open"><h2>查找边界之外</h2><p>把目标改成0，先写每次比较后的low、high，再运行验证。解释为什么low&gt;high足以判断未找到，以及数组未排序时哪一步推理失效。</p><label for="binary-explain">你的过程与解释</label><textarea id="binary-explain" rows="2" data-save-key="lesson-0003-transfer"></textarea><details class="answer"><summary>核对过程</summary><p>中点位置3、1、0，对应值7、3、1；high依次变为2、0、−1，low始终0。空区间表示不存在候选位置；未排序时，中点的一侧可能仍有目标，排除依据失效。</p></details></section>

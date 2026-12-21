@@ -94,16 +94,22 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             (course / folder).mkdir()
         common = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE=title, COURSE_SLUG=slug,
                       COURSE_DESCRIPTION=description, COURSE_PHASE="")
-        cards = ''.join(f'<article class="lesson-card"><a href="./lessons/{key}.html">{labels[key]}</a>'
-                        f'<p>{plain(module["summary"])}</p></article>' for key, module in zip(ids, modules))
-        route = ''.join(f'<li>{labels[key]}</li>' for key in ids)
-        first = ids[0]
+        # The ordered course list already carries the route for planned courses.
+        rows = []
+        for key, module in zip(ids, modules):
+            summary = plain(module["summary"])
+            detail = f'<p>{summary}</p>' if summary not in (description, labels[key], plain(module["title"])) else ''
+            rows.append(f'<article class="lesson-card"><a href="./lessons/{key}.html" data-reading-link>'
+                        f'<span>{labels[key]}</span><span class="reading-action">{"开始学习" if key == ids[0] else "进入课程"}</span>'
+                        f'</a>{detail}</article>')
+        # Add single-lesson chapter links below once their anchors are validated.
         values = dict(common, COURSE_NAVIGATION=nav('./lessons/'),
-                      GENERATED_LESSON_CARDS='<div class="lesson-grid">'+cards+'</div>',
-                      REVIEW_AND_NEXT_HTML=f'<p><a href="./lessons/{first}.html">{labels[first]}</a></p>',
-                      MISSION_HTML=f'<p>{description}</p>', ROADMAP_HTML='<ol>'+route+'</ol>',
-                      CURRENT_PAGE_NAV='<li><a href="#review">从这里开始</a></li><li><a href="#roadmap">学习路线</a></li><li><a href="#lessons">课程列表</a></li>')
-        write(course / 'index.html', without_entry('course-index.html', values))
+                      GENERATED_LESSON_CARDS='<div class="course-outline">'+''.join(rows)+'</div>',
+                      CURRENT_PAGE_NAV='<li><a href="#lessons">课程列表</a></li>' if len(ids) > 1 else '')
+        home = without_entry('course-index.html', values)
+        home = re.sub(r'<!-- optional-coaching -->.*?<!-- /optional-coaching -->', '', home, flags=re.S)
+        if len(ids) == 1:
+            home = re.sub(r'<!-- optional-outline -->.*?<!-- /optional-outline -->', '', home, flags=re.S)
         references = manifest.get('references', [])
         if references:
             (course / 'reference').mkdir()
@@ -133,11 +139,15 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
                 if not re.fullmatch(r'[A-Za-z][\w.:-]*', anchor):
                     raise ValueError('chapter.anchor must be a local section ID: '+anchor)
                 toc.append(f'<li><a href="#{anchor}">{plain(chapter["question"])}</a></li>')
+            if len(ids) == 1 and len(toc) > 1:
+                chapters = ''.join(toc).replace('href="#', f'href="./lessons/{key}.html#')
+                outline = f'<nav class="chapter-links" aria-label="按问题阅读"><ol>{chapters}</ol></nav>'
+                home = home.replace('</article>', '</article>' + outline, 1)
             body, styles, scripts = assemble(read('bodies/'+key+'.html'), read, course)
             values = dict(common, LESSON_NUMBER=key[:4], LESSON_KIND='formal', LESSON_LABEL=f'第 {int(key[:4])} 课',
-                          LESSON_TITLE=plain(module['title']), LESSON_DESCRIPTION=plain(module['summary']),
+                          COURSE_LAUNCHER=FILES[system], LESSON_TITLE=plain(module['title']), LESSON_DESCRIPTION=plain(module['summary']),
                           TEACHING_PLAN_ATTRIBUTE=' data-teaching-plan="1.0"',
-                          ORIENTATION_AND_OBJECTIVES_HTML='<p>'+'；'.join(map(plain, plan['goals']))+'。</p>',
+                          ORIENTATION_AND_OBJECTIVES_HTML='<p>'+'；'.join(plain(g).rstrip('。；') for g in plan['goals'])+'。</p>',
                           LESSON_CONTENT_HTML=compile_views(body, key, read), COURSE_NAVIGATION=nav('./'),
                           CURRENT_PAGE_NAV=''.join(toc), MENTAL_MODEL_HTML='<p>'+plain(module['takeaway'])+'</p>',
                           REVIEW_PLAN_HTML='<p>'+plain(module['review'])+'</p>')
@@ -160,6 +170,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             page = page.replace('</head>', styles + '\n</head>').replace('</body>', scripts + '\n</body>')
             write(course / 'lessons' / (key+'.html'), page)
             write(course / 'lesson-plans' / (key+'.json'), plan_text)
+        write(course / 'index.html', home)
         write(course / 'COURSE.md', '# '+manifest['title']+'\n\n'+manifest['description']+'\n')
         for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
                            ('RESOURCES','各课使用的来源及锚点见教学计划。')]:

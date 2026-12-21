@@ -4,6 +4,29 @@
 <figure id="cup-example"><table><caption>同一配方，分别做一杯和两杯</caption><thead><tr><th scope="col">杯数</th><th scope="col">糖的总质量</th><th scope="col">每杯糖量</th></tr></thead><tbody><tr><td>1</td><td>6 克</td><td>6 克/杯</td></tr><tr><td>2</td><td>12 克</td><td>6 克/杯</td></tr></tbody></table><figcaption>第一列和第二列都变了；将第二列除以第一列，第三列始终相同。</figcaption></figure></section>
 <section id="batch"><h2>用每杯的份量算整批</h2>
 <p id="multiply">要做五杯，把同样的 6 克取五次。<strong>总用量 = 单位用量 × 杯数</strong>。在等号右边，“克/杯”乘“杯”得到“克”，正好是厨房秤上要称的单位。</p>
+<figure class="reading-inset">
+  <svg viewBox="0 0 320 186" width="100%" role="img" aria-label="原配方两杯各六克。再加三杯，每杯仍然六克，增加十八克，共三十克。">
+    <defs>
+      <g id="portion-cup">
+        <path d="M0 0h48l-5 60H5Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+        <path d="M4 15h40l-3 42H7Z" fill="var(--accent-soft)"/>
+        <text x="24" y="42" fill="currentColor" text-anchor="middle" font-size="16">6 克</text>
+      </g>
+    </defs>
+    <g text-anchor="middle" fill="currentColor" font-size="16">
+      <text x="63" y="22">原来 12 克</text><text x="220" y="22" fill="var(--accent)">多做三杯 ＋18 克</text>
+      <text x="160" y="172" font-size="19" font-weight="700">12 ＋ 18 ＝ 30 克</text>
+    </g>
+    <path d="M10 43v-9h106v9" stroke="currentColor" stroke-width="2" fill="none"/>
+    <g color="var(--accent)">
+      <path d="M138 43v-9h164v9" stroke="currentColor" stroke-width="2" fill="none"/>
+      <use href="#portion-cup" x="138" y="54"/><use href="#portion-cup" x="196" y="54"/><use href="#portion-cup" x="254" y="54"/>
+    </g>
+    <use href="#portion-cup" x="10" y="54"/><use href="#portion-cup" x="68" y="54"/>
+    <path d="M10 127v8h292v-8M156 135v9" fill="none" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <figcaption>从左向右数。每增加一杯，糖就增加 6 克。</figcaption>
+</figure>
 <p id="batch-example">先称 30 克糖，因为 6 + 6 + 6 + 6 + 6 = 30。再将调好的茶分成五杯。倒过来核对，30 ÷ 5 = 6 克/杯，与原配方相同。有人会在原本的 12 克上直接加 3 克，认为多做三杯就加三克。这样做每杯只有 15 ÷ 5 = 3 克；多一杯需要增加的是一整杯的 6 克。</p>
 <p>如果每个人改用 400 毫升的大杯，原先“一杯”的大小也变了。先把新杯量换成原杯量再算：一只新杯装两只原杯的茶，同样的口味需用 12 克糖。比较两份配方时，先对齐计量单位。</p></section>
 <section id="try" data-exercise="open" data-homework-title="换一个杯数"><h2>换一个杯数</h2>

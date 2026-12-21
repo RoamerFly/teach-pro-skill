@@ -18,12 +18,14 @@
         <a class="course-title" href="./index.html" aria-current="page">{{COURSE_TITLE}}</a>
       </div>
 
+      <!-- optional-outline -->
       <nav class="sidebar-section" aria-label="当前页面导航">
         <h2>本页目录</h2>
         <ol class="toc-list" data-toc>
           {{CURRENT_PAGE_NAV}}
         </ol>
       </nav>
+      <!-- /optional-outline -->
 
       <!-- 适用时把阅读与视频学习中心加入相关文件导航；只链接真实存在的页面。 -->
       {{ADDITIONAL_FILES_NAV}}
@@ -45,6 +47,7 @@
         </div>
       </header>
 
+      <!-- optional-coaching -->
       <section id="review" class="content-section evidence-summary">
         <!-- 简短给出当前适合的学习入口或具体复习建议，系统精讲从首章开始；长期私教可根据已有作答推荐复习。 -->
         <h2>从这里开始</h2>
@@ -71,8 +74,9 @@
         </div>
       </section>
 
+      <!-- /optional-coaching -->
       <section id="lessons" class="content-section">
-        <h2>课程列表</h2>
+        <!-- optional-outline --><h2>课程列表</h2><!-- /optional-outline -->
         <!-- 插槽内按正式课 / 补充课分区，每区自带 lesson-grid；无补充页时省略补充分区。 -->
         {{GENERATED_LESSON_CARDS}}
       </section>

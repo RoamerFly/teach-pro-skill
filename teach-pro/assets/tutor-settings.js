@@ -190,7 +190,9 @@
   async function start() {
     controls();
     if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') {
-      say('静态阅读模式：请通过当前系统的课程启动器打开本地服务后配置 AI。当前不保存配置或请求模型。'); return;
+      form.hidden = true;
+      current.textContent = '当前为静态阅读。' + window.teachStartupHint();
+      return;
     }
     try {
       const result = await api('bootstrap'); token = result.token; configured = result.configured; online = true;

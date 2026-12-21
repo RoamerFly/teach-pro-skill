@@ -1,0 +1,240 @@
+{
+  "browser": "Windows Chrome 159.0.8154.108",
+  "desktop": [
+    {
+      "page": "interactive-index-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0001-mean-and-median-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0002-gradient-descent-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0003-binary-search-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0004-reading-evidence-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-practice-entry-assessment-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-settings-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-index-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-lessons-0001-scale-a-recipe-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-settings-1440",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-index-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0001-mean-and-median-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0002-gradient-descent-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0003-binary-search-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0004-reading-evidence-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-practice-entry-assessment-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-settings-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-index-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-lessons-0001-scale-a-recipe-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-settings-800",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-index-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0001-mean-and-median-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0002-gradient-descent-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0003-binary-search-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-lessons-0004-reading-evidence-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-practice-entry-assessment-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "interactive-settings-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-index-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-lessons-0001-scale-a-recipe-720",
+      "horizontal_overflow_px": 0
+    },
+    {
+      "page": "recipe-settings-720",
+      "horizontal_overflow_px": 0
+    }
+  ],
+  "static_navigation_ms": [
+    {
+      "iteration": 0,
+      "version": "baseline",
+      "assets": [
+        "tutor-markdown.js",
+        "marked.umd.js",
+        "purify.min.js"
+      ],
+      "load": 108
+    },
+    {
+      "iteration": 0,
+      "version": "current",
+      "assets": [],
+      "load": 135.60000002384186
+    },
+    {
+      "iteration": 1,
+      "version": "current",
+      "assets": [],
+      "load": 165.79999995231628
+    },
+    {
+      "iteration": 1,
+      "version": "baseline",
+      "assets": [
+        "tutor-markdown.js",
+        "marked.umd.js",
+        "purify.min.js"
+      ],
+      "load": 141.60000002384186
+    },
+    {
+      "iteration": 2,
+      "version": "baseline",
+      "assets": [
+        "tutor-markdown.js",
+        "marked.umd.js",
+        "purify.min.js"
+      ],
+      "load": 108.40000009536743
+    },
+    {
+      "iteration": 2,
+      "version": "current",
+      "assets": [],
+      "load": 104.79999995231628
+    },
+    {
+      "iteration": 3,
+      "version": "current",
+      "assets": [],
+      "load": 103
+    },
+    {
+      "iteration": 3,
+      "version": "baseline",
+      "assets": [
+        "tutor-markdown.js",
+        "marked.umd.js",
+        "purify.min.js"
+      ],
+      "load": 220.80000007152557
+    },
+    {
+      "iteration": 4,
+      "version": "baseline",
+      "assets": [
+        "tutor-markdown.js",
+        "marked.umd.js",
+        "purify.min.js"
+      ],
+      "load": 147.39999997615814
+    },
+    {
+      "iteration": 4,
+      "version": "current",
+      "assets": [],
+      "load": 97
+    }
+  ],
+  "dialog": {
+    "passed": true,
+    "layouts": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 1024,
+        "theme": "light"
+      },
+      {
+        "width": 1024,
+        "theme": "dark"
+      },
+      {
+        "width": 800,
+        "theme": "light"
+      },
+      {
+        "width": 800,
+        "theme": "dark"
+      }
+    ],
+    "mockCalls": 1,
+    "errors": [],
+    "failedRequests": [],
+    "externalRequests": []
+  }
+}

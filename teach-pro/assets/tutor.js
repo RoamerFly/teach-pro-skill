@@ -4,11 +4,13 @@
   const lesson = location.pathname.split('/').pop()?.replace(/\.html$/i, '');
   const anchor = document.querySelector('#learning-input');
   if (!anchor || !location.pathname.includes('/lessons/') || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(lesson)) return;
-  const markdown = new Promise((resolve, reject) => {
-    const script = document.createElement('script'); script.src = new URL('tutor-markdown.js', document.currentScript.src).href;
-    script.onload = () => resolve(window.TutorMarkdown); script.onerror = () => reject(new Error('请更新课程回答排版资产')); document.head.append(script);
+  const localService = location.protocol === 'http:' && location.hostname === '127.0.0.1';
+  const markdownURL = new URL('tutor-markdown.js', document.currentScript.src).href;
+  let markdown;
+  const loadMarkdown = () => markdown ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script'); script.src = markdownURL;
+    script.onload = () => resolve(window.TutorMarkdown); script.onerror = () => { markdown = null; reject(new Error('回答暂以纯文本显示')); }; document.head.append(script);
   });
-  markdown.catch(() => {});
   const settings = '../settings.html?lesson=' + encodeURIComponent(lesson);
   const main = anchor.closest('main');
   const entry = main.querySelector('.lesson-hero') || document.createElement('header');
@@ -99,12 +101,27 @@
   const visible=data=>data.active_path?data.active_path.map(id=>data.messages.find(m=>m.id===id)).filter(Boolean):(data.messages||[]);
   const nearBottom=()=>log.scrollHeight-log.scrollTop-log.clientHeight<90;
   function latest(){log.scrollTop=log.scrollHeight;jump.hidden=true;}
+  const staticCopy = document.createElement('button');
+  if (!localService) {
+    for (const selector of ['.tutor-more', '.tutor-composer-tools', '.tutor-send', '.tutor-connection']) find(selector).hidden = true;
+    staticCopy.type = 'button';
+    staticCopy.className = 'tutor-copy-draft';
+    staticCopy.textContent = '复制问题';
+    staticCopy.setAttribute('aria-label', '复制问题');
+    staticCopy.addEventListener('click', () => {
+      const text = [find('.tutor-eyebrow').textContent, selection, prompt.value.trim()].filter(Boolean).join('\n\n');
+      copy(text, staticCopy);
+    });
+    find('.tutor-input-row').append(staticCopy);
+    prompt.placeholder = '写下问题，复制后带到本地课程中提问';
+  }
   function controls(){
+    staticCopy.disabled = !prompt.value.trim() && !selection;
     const send=find('button[type="submit"]'),generating=busy&&!!requestId;
     send.disabled=generating?(stopping||stopWanted):!online||!configured||busy||uploading||(!prompt.value.trim()&&!attachments.length);
     send.innerHTML=icon(generating?'stop':'send');send.title=generating?'停止生成':'发送问题';send.setAttribute('aria-label',send.title);send.classList.toggle('is-stop',generating);
     for(const q of ['[data-tutor-clear]','[data-tutor-export]'])find(q).disabled=busy||uploading||!record.messages.length;
-    find('[data-tutor-connect]').hidden=online;find('[data-tutor-connect]').disabled=busy;
+    find('[data-tutor-connect]').hidden=online||!localService;find('[data-tutor-connect]').disabled=busy;
     for(const el of dialog.querySelectorAll('[data-tutor-retry],[data-tutor-continue],[data-tutor-branch],[data-tutor-edit],[data-tutor-regenerate]'))el.disabled=busy||uploading||!online||(!el.dataset.tutorBranch&&!configured)||el.dataset.edge==='true';
     for(const el of [modelPicker,effortPicker,find('[data-tutor-models]'),find('[data-tutor-attach]')])el.disabled=busy||uploading||!online||!configured;
     for(const el of dialog.querySelectorAll('.tutor-edit button, .tutor-edit textarea, .tutor-attachment button'))el.disabled=busy||uploading;
@@ -202,7 +219,7 @@
     clearCopy();
     function reset() {
       delete control.dataset.copied;
-      if (code) control.textContent = label;
+      if (code || control === staticCopy) control.textContent = label;
       else control.innerHTML = icon('copy');
       control.title = label;
     }
@@ -211,7 +228,7 @@
       await navigator.clipboard.writeText(text);
       if (revision !== copyRevision || !dialog.open) return;
       control.dataset.copied = 'true';
-      if (code) control.textContent = '已复制';
+      if (code || control === staticCopy) control.textContent = '已复制';
       else control.innerHTML = icon('check');
       control.title = '已复制';
       resetCopy = reset;
@@ -223,7 +240,7 @@
       control.removeAttribute('aria-busy');
     }
   }
-  const format = async (target, text) => (await markdown).render(target, text, copy);
+  const format = async (target, text) => (await loadMarkdown()).render(target, text, copy);
   function reasoningBlock(text,id,seconds){const d=document.createElement('details');d.className='tutor-reasoning';d.hidden=!text;d.open=reasoningOpen.get(id)||false;const h=document.createElement('summary');h.textContent='已思考'+(seconds?' · '+seconds+' 秒':'');const content=document.createElement('div');content.className='tutor-reasoning-body';content.textContent=text;d.append(h,content);d.addEventListener('toggle',()=>reasoningOpen.set(id,d.open));return d;}
   function branchTools(message,tools,data){
     if(!message.id)return;const siblings=data.messages.filter(m=>m.role===message.role&&(m.parent_id??null)===(message.parent_id??null));if(siblings.length<2)return;
@@ -258,8 +275,41 @@
         branchTools(message,tools,data);box.append(tools);
       }fragment.append(box);
     }
-    if(!items.length){const empty=document.createElement('div');empty.className='tutor-empty';empty.innerHTML='<span class="tutor-empty-mark" aria-hidden="true">✦</span><h3>把疑问留在这一课</h3><p>从一个没理解的概念开始，或选中课文，再点“问 AI”。</p><div class="tutor-suggestions"></div>';
-      if(configured){for(const text of ['用一个具体例子解释本课核心概念','帮我区分本课容易混淆的两个概念','给我一道检查理解的小题']){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>{prompt.value=text;grow();controls();prompt.focus();});empty.querySelector('.tutor-suggestions').append(b);}}else{const a=document.createElement('a');a.href=settings;a.className='button button--primary';a.textContent='连接答疑模型';empty.append(a);}fragment.append(empty);
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'tutor-empty';
+      const heading = document.createElement('h3'), hint = document.createElement('p');
+      empty.append(heading, hint);
+      if (!localService) {
+        heading.textContent = '静态阅读 · 可以先复制问题';
+        hint.textContent = window.teachStartupHint() + '选中课文再打开答疑，可连同原文一起复制。';
+      } else if (!online) {
+        heading.textContent = '课程服务连接中断';
+        hint.textContent = '确认课程启动窗口仍在运行，再重新连接。';
+        const retry = document.createElement('button');
+        retry.type = 'button'; retry.textContent = '重新连接';
+        retry.onclick = () => find('[data-tutor-connect]').click();
+        empty.append(retry);
+      } else if (!configured) {
+        heading.textContent = '连接模型后就能提问';
+        hint.textContent = '在课程设置中选好模型，回到这一课继续。';
+        const link = document.createElement('a');
+        link.href = settings; link.className = 'button button--primary'; link.textContent = '连接答疑模型';
+        empty.append(link);
+      } else {
+        heading.textContent = '想从哪里开始？';
+        hint.textContent = '选中一段课文再点“问 AI”，就能带上原文。';
+        const suggestions = document.createElement('div');
+        suggestions.className = 'tutor-suggestions';
+        for (const text of ['用一个具体例子解释本课核心概念','帮我区分本课容易混淆的两个概念','给我一道检查理解的小题']) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = text;
+          b.onclick = () => { prompt.value = text; grow(); controls(); prompt.focus(); };
+          suggestions.append(b);
+        }
+        empty.append(suggestions);
+      }
+      fragment.append(empty);
     }
     if(revision!==rendering)return;log.replaceChildren(fragment);if(follow)latest();else{log.scrollTop=position;jump.hidden=false;}controls();
   }
@@ -309,9 +359,9 @@
   }
   function grow(){prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,96)+'px';}
   prompt.addEventListener('input',()=>{grow();controls();});prompt.addEventListener('compositionstart',()=>composing=true);prompt.addEventListener('compositionend',()=>composing=false);
-  prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!composing&&e.keyCode!==229){e.preventDefault();if(!busy&&!find('button[type="submit"]').disabled)send(prompt.value);}});
+  prompt.addEventListener('keydown',e=>{if(localService&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!composing&&e.keyCode!==229){e.preventDefault();if(!busy&&!find('button[type="submit"]').disabled)send(prompt.value);}});
   find('.tutor-question').addEventListener('submit',e=>{e.preventDefault();if(busy&&requestId)stop();else if(!find('button[type="submit"]').disabled)send(prompt.value);});
-  function showSelection(){find('.tutor-selection').hidden=!selection;find('[data-selection-text]').textContent=selection;}
+  function showSelection(){controls();find('.tutor-selection').hidden=!selection;find('[data-selection-text]').textContent=selection;}
   function captureSelection(){const selected=window.getSelection();if(selected?.rangeCount&&main?.contains(selected.anchorNode)&&main.contains(selected.focusNode)&&!entry.contains(selected.anchorNode)&&!dialog.contains(selected.anchorNode)){const text=selected.toString().trim();if(text){selection=text.slice(0,2000);const n=selected.getRangeAt(0).commonAncestorContainer,e=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;selectionSection=e?.closest('[id]')?.id||'';}}showSelection();}
   let dialogReturnFocus;
   async function open(){
@@ -330,7 +380,11 @@
         }
         say();
       }
-    }catch(e){say(e.message,true);}
+    }catch(e){
+      online = false;
+      say(e.message, true);
+      if (!record.messages.length) await render(record);
+    }
     controls();
   }
   opener.addEventListener('pointerdown',captureSelection);opener.addEventListener('click',open);find('[data-tutor-close]').addEventListener('click',()=>dialog.close());
@@ -353,7 +407,7 @@
   find('[data-tutor-clear]').addEventListener('click',async()=>{closeMenu();if(busy||uploading||!confirm('清空本课聊天？此操作无法撤销，练习答案和其他课节不受影响。'))return;busy=true;controls();progress('正在清空聊天…');try{editing=null;await render(await api('clear/'+lesson,{confirm:true}),true);say();notify('已清空本课聊天');}catch(e){say(e.message,true);}finally{progress('');busy=false;controls();}});
   const nav=document.querySelector('[data-toc]');if(nav){const li=document.createElement('li'),a=document.createElement('a');a.href='#lesson-tutor';a.textContent='课内 AI 答疑';li.append(a);nav.append(li);a.addEventListener('click',e=>{e.preventDefault();open();});}
   window.addEventListener('hashchange',()=>{if(location.hash==='#lesson-tutor')open();});
-  async function start(){controls();if(location.protocol!=='http:'||location.hostname!=='127.0.0.1'){say('运行课程启动器后，即可使用 AI 答疑。',true);await render(record);return;}try{await refreshConfig();online=true;await render(await api('history/'+lesson),true);say();}catch(e){online=false;say('课程服务未连接：'+e.message,true);await render(record);}controls();}
+  async function start(){controls();if(!localService){await render(record);return;}try{await refreshConfig();online=true;await render(await api('history/'+lesson),true);say();}catch(e){online=false;say('课程服务未连接：'+e.message,true);await render(record);}controls();}
   find('[data-tutor-connect]').addEventListener('click',async()=>{
     closeMenu();
     if(busy)return;
@@ -361,7 +415,18 @@
     try{await start();if(online)notify('已连接课程服务');}
     finally{progress('');busy=false;controls();}
   });
-  window.addEventListener('focus',async()=>{if(!online||busy)return;try{await refreshConfig();controls();}catch(e){configured=false;say(e.message,true);controls();}});
+  window.addEventListener('focus', async () => {
+    if (!online || busy) return;
+    try {
+      const changed = await refreshConfig();
+      if (changed && !record.messages.length) await render(record);
+    } catch (error) {
+      online = false;
+      say(error.message, true);
+      if (!record.messages.length) await render(record);
+    }
+    controls();
+  });
   window.addEventListener('beforeunload',()=>{for(const value of imageCache.values())value.then(URL.revokeObjectURL).catch(()=>{});});
   start().then(()=>{if(location.hash==='#lesson-tutor')open();});
 })();

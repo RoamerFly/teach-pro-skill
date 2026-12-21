@@ -50,13 +50,35 @@
     dialog.querySelector('.homework-finish').textContent = tasks[index].record || tasks[index].note ? '返回课堂' : '完成并返回课堂';
     dialog.querySelector('.homework-panels').scrollTop = 0;
   };
-  const refresh = () => tasks.forEach(task => {
-    const done = complete(task);
-    task.button.textContent = task.note ? (done ? '已记录疑难' : '记录疑难') : task.record ? (done ? '已记录' : '查看实验记录') : done ? '已作答' : '开始作答';
-    for (const el of [task.button, task.tab]) { el.classList.toggle('is-answered', done); el.dataset.answered = String(done); }
+  // Completion is a learner action on this device. Keep answers in the original fields only.
+  const scope = (doc.body.dataset.courseKey || 'teach-course') + ':' + location.pathname.split('/').pop();
+  const marker = task => scope + ':finished:' + task.fields[0].dataset.saveKey;
+  function confirmAnswer(task, finished) {
+    if (task.note || task.record) return;
+    task.finished = finished;
+    try {
+      if (finished) localStorage.setItem(marker(task), '1');
+      else localStorage.removeItem(marker(task));
+    } catch { /* The in-page state remains usable without storage. */ }
+  }
+  function refreshTask(task) {
+    const filled = complete(task);
+    const done = filled && (task.note || task.record || task.finished);
+    const draft = !done && !task.note && !task.record && task.fields.some(field => value(field).trim());
+    task.button.textContent = task.note ? (done ? '已记录疑难' : '记录疑难') : task.record ? (done ? '已记录' : '查看实验记录') : done ? '已作答' : draft ? '继续作答' : '开始作答';
+    for (const el of [task.button, task.tab]) {
+      el.classList.toggle('is-answered', done);
+      el.classList.toggle('is-draft', draft);
+      el.dataset.answered = String(done);
+    }
     task.button.setAttribute('aria-label', task.title + '：' + task.button.textContent);
-    task.tab.querySelector('small').textContent = task.note ? (done ? '已记录' : '按需填写') : task.record ? (done ? '已记录' : '实验记录') : done ? '已作答' : '待作答';
-  });
+    task.tab.querySelector('small').textContent = task.note ? (done ? '已记录' : '按需填写') : task.record ? (done ? '已记录' : '尚未记录') : done ? '已作答' : draft ? '草稿' : '待作答';
+    if (task.result) {
+      task.fields[0].hidden = !filled;
+      task.result.hidden = filled;
+    }
+  }
+  const refresh = () => tasks.forEach(refreshTask);
   let questionSequence = 0;
   const hasQuestion = node => Boolean(node.textContent.trim() || node.matches('img,svg,math,picture') || node.querySelector('img,svg,math,picture'));
   const preview = (owner, paper = false) => {
@@ -127,12 +149,16 @@
     const first = fields[0], label = first.id ? main.querySelector(`label[for="${CSS.escape(first.id)}"]`) : null;
     const footer = first.closest('#learning-input');
     const note = Boolean(footer) && (/questions?$/.test(first.dataset.saveKey) || /疑难|追问|讨论/.test(label?.textContent || '') || footer.querySelectorAll('[data-save-key]').length === 1);
-    const headingText = [...owner.querySelectorAll('h2,h3,h4,legend')].find(node =>
-      !node.closest('details, [data-content-panel], [data-answer], .answer, [data-homework-feedback], [data-quiz-feedback], [data-homework-response]'))?.textContent;
+    const sourceHeading = [...owner.querySelectorAll('h2,h3,h4,legend')].find(node =>
+      !node.closest('details, [data-content-panel], [data-answer], .answer, [data-homework-feedback], [data-quiz-feedback], [data-homework-response]'))?.cloneNode(true);
+    sourceHeading?.querySelector('.content-heading-number')?.remove();
+    const headingText = sourceHeading?.textContent;
+    const record = fields.every(f => f.hasAttribute('data-experiment-record'));
     const rawTitle = owner.dataset.homeworkTitle || headingText || label?.textContent || '学习检查';
-    const title = note ? '本课疑难记录' : owner.hasAttribute('data-homework-optional') && !owner.dataset.homeworkTitle ? '探索前预测（选填）' : rawTitle.trim().slice(0, 100);
-    const question = questionFor(owner, first, label, title);
-    const task = { title, fields, note, optional: owner.hasAttribute('data-homework-optional'), record: fields.every(f => f.hasAttribute('data-experiment-record')) };
+    const title = record ? '实验记录' : note ? '本课疑难记录' : owner.hasAttribute('data-homework-optional') && !owner.dataset.homeworkTitle ? '探索前预测（选填）' : rawTitle.trim().slice(0, 100);
+    const question = record ? null : questionFor(owner, first, label, title);
+    const task = { title, fields, note, optional: owner.hasAttribute('data-homework-optional'), record, finished: false };
+    try { task.finished = localStorage.getItem(marker(task)) === '1'; } catch {}
     const entry = doc.createElement('div'); entry.className = 'homework-entry';
     if (standalone) {
       const text = doc.createElement('span'); text.textContent = title; entry.append(text);
@@ -170,7 +196,7 @@
     if (note || task.record) button.classList.add('is-note');
     const panel = doc.createElement('section'); panel.className = 'homework-panel'; panel.dataset.homeworkPanel = ''; panel.dataset.homeworkKey = first.dataset.saveKey;
     const heading = doc.createElement('h3'); heading.textContent = title; panel.append(heading);
-    if (hasQuestion(question)) panel.append(question);
+    if (question && hasQuestion(question)) panel.append(question);
     const response = doc.createElement('div'); response.className = 'homework-response'; panel.append(response);
     // Keep live fields below main so the Tutor's immediate snapshot still sees every answer.
     if (standalone) {
@@ -178,6 +204,29 @@
       if (first.hasAttribute('data-experiment-record') && lab) lab.dataset.experimentRecordId = first.id;
       if (label && !label.contains(first)) response.append(label);
       response.append(first);
+      if (record && first.readOnly) {
+        if (label && !label.contains(first)) {
+          if (label.textContent.trim() === '已提交的实验数据') label.textContent = title;
+          label.hidden = true;
+        }
+        first.hidden = true;
+        first.setAttribute('aria-label', '实验记录');
+        task.result = doc.createElement('p');
+        task.result.className = 'experiment-empty';
+        task.result.textContent = '还没有实验记录。在实验中调整参数，再点“记录这次结果”。';
+        response.append(task.result);
+        if (lab) {
+          const visit = doc.createElement('button');
+          visit.type = 'button'; visit.className = 'visit-experiment'; visit.textContent = '前往实验';
+          visit.addEventListener('click', () => {
+            opener = lab.querySelector('input:not(:disabled), select:not(:disabled), button:not(:disabled)') || entry;
+            if (!opener.matches('input,select,button')) opener.tabIndex = -1;
+            dialog.close();
+            opener.scrollIntoView({block: 'center'});
+          });
+          response.append(visit);
+        }
+      }
       while (entry.nextElementSibling?.matches('details')) response.append(entry.nextElementSibling);
     } else if (owner.matches('[data-quiz]')) response.append(owner);
     else {
@@ -197,7 +246,7 @@
       else {
         const children = [...owner.children];
         const start = children.findIndex(child => child !== entry && (fields.some(f => child === f || child.contains(f)) || child === label));
-        if (start >= 0) children.slice(start).filter(child => child !== entry).forEach(child => response.append(child));
+        if (start >= 0) children.slice(start).filter(child => child !== entry && !child.matches('.homework-paper')).forEach(child => response.append(child));
       }
     }
     const tab = doc.createElement('button'); tab.type = 'button';
@@ -265,6 +314,8 @@
       (missing?.matches('[data-quiz]') ? missing.querySelector('input:not(:disabled)') : missing)?.focus();
       return;
     }
+    confirmAnswer(task, complete(task));
+    refreshTask(task);
     dialog.close();
   });
   dialog.addEventListener('close', () => {
@@ -274,5 +325,29 @@
       doc.dispatchEvent(new CustomEvent('teach:notice', { detail: { text: saved.textContent, state: 'error' } }));
     }
   });
-  for (const event of ['input', 'change', 'teach:answers-restored', 'teach:answers-cleared']) doc.addEventListener(event, refresh);
+  for (const type of ['input','change']) panels.addEventListener(type, event => {
+    const task = tasks.find(t => t.fields.some(f => f.contains(event.target)));
+    if (!task) return;
+    if (task.finished) confirmAnswer(task, false);
+    refreshTask(task);
+  });
+  panels.addEventListener('click', event => {
+    if (!event.target.closest('[data-quiz-submit]')) return;
+    const task = tasks[current];
+    if (task.fields.length === 1 && complete(task)) {
+      confirmAnswer(task, true);
+      refreshTask(task);
+    }
+  });
+  doc.addEventListener('teach:answers-restored', event => {
+    const changed = event.detail?.changed;
+    if (changed) for (const task of tasks) {
+      if (task.fields.some(f => changed.includes(f.dataset.saveKey))) confirmAnswer(task, false);
+    }
+    refresh();
+  });
+  doc.addEventListener('teach:answers-cleared', () => {
+    tasks.forEach(task => confirmAnswer(task, false));
+    refresh();
+  });
 })();

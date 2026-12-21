@@ -24,8 +24,8 @@ def install_runtime(output: Path, course_slug: str, system=None) -> None:
     shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py'):
         shutil.copy2(SKILL / 'assets' / name, output / name)
-    write_entry(output, system)
+    launcher = write_entry(output, system)
     shutil.copy2(SKILL / 'templates/course.gitignore', output / '.gitignore')
     settings = (SKILL / 'assets/course-settings.html').read_text(encoding='utf-8')
-    settings = settings.replace('<body class="settings-page">', f'<body class="settings-page" data-course-key="{course_slug}">')
+    settings = settings.replace('<body class="settings-page">', f'<body class="settings-page" data-course-key="{course_slug}" data-course-launcher="{launcher.name}">')
     (output / 'settings.html').write_text(settings, encoding='utf-8')

@@ -21,7 +21,7 @@ def build(output: Path) -> Path:
     home = (root / 'index.html').read_text(encoding='utf-8')
     links = ''.join(f'<li><a href="./lessons/{name}">{title}</a></li>' for name, title, _, _ in PAGES)
     home = home.replace('校园消费统计', '交互教学体验集')
-    home = home.replace('<section id="mission"', '<section class="content-section"><h2>四种知识，四种学习方式</h2><p>合成页面夹具：展示参数探索、真实计算、过程步进与文本证据阅读。每个页面用于组件验收，四页是不同主题的独立样例。</p><ol>' + links + '</ol></section><section id="mission"')
+    home = home.replace('<section id="mission"', '<section class="content-section"><h2>四种知识，四种学习方式</h2><p>拖动一笔消费、改变学习率、跟踪查找范围，或在原文中找证据。任选一课开始。</p><ol>' + links + '</ol></section><section id="mission"')
     (root / 'index.html').write_text(home, encoding='utf-8')
     for index, (filename, title, fragment, theme) in enumerate(PAGES, 1):
         if index == 1:
@@ -30,14 +30,14 @@ def build(output: Path) -> Path:
         nav = ''.join(f'<li><a href="./{name}"' + (' aria-current="page"' if name == filename else '') + f'>{text}</a></li>' for name, text, _, _ in PAGES)
         values = dict(COURSE_TITLE='交互教学体验集', COURSE_SLUG='statistics-campus-example',
                       LESSON_LABEL=f'第 {index} 课', LESSON_NUMBER=f'{index:04d}', LESSON_KIND='formal',
-                      LESSON_TITLE=title, LESSON_DESCRIPTION='预测、操作、观察，再用自己的话解释。',
+                      LESSON_TITLE=title, LESSON_DESCRIPTION='比较每一步离谷底还有多远。' if fragment == 'gradient' else '每次比较后，哪些位置还可能藏着目标？',
                       COURSE_PHASE='独立知识类型样例',
-                      ORIENTATION_AND_OBJECTIVES_HTML=f'<p>通过图解、示范和操作理解{title}，解释关键条件怎样改变结果。</p>',
+                      ORIENTATION_AND_OBJECTIVES_HTML='<p>试试两种步长，观察轨迹什么时候越过谷底。</p>' if fragment == 'gradient' else '<p>在同一列数字中分别查找 11 和 8，看看两次查找怎样结束。</p>',
                       LESSON_CONTENT_HTML=body, MENTAL_MODEL_HTML='<p>先说明现象，再连接规则与条件，用新情境检验理解。</p>',
                       REVIEW_PLAN_HTML='<p>明天先不看解析，换一个输入重新预测并说明依据。</p>',
                       COURSE_NAVIGATION=nav,
                       ADDITIONAL_FILES_NAV='<nav class="sidebar-section" aria-label="相关文件"><a href="../practice/entry-assessment.html">入门评估</a></nav>',
-                      CURRENT_PAGE_NAV='<li><a href="#orientation">本课目标</a></li>' + ''.join(f'<li><a href="#{escape(anchor, quote=True)}">{escape(unescape(label))}</a></li>' for anchor, label in re.findall(r'<section\b[^>]*\bid="([^"]+)"[^>]*>\s*<h2>([^<]+)</h2>', body)) + '<li><a href="#learning-input">疑难记录</a></li>')
+                      CURRENT_PAGE_NAV=''.join(f'<li><a href="#{escape(anchor, quote=True)}">{escape(unescape(label))}</a></li>' for anchor, label in re.findall(r'<section\b[^>]*\bid="([^"]+)"[^>]*>\s*<h2>([^<]+)</h2>', body)) + '<li><a href="#learning-input">疑难记录</a></li>')
         if fragment == 'reading':
             values.update(LESSON_DESCRIPTION='从原文定位对象、比较与测量，把证据组织成准确概括。',
                           ORIENTATION_AND_OBJECTIVES_HTML='<p>把一段摘要讲清楚：写出两句话概括，再提出一个可继续观察的问题。</p>',

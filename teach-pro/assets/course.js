@@ -2,6 +2,14 @@
   'use strict';
 
   const root = document.documentElement;
+  window.teachStartupHint = () => {
+    const platform = navigator.platform || '';
+    const entry = document.body.dataset.courseLauncher;
+    const action = entry ? (entry === 'start-course.sh' ? '在终端运行 sh ' : '打开 ') + entry
+      : /Win/i.test(platform) ? '双击 start-course.cmd'
+      : /Mac/i.test(platform) ? '打开 start-course.command' : '在终端运行 sh start-course.sh';
+    return '在本地课程目录中' + action + '，再到课程设置中连接模型。';
+  };
   root.classList?.add('has-course-js');
   // Older courses retain their learning content and fields while retiring page chrome.
   const readingMain = document.querySelector('main.content');
@@ -385,6 +393,7 @@
         target?.tagName === 'H3' || item?.classList.contains('level-3') || item?.parentElement.closest('li') ? 3 : 2;
       let label;
       if (link.hash === '#lesson-tutor') { label = 'AI'; }
+      else if (link.hash === '#orientation' && !target?.querySelector('h2,h3,h4')) { label = '导'; }
       else if (level === 2) { chapter++; subsection = 0; detail = 0; label = String(chapter).padStart(2, '0'); }
       else if (level === 3) { subsection++; detail = 0; label = `${chapter || 1}.${subsection}`; }
       else { detail++; label = `${chapter || 1}.${subsection || 1}.${detail}`; }
@@ -417,6 +426,35 @@
     .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
     .filter(Boolean);
 
+  // Resume only a link already in this course. Reading position is independent of answers.
+  const readingKey = (document.body?.dataset.courseKey || 'teach-course') + ':last-reading';
+  function rememberReading(link) {
+    if (!readingMain?.classList?.contains('lesson-page') || link?.hash === '#lesson-tutor') return;
+    try {
+      localStorage.setItem(readingKey, JSON.stringify({
+        page: location.pathname.split('/').pop(), hash: link?.hash || '',
+        section: link?.querySelector('.toc-text')?.textContent || ''
+      }));
+    } catch {}
+  }
+  function resumeReading() {
+    const links = [...document.querySelectorAll('a[data-reading-link]')];
+    if (!links.length) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(readingKey));
+      const last = links.some(link => link.pathname.split('/').pop() === saved?.page) ? saved : null;
+      for (const link of links) {
+        const match = link.pathname.split('/').pop() === last?.page;
+        link.hash = match && /^#[\w.:-]+$/.test(last.hash) ? last.hash : '';
+        const action = link.querySelector('.reading-action');
+        action.textContent = match ? '继续学习' : !last && link === links[0] ? '开始学习' : '进入课程';
+        link.toggleAttribute('data-resume', match);
+        if (match && link.hash && last.section) action.textContent += ' · ' + last.section;
+      }
+    } catch {}
+  }
+  resumeReading();
+  window.addEventListener?.('pageshow', event => { if (event.persisted) resumeReading(); });
   if ('IntersectionObserver' in window && tocTargets.length) {
     const linkById = new Map(tocLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
     const observer = new IntersectionObserver((entries) => {
@@ -426,7 +464,7 @@
       if (!visible) return;
       tocLinks.forEach((link) => { link.classList.remove('is-active'); link.removeAttribute('aria-current'); });
       const active = linkById.get(visible.target.id);
-      if (active) { active.classList.add('is-active'); active.setAttribute('aria-current', 'location'); }
+      if (active) { active.classList.add('is-active'); active.setAttribute('aria-current', 'location'); rememberReading(active); }
     }, { rootMargin: '-12% 0px -72% 0px', threshold: [0, 1] });
     tocTargets.forEach((target) => observer.observe(target));
   }
@@ -553,7 +591,7 @@
         if (value !== null) setFieldValue(field, value);
       });
       const updated = storage.getItem(updatedKey);
-      if (updated && saveFields.some((field) => fieldValue(field))) status(`浏览器副本已恢复 · ${new Date(updated).toLocaleString()}`);
+      if (updated && saveFields.some((field) => fieldValue(field))) status(`浏览器副本已恢复 · ${new Date(updated).toLocaleString()}`, 'saved');
     } catch { status('本地记录读取失败；仍可导出当前答案'); }
   }
   saveFields.forEach((field) => field.addEventListener('input', () => {

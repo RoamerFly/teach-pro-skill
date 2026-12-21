@@ -312,7 +312,7 @@
     if (c.restored) { try { statistics([...c.parse(c.restored.values), finite(c.restored.outlier)]); data.value = c.restored.values; outlier.value = c.restored.outlier; } catch {} }
     c.on('[data-input]', 'input', draw);
     c.on('[data-action="reset"]', 'click', () => { data.value = defaults.values; outlier.value = defaults.outlier; draw(); });
-    c.on('[data-action="record"]', 'click', () => { draw(); c.report(`实验记录（自行提交）：数据 ${result.sorted.join('、')}；均值 ${number(result.mean)}；中位数 ${number(result.median)}。`); });
+    c.on('[data-action="record"]', 'click', () => { draw(); c.report(`实验记录：数据 ${result.sorted.join('、')}；均值 ${number(result.mean)}；中位数 ${number(result.median)}。`); });
     draw(); c.resize(draw);
   });
 
@@ -378,7 +378,7 @@
       draw();
     });
     c.on('[data-action="back"]', 'click', () => { if (history.length > 1) history.pop(); draw(); });
-    c.on('[data-action="record"]', 'click', () => { const last = history.at(-1); c.report(`实验记录（自行提交）：L(x)=${settings.curvature}x²，起点 ${settings.start}，学习率 ${settings.rate}；执行 ${history.length - 1} 步，x=${number(last.x)}，损失=${number(last.loss)}。参数变化后迭代重新开始。`); });
+    c.on('[data-action="record"]', 'click', () => { const last = history.at(-1); c.report(`实验记录：L(x)=${settings.curvature}x²，起点 ${settings.start}，学习率 ${settings.rate}；执行 ${history.length - 1} 步，x=${number(last.x)}，损失=${number(last.loss)}。参数变化后迭代重新开始。`); });
     reset(); c.resize(draw);
   });
 
@@ -405,7 +405,7 @@
     c.on('[data-action="reset"]', 'click', reset);
     c.on('[data-action="step"]', 'click', () => { if (!history.at(-1).done) history.push(binaryStep(history.at(-1))); draw(); });
     c.on('[data-action="back"]', 'click', () => { if (history.length > 1) history.pop(); draw(); });
-    c.on('[data-action="record"]', 'click', () => { const s = history.at(-1); c.report(`实验记录（自行提交）：数组 ${s.array.join('、')}，目标 ${s.target}；比较 ${history.length - 1} 次；${s.note}`); });
+    c.on('[data-action="record"]', 'click', () => { const s = history.at(-1); c.report(`实验记录：数组 ${s.array.join('、')}，目标 ${s.target}；比较 ${history.length - 1} 次；${s.note}`); });
     reset();
   });
 

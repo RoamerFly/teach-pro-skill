@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/interactive.css">
 </head>
-<body data-course-key="{{COURSE_SLUG}}">
+<body data-course-key="{{COURSE_SLUG}}" data-course-launcher="{{COURSE_LAUNCHER}}">
   <a class="skip-link" href="#main-content">跳到正文</a>
 
   <div class="page-shell">
@@ -46,8 +46,7 @@
         </div>
         <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
       </header>
-      <section id="orientation" class="content-section learning-objectives">
-        <h2>今天要解决什么</h2>
+      <section id="orientation" class="content-section learning-objectives" aria-label="本课目标">
         {{ORIENTATION_AND_OBJECTIVES_HTML}}
       </section>
 
