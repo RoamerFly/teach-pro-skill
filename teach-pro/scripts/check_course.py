@@ -299,7 +299,7 @@ def visual_warnings(root, file, page, text):
     return warnings
 
 
-def check_course(root, strict_plans=False, strict_exercises=False):
+def check_course(root, strict_plans=False, strict_exercises=False, require_entry=False):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError('课程目录不存在')
@@ -474,7 +474,7 @@ def check_course(root, strict_plans=False, strict_exercises=False):
             for match in COUNT_RE.finditer(unescape(re.sub(r'<[^>]*>', '', text)) if relative.endswith('.html') else text):
                 if (int(match[1]), int(match[2])) != (choice, opened):
                     issue(relative, 1, 'ASSESSMENT_COUNT', '题型数量描述与评估页输入结构不一致')
-    plan_report = check_teaching_plans(root, strict=strict_plans)
+    plan_report = check_teaching_plans(root, strict=strict_plans, require_entry=require_entry)
     issues.extend(plan_report['issues'])
     planned_pages = {'lessons/' + Path(name).stem + '.html' for name in plan_report['plan_files']}
     for balance in balances:
@@ -495,10 +495,11 @@ def main():
     parser.add_argument('course', type=Path)
     parser.add_argument('--json', action='store_true', help='print JSON; does not write a report file')
     parser.add_argument('--strict-exercises', action='store_true', help='require new-course formal exercise markup')
+    parser.add_argument('--require-entry', action='store_true', help='require the first formal lesson to document the course entry')
     parser.add_argument('--strict-plans', action='store_true', help='require teaching plans for all lesson pages, including legacy pages')
     args = parser.parse_args()
     try:
-        report = check_course(args.course, strict_plans=args.strict_plans, strict_exercises=args.strict_exercises)
+        report = check_course(args.course, strict_plans=args.strict_plans, strict_exercises=args.strict_exercises, require_entry=args.require_entry)
     except (ValueError, OSError) as error:
         print(json.dumps({'error': type(error).__name__, 'message': '无法读取课程公开文件'}, ensure_ascii=False))
         return 2

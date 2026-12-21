@@ -49,6 +49,140 @@ class InterviewTests(unittest.TestCase):
         for file in self.target.rglob('*.html'):
             self.assertNotIn('私有用途', file.read_text(encoding='utf8'))
 
+    def path_course(self):
+        self.learner.update(purpose='为餐饮求职准备', preferences='先看图解和完整示范',
+                            foundations=dict(domain='没有学过配比', support='会用电子表格', level='new'))
+        body = next((self.source / 'bodies').glob('*.html'))
+        body.write_text('<p id="object">两个人分一壶茶，怎样让每个人都喝到相同的量？</p>'
+                        '<p id="relation">同一壶茶分给越多人，每人分到的就越少。</p>'
+                        '<p id="place">先弄清一个人分到多少，才能反推聚餐需要几壶茶。</p>'
+                        + body.read_text(encoding="utf8"), encoding="utf8")
+        self.plan['stage_id'] = 'share'
+        self.plan['course_entry'] = entry = dict(
+            scope='path', level='new', approach='systematic',
+            stages=[dict(id='share', title='均分与换算', requires=[]),
+                    dict(id='apply', title='调整配方', requires=['share'])],
+            orientation=dict(object='#object', relationship='#relation', place='#place'),
+            bridges=[dict(concept_id='unit', anchor='#object')])
+        return entry
+
+    def test_new_course_requires_entry_legacy_reports_gap(self):
+        del self.plan['course_entry']
+        with self.assertRaisesRegex(ValueError, 'ENTRY_MISSING'):
+            self.build()
+        self.assertFalse(self.target.exists())
+        report = render_with_report(self.source, self.target)[1]
+        self.assertIn('ENTRY_MISSING', [w['code'] for w in report['plan_warnings']])
+        self.assertIn('ENTRY_MISSING', [i['code'] for i in check_course(self.target, require_entry=True)['issues']])
+
+    def test_course_roadmap_keeps_support_separate(self):
+        entry = self.path_course()
+        report = self.build()
+        self.assertEqual(report['teaching_plan']['course_entry']['level'], entry['level'])
+        self.assertIn('调整配方（先学均分与换算）', self.read('ROADMAP.md'))
+        self.assertIn('辅助能力：会用电子表格', self.read('LEARNER-PROFILE.md'))
+        for text in [json.dumps(report, ensure_ascii=False), self.read('index.html'),
+                     self.read('lessons/0001-scale-a-recipe.html')]:
+            self.assertNotIn('电子表格', text)
+
+    def test_goal_and_preferences_do_not_imply_project(self):
+        entry = self.path_course()
+        entry['approach'] = 'project'
+        del entry['orientation']
+        with self.assertRaisesRegex(ValueError, 'project_request'):
+            self.build()
+        self.learner['project_request'] = '我想围绕开一家小店来学'
+        self.build()
+
+    def test_domain_level_cannot_be_upgraded_by_tool_fluency(self):
+        entry = self.path_course()
+        entry['level'] = 'familiar'
+        del entry['orientation']
+        with self.assertRaisesRegex(ValueError, '目标领域起点'):
+            self.build()
+        del self.learner['foundations']
+        with self.assertRaisesRegex(ValueError, 'foundations'):
+            self.build()
+        self.learner['foundations'] = dict(level='familiar', domain='学过均分', support='会心算')
+        self.build()
+
+    def test_topic_cannot_replace_a_recorded_learning_path(self):
+        self.path_course()
+        self.plan['course_entry'] = dict(scope='topic', level='new', approach='systematic')
+        with self.assertRaisesRegex(ValueError, 'path'):
+            self.build()
+
+    def test_cannot_jump_over_an_intermediate_stage(self):
+        entry = self.path_course()
+        entry['stages'].append(dict(id='shop', title='独立定价', requires=['apply']))
+        manifest = self.source / 'course.json'
+        data = json.loads(manifest.read_text(encoding='utf8'))
+        first = data['lessons'][0]['id']
+        second = first.replace('0001-', '0002-')
+        data['lessons'].append(dict(data['lessons'][0], id=second))
+        manifest.write_text(json.dumps(data), encoding='utf8')
+        body = self.source / 'bodies' / (first + '.html')
+        body.with_name(second + '.html').write_text(
+            body.read_text(encoding='utf8').replace('0001', '0002'), encoding='utf8')
+        following = dict(self.plan, stage_id='shop', lesson_id=second, page='lessons/' + second + '.html')
+        del following['course_entry']
+        file = self.plan_file.with_name(second + '.json')
+        file.write_text(json.dumps(following), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORDER'):
+            self.build()
+        following['stage_id'] = 'apply'
+        file.write_text(json.dumps(following), encoding='utf8')
+        self.build()
+
+    def test_first_stage_and_prerequisites(self):
+        entry = self.path_course()
+        self.plan['stage_id'] = 'apply'
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORDER'):
+            self.build()
+        self.plan['stage_id'] = 'share'
+        entry['stages'][0]['requires'] = ['apply']
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORDER'):
+            self.build()
+        entry['stages'][0]['requires'] = []
+        del entry['bridges']
+        with self.assertRaisesRegex(ValueError, 'ENTRY_BRIDGE'):
+            self.build()
+        del entry['orientation']
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORIENTATION'):
+            self.build()
+
+    def test_container_with_no_explanation_before_concept_is_not_a_bridge(self):
+        entry = self.path_course()
+        body = next((self.source / 'bodies').glob('*.html'))
+        markup = body.read_text(encoding='utf8')
+        markup = markup.replace('<p id="per-cup">', '<div id="outer"><p id="per-cup">')
+        markup = markup.replace('</section>', '</div></section>', 1)
+        body.write_text(markup, encoding='utf8')
+        entry['bridges'][0]['anchor'] = '#outer'
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORDER'):
+            self.build()
+
+    def test_intro_and_bridge_need_real_visible_explanations(self):
+        entry = self.path_course()
+        for fragment, code in [('#per-cup', 'ENTRY_ORDER'), ('#try', 'PLAN_ANSWER_TEACHING'),
+                               ('#missing', 'PLAN_ANCHOR')]:
+            with self.subTest(fragment=fragment), self.assertRaisesRegex(ValueError, code):
+                entry['bridges'][0]['anchor'] = fragment
+                self.build()
+        entry['bridges'][0]['anchor'] = '#object'
+        entry['orientation']['place'] = '#object'
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORIENTATION'):
+            self.build()
+        entry['orientation']['place'] = '#batch-example'
+        self.plan['concepts'][0]['depth'] = 3
+        with self.assertRaisesRegex(ValueError, 'ENTRY_ORDER'):
+            self.build()
+        entry['orientation']['place'] = '#place'
+        body = next((self.source / 'bodies').glob('*.html'))
+        body.write_text(body.read_text(encoding='utf8').replace('id="place"', 'hidden id="place"'), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'PLAN_STATIC'):
+            self.build()
+
     def test_time_must_be_accounted_for(self):
         with self.assertRaisesRegex(ValueError, 'learner.json'):
             render_with_report(self.source, self.target, coaching=True)

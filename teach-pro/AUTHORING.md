@@ -9,7 +9,7 @@ python -B -X utf8 scripts/render_planned_course.py "<作者目录>" "<新课程�
 python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 ```
 
-首次长期私教先完成[首次访谈](LEARNER-PROFILE-FORMAT.md#首次访谈)，在构建命令末尾追加 `--coaching`，教学计划用 `mode: long-term`。该选项检查作者目录的 `learner.json` 和私教模式。其他模式可按需提供同一访谈文件。旧作者材料未附访谈仍可生成，私教模式会提示 `INTAKE_MISSING`。续课直接读写原课程记录。
+首次长期私教先完成[首次访谈](LEARNER-PROFILE-FORMAT.md#首次访谈)，在构建命令末尾追加 `--coaching`，教学计划用 `mode: long-term`。该选项检查作者目录的 `learner.json`、私教模式和[课程起点](KNOWLEDGE-PLANNING-SPEC.md#整门课的起点)。新建系统精讲加 `--require-entry`。复核课程可给 `scripts/check_course.py` 同样加 `--require-entry`。旧计划缺起点时默认提醒 `ENTRY_MISSING`，仍可使用。其他模式可按需提供同一访谈文件。旧作者材料未附访谈仍可生成，私教模式会提示 `INTAKE_MISSING`。续课直接读写原课程记录。
 
 按可用时间安排讲解、探索和作答。单节总量超过一次可用时间时，拆课或在计划的 `budget` 中加 `"sessions":[{"minutes":15,"stop":"看完示范并核对第一步"},{"minutes":10,"stop":"换条件独立操作"}]`。分段分钟之和等于三项预算之和，每段都在可用时间内，停点用学员能找到的任务命名。核对课页、画像、路线和报告的 `intake.pending`、`session_limit_checked`，保留完整示范和必要练习。
 

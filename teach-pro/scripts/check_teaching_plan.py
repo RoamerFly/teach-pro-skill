@@ -46,6 +46,7 @@ class Anchors(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.stack, self.exercises, self.links = {}, [], [], set()
         self.blocks = {}
+        self.body_start = {}
         self.block_number = 0
         self.required = False
         self.kind = None
@@ -86,8 +87,12 @@ class Anchors(HTMLParser):
     def handle_data(self, data):
         if not self.stack or self.stack[-1][3] or not data.strip():
             return
+        in_body = any(f[0] == 'article' for f in self.stack) and any(f[0] == 'main' for f in self.stack)
         for frame in self.stack:
             if frame[4]:
+                if in_body:
+                    # A container ID alone can precede the task while all its text follows it.
+                    self.body_start.setdefault(frame[4], len(self.ids))
                 blocks = self.blocks.setdefault(frame[4], {})
                 blocks.setdefault(self.stack[-1][5], []).append(data)
 
@@ -194,7 +199,74 @@ def schema_errors(value, schema, document, location='$'):
             yield location, '数值超出契约范围'
 
 
-def check_teaching_plans(course, strict=False):
+def check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error):
+    """Validate the observable bridge from course entry to the first lesson."""
+    base = '$.course_entry'
+    if entry['scope'] == 'topic':
+        if entry.get('stages'):
+            error(base, 'ENTRY_SCOPE', '多阶段学习请用 path，单个问题用 topic')
+        return {}
+    stages = {}
+    for index, stage in enumerate(entry.get('stages', [])):
+        loc = f'{base}.stages[{index}]'
+        if stage['id'] in stages:
+            error(loc, 'ENTRY_STAGE', '阶段标识重复')
+        for dep in stage['requires']:
+            if dep not in stages:
+                error(loc, 'ENTRY_ORDER', '阶段先修须在前面列出：' + dep)
+        stages[stage['id']] = stage
+    if not stages:
+        error(base, 'ENTRY_STAGE', '先列出从基础到目标的阶段与依赖，再选第一课')
+
+    def passage(ref, loc):
+        pos = anchor(ref, loc, static=True, teaching=True)
+        if not pos:
+            return None
+        fragment = unquote(urlsplit(ref).fragment)
+        if pos[0] != first or fragment not in page.body_start:
+            error(loc, 'ENTRY_BODY', '起点依据须指向首课正文里的可见讲解：' + ref)
+            return None
+        return page.body_start[fragment]
+
+    # A supporting skill can help with delivery but cannot discharge a different root.
+    roots = {key for key, item in concepts.items() if not item['prerequisites'] and key not in verified}
+    seen = set()
+    for item in entry.get('bridges', []):
+        key = item['concept_id']
+        loc = base + '.bridges'
+        if key not in roots or key in seen:
+            error(loc, 'ENTRY_BRIDGE', '每个未核验的起始概念对应一次铺垫：' + key)
+            continue
+        seen.add(key)
+        pos = passage(item['anchor'], loc)
+        target = positions.get(key)
+        if pos is not None and target and (target[0] != first or pos >= target[1]):
+            error(loc, 'ENTRY_ORDER', '先从熟悉的情境引入，再使用概念：' + key)
+    for key in sorted(roots - seen):
+        error(base, 'ENTRY_BRIDGE', '请补上从已知经验到起始概念的讲解：' + key)
+
+    orientation = entry.get('orientation')
+    if entry['level'] == 'new' and entry['approach'] == 'systematic' and not orientation:
+        error(base, 'ENTRY_ORIENTATION', '零基础系统课先说明研究对象、主要关系和本课位置，提供正文锚点')
+    if orientation:
+        points = [passage(orientation[k], base + '.orientation.' + k)
+                  for k in ('object', 'relationship', 'place')]
+        if None not in points:
+            if len(set(points)) != len(points):
+                error(base, 'ENTRY_ORIENTATION', '为对象、关系和位置分别定位实际解释段落')
+            demands = [p[1] for key, p in positions.items()
+                       if p and p[0] == first and concepts[key]['depth'] >= 3 and key not in verified]
+            for task in exercises.values():
+                if task['kind'] == 'formal' and task['required']:
+                    pos = anchor(task['anchor'], '$.exercises')
+                    if pos and pos[0] == first:
+                        demands.append(pos[1])
+            if demands and max(points) >= min(demands):
+                error(base, 'ENTRY_ORDER', '先建立整体认识，再进入跟做、独立操作或必答题')
+    return stages
+
+
+def check_teaching_plans(course, strict=False, require_entry=False):
     """Only public lesson HTML, lesson-plans JSON and asset existence are inspected."""
     root = Path(course).resolve()
     if not root.is_dir():
@@ -230,6 +302,10 @@ def check_teaching_plans(course, strict=False):
         plans = [p for p in sorted(plan_dir.glob('*.json')) if p.resolve().is_relative_to(root)]
     schema = (json.loads((Path(__file__).resolve().parents[1] / 'schemas/teaching-plan.schema.json').read_text(encoding='utf-8'))
               if plans else None)
+    formal = sorted(name for name, page in lessons.items()
+                    if page.kind != 'supplement' and not re.match(r'lessons/\d{4}-s\d{2}-', name))
+    first = formal[0] if formal else None
+    entry, stages, visited = None, {}, set()
     found = set()
     for path in plans:
         file = path.relative_to(root).as_posix()
@@ -422,6 +498,25 @@ def check_teaching_plans(course, strict=False):
                 if dep in concepts and dep not in verified and positions.get(dep) and positions.get(key):
                     if not precedes(positions[dep], positions[key]):
                         error('$.concepts.' + key, 'PLAN_ORDER', '先修概念 ' + dep + ' 须先讲；总览可独立标为预览')
+        if page_name == first:
+            entry = plan.get('course_entry')
+            if entry:
+                stages = check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error)
+            elif require_entry or plan['mode'] in ('long-term', 'systematic'):
+                emit(file, '$.course_entry', 'ENTRY_MISSING',
+                     '尚未核对整门课的起点。先区分目标领域与辅助技能，声明学习范围和方式，再对照首课铺垫。',
+                     warning=not require_entry)
+        if stages and page_name in formal:
+            stage = plan.get('stage_id')
+            if stage not in stages:
+                error('$.stage_id', 'ENTRY_STAGE', '请标明本课所属的已规划阶段')
+            else:
+                if page_name == first and stage != next(iter(stages)):
+                    error('$.stage_id', 'ENTRY_ORDER', '首课须对应路线起点，后续目标放在后面的阶段')
+                for dep in stages[stage]['requires']:
+                    if dep not in visited:
+                        error('$.stage_id', 'ENTRY_ORDER', '缺少前一阶段的正式课：' + dep)
+                visited.add(stage)
         chapter_positions = {}
         taught = set()
         for key, chapter in chapters.items():
@@ -570,7 +665,10 @@ def check_teaching_plans(course, strict=False):
     for name, page in lessons.items():
         if name not in found:
             emit(name, 'main', 'PLAN_MISSING', '新课须先建立 lesson-plans/' + Path(name).stem + '.json；旧课可继续使用，补计划后再做语义审查', not (strict or page.required))
+    if require_entry and (not first or first not in found):
+        emit(first or 'lessons', '$.course_entry', 'ENTRY_MISSING', '请提供首节正式课及其起点计划')
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
+            'course_entry': {k: entry[k] for k in ('scope', 'level', 'approach')} if entry else None,
             'warnings': warnings, 'depth_review': depth_review, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
             'limits': '校验公开计划、引用和顺序。解释、依据与示范深度需结合正文复核。检查器不读取答案、聊天或密钥。'}
 
@@ -578,11 +676,12 @@ def check_teaching_plans(course, strict=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('course', type=Path)
+    parser.add_argument('--require-entry', action='store_true', help='require a first-lesson entry decision')
     parser.add_argument('--strict-plans', action='store_true', help='require a plan for every lesson, including legacy pages')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:
-        report = check_teaching_plans(args.course, args.strict_plans)
+        report = check_teaching_plans(args.course, args.strict_plans, require_entry=args.require_entry)
     except (ValueError, OSError, UnicodeError):
         print(json.dumps({'error': '无法读取课程公开文件'}, ensure_ascii=False))
         return 2

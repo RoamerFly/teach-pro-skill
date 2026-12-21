@@ -40,7 +40,7 @@ def render_course(source, target):
     return course
 
 
-def render_with_report(source, target, *, runtime='system', cache=None, coaching=False):
+def render_with_report(source, target, *, runtime='system', cache=None, coaching=False, require_entry=False):
     source = Path(source).resolve()
     target = Path(target).absolute()
     if cache is not None and Path(cache).resolve().is_relative_to(target.resolve()):
@@ -175,11 +175,12 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
         for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
                            ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
             write(course / (name+'.md'), text+'\n')
-        result = check_course(course, strict_plans=True, strict_exercises=True)
+        result = check_course(course, strict_plans=True, strict_exercises=True,
+                              require_entry=coaching or require_entry)
         if result['issues']:
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
         long_term = any(plan['mode'] == 'long-term' for plan in plans)
-        if coaching and not long_term:
+        if coaching and plans[0]['mode'] != 'long-term':
             raise ValueError('--coaching 要求教学计划标明 long-term')
         files, pending = learning_files(manifest, plans, learner)
         for name, text in files.items():
@@ -201,6 +202,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--require-entry', action='store_true', help='validate the starting point for a new course')
     parser.add_argument('--coaching', action='store_true', help='require a long-term plan and an explicit learner interview')
     parser.add_argument('--json', action='store_true', help='print the strict check report from this build')
     parser.add_argument('--runtime', choices=('auto', 'system', *TARGETS), default='auto',
@@ -208,10 +210,11 @@ if __name__ == '__main__':
     parser.add_argument('--runtime-cache', type=Path, help='verified Python and wheel archive cache')
     args = parser.parse_args()
     try:
-        course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache, coaching=args.coaching)
+        course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache,
+                                            coaching=args.coaching, require_entry=args.require_entry)
         if not args.json:
             for warning in report['plan_warnings']:
-                if warning['code'] in ('PLAN_DEPTH_REVIEW', 'INTAKE_MISSING'):
+                if warning['code'] in ('PLAN_DEPTH_REVIEW', 'INTAKE_MISSING', 'ENTRY_MISSING'):
                     print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
     except (OSError, ValueError, KeyError, TypeError) as error:

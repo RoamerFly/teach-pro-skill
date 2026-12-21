@@ -11,6 +11,26 @@
     "page": {"type": "string", "pattern": "^lessons/[A-Za-z0-9][A-Za-z0-9_.-]*\\.html$"},
     "mode": {"enum": ["systematic", "deep-reading", "long-term", "qa", "exam", "project"]},
     "delivery": {"enum": ["single-lesson", "multi-chapter"]},
+    "course_entry": {
+      "type": "object", "required": ["scope", "level", "approach"],
+      "properties": {
+        "scope": {"enum": ["topic", "path"]},
+        "level": {"enum": ["new", "familiar"]},
+        "approach": {"enum": ["systematic", "project"]},
+        "stages": {"type": "array", "minItems": 2, "items": {
+          "type": "object", "required": ["id", "title", "requires"],
+          "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "requires": {"$ref": "#/$defs/strings"}}
+        }},
+        "orientation": {"type": "object", "required": ["object", "relationship", "place"], "properties": {
+          "object": {"$ref": "#/$defs/anchor"}, "relationship": {"$ref": "#/$defs/anchor"}, "place": {"$ref": "#/$defs/anchor"}
+        }},
+        "bridges": {"type": "array", "items": {
+          "type": "object", "required": ["concept_id", "anchor"],
+          "properties": {"concept_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"}}
+        }}
+      }
+    },
+    "stage_id": {"$ref": "#/$defs/id"},
     "goals": {"$ref": "#/$defs/nonemptyStrings"},
     "starting_point": {
       "type": "object", "required": ["assumptions", "self_report", "verified"],

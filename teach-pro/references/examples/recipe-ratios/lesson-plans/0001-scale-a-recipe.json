@@ -3,6 +3,7 @@
   "lesson_id": "0001-scale-a-recipe",
   "page": "lessons/0001-scale-a-recipe.html",
   "mode": "long-term",
+  "course_entry": {"scope": "topic", "level": "new", "approach": "systematic"},
   "goals": [
     "在同样大小的杯子之间换算配料用量"
   ],
