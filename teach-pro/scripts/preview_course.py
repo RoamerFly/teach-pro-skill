@@ -32,16 +32,17 @@ def inventory(root):
     return pages
 
 
-def capture_state(tab, output, name):
+def capture_state(tab, output, name, *, mask=None):
     """Compare the visible desktop window with the whole document at the same step."""
     viewport = name + '-viewport.png'
     document = name + '.png'
-    tab.screenshot(path=output / viewport)
+    options = {'mask': [mask]} if mask is not None else {}
+    tab.screenshot(path=output / viewport, **options)
     overflow = tab.evaluate("""() => {
         const root = document.scrollingElement || document.documentElement;
         return Math.max(0, root.scrollWidth - root.clientWidth);
     }""")
-    tab.screenshot(path=output / document, full_page=True)
+    tab.screenshot(path=output / document, full_page=True, **options)
     return {'viewport_image': viewport, 'full_image': document, 'overflow_x_px': overflow}
 
 
@@ -57,20 +58,28 @@ def capture(page, output, browser_path, width, operations, height=900):
             try:
                 browser = playwright.chromium.launch(executable_path=browser_path)
             except Error as exc:
-                return {'status': 'unverified', 'reason': str(exc).splitlines()[0]}
+                return {'status': 'unverified', 'reason': '浏览器无法启动，请检查可执行文件'}
             with browser.new_context(viewport=result['viewport'],
                                      service_workers='block') as context:
                 context.route('http://**/*', lambda route: route.abort())
                 context.route('https://**/*', lambda route: route.abort())
                 tab = context.new_page()
                 tab.set_default_timeout(3500)
-                tab.on('pageerror', lambda error: result['page_errors'].append(str(error)))
+                tab.on('pageerror', lambda error: result['page_errors'].append('页面脚本报错，请在隔离副本复查'))
                 tab.goto(page.as_uri(), wait_until='load')
-                result['captures'].append(capture_state(tab, output, 'initial'))
+                mask = tab.locator('input,textarea,select,iframe,dialog,[contenteditable],[data-save-key],'
+                                   '[data-private],[data-chat],.tutor-chat,[data-author],[data-answer],'
+                                   '[data-quiz-feedback],[data-feedback],[data-homework-feedback],'
+                                   '[data-solution],[data-rubric],[data-grading],.answer,.quiz-feedback,'
+                                   '[data-homework-response],[data-answer-key]')
+                result['captures'].append(capture_state(tab, output, 'initial', mask=mask))
+                edited = False
                 for index, operation in enumerate(operations, 1):
                     selector = operation['selector']
                     target = tab.locator(selector)
                     action = operation['action']
+                    edited |= action == 'fill' or (action == 'press' and operation['value'] not in
+                                                    ('Tab', 'Shift+Tab', 'Enter', 'Escape', 'Space'))
                     if action == 'click':
                         target.click()
                     elif action == 'fill':
@@ -79,17 +88,19 @@ def capture(page, output, browser_path, width, operations, height=900):
                         target.press(operation['value'])
                     observed = tab.locator(operation.get('observe', selector))
                     result['observations'].append({
-                        'action': action, 'selector': selector,
-                        'text': observed.inner_text(),
+                        'action': action, 'step': index, 'text': None,
                         'visible': observed.is_visible(),
                         'disabled': observed.is_disabled(),
-                        'value': observed.evaluate('(node) => node.value ?? null'),
+                        'value': None,
                     })
-                    result['captures'].append(capture_state(tab, output, f'step-{index:02d}'))
+                    if not edited:
+                        result['captures'].append(capture_state(tab, output, f'step-{index:02d}', mask=mask))
+                    else:
+                        result['withheld_after_input'] = True
                 if not result['page_errors']:
                     result['status'] = 'captured'
     except (Error, subprocess.SubprocessError) as exc:
-        result['reason'] = str(exc)
+        result['reason'] = '浏览器操作中断，请检查页面和步骤'
     return result
 
 

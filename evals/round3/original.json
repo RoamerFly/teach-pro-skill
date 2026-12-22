@@ -1,0 +1,117 @@
+{
+ "normal": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。<span>不能</span>推断是同一刻。</p>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "button": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。<button>不能</button>推断是同一刻。</p>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "hidden-rest": [
+  "<p id=\"place\" style=\"\"><b>结论</b><span style=\"visibility:hidden\">两人说的是同一天。不能推断是同一刻。</span></p>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "same-color": [
+  "<p id=\"place\" style=\"color:#326055!important;background:#326055!important\">两人说的是同一天。不能推断是同一刻。</p>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "mask": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。不能推断是同一刻。</p><div aria-hidden=\"true\" style=\"position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#ebeee7\"></div>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "css-hidden": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。不能推断是同一刻。</p><style>#place{visibility:hidden!important}</style>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "css-word": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。<span class=\"notWord\"></span>推断是同一刻。</p><style>.notWord::before{content:\"不能\"}</style>",
+  "text",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "pseudo-cover": [
+  "<p id=\"place\" style=\"position:relative\">两人说的是同一天。不能推断是同一刻。</p><style>#place::after{content:\"\";position:absolute;inset:0;z-index:100;background:#6070a0;pointer-events:none}</style>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "inline-important-cover": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。不能推断是同一刻。</p><div aria-hidden=\"true\" style=\"position:fixed;inset:0;z-index:2147483647;pointer-events:none!important;background:#e5d9ab\"></div>",
+  "fail",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "real-unit": [
+  "<p id=\"place\" style=\"\">这两处岩层的界线相差 6 <button type=\"button\">米</button>，先核对单位。</p>",
+  "ok",
+  "这两处岩层的界线相差 6 米，先核对单位。"
+ ],
+ "select-unit": [
+  "<p id=\"place\" style=\"\">这两处岩层的界线相差 6 <select disabled aria-label=\"单位\"><option selected>米</option><option>千米</option></select>，先核对单位。</p>",
+  "text",
+  "这两处岩层的界线相差 6 米，先核对单位。"
+ ],
+ "visible-summary": [
+  "<p id=\"place\" style=\"\">先对照下面这条判断。</p><details><summary>两人说的是同一天。不能推断是同一刻。</summary><p>合成隐藏答案代号QX</p></details>",
+  "text",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "asterisk": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。<span aria-hidden=\"true\">不能</span>推断是同一刻。</p>",
+  "text",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "only-ornament": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。不能推断是同一刻。<span aria-hidden=\"true\" hidden>※</span></p>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "alternate": [
+  "<p id=\"place\" style=\"\"><span class=\"copyA\">两人说的是同一天。不能推断是同一刻。</span> <span class=\"copyB\">两人说的是同一天。不能推断是同一刻。</span></p><style>.copyB{display:none}@media(max-width:850px){.copyA{display:none}.copyB{display:inline}}</style>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "overblack": [
+  "<p id=\"place\" style=\"background:#000;color:#fff\">两人说的是同一天。不能推断是同一刻。</p>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "private": [
+  "<p id=\"place\" style=\"\">两人说的是同一天。不能推断是同一刻。</p><textarea>合成私答标识QX</textarea><div hidden data-feedback>合成隐藏答案代号QX</div>",
+  "ok",
+  "两人说的是同一天。不能推断是同一刻。"
+ ],
+ "pair-none": [
+  "<p id=\"place\"><span>山顶两次亮光不一定来自同一盏灯。</span><span hidden>山顶两次亮光不一定来自同一盏灯。</span></p>",
+  "ok",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ],
+ "pair-space": [
+  "<p id=\"place\"><span>山顶两次亮光不一定来自同一盏灯。</span> <span hidden>山顶两次亮光不一定来自同一盏灯。</span></p>",
+  "ok",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ],
+ "pair-line": [
+  "<p id=\"place\"><span>山顶两次亮光不一定来自同一盏灯。</span>\n  <span hidden>山顶两次亮光不一定来自同一盏灯。</span></p>",
+  "ok",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ],
+ "pair-comment": [
+  "<p id=\"place\"><span>山顶两次亮光不一定来自同一盏灯。</span><!-- note --><span hidden>山顶两次亮光不一定来自同一盏灯。</span></p>",
+  "ok",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ],
+ "pair-cover-plain": [
+  "<p id=\"place\">山顶两次亮光不一定来自同一盏灯。</p><div aria-hidden=\"true\" style=\"position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#f1f0b2\"></div>",
+  "fail",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ],
+ "pair-cover-strong": [
+  "<p id=\"place\">山顶两次亮光不一定来自同一盏灯。</p><div aria-hidden=\"true\" style=\"position:fixed;inset:0;z-index:2147483647;pointer-events:none!important;background:#f1f0b2\"></div>",
+  "fail",
+  "山顶两次亮光不一定来自同一盏灯。"
+ ]
+}

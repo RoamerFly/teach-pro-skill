@@ -94,7 +94,9 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 python -B -X utf8 scripts/preview_course.py "<课程>" --page "lessons/<id>.html" --browser-out "<全新证据目录>" --width 800 --height 650 --json
 ```
 
-高风险互动可加 `--steps "<操作.json>"`。先选本课真实选择器，以预期的知识结果核对观察文本及截图。可选 `--browser "<本机浏览器可执行文件>"`。工具打开本地文件，屏蔽网页 HTTP(S) 请求，适用于离线教材。
+按 `material_sha256`、环境及步骤定位原件，按 `readings` 中的摘要核对读稿。`needs_original` 须同时看原图、关系或回放，`review` 核实缺口，`blocked` 暂停整份盲读。只用干净课程副本与合成数据。普通截图模式隐藏输入和作者区，输入后停止导出画面及原文。核对遮罩和公开例句再转交。
+
+高风险互动可加 `--steps "<操作.json>"`。先选本课真实选择器，以预期的知识结果核对观察位置和脱敏截图。可选 `--browser "<本机浏览器可执行文件>"`。工具打开本地文件，屏蔽网页 HTTP(S) 请求，适用于离线教材。
 
 ```json
 [

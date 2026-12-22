@@ -1,0 +1,122 @@
+{
+ "swap-exact": [
+  "<p id=\"place\" style=\"\"><span>x ≤ 7 cm</span>\n <!-- align --> <span hidden>x ≤ 7 cm</span></p>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "swap-near": [
+  "<p id=\"place\" style=\"\"><span>x ≤ 7 cm</span>\n <!-- align --> <span hidden>x < 7 cm</span></p>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "swap-wrapped": [
+  "<p id=\"place\" style=\"\"><span>x ≤ 7 cm</span>\n <!-- align --> <span hidden><em>x </em>≤ 7 cm</span></p>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "scope": [
+  "<table id=\"place\"><tr><td>x ≤ 7 cm</td><td><i hidden>x ≤ 7 cm</i></td></tr></table>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "layer-behind": [
+  "<p id=\"place\" style=\"position:relative;isolation:isolate;color:#142237;background:#fff\">x ≤ 7 cm</p><style>#place:before{position:absolute;content:\"\";inset:0;z-index:-1;background:#557896;}</style>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "layer-on": [
+  "<p id=\"place\" style=\"position:relative;isolation:isolate;color:#142237;background:#fff\">x ≤ 7 cm</p><style>#place:before{position:absolute;content:\"\";inset:0;z-index:4;background:#557896;}</style>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "layer-clear": [
+  "<p id=\"place\" style=\"position:relative;isolation:isolate;color:#142237;background:#fff\">x ≤ 7 cm</p><style>#place:before{position:absolute;content:\"\";inset:0;z-index:2;background:#557896;opacity:0}</style>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "layer-soft": [
+  "<p id=\"place\" style=\"position:relative;isolation:isolate;color:#142237;background:#fff\">x ≤ 7 cm</p><style>#place:before{position:absolute;content:\"\";inset:0;z-index:5;background:#557896;opacity:.08}</style>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "layer-margin": [
+  "<p id=\"place\" style=\"position:relative;isolation:isolate;color:#142237;background:#fff\">x ≤ 7 cm</p><style>#place:before{position:absolute;content:\"\";inset:0;z-index:4;background:#557896;left:90%}</style>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "small-cover": [
+  "<p id=\"place\" style=\"\">x <span style=\"position:relative\">≤<i style=\"position:absolute;inset:-1px;background:#557896;pointer-events:none!important;z-index:5\"></i></span> 7 cm</p>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "transparent": [
+  "<p id=\"place\" style=\"\">x ≤ 7 cm</p><div style=\"position:fixed;inset:0;pointer-events:none!important;background:transparent;z-index:500\"></div>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "generated": [
+  "<p id=\"place\" style=\"\">x <i></i> 7 cm</p><style>#place i:after{content:\"≤\"}</style>",
+  "text",
+  "x ≤ 7 cm"
+ ],
+ "rtl": [
+  "<p id=\"place\" dir=\"rtl\" lang=\"ar\">ليس <span aria-hidden=\"true\">كل</span> يوم</p>",
+  "text",
+  "ليس كل يوم"
+ ],
+ "formula": [
+  "<p id=\"place\" style=\"\">2<sup>3</sup> cm</p>",
+  "text",
+  "2^{3} cm"
+ ],
+ "subscript": [
+  "<p id=\"place\" style=\"\">v<sub>i</sub> = 8</p>",
+  "text",
+  "v_{i} = 8"
+ ],
+ "vector": [
+  "<svg id=\"place\" width=\"260\" height=\"60\"><rect width=\"250\" height=\"60\" fill=\"#183249\"/><text fill=\"#fff\" x=\"5\" y=\"33\">x ≤ 7 cm</text></svg>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "vector-low": [
+  "<svg id=\"place\" width=\"260\" height=\"60\"><rect width=\"250\" height=\"60\" fill=\"#183249\"/><text fill=\"#183249\" x=\"5\" y=\"33\">x ≤ 7 cm</text></svg>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "pre": [
+  "<pre id=\"place\">if x:\n    y()\n    z()</pre>",
+  "text",
+  "if x:y()z()"
+ ],
+ "public-unit": [
+  "<p id=\"place\" style=\"\">x ≤ 7 <input readonly value=\"cm\" data-public-example></p>",
+  "text",
+  "x ≤ 7 cm"
+ ],
+ "ambiguous": [
+  "<p id=\"place\" style=\"\">x ≤ 7 <input readonly value=\"不应导出QX\"></p>",
+  "review",
+  "x ≤ 7 cm"
+ ],
+ "generated-decor": [
+  "<p id=\"place\" style=\"\">x ≤ 7 cm</p><style>#place::after{content:\"\";display:block;background:#777;height:2px}</style>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "focusable": [
+  "<p id=\"place\" style=\"\"><button type=\"button\" tabindex=\"-1\">x</button> ≤ 7 cm</p>",
+  "ok",
+  "x ≤ 7 cm"
+ ],
+ "unit-only": [
+  "<p id=\"place\" style=\"\">x ≤ 7 <span style=\"display:none\">cm</span></p>",
+  "fail",
+  "x ≤ 7 cm"
+ ],
+ "duplicate-private": [
+  "<p id=\"place\" style=\"\">x ≤ 7 cm</p><span hidden data-answer>x ≤ 7 cmQX</span><span data-private>x ≤ 7 cmQX</span><input type=\"text\" value=\"QX\">",
+  "ok",
+  "x ≤ 7 cm"
+ ]
+}

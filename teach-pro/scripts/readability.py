@@ -48,16 +48,49 @@ def targets(root, page):
         points, key=lambda k: parsed.ids[k][0][1] if k in parsed.ids else -1)]
 
 
+def paint_order(tab):
+    """Reduce Chromium's paint snapshot in memory. Never serialize DOM values or attributes."""
+    # Detaching a secondary debugging session resets print emulation in Chromium.
+    # Keep exactly one observation session for the life of this isolated page.
+    session = getattr(tab, '_reading_snapshot', None)
+    if session is None:
+        session = tab._reading_snapshot = tab.context.new_cdp_session(tab)
+        # A new target session otherwise reverts to screen on the next navigation.
+        if tab.evaluate("matchMedia('print').matches"):
+            session.send('Emulation.setEmulatedMedia', {'media': 'print'})
+    snap = session.send('DOMSnapshot.captureSnapshot',
+                        {'computedStyles': [], 'includePaintOrder': True})
+    doc, strings = snap['documents'][0], snap['strings']
+    nodes, layout = doc['nodes'], doc['layout']
+    pseudo = {i: strings[v] for i, v in zip(nodes['pseudoType']['index'], nodes['pseudoType']['value'])}
+    excluded = set(nodes['shadowRootType']['index'])
+    indices, names = {}, []
+    for i, typ in enumerate(nodes['nodeType']):
+        if nodes['parentIndex'][i] in excluded:
+            excluded.add(i)
+        if typ == 1 and i not in excluded and i not in pseudo:
+            indices[i] = len(names)
+            names.append(strings[nodes['nodeName'][i]].lower())
+    orders = [0] * len(names)
+    generated = []
+    for i, order, box in zip(layout['nodeIndex'], layout['paintOrders'], layout['bounds']):
+        if i in indices:
+            orders[indices[i]] = order
+        elif i in pseudo and nodes['parentIndex'][i] in indices and box[2] and box[3]:
+            generated.append([indices[nodes['parentIndex'][i]], pseudo[i], order, box])
+    return dict(names=names, orders=orders, generated=generated)
+
+
 def probe(tab, **options):
     source = Path(__file__).with_name('entry_probe.js').read_text(encoding='utf-8')
-    return tab.evaluate(source, options)
+    return tab.evaluate(source, dict(options, paint=paint_order(tab)))
 
 
 def observe(tab, items, printing=False, *, after=False):
     rows = probe(tab, items=items, print=printing, after=after)
     for row in rows:
         text = row.pop('text')
-        row['text_digest'] = hashlib.sha256(''.join(text.split()).encode('utf8')).hexdigest()
+        row['text_digest'] = hashlib.sha256(text.encode('utf8')).hexdigest()
     return rows
 
 
@@ -76,7 +109,7 @@ TIPS = {
     'covered': '移开固定遮罩并复查键盘路径',
     'clipped': '解除裁切或在图旁提供完整可视说明',
     'empty': '检查文本范围与实际布局',
-    'inspect': '抽样点受遮挡、变化或超出视口，实看滚动、交互和等价说明',
+    'inspect': '重看原片段与实际顺序，核对叠层、画面或控件能否提供等价依据',
 }
 
 
@@ -93,9 +126,31 @@ def classify(rows, report, baseline):
                 report['status'] = 'review'
 
 
+def fingerprint(page, steps):
+    """Version the public lesson, dependencies and action sequence without recording entries."""
+    root = page.parent.parent
+    state = hashlib.sha256()
+    files = [page, root / 'lesson-plans' / (page.stem + '.json'),
+             Path(__file__), Path(__file__).with_name('entry_probe.js')]
+    for group in ('assets', 'media'):
+        files.extend(sorted(p for p in (root / group).rglob('*') if p.is_file() and
+                            not p.is_symlink() and p.resolve().is_relative_to(root)))
+    for file in files:
+        state.update((file.relative_to(root).as_posix() if file.is_relative_to(root) else file.name).encode())
+        with file.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(65536), b''):
+                state.update(chunk)
+        state.update(b'\x00')
+    # Filled values are deliberately outside the comparable evidence set.
+    safe = [{k:v for k,v in step.items() if k in ('action', 'selector', 'observe') or
+             k == 'value' and step['action'] == 'press'} for step in steps]
+    state.update(json.dumps(safe, sort_keys=True).encode())
+    return state.hexdigest()
+
+
 def audit(page, output, browser_path, width, height, steps):
     try:
-        from playwright.sync_api import sync_playwright, Error
+        from playwright.sync_api import sync_playwright, Error, TimeoutError as BrowserTimeout
     except ImportError:
         return dict(status='unverified', reason='待安装可选的 Python Playwright 后实测')
     root = page.parent.parent
@@ -106,6 +161,8 @@ def audit(page, output, browser_path, width, height, steps):
                   assistive_technology='unverified', keyboard='unverified',
                   probe_sha256=hashlib.sha256(Path(__file__).with_name('entry_probe.js').read_bytes()).hexdigest(),
                   sha256=hashlib.sha256(page.read_bytes()).hexdigest())
+    report.update(material_sha256=fingerprint(page, steps), teaching='unverified',
+                  learning='unverified', structure='see_course_report')
     baseline = {}
     try:
         with sync_playwright() as pw:
@@ -125,17 +182,38 @@ def audit(page, output, browser_path, width, height, steps):
                     tab.set_default_timeout(4000)
                     tab.emulate_media(media='print' if name == 'print' else 'screen')
                     tab.goto(page.as_uri())
+                    # JS-disabled contexts cannot resolve timers or animation promises.
+                    for _ in range(15):
+                        if tab.evaluate('''() => document.fonts.status === "loaded" &&
+                                !document.getAnimations().some(a=>a.playState==="running" &&
+                                Number.isFinite(a.effect.getComputedTiming().endTime))'''):
+                            break
+                        tab.wait_for_timeout(50)
                     tab.wait_for_timeout(250)
+                    env['media'] = tab.evaluate("matchMedia('print').matches ? 'print' : 'screen'")
+                    env['actual_tone'] = tab.evaluate("matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'")
+                    if env['media'] != ('print' if name == 'print' else 'screen') or env['actual_tone'] != theme:
+                        if report['status'] != 'failed':
+                            report.update(status='unverified', reason='当前媒体或主题与请求不一致')
                     rows = env['anchors'] = observe(tab, items, name == 'print')
                     if name == 'static':
                         baseline = {r['id']: r['text_digest'] for r in rows}
                     classify(rows, report, baseline)
 
                     def capture(label, records, after=False):
+                        # Capture pre-action pixels only. Keep each comparison tied to its own frame.
                         view = probe(tab, reading=True, after=after)
                         mask = tab.locator(view.pop('mask') + ',[data-homework-response]') if 'mask' in view else None
                         path = 'reading.txt' if label == 'static' else label + '.txt'
-                        (output / path).write_text(view.pop('text'), encoding='utf-8')
+                        text = view.pop('text')
+                        if view.get('leaked'):
+                            text = '〔首次阅读已泄题，暂停使用〕'
+                            report['blind_use'] = 'blocked'
+                        (output / path).write_text(text, encoding='utf-8')
+                        view['sha256'] = hashlib.sha256((output / path).read_bytes()).hexdigest()
+                        view['state'] = label
+                        view['visual'] = ('failed' if any(r['status'] not in ('visible', 'inspect') for r in records)
+                                          else 'review' if any(r['status'] == 'inspect' for r in records) else 'observed')
                         view['file'] = path
                         env.setdefault('readings', {})[label] = view
                         if view.get('leaked'):
@@ -160,6 +238,10 @@ def audit(page, output, browser_path, width, height, steps):
                         edited = False
                         for n, op in enumerate(steps, 1):
                             el = tab.locator(op['selector'])
+                            if op['action'] == 'press' and op['value'] not in (
+                                    'Enter', 'Tab', 'Shift+Tab', 'Escape', 'ArrowUp', 'ArrowDown',
+                                    'ArrowLeft', 'ArrowRight', 'Home', 'End'):
+                                edited = True
                             if op['action'] == 'click':
                                 el.click()
                             elif op['action'] == 'press':
@@ -170,11 +252,16 @@ def audit(page, output, browser_path, width, height, steps):
                                 edited = True
                             env.setdefault('steps', []).append(tab.locator(op.get('observe', op['selector'])).is_visible())
                             tab.wait_for_timeout(250)
+                            if edited:
+                                if report['status'] == 'observed':
+                                    report['status'] = 'review'
+                                env.setdefault('withheld_from_step', n)
+                                env.setdefault('states', []).append([])
+                                continue
                             current = observe(tab, items, after=True)
                             env.setdefault('states', []).append(current)
                             classify(current, report, baseline)
-                            if not edited:
-                                capture(f'{name}-step{n}', current, after=True)
+                            capture(f'{name}-step{n}', current, after=True)
                         env['after_steps'] = env['states'][-1]
                         if not all(env['steps']) and report['status'] != 'failed':
                             report['status'] = 'review'
@@ -184,6 +271,10 @@ def audit(page, output, browser_path, width, height, steps):
                     if env['unseen_panels'] and report['status'] == 'observed':
                         report['status'] = 'review'
             browser.close()
+    except BrowserTimeout:
+        if report['status'] != 'failed':
+            report['status'] = 'unverified'
+        report['reason'] = '观测超时，未完成的路径须重测'
     except Error:
         report.update(status='failed', reason='观测中断，请检查页面、操作与浏览器状态')
     return report

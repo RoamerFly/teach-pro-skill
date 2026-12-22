@@ -37,6 +37,10 @@ def observation(item):
         return 'unused', '主体或适用范围不同'
     if kind not in {'attempt', 'application', 'delayed', 'transfer', 'work', 'guided', 'difficulty'}:
         return 'unused', '过程记录'
+    # Older records omit this teacher observation. A reported delivery defect
+    # invalidates both apparently successful work and apparent misconceptions.
+    if item.get('presentation', 'available') != 'available':
+        return 'unused', '先核对题面、可见条件与操作，修复后换等价任务重试'
     effect = item.get('effect')
     if effect not in (None, 'access', 'cue', 'replaced', 'unknown'):
         raise ValueError('请核对辅助在目标动作中的作用 effect')

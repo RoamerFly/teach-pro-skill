@@ -1,5 +1,7 @@
 # Learning Record Format
 
+先核对题面和操作是否足以支持判断。教师记录可加 `presentation`，`available` 表示条件齐备，缺字、歧义、演示失效、尚待确认分别记 `missing`、`ambiguous`、`blocked`、`unverified`。后四种观察暂不计入能力，先修复再换同等难度的材料复测。旧记录沿用原有判断。
+
 学习记录位于 `learning-records/`，按 `0001-slug.md` 顺序编号。它记录会改变后续教学决策的真实学习证据，而不是会话日志。
 
 ## 最小模板

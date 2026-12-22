@@ -78,6 +78,14 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 img, svg, video { max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; }
+/* Fixed examples still carry instructional text, including quantities and units. */
+.lesson-body select:disabled, .lesson-body input[readonly][data-public-example] {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  background-color: var(--surface);
+  opacity: 1;
+  cursor: default;
+}
 textarea[data-save-key] { width: 100%; min-height: 4rem; resize: vertical; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); color: var(--text); }
 textarea[data-save-key]::placeholder { color: var(--muted); opacity: 1; }
 input[data-save-key]:is([type="text"], [type="number"]) { max-width: 100%; min-height: 2.65rem; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); color: var(--text); }
