@@ -745,6 +745,7 @@ def check_teaching_plans(course, strict=False, require_entry=False):
                              'with_lessons': [s for s in area['stages'] if s in visited]})
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
             'field_review': {'areas': coverage, 'semantic_review': 'not_performed'},
+            'scope_review': {'status': 'not_performed', 'basis': 'public_structure_only'},
             'first_read': {'status': 'not_performed', 'page': first,
                            'next': '先仅凭需求、基础与可见正文找出第一处陌生判断，复述中间步骤，再核对计划、反馈和范围。'},
             'progress': {'covered_stages': [k for k in stages if k in visited],

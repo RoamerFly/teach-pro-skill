@@ -77,7 +77,7 @@ def follow(author, text):
         chapters=[chapter],exercises=[q],interactions=[],budget=dict(teaching_minutes=10,exploration_minutes=3,assessment_minutes=2)))
 
 
-def run(output):
+def run(output, adapt=None):
     output.mkdir(parents=True)
     notes = read(HERE/'next.json')
     first = None
@@ -95,6 +95,8 @@ def run(output):
         author = base/'author'
         shutil.copytree(HERE/'author',author)
         shutil.copyfile(HERE/'synthetic-intake.json',author/'learner.json')
+        if adapt:
+            adapt(author)
         if index:
             follow(author,notes[code])
         course,report = render_with_report(author,base/'course',coaching=True,runtime='system')

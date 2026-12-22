@@ -48,27 +48,27 @@ def targets(root, page):
         points, key=lambda k: parsed.ids[k][0][1] if k in parsed.ids else -1)]
 
 
-def observe(tab, items, printing=False):
+def probe(tab, **options):
     source = Path(__file__).with_name('entry_probe.js').read_text(encoding='utf-8')
-    rows = tab.evaluate(source, dict(items=items, print=printing))
+    return tab.evaluate(source, options)
+
+
+def observe(tab, items, printing=False, *, after=False):
+    rows = probe(tab, items=items, print=printing, after=after)
     for row in rows:
-        text = row['text']
+        text = row.pop('text')
         row['text_digest'] = hashlib.sha256(''.join(text.split()).encode('utf8')).hexdigest()
-        row['text'] = text[:100]
     return rows
 
 
 def initial_reading(tab):
-    # Fresh static context. No HTML attributes, answer key, local answers or planning metadata.
-    return tab.evaluate("""() => {
-      for (const el of document.querySelectorAll('script,style,template,details,dialog,textarea,select,button,[data-homework-feedback],[data-feedback],.quiz-feedback,[hidden],[aria-hidden=true],.sr-only')) el.remove();
-      const article = document.querySelector('main article.lesson-body') || document.querySelector('main article');
-      if (!article || !article.getClientRects().length) return '';
-      return article.innerText.trim();
-    }""")
+    return probe(tab, reading=True)['text']
 
 
 TIPS = {
+    'partial': '按片段序号复查缺失关系、否定或单位，核实同一时刻有无完整等价表述',
+    'contrast': '核对文字与合成背景的对比度',
+    'leak': '首次可见反馈，暂停盲读，核实作答前展示条件',
     'hidden': '核对目标、父级、反馈条件与脚本替换，恢复先行正文',
     'transparent': '检查文字颜色、透明度与字号',
     'missing': '恢复正文定位和首次解释',
@@ -103,6 +103,8 @@ def audit(page, output, browser_path, width, height, steps):
     if not items:
         return dict(status='unverified', reason='无可测锚点，请实读首个判断与示范')
     report = dict(page=page.relative_to(root).as_posix(), status='observed', environments=[],
+                  assistive_technology='unverified', keyboard='unverified',
+                  probe_sha256=hashlib.sha256(Path(__file__).with_name('entry_probe.js').read_bytes()).hexdigest(),
                   sha256=hashlib.sha256(page.read_bytes()).hexdigest())
     baseline = {}
     try:
@@ -128,23 +130,60 @@ def audit(page, output, browser_path, width, height, steps):
                     if name == 'static':
                         baseline = {r['id']: r['text_digest'] for r in rows}
                     classify(rows, report, baseline)
+
+                    def capture(label, records, after=False):
+                        view = probe(tab, reading=True, after=after)
+                        mask = tab.locator(view.pop('mask') + ',[data-homework-response]') if 'mask' in view else None
+                        path = 'reading.txt' if label == 'static' else label + '.txt'
+                        (output / path).write_text(view.pop('text'), encoding='utf-8')
+                        view['file'] = path
+                        env.setdefault('readings', {})[label] = view
+                        if view.get('leaked'):
+                            report['status'] = 'failed'
+                        elif view['incomplete'] and report['status'] == 'observed':
+                            report['status'] = 'review'
+                        if after or view.get('leaked') or mask is None:
+                            return
+                        for i, row in enumerate(records):
+                            if row['status'] == 'visible' or row['status'] == 'missing':
+                                continue
+                            tab.evaluate("""id=>document.getElementById(id)?.scrollIntoView(
+                                {block:'center',inline:'center',behavior:'instant'})""", row['id'])
+                            row['image'] = f'{label}-{i}.png'
+                            tab.screenshot(path=output / row['image'], mask=[mask])
+                        tab.evaluate("()=>window.scrollTo({top:0,left:0,behavior:'instant'})")
+                        view['overview'] = label + '.png'
+                        tab.screenshot(path=output / view['overview'], mask=[mask])
+
+                    capture(name, rows)
                     if js and steps:
-                        for op in steps:
+                        edited = False
+                        for n, op in enumerate(steps, 1):
                             el = tab.locator(op['selector'])
                             if op['action'] == 'click':
                                 el.click()
                             elif op['action'] == 'press':
                                 el.press(op['value'])
+                                report['keyboard'] = 'specified_keys_only'
                             elif op['action'] == 'fill':
                                 el.fill(op['value'])
+                                edited = True
                             env.setdefault('steps', []).append(tab.locator(op.get('observe', op['selector'])).is_visible())
-                        env['after_steps'] = observe(tab, items)
-                        classify(env['after_steps'], report, baseline)
+                            tab.wait_for_timeout(250)
+                            current = observe(tab, items, after=True)
+                            env.setdefault('states', []).append(current)
+                            classify(current, report, baseline)
+                            if not edited:
+                                capture(f'{name}-step{n}', current, after=True)
+                        env['after_steps'] = env['states'][-1]
                         if not all(env['steps']) and report['status'] != 'failed':
                             report['status'] = 'review'
-                    if name == 'static':
-                        (output / 'reading.txt').write_text(initial_reading(tab), encoding='utf-8')
+                    waiting = env['readings'][name].get('panels', {})
+                    env['unseen_panels'] = [key for key in waiting if not any(
+                        r.get('panels', {}).get(key) == 'shown' for r in env['readings'].values())]
+                    if env['unseen_panels'] and report['status'] == 'observed':
+                        report['status'] = 'review'
             browser.close()
-    except Error as exc:
-        report.update(status='failed', reason=str(exc).splitlines()[0])
+    except Error:
+        report.update(status='failed', reason='观测中断，请检查页面、操作与浏览器状态')
     return report

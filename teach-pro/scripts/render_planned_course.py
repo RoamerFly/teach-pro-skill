@@ -212,7 +212,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
         result['plan_warnings'].extend(alerts)
         result['entry_review'] = {
             'structure': 'passed', 'mode': plans[0]['mode'], 'formal_pages': len(plans),
-            'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'recorded')
+            'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'unreviewed')
                      if strict_start else 'compatibility_only',
             'teaching': 'not_performed', 'learner_evidence': 'not_assessed',
             'next': '结构通过，教学内容待复核。遮住主案例，按原需求核对各方向、差异、先修与迁移。'

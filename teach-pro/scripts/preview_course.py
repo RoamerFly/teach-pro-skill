@@ -183,6 +183,12 @@ def main():
         print(f"浏览器 {result['browser']['status']}  {result['browser'].get('reason', '')}")
         if args.entry and args.browser_out:
             print(args.browser_out / 'entry.json')
+            for env in result['browser'].get('environments', []):
+                for label, view in env.get('readings', {}).items():
+                    if view.get('leaked'):
+                        print(label, '反馈提前出现，暂停盲读')
+                    elif view['incomplete']:
+                        print(label, '请按 issues 核实缺漏位置及对应图文')
         for state in result['browser'].get('captures', []):
             if state['overflow_x_px']:
                 print(f"请核对 {state['viewport_image']}，整页横向溢出 {state['overflow_x_px']} px")

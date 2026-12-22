@@ -1,7 +1,11 @@
 """Keep interview answers separate from plan assumptions and verified performance."""
 from __future__ import annotations
 
+import argparse
+import hashlib
 from html import escape
+import json
+from pathlib import Path
 from check_teaching_plan import schedule
 
 FIELDS = {
@@ -204,3 +208,85 @@ def learning_files(manifest, plans, learner):
     files = {'LEARNER-PROFILE': profile, 'MISSION': mission, 'ROADMAP': route,
              'NOTES': ['- 教学偏好（首次自述）：' + answers['preferences']] if values.get('preferences') else []}
     return {name: '\n'.join(rows) + '\n' for name, rows in files.items()}, pending
+
+
+def review_scope(folder, course=None):
+    """Bind a private, pre-planning reading to the actual artifacts. Never score meaning."""
+    def read(path):
+        return json.loads(path.read_text(encoding='utf-8-sig'))
+
+    def bind(name, paths):
+        path = folder / name
+        digest = {}
+        for key, file in paths.items():
+            if not (file.resolve().is_relative_to(folder.resolve()) or
+                    course and file.resolve().is_relative_to(course.resolve())):
+                raise ValueError('复核文件超出目录')
+            hasher = hashlib.sha256()
+            with file.open('rb') as stream:
+                for chunk in iter(lambda: stream.read(65536), b''):
+                    hasher.update(chunk)
+            digest[key] = hasher.hexdigest()
+        if path.exists():
+            if read(path) != digest:
+                raise ValueError('材料已变化，请另存本轮核对并重读改动')
+        else:
+            with path.open('x', encoding='utf-8') as stream:
+                json.dump(digest, stream, indent=2)
+
+    def filled(obj, keys):
+        return isinstance(obj, dict) and all(isinstance(obj.get(k), str) and obj[k].strip() for k in keys)
+
+    raw, brief = folder / 'request.md', folder / 'needs.json'
+    if not raw.read_text(encoding='utf-8-sig').strip():
+        raise ValueError('缺少学员原需')
+    needs = read(brief)
+    if not isinstance(needs, dict) or not needs or not filled(needs, needs):
+        raise ValueError('请逐项记录必要判断和成果')
+    if course is not None and not (folder / 'before.json').is_file():
+        raise ValueError('先单独复核学员原需')
+    bind('before.json', {'source': raw, 'needs': brief})
+    if course is None:
+        return dict(scope='unreviewed', outcomes=len(needs))
+    if folder.resolve().is_relative_to(course.resolve()):
+        raise ValueError('复核材料保存在课程外')
+    ledger = folder / 'links.json'
+    links = read(ledger)
+    artifacts = {name: course / name for name in ('MISSION.md', 'ROADMAP.md', 'LEARNER-PROFILE.md', 'index.html')}
+    stages = set()
+    for plan in (course / 'lesson-plans').glob('*.json'):
+        stages.update(s['id'] for s in read(plan).get('course_entry', {}).get('stages', []))
+        artifacts['plan/' + plan.name] = plan
+    pages = list((course / 'lessons').glob('*.html'))
+    if not pages:
+        raise ValueError('缺少实读页面')
+    artifacts.update({'page/' + p.name: p for p in pages})
+    for group in ('assets', 'media'):
+        for p in (course / group).rglob('*'):
+            if p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(course.resolve()):
+                artifacts[p.relative_to(course).as_posix()] = p
+    if not isinstance(links, dict) or links.keys() - needs.keys():
+        raise ValueError('请按原需编号逐项对照')
+    missing = []
+    for number, key in enumerate(needs, 1):
+        link = links.get(key)
+        if not filled(link, ('where', 'practice', 'verify')) or link['where'] not in stages | {p.name for p in pages}:
+            missing.append(number)
+    if missing:
+        return dict(scope='needs_revision', missing=missing)
+    bind('checked.json', {**artifacts, 'links': ledger, 'request': folder / 'before.json'})
+    return dict(scope='mapped', teaching='not_performed', outcomes=len(needs))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='在课程外核对原需、成果与教学位置')
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--course', type=Path)
+    args = parser.parse_args()
+    try:
+        result = review_scope(args.folder, args.course)
+    except (TypeError, ValueError, OSError, KeyError, AttributeError):
+        parser.exit(2, '原需复核未完成，请核对来源、对照记录及材料是否变化。\n')
+    print(json.dumps(result))
+    if result['scope'] == 'needs_revision':
+        raise SystemExit(1)
