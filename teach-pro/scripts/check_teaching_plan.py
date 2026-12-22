@@ -308,12 +308,17 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
             error(loc, 'FIELD_STAGE', '以下阶段还没有对应的领域问题：' + '、'.join(sorted(stages.keys() - assigned)))
         if not action:
             error(loc, 'FIELD_ORDER', '用 first_decision 定位首个陌生判断')
-        refs = [landscape[k] for k in ('overview', 'contrast', 'transfer')]
-        points = [passage(ref, loc + '.' + k) for k, ref in zip(('overview', 'contrast', 'transfer'), refs)]
+        roles = ('overview', 'contrast', 'transfer')
+        refs = [landscape[k] for k in roles]
+        points = [passage(landscape[k], loc + '.' + k) for k in roles]
         if None not in points:
             overview, contrast, transfer = points
             if action and not (overview < action < transfer and contrast < transfer):
                 error(loc, 'FIELD_ORDER', '先交代领域关系，再带做首个判断。对照另一类问题后回到可迁移的判断')
+            if (action and entry['level'] == 'new' and entry['approach'] == 'systematic'
+                    and contrast >= action):
+                missing(loc + '.contrast', 'FIELD_OPENING',
+                        '零基础领域入门先并看另一场合的问题与不同方法，再进入首个陌生判断。请核对开头实际讲解。')
             readings = [page.passages(ref) for ref in refs]
             if len(set(points)) < 3 or any(not (body - other) for i, body in enumerate(readings)
                                             for j, other in enumerate(readings) if i != j):

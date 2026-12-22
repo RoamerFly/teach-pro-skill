@@ -16,8 +16,9 @@ class FieldMapTests(unittest.TestCase):
         self.entry = entry = t.path_course()
         t.learner['intent'].update(breadth='field', basis='私人范围：系统学习餐饮设计')
         body = next((t.source / 'bodies').glob('*.html'))
-        partial = body.read_text(encoding='utf8').replace('</section>',
+        partial = body.read_text(encoding='utf8').replace('<p id="place">',
             '<p id="compare">安排座位还得看通道和桌子的形状，杯数相同的两桌未必能坐同样多的人。</p>'
+            '<p id="place">', 1).replace('</section>',
             '<p id="back">估算消耗可按份换算。排座还要看空间，先在平面图上摆一次桌椅。</p></section>', 1)
         body.write_text(partial, encoding='utf8')
         self.body = body
@@ -106,3 +107,10 @@ class FieldMapTests(unittest.TestCase):
         self.field['areas'][1]['name'] = '<em>空间</em>'
         self.t.build()
         self.assertIn('&lt;em&gt;空间&lt;/em&gt;', self.t.read('index.html'))
+
+    def test_delayed_contrast_for_familiar_but_not_new_learners(self):
+        self.field['contrast'] = '#cup-example'
+        with self.assertRaisesRegex(ValueError, 'FIELD_OPENING'):
+            self.t.build()
+        self.entry['level'] = self.t.learner['foundations']['level'] = 'familiar'
+        self.t.build()
