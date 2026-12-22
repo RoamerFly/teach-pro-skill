@@ -53,3 +53,20 @@ Status: active | superseded by LR-NNNN
 后续发现理解有误时，不删除历史记录；标为被新记录取代。
 
 读取 `learner-chats/` 时，以 `active_path` 中的消息作为当前讨论分支，其他版本用于对照。区分学员的问题／附件、AI 回答与思考内容，不把 AI 的解释当作学员独立作答。格式与附件索引见 [LOCAL-TUTOR-SPEC.md](./LOCAL-TUTOR-SPEC.md)。
+
+## 决定下一步
+
+先列下一步真正依赖的动作。在现有画像、路线和记录里查本次范围的证据，标清来源、条件、时间与辅助。已交付、阅读、草稿、独立尝试、提示后完成和独立应用分别记。一次选项、空答、看答案、AI 示范、复制与同步只说明发生了相应行为。证据不足保留未知，先简短衔接。跟提示完成就换条件带做。有独立应用且换题延迟仍能完成、能迁移或有核实过的等价作品时，缩短对应示范。当前缺口先教，冲突时对照条件再核。并行能力各自处理。
+
+分支较多时在私人作者目录准备一次性摘要，用 `python -B scripts/next_step.py "<摘要路径>"` 核对。教师先读作品和记录，人工确认动作与独立性。工具只读指定摘要，返回本次各依赖的安排及来源序号。旧课程仍可直接读 Markdown 记录。
+
+```json
+{"needs":[{"id":"compare","action":"解释选择的依据"}],
+ "observations":[{"id":"compare","kind":"application","actor":"learner",
+ "source":"记录 3 第二项","conditions":"独立换例","task":"b","date":"2026-01-04",
+ "help":"none","observed":"用两个可见特征说明取舍","result":"correct"}]}
+```
+
+- `id` 只匹配同一动作和适用范围。教师仅纳入仍有效的观察，历史被修正时保留原记录及取代关系。中断后需要复核的动作加 `recheck:true`。`skip_check:true` 放在顶层，允许直接跟读。实操风险项加 `safety:true`，核实安全条件后才填 `clearance:"confirmed"` 和 `safety_source`，其余先走安全模拟。
+- `observations` 无证据可留空。每条记 `source` 与 `conditions`。`kind` 可用 `delivered/read/draft/choice/empty/viewed/demo/copy/sync` 记录过程。`actor:"learner"` 的 `guided` 表示跟做，`difficulty` 是确认的具体缺口。`attempt/application/delayed/transfer/work` 记录实际行为 `observed` 和 `result`（`correct/gap/unknown`）。`help` 为独立 `none`、保留目标动作的辅助技术 `access`、提示 `hint` 或未知 `unknown`。代做和 AI 演示另标来源。
+- 独立样本用不同 `task` 区分换题，延迟复核写实际日期。作品 `work` 经教师核实来源与等价性后才填 `verified:true` 和 `equivalent:true`。`ready` 只用于减少本次重复，不写成全阶段掌握。将本次决定、适用范围和下次待观察点回写画像与路线。首页只更新必要的匿名进度。

@@ -30,9 +30,81 @@ def interview(data):
         if (not isinstance(base, dict) or base.get('level') not in ('new', 'familiar')
                 or any(not isinstance(base.get(k), str) or not base[k].strip() for k in ('domain', 'support'))):
             raise ValueError('foundations 需要目标领域 domain、辅助能力 support 和领域起点 level')
-    if 'project_request' in data and not (isinstance(data['project_request'], str) and data['project_request'].strip()):
-        raise ValueError('project_request 请记录学员选择项目驱动的依据')
+        areas = base.get('areas', [])
+        if not isinstance(areas, list) or any(not isinstance(part, dict) or any(
+                not isinstance(part.get(k), str) or not part[k].strip() for k in ('name', 'source', 'status'))
+                for part in areas):
+            raise ValueError('foundations.areas 请分别记录能力、来源与已知或待核范围')
     return data
+
+
+def check_intent(manifest, plans, learner, strict):
+    """Private author inputs. Return only dispositions, never interview text."""
+    plan = plans[0]
+    entry = plan.get('course_entry')
+    values = learner if learner is not None else manifest
+    intent = values.get('intent')
+    location = 'learner.json' if learner is not None else 'course.json'
+    issues = []
+
+    def missing(code, message):
+        if strict:
+            raise ValueError(f'{location} {code} {message}')
+        issues.append(dict(file=location, line=1, location='$.intent', code=code, message=message))
+
+    def text(value):
+        return isinstance(value, str) and value.strip()
+
+    if learner is not None and ('intent' in manifest or 'project_request' in manifest):
+        raise ValueError('INTENT_SOURCE 有 learner.json 时请把 intent 和 project_request 统一放入私人访谈文件')
+    if not entry:
+        return issues
+    stages = [s['id'] for s in entry.get('stages', [])]
+    choices = values.get('project_request', [])
+    legacy_choice = isinstance(choices, str)
+    if legacy_choice:
+        missing('PROJECT_SOURCE', 'project_request 请核对选择原文、来源位置、适用范围及最新选择')
+        choices = []
+    if not isinstance(choices, list):
+        raise ValueError(location + ' project_request 应为按时间排列的学员选择数组')
+    active = {}
+    for i, choice in enumerate(choices):
+        where = f'{location} project_request[{i}]'
+        if (not isinstance(choice, dict) or choice.get('submitted', True) is not True
+                or choice.get('source') not in ('learner', 'submitted')
+                or not text(choice.get('at')) or not text(choice.get('summary'))
+                or choice.get('choice') not in ('project', 'systematic')):
+            raise ValueError(where + ' PROJECT_SOURCE 请核对学员表达或已提交选项、位置和选择')
+        scope = choice.get('scope')
+        if scope not in ['course', *stages]:
+            raise ValueError(where + ' PROJECT_SCOPE 请核对课程或指定阶段的适用范围')
+        if scope == 'course':
+            active.clear()
+        active[scope] = choice['choice']
+    if not legacy_choice and entry['approach'] != active.get('course', 'systematic'):
+        missing('PROJECT_SOURCE', 'project_request 缺少一致的全程项目选择，请按最后一次全程指示组织课程')
+    if intent is None:
+        if strict or plan['mode'] in ('systematic', 'long-term') or learner:
+            missing('INTENT_MISSING', '请从已有需求整理 intent，分开课程终点、依赖及本次请求')
+        return issues
+    if (not isinstance(intent, dict) or intent.get('source') not in ('learner', 'context', 'unknown', 'skipped')
+            or intent.get('turn') not in ('lesson', 'question', 'practice', 'course')
+            or not text(intent.get('basis'))):
+        raise ValueError(location + ' INTENT_SOURCE 请记录 intent.source、basis 和 turn，未知请说明')
+    steps = intent.get('sequence')
+    if not isinstance(steps, list) or not steps or not all(text(item) for item in steps):
+        raise ValueError(location + ' INTENT_SEQUENCE 请用 sequence 记录从起点到目标的必要能力')
+    if len(set(item.strip() for item in steps)) != len(steps):
+        raise ValueError(location + ' INTENT_SEQUENCE 请合并重复能力')
+    if (len(steps) > 1) != (entry['scope'] == 'path'):
+        raise ValueError(location + ' ENTRY_SCOPE 多项相依能力用 path，单个独立问题用 topic，请对照使命和路线')
+    if intent['source'] in ('unknown', 'skipped'):
+        issues.append(dict(file=location, line=1, location='$.intent', code='INTENT_PENDING',
+                           message='范围暂定，保留易调整的示范并在续课核对'))
+    if choices:
+        issues.append(dict(file=location, line=1, location='$.project_request', code='PROJECT_REVIEW',
+                           message='实读选择原意，核对全程和阶段的教学方式是否符合学员最新指示'))
+    return issues
 
 
 def learning_files(manifest, plans, learner):
@@ -63,8 +135,16 @@ def learning_files(manifest, plans, learner):
         raise ValueError('画像已按多阶段学习记录 foundations，首课计划应使用 path')
     if entry and values.get('foundations') and entry['level'] != values['foundations']['level']:
         raise ValueError('course_entry.level 应与画像中的目标领域起点一致')
-    if entry and learner and entry['approach'] == 'project' and not values.get('project_request'):
-        raise ValueError('项目主线需 project_request 记录学员明确选择。系统学习可用项目作示范')
+    decisions = learner if learner is not None else manifest
+    intent = decisions.get('intent')
+    if entry and intent:
+        mission.extend(['', '## 需求依据 · ' + intent['source'], line(intent['basis']),
+                        '本轮请求 · ' + intent['turn'], '能力顺序 · ' + ' → '.join(map(line, intent['sequence']))])
+    history = decisions.get('project_request')
+    if entry and isinstance(history, list) and history:
+        profile.extend(['', '## 教学组织选择 · 按时间顺序'])
+        for item in history:
+            profile.append('- ' + ' · '.join(line(item[k]) for k in ('at', 'source', 'scope', 'choice', 'summary')))
     if entry.get('scope') == 'path':
         if learner:
             base = values.get('foundations')
@@ -72,13 +152,15 @@ def learning_files(manifest, plans, learner):
                 raise ValueError('learner.json 请用 foundations 分开记录目标领域基础和辅助能力')
             profile.extend(['', '## 课程起点', '- 目标领域：' + line(base['domain']),
                             '- 辅助能力：' + line(base['support'])])
-            if entry['approach'] == 'project':
-                profile.append('- 项目学习意愿：' + line(values['project_request']))
+            for part in base.get('areas', []):
+                profile.append('- ' + line(part['name']) + ' · ' + line(part['source']) + ' · ' + line(part['status']))
         names = {s['id']: line(s['title']) for s in entry['stages']}
         route.extend(['', '## 阶段与先修关系', ''])
         for index, stage in enumerate(entry['stages'], 1):
             deps = '、'.join(names[key] for key in stage['requires'])
             route.append(f"{index}. {names[stage['id']]}" + ('（先学' + deps + '）' if deps else ''))
+            if stage.get('capability'):
+                route.append('   - 待观察 · ' + line(stage['capability']))
         route.extend(['', '## 已生成课节', ''])
     evidence = {'教学假设': [], '计划中的自述': [], '已有表现证据': []}
     for module, plan in zip(manifest['lessons'], plans):

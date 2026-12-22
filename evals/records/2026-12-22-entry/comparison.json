@@ -1,0 +1,180 @@
+{
+  "before": {
+    "normal": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    },
+    "empty": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    },
+    "topic": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    },
+    "project": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    },
+    "hidden": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    },
+    "two": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": null,
+      "warnings": []
+    }
+  },
+  "latest": {
+    "normal": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[0]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[1]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry\",\n    \"code\": \"ENTRY_DECISION\",\n    \"message\": \"用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤\"\n  }\n]",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": [
+        "ENTRY_CAPABILITY",
+        "ENTRY_CAPABILITY",
+        "ENTRY_DECISION",
+        "INTENT_MISSING"
+      ]
+    },
+    "empty": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[0]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[1]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry\",\n    \"code\": \"ENTRY_DECISION\",\n    \"message\": \"用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤\"\n  }\n]",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": [
+        "ENTRY_CAPABILITY",
+        "ENTRY_CAPABILITY",
+        "ENTRY_DECISION",
+        "INTENT_MISSING"
+      ]
+    },
+    "topic": {
+      "strict": "rejected",
+      "reason": "learner.json INTENT_MISSING 请从已有需求整理 intent，分开课程终点、依赖及本次请求",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": [
+        "INTENT_MISSING"
+      ]
+    },
+    "project": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[0]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[1]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry\",\n    \"code\": \"ENTRY_DECISION\",\n    \"message\": \"用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤\"\n  }\n]",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": [
+        "ENTRY_CAPABILITY",
+        "ENTRY_CAPABILITY",
+        "ENTRY_DECISION",
+        "PROJECT_SOURCE",
+        "INTENT_MISSING"
+      ]
+    },
+    "hidden": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[0]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[1]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry\",\n    \"code\": \"ENTRY_DECISION\",\n    \"message\": \"用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.orientation.place\",\n    \"code\": \"PLAN_STATIC\",\n    \"message\": \"正文证据请放到初始可见的正文，检查本节点和父级的隐藏、弹窗与折叠状态\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.orientation.place\",\n    \"code\": \"ENTRY_BODY\",\n    \"message\": \"起点依据须指向首课正文里的可见讲解：#place\"\n  }\n]",
+      "compatibility": "rejected"
+    },
+    "two": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[0]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.stages[1]\",\n    \"code\": \"ENTRY_CAPABILITY\",\n    \"message\": \"capability 请写本阶段结束后能独立作出的判断或操作\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry\",\n    \"code\": \"ENTRY_DECISION\",\n    \"message\": \"用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤\"\n  }\n]",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share",
+          "apply"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": [
+        "ENTRY_CAPABILITY",
+        "ENTRY_CAPABILITY",
+        "ENTRY_DECISION",
+        "INTENT_MISSING"
+      ]
+    }
+  },
+  "latest-adapted": {
+    "normal": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": []
+    },
+    "empty": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": []
+    },
+    "topic": {
+      "strict": "rejected",
+      "reason": "learner.json ENTRY_SCOPE 多项相依能力用 path，单个独立问题用 topic，请对照使命和路线",
+      "compatibility": "rejected"
+    },
+    "project": {
+      "strict": "rejected",
+      "reason": "learner.json PROJECT_SOURCE project_request 请核对选择原文、来源位置、适用范围及最新选择",
+      "compatibility": "rejected"
+    },
+    "hidden": {
+      "strict": "rejected",
+      "reason": "[\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.orientation.place\",\n    \"code\": \"PLAN_STATIC\",\n    \"message\": \"正文证据请放到初始可见的正文，检查本节点和父级的隐藏、弹窗与折叠状态\"\n  },\n  {\n    \"file\": \"lesson-plans/0001-scale-a-recipe.json\",\n    \"line\": 1,\n    \"location\": \"$.course_entry.orientation.place\",\n    \"code\": \"ENTRY_BODY\",\n    \"message\": \"起点依据须指向首课正文里的可见讲解：#place\"\n  }\n]",
+      "compatibility": "rejected"
+    },
+    "two": {
+      "strict": "pass",
+      "semantic": "not_performed",
+      "progress": {
+        "covered_stages": [
+          "share",
+          "apply"
+        ],
+        "learner_evidence": "not_assessed"
+      },
+      "warnings": []
+    }
+  }
+}

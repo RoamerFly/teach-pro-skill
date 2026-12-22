@@ -1,0 +1,111 @@
+<section id="two-pours">
+<h2>两次都取一份，为什么份量不同？</h2>
+<p id="milk">烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。</p>
+<p id="cup">我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。</p>
+<p id="relationship">量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。</p>
+<p id="route">今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。</p>
+<figure class="visual-figure" id="portions">
+<svg viewBox="0 0 504 147" width="100%" role="img" aria-label="同样长的两条都代表一杯。揉面取两等份中的一份，到中点。调馅取三等份中的一份，终点在中点左边。">
+<defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="var(--ink-alternate)" stroke-width="3"/></pattern></defs>
+<g fill="currentColor" font-size="17" text-anchor="middle">
+<text x="86" y="24">空杯</text><text x="446" y="24">1 杯</text>
+<text x="43" y="60">揉面</text><text x="43" y="117">调馅</text>
+</g>
+<rect x="86" y="38" width="180" height="32" fill="var(--accent)" fill-opacity=".34"/>
+<rect x="86" y="95" width="120" height="32" fill="url(#stripe)" fill-opacity=".72"/>
+<path d="M86 38H446V70H86Z M266 38V70 M86 95H446V127H86Z M206 95V127 M326 95V127" stroke="currentColor" fill="none" stroke-width="1.5"/>
+<path d="M266 32V77 M206 89V134" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor" font-size="17" font-weight="600"><text x="279" y="60">1/2 杯</text><text x="219" y="117">1/3 杯</text></g>
+</svg>
+<figcaption>从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。</figcaption>
+</figure>
+<p id="pieces">半杯写成 <strong>1/2 杯</strong>，斜线后面的 2 叫<strong>分母</strong>，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫<strong>分子</strong>，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取的量却不同。</p>
+<p id="same-piece">假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯大小不同，只说「共两份」还说不清一共要备多少牛奶。</p>
+<p id="size-change">杯子的大小也得认准。要是调馅改用容量加倍的大杯，大杯的半杯就够装满原来的一杯了。遇到不同大小的杯子，要先把两次用量都换成用同一只杯来量。</p>
+</section>
+
+<section id="sixths">
+<h2>怎样让两段牛奶都正好占满整格？</h2>
+<p id="decision">我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。<strong>我把每个半杯再平分成三格</strong>，一整杯就有 3 + 3 = 6 格。再从头每两格圈一组，正好圈出三组，2 + 2 + 2 = 6。两次用量的终点都能落在格线上。</p>
+<figure class="visual-figure" id="six-grid">
+<svg viewBox="0 0 504 181" width="100%" role="img" aria-label="同一杯改画六格。半杯横跨前三格，三分之一杯横跨前两格。原来的分界线与新增的格线重合。">
+<defs><pattern id="stripe-grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="var(--ink-alternate)" stroke-width="3"/></pattern></defs>
+<g fill="currentColor" font-size="16" text-anchor="middle">
+<text x="86" y="22">0</text><text x="446" y="22">1 杯</text><text x="266" y="22">每格 1/6 杯</text>
+<text x="43" y="59">1/2 杯</text><text x="43" y="125">1/3 杯</text>
+</g>
+<rect x="86" y="36" width="180" height="34" fill="var(--accent)" fill-opacity=".34"/>
+<rect x="86" y="102" width="120" height="34" fill="url(#stripe-grid)" fill-opacity=".44"/>
+<path d="M86 36H446V70H86Z M86 102H446V136H86Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<path d="M146 36V70 M206 36V70 M326 36V70 M386 36V70 M146 102V136 M266 102V136 M386 102V136" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M266 31V75 M206 97V141 M326 97V141" stroke="currentColor" stroke-width="3"/>
+<path d="M86 76v7h180v-7 M86 142v7h120v-7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<g font-size="17" text-anchor="middle" font-weight="700" fill="currentColor">
+<text x="116" y="59">1</text><text x="176" y="59">2</text><text x="236" y="59">3</text>
+<text x="116" y="125">1</text><text x="176" y="125">2</text>
+<text x="356" y="59">3/6 杯</text><text x="356" y="125">2/6 杯</text>
+</g>
+<text x="86" y="171" font-size="15" fill="currentColor">粗线保留原来的分界，虚线分出小格。</text>
+</svg>
+<figcaption>只加刻度。一整杯的宽度和两段牛奶的终点都在原位。</figcaption>
+</figure>
+<p id="rewrite-half">看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 <strong>1/2 杯 = 3/6 杯</strong>。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两格。</p>
+<p id="rewrite-third">再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 <strong>1/3 杯 = 2/6 杯</strong>。把两个分数改写成同一个分母，保持各自的量不变，这一步叫<strong>通分</strong>。这里共同的分母是 6，它告诉我们两次都按六分之一杯来数。</p>
+</section>
+<section id="join-and-compare">
+<h2>一共要备多少，揉面多用多少？</h2>
+<p id="join">算<strong>和</strong>，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = <strong>5/6 杯</strong>。再添一格才满一杯，所以备一杯就够了。</p>
+<figure class="visual-figure" id="sum-gap">
+<svg viewBox="0 0 504 213" width="100%" role="img" aria-label="求和时三格后接两格，一共五格，空一格。求差时将三格和两格左对齐，第三格是揉面多用的一格。">
+<defs><pattern id="stripe-total" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="var(--ink-alternate)" stroke-width="3"/></pattern></defs>
+<g fill="currentColor" font-size="16" text-anchor="middle">
+<text x="176" y="24">揉面 3 格</text><text x="326" y="24">调馅 2 格</text>
+<text x="43" y="58">合起来</text><text x="43" y="124">揉面</text><text x="43" y="163">调馅</text>
+</g>
+<g fill="var(--accent)" fill-opacity=".34">
+<rect x="86" y="36" width="180" height="31"/><rect x="86" y="102" width="180" height="31"/>
+</g>
+<g fill="url(#stripe-total)" fill-opacity=".68">
+<rect x="266" y="36" width="120" height="31"/><rect x="86" y="141" width="120" height="31"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M86 36H446V67H86Z M146 36V67 M206 36V67 M266 36V67 M326 36V67 M386 36V67"/>
+<path d="M86 102H446V133H86Z M146 102V133 M206 102V133 M266 102V133 M326 102V133 M386 102V133"/>
+<path d="M86 141H446V172H86Z M146 141V172 M206 141V172 M266 141V172 M326 141V172 M386 141V172"/>
+<path d="M86 72v7h300v-7 M206 178v7h60v-7"/>
+<path d="M206 98H266V137H206Z" stroke-width="3"/><path d="M206 137V175 M266 137V175" stroke-dasharray="4 4"/>
+</g>
+<g fill="currentColor" font-size="16" text-anchor="middle" font-weight="700">
+<text x="433" y="84">共 5 格</text><text x="236" y="205">多 1 格</text>
+</g>
+</svg>
+<figcaption>上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。</figcaption>
+</figure>
+<p id="gap">算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的<strong>差</strong>是 3/6 杯 − 2/6 杯 = <strong>1/6 杯</strong>。</p>
+<p id="check">加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。</p>
+</section>
+
+<section id="scale">
+<h2>一杯只能分成六格吗？</h2>
+<p id="guide">先看两条实线右端的圆点。它们标着原来两次用量的终点。有按钮时依次切换三格、十二格，没有按钮时按图名依次看这两幅图。观察圆点能不能同时对准下方的竖线。最后回看六格图，看看哪一种刻度数起来更省事。</p>
+<!-- learning-view: markings -->
+<p id="coarse">分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。</p>
+<p id="fine">分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。</p>
+<p id="new-pair">再换一份配方。揉面仍用半杯，调馅只用 1/4 杯。我把每个半杯平分成四格，整杯就有 4 + 4 = 8 格。按两格一组，八格能分成四组，所以 1/4 杯正好是一组。现在 1/2 杯 = 4/8 杯，1/4 杯 = 2/8 杯。合起来 4 + 2 = 6 格，共用 6/8 杯。相差 4 − 2 = 2 格，揉面多用 2/8 杯。若量杯本来就标了四等份，半杯就占两格，1/4 杯占一格。接起来是 3/4 杯，差一格是 1/4 杯。只要两次都能按整格数，就可以选更好数的刻度。</p>
+</section>
+
+<section class="exercise-card" id="yogurt" data-exercise="open" data-homework-title="换一份酸奶配方">
+<h2>换一份酸奶配方</h2>
+<p data-homework-question>用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。</p>
+<div data-homework-response>
+<label for="yogurt-answer">我的分格方法和计算</label>
+<textarea id="yogurt-answer" rows="3" data-save-key="lesson-0001-yogurt"></textarea>
+<details data-homework-feedback><summary>需要一点提示</summary>
+<p>画两条一样长的线。先把每个半杯分成五格，再看整杯能不能平分成五组。</p>
+</details>
+<details data-homework-feedback><summary>核对格数和用量</summary>
+<p>整杯有 5 + 5 = 10 格。和面占五格，淋酱占十格中的一组，五组平分后每组两格。共用 5/10 杯 + 2/10 杯 = <strong>7/10 杯</strong>。和面多用 5/10 杯 − 2/10 杯 = <strong>3/10 杯</strong>。</p>
+<p>若把两次都算成一格，回头看半杯能否只占十格里的第一格。用别的刻度也行，先看两次是否都占整格，再把少的量加上差，应该正好回到半杯。</p>
+</details>
+</div>
+</section>

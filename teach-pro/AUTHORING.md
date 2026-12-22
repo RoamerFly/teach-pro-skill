@@ -9,7 +9,7 @@ python -B -X utf8 scripts/render_planned_course.py "<作者目录>" "<新课程�
 python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 ```
 
-首次长期私教先完成[首次访谈](LEARNER-PROFILE-FORMAT.md#首次访谈)，在构建命令末尾追加 `--coaching`，教学计划用 `mode: long-term`。该选项检查作者目录的 `learner.json`、私教模式和[课程起点](KNOWLEDGE-PLANNING-SPEC.md#整门课的起点)。新建系统精讲加 `--require-entry`。复核课程可给 `scripts/check_course.py` 同样加 `--require-entry`。旧计划缺起点时默认提醒 `ENTRY_MISSING`，仍可使用。其他模式可按需提供同一访谈文件。旧作者材料未附访谈仍可生成，私教模式会提示 `INTAKE_MISSING`。续课直接读写原课程记录。
+首次长期私教先完成[首次访谈](LEARNER-PROFILE-FORMAT.md#首次访谈)，在构建命令末尾追加 `--coaching`，教学计划用 `mode: long-term`。该选项检查作者目录的 `learner.json`、私教模式和[课程起点](KNOWLEDGE-PLANNING-SPEC.md#整门课的起点)。新建系统精讲加 `--require-entry`。复核课程可给 `scripts/check_course.py` 同样加 `--require-entry`。旧计划缺起点时默认提醒 `ENTRY_MISSING`，仍可使用。其他模式可按需提供同一访谈文件。系统精讲没有私人画像时，只需在 `course.json` 写[需求依据](LEARNER-PROFILE-FORMAT.md#从访谈推到首课)。含 `intent` 的普通构建同样检查起点。缺失依据的旧材料可按原命令重建，`compatibility_only` 只供复查，私教缺画像另报 `INTAKE_MISSING`。新建验收以明确入口和首课实读为准。续课直接读写原课程记录。
 
 按可用时间安排讲解、探索和作答。单节总量超过一次可用时间时，拆课或在计划的 `budget` 中加 `"sessions":[{"minutes":15,"stop":"看完示范并核对第一步"},{"minutes":10,"stop":"换条件独立操作"}]`。分段分钟之和等于三项预算之和，每段都在可用时间内，停点用学员能找到的任务命名。核对课页、画像、路线和报告的 `intake.pending`、`session_limit_checked`，保留完整示范和必要练习。
 
@@ -79,6 +79,10 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 
 
 ### 浏览器记录
+
+首课在下方预览命令追加 `--entry`，指定实际正式课 `--page`。课程外的新目录保存 `entry.json` 和 `reading.txt`。前者按锚点列出浏览器版本、桌面与分屏、脚本、明暗主题、打印样式下的实际文字片段、尺寸与可见性。后者是禁用脚本的阅读底稿。实看课页，补上遗漏的图、选项和必要的演示步骤，移除可能混入的反馈。只把核准的阅读材料交给实读者。
+
+退出码 0 表示抽样已观察，1 表示可见性失败，2 是参数错误，3 表示环境待实测，4 请实看变化或遮挡。操作后可见的示范应能在依赖前回看，重要依据另有静态说明。再实际检查键盘、缩放、可访问等价内容和打印分页。检查不自动判定语义。
 
 交付先用现有桌面浏览器打开完整成品，依据实际机制核对初态、一次有意义变化及边界。静态教材重点核对阅读、引用与必要练习。已有 Python Playwright 与浏览器时，可用同一预览命令捕获页面错误和截图，省去临时服务、通用启动脚本及截图逻辑。普通构建只需 Python 标准库。命令支持指定本机 Chromium 系浏览器，默认用 Playwright 已配置的 Chromium。
 

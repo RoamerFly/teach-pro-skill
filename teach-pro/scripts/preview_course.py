@@ -126,6 +126,7 @@ def main():
     parser.add_argument('--browser', help='本机 Chrome/Chromium/Edge 可执行文件，可选')
     parser.add_argument('--width', type=int, default=1280, help='桌面浏览器内容区宽度，默认 1280，左右分屏可用 800')
     parser.add_argument('--height', type=int, default=900, help='桌面浏览器内容区高度，默认 900，左右分屏可用 650')
+    parser.add_argument('--entry', action='store_true', help='离线实测首课锚点，需指定 --page 与 --browser-out')
     parser.add_argument('--steps', type=Path, help='作者操作 JSON，见 AUTHORING.md')
     parser.add_argument('--json', action='store_true', help='输出机器可读报告')
     args = parser.parse_args()
@@ -139,6 +140,8 @@ def main():
             raise ValueError('--width 必须大于零')
         if args.height <= 0:
             raise ValueError('--height 必须大于零')
+        if args.entry and (not args.browser_out or not args.page.startswith("lessons/")):
+            raise ValueError("--entry 请指定 --page lessons/… 和 --browser-out")
         if args.steps and not args.browser_out:
             raise ValueError('--steps 需要 --browser-out')
         result = {
@@ -160,8 +163,13 @@ def main():
             if resolved_output(requested) != output:
                 raise ValueError('截图目录解析结果已变化，请更换目标')
             output.mkdir()
-            result['browser'] = capture(root / args.page, output, args.browser, args.width, operations, args.height)
-            status = {'captured': 0, 'failed': 1, 'unverified': 3}[result['browser']['status']]
+            if args.entry:
+                from readability import audit
+                result['browser'] = audit(root / args.page, output, args.browser, args.width, args.height, operations)
+                (output / 'entry.json').write_text(json.dumps(result['browser'], ensure_ascii=False, indent=2), encoding='utf-8')
+            else:
+                result['browser'] = capture(root / args.page, output, args.browser, args.width, operations, args.height)
+            status = {'captured': 0, 'observed': 0, 'failed': 1, 'unverified': 3, 'review': 4}[result['browser']['status']]
     except (OSError, ValueError) as exc:
         result = {'error': str(exc)}
         status = 2
@@ -173,6 +181,8 @@ def main():
         for page in result['pages']:
             print(f"{page['path']}  ({len(page['instances'])} 个互动或作答实例)")
         print(f"浏览器 {result['browser']['status']}  {result['browser'].get('reason', '')}")
+        if args.entry and args.browser_out:
+            print(args.browser_out / 'entry.json')
         for state in result['browser'].get('captures', []):
             if state['overflow_x_px']:
                 print(f"请核对 {state['viewport_image']}，整页横向溢出 {state['overflow_x_px']} px")

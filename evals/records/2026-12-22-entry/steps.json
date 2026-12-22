@@ -1,0 +1,20 @@
+[
+  {
+    "action": "press",
+    "selector": "#view-markings button:text-is(\"三格\")",
+    "value": "Enter",
+    "observe": "#decision"
+  },
+  {
+    "action": "press",
+    "selector": "#view-markings button:text-is(\"十二格\")",
+    "value": "Enter",
+    "observe": "#decision"
+  },
+  {
+    "action": "press",
+    "selector": "#view-markings button:text-is(\"复位\")",
+    "value": "Enter",
+    "observe": "#decision"
+  }
+]

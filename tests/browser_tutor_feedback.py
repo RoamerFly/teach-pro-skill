@@ -114,7 +114,8 @@ def run(skill, browser_path, out):
         source = Path(temp) / 'author'
         course = Path(temp) / 'course'
         shutil.copytree(skill / 'references/examples/recipe-ratios', source)
-        intake = dict(background='学过除法', purpose='日常配比', outcome='独立换算',
+        intake = dict(background='学过除法', purpose='日常配比',
+                      intent=dict(source='learner', turn='lesson', basis='只想学会独立换算', sequence=['按份数换算']), outcome='独立换算',
                       availability='单次 5 分钟', session_minutes=5, pace='长期跟学',
                       preferences='先看表格', adaptation='先核对单位，再换人数')
         (source / 'learner.json').write_text(json.dumps(intake), encoding='utf8')

@@ -22,7 +22,8 @@ class InterviewTests(unittest.TestCase):
         shutil.copytree(SKILL / 'references/examples/recipe-ratios', self.source)
         self.plan_file = next((self.source / 'lesson-plans').glob('*.json'))
         self.plan = json.loads(self.plan_file.read_text(encoding='utf8'))
-        self.learner = dict(background='学过除法', purpose='私有用途', outcome='独立换算',
+        self.learner = dict(background='学过除法', purpose='私有用途',
+                            intent=dict(source='learner', turn='lesson', basis='只想学会独立换算', sequence=['按份数换算']), outcome='独立换算',
                             availability='每次 10 分钟', session_minutes=10, pace='长期跟学',
                             preferences='喜欢看图', adaptation='先按杯数对照，再换人数复核')
 
@@ -52,6 +53,7 @@ class InterviewTests(unittest.TestCase):
     def path_course(self):
         self.learner.update(purpose='为餐饮求职准备', preferences='先看图解和完整示范',
                             foundations=dict(domain='没有学过配比', support='会用电子表格', level='new'))
+        self.learner['intent'].update(basis='从平均分开始，进而独立调整配方', sequence=['均分', '调整配方'])
         body = next((self.source / 'bodies').glob('*.html'))
         body.write_text('<p id="object">两个人分一壶茶，怎样让每个人都喝到相同的量？</p>'
                         '<p id="relation">同一壶茶分给越多人，每人分到的就越少。</p>'
@@ -60,9 +62,9 @@ class InterviewTests(unittest.TestCase):
         self.plan['stage_id'] = 'share'
         self.plan['course_entry'] = entry = dict(
             scope='path', level='new', approach='systematic',
-            stages=[dict(id='share', title='均分与换算', requires=[]),
-                    dict(id='apply', title='调整配方', requires=['share'])],
-            orientation=dict(object='#object', relationship='#relation', place='#place'),
+            stages=[dict(id='share', title='均分与换算', capability='求每份用量', requires=[]),
+                    dict(id='apply', title='调整配方', capability='核对换算后的用量', requires=['share'])],
+            first_decision='#per-cup', orientation=dict(object='#object', relationship='#relation', place='#place'),
             bridges=[dict(concept_id='unit', anchor='#object')])
         return entry
 
@@ -71,6 +73,9 @@ class InterviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ENTRY_MISSING'):
             self.build()
         self.assertFalse(self.target.exists())
+        with self.assertRaisesRegex(ValueError, 'ENTRY_MISSING'):
+            render_with_report(self.source, self.target)
+        (self.source / 'learner.json').unlink()  # Old author input with no intake.
         report = render_with_report(self.source, self.target)[1]
         self.assertIn('ENTRY_MISSING', [w['code'] for w in report['plan_warnings']])
         self.assertIn('ENTRY_MISSING', [i['code'] for i in check_course(self.target, require_entry=True)['issues']])
@@ -91,7 +96,7 @@ class InterviewTests(unittest.TestCase):
         del entry['orientation']
         with self.assertRaisesRegex(ValueError, 'project_request'):
             self.build()
-        self.learner['project_request'] = '我想围绕开一家小店来学'
+        self.learner['project_request'] = [dict(source='learner', at='访谈第二轮', scope='course', choice='project', summary='我想围绕开一家小店来学')]
         self.build()
 
     def test_domain_level_cannot_be_upgraded_by_tool_fluency(self):
@@ -114,7 +119,7 @@ class InterviewTests(unittest.TestCase):
 
     def test_cannot_jump_over_an_intermediate_stage(self):
         entry = self.path_course()
-        entry['stages'].append(dict(id='shop', title='独立定价', requires=['apply']))
+        entry['stages'].append(dict(id='shop', title='独立定价', capability='独立确定售价', requires=['apply']))
         manifest = self.source / 'course.json'
         data = json.loads(manifest.read_text(encoding='utf8'))
         first = data['lessons'][0]['id']

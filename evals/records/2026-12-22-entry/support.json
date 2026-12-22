@@ -1,0 +1,115 @@
+{
+  "甲": {
+    "dependencies": [
+      {
+        "id": "division",
+        "evidence_indices": [
+          0
+        ],
+        "state": "unknown",
+        "support": "简短衔接，保留待验证"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  },
+  "乙": {
+    "dependencies": [
+      {
+        "id": "division",
+        "evidence_indices": [
+          0
+        ],
+        "state": "guided",
+        "support": "先示范，再换条件让学员试一次"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  },
+  "丙": {
+    "dependencies": [
+      {
+        "id": "division",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "state": "ready",
+        "support": "减少重复讲解，衔接下一步"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  },
+  "丁": {
+    "dependencies": [
+      {
+        "id": "division",
+        "evidence_indices": [
+          0
+        ],
+        "state": "ready",
+        "support": "减少重复讲解，衔接下一步"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  },
+  "戊": {
+    "dependencies": [
+      {
+        "id": "listen",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "state": "sample",
+        "support": "换一个情境轻量复核"
+      },
+      {
+        "id": "speak",
+        "evidence_indices": [],
+        "state": "unknown",
+        "support": "简短衔接，保留待验证"
+      },
+      {
+        "id": "price",
+        "evidence_indices": [],
+        "state": "unknown",
+        "support": "简短衔接，保留待验证"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  },
+  "己": {
+    "dependencies": [
+      {
+        "id": "listen",
+        "evidence_indices": [],
+        "state": "unknown",
+        "support": "简短衔接，保留待验证"
+      },
+      {
+        "id": "speak",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "state": "ready",
+        "support": "减少重复讲解，衔接下一步"
+      },
+      {
+        "id": "price",
+        "evidence_indices": [
+          2
+        ],
+        "state": "guided",
+        "support": "先示范，再换条件让学员试一次"
+      }
+    ],
+    "scope": "当前任务",
+    "next": "依赖分别处理，其余内容继续"
+  }
+}

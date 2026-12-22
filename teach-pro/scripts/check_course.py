@@ -487,7 +487,7 @@ def check_course(root, strict_plans=False, strict_exercises=False, require_entry
             'teaching_plan': plan_report,
             'plan_warnings': plan_report['warnings'],
             'semantic_review': 'not_performed',
-            'limits': '结构检查覆盖课程文件、链接结构和教学计划。学员能力、概念、外链、播放和模型连接分别实测。检查器不读取答案、聊天或密钥配置。'}
+            'limits': '教学内容待复核，学员能力待独立表现支持。结构检查覆盖课程文件、链接结构和教学计划。学员能力、概念、外链、播放和模型连接分别实测。检查器不读取答案、聊天或密钥配置。'}
 
 
 def main():

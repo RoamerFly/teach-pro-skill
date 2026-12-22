@@ -1,0 +1,1414 @@
+{
+  "page": "lessons/0001-milk.html",
+  "status": "observed",
+  "environments": [
+    {
+      "name": "static",
+      "width": 1440,
+      "height": 900,
+      "script": false,
+      "theme": "light",
+      "anchors": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            992,
+            341
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            992,
+            95
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            992,
+            471
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。 我的分格方法和计算",
+          "status": "visible",
+          "box": [
+            992,
+            486
+          ],
+          "text_digest": "94741910c54caf2c765505c797cd48097f81a297ff98126c5b0d99409aad95c2"
+        }
+      ]
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "script": true,
+      "theme": "light",
+      "anchors": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            992,
+            341
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            992,
+            95
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            992,
+            471
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。",
+          "status": "visible",
+          "box": [
+            992,
+            240
+          ],
+          "text_digest": "10a66c8416122dcf9d9a3092f742f1ffb8b912ae00d6cc6f3a283403bdef2ad4"
+        }
+      ],
+      "steps": [
+        true,
+        true,
+        true
+      ],
+      "after_steps": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            992,
+            341
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            992,
+            95
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            992,
+            471
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。",
+          "status": "visible",
+          "box": [
+            992,
+            240
+          ],
+          "text_digest": "10a66c8416122dcf9d9a3092f742f1ffb8b912ae00d6cc6f3a283403bdef2ad4"
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "width": 800,
+      "height": 650,
+      "script": true,
+      "theme": "dark",
+      "anchors": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            727,
+            263
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            727,
+            358
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。",
+          "status": "visible",
+          "box": [
+            727,
+            229
+          ],
+          "text_digest": "10a66c8416122dcf9d9a3092f742f1ffb8b912ae00d6cc6f3a283403bdef2ad4"
+        }
+      ],
+      "steps": [
+        true,
+        true,
+        true
+      ],
+      "after_steps": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            727,
+            263
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            727,
+            86
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            727,
+            358
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            727,
+            58
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。",
+          "status": "visible",
+          "box": [
+            727,
+            229
+          ],
+          "text_digest": "10a66c8416122dcf9d9a3092f742f1ffb8b912ae00d6cc6f3a283403bdef2ad4"
+        }
+      ]
+    },
+    {
+      "name": "print",
+      "width": 1440,
+      "height": 900,
+      "script": false,
+      "theme": "light",
+      "anchors": [
+        {
+          "id": "milk",
+          "roles": [
+            "object"
+          ],
+          "text": "烤一盘小面包，揉面用半杯牛奶，调馅用三分之一杯。买牛奶得把两次用量合起来，想知道揉面多用了多少，就要把两次用量摆在一起比。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "a882d1f6bbd8f0268b28460fb6c9a867545ff6ea4766330c6acefa1f55bf3a6f"
+        },
+        {
+          "id": "cup",
+          "roles": [
+            "bridge"
+          ],
+          "text": "我用同一只量杯，两次都把标着「1 杯」的刻度当作一整杯。画在纸上，用一整条的长度代表一杯的容量，左端是空杯，右端是满杯。半杯正好到中点。把同样长的一条平均分成三段，第一段的尽头就是三分之一杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "5c4b971a2f0605e1a21b2b1483ad2ef2dfb2fcc48673b1643227e327d4bd0819"
+        },
+        {
+          "id": "relationship",
+          "roles": [
+            "relationship"
+          ],
+          "text": "量杯上的分数告诉我们两件事，一杯平均分成几份，实际取了其中几份。半杯和三分之一杯虽然各取一份，两段的长度却不同。要把它们放在一起数，得先找一样大的小份。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2224b1c56b5650f7b20e2130d92ccf621132688dd6af4108b0661074aa22d868"
+        },
+        {
+          "id": "route",
+          "roles": [
+            "place"
+          ],
+          "text": "今天先看图，学会把两段都量成同样大小的格子。接下来会练习离开图给分数换刻度，先算几次合起来有多少，再算相差或还缺多少。最后拿一张新配方，自己列式和验算。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "27848869267bda9910db0e93b1fff1d83260123f139596cc2f5ceac5591cac04"
+        },
+        {
+          "id": "portions",
+          "roles": [
+            "example"
+          ],
+          "text": "空杯 1 杯 揉面 调馅 1/2 杯 1/3 杯 从左端看涂过的长度。上面的半杯比下面的三分之一杯长，右边的空白是这一杯里还没用到的部分。",
+          "status": "visible",
+          "box": [
+            992,
+            341
+          ],
+          "text_digest": "f2445f1a01f7d1d35043692b006261109f80388562ed331a43cb92810b15ebb0"
+        },
+        {
+          "id": "pieces",
+          "roles": [
+            "concept"
+          ],
+          "text": "半杯写成 1/2 杯 ，斜线后面的 2 叫 分母 ，表示一杯平分成两份，决定每份多大。斜线前面的 1 叫 分子 ，表示取了一份。换成 1/3 杯，一杯要平分成三份，每一份就小些。两次的分子都是 1，取",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "b62982ce5b8779d555cdc011dc19fa38fc20d3d93c5aeda79170bb2671e288a4"
+        },
+        {
+          "id": "same-piece",
+          "roles": [
+            "example"
+          ],
+          "text": "假如揉面也只用 1/3 杯，两次就都取三分之一杯。两段同样长，接起来共两份，所以 1/3 杯 + 1/3 杯 = 2/3 杯。分母还是 3，因为这样的三份刚好装满一杯。回到揉面和调馅，半杯和三分之一杯",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "8437fba86bcf0c28ce25bfdbf198afe530538f6606001ae3710ddbcfff6e9575"
+        },
+        {
+          "id": "decision",
+          "roles": [
+            "concept",
+            "decision",
+            "example"
+          ],
+          "text": "我先在两条上试着画同样的刻度。要让半杯正好占整格，就得能把所有格子平分成两组。要让三分之一杯也占整格，还得能平分成三组。 我把每个半杯再平分成三格 ，一整杯就有 3 + 3 = 6 格。再从头每两格圈",
+          "status": "visible",
+          "box": [
+            992,
+            95
+          ],
+          "text_digest": "221a9d1002fae00b372e458a9418013be498d31bf0d1add48e71128201984f00"
+        },
+        {
+          "id": "rewrite-half",
+          "roles": [
+            "example"
+          ],
+          "text": "看上排。把整杯平分成六格，每格是 1/6 杯。半杯从左端数到第一条粗线，恰好取了三格，所以 1/2 杯 = 3/6 杯 。如果只把分母 2 改成 6，却还写 1/6 杯，涂到第一格就停了，离半杯还差两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "088eb2a4837ccf85d3ae54966ce9879c15d327e97a405c34a70b077352902a67"
+        },
+        {
+          "id": "rewrite-third",
+          "roles": [
+            "example"
+          ],
+          "text": "再看下排。把整杯的六格分成三组，每组两格。调馅取第一组，只有两格，所以 1/3 杯 = 2/6 杯 。把两个分数改写成同一个分母，保持各自的量不变，这一步叫 通分 。这里共同的分母是 6，它告诉我们两",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "2aeffc523cd1339b3501597affc2ec4f88876ed5c86ce5ba558e4b96a47c5cdb"
+        },
+        {
+          "id": "join",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算 和 ，就是求总量。我先画出揉面的三格，把调馅的两格接在第三格后面。两段不能重叠，重叠就漏算了用过的牛奶。3 + 2 = 5，共五格。写成分数， 3/6 杯 + 2/6 杯 = 5/6 杯 。再添一",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "d20aabaf4b27fa242c5c572ee6c2b4929ed11e5a22b3817a8b231ed71a34b80b"
+        },
+        {
+          "id": "sum-gap",
+          "roles": [
+            "example"
+          ],
+          "text": "揉面 3 格 调馅 2 格 合起来 揉面 调馅 共 5 格 多 1 格 上图把两段首尾接起来。下图让两段从左端出发，粗框圈出揉面多用的那格。",
+          "status": "visible",
+          "box": [
+            992,
+            471
+          ],
+          "text_digest": "108f89c4e346af28e35471b167be91e7ee851481524b3982672e18228eb7c64e"
+        },
+        {
+          "id": "gap",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "算两次相差多少，先看谁用得多。揉面用了三格，比调馅的两格多。把同样多的前两格一一配对，揉面单独多出第三格，3 − 2 = 1。用多的量减去少的量，得到的 差 是 3/6 杯 − 2/6 杯 = 1/6",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "abe2642fb13869b9d6994f6f9fcd0f3ab57fcf860a34abbe5e79b9682b55d459"
+        },
+        {
+          "id": "check",
+          "roles": [
+            "example"
+          ],
+          "text": "加减时改的是格数，每格仍是 1/6 杯，所以两个结果的分母都保留 6。再把调馅的两格和多出的一格接起来，2/6 杯 + 1/6 杯 = 3/6 杯，正好回到揉面用的半杯。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "db3ad476cef5316cec55288372966ce0104c517020adde9be9a6eed3deb5df8e"
+        },
+        {
+          "id": "coarse",
+          "roles": [
+            "concept",
+            "example"
+          ],
+          "text": "分成三格时，三分之一杯正好占一格，半杯的圆点却落在第二格中间。只照顾其中一次用量，就会碰上数不出整格的情形。画刻度时，要让两次用量都正好占整格。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "552518281da8795c5d7c9be7fff36e9cf8092f4d35f567d00d38fdc1d98d70a1"
+        },
+        {
+          "id": "fine",
+          "roles": [
+            "example"
+          ],
+          "text": "分成十二格也行。把原来的每格一分为二，半杯的三格变成六格，三分之一杯的两格变成四格。接起来是 10/12 杯，对齐后相差 2/12 杯。每两小格拼回原来的一格，就又看到了五格的总量和一格的差距。",
+          "status": "visible",
+          "box": [
+            992,
+            63
+          ],
+          "text_digest": "f8594ac7883b3b3d25b8d04fa80f3f38d1e6e05a78f4a256ee337ca337aca4b7"
+        },
+        {
+          "id": "yogurt",
+          "roles": [
+            "question"
+          ],
+          "text": "换一份酸奶配方 用同一只量杯，和面取 1/2 杯酸奶，做淋酱取 1/5 杯。把一杯分成多少格，两次各占几格？用格数说明一共要备多少杯酸奶，和面比做淋酱多用多少杯。 我的分格方法和计算",
+          "status": "visible",
+          "box": [
+            992,
+            401
+          ],
+          "text_digest": "94741910c54caf2c765505c797cd48097f81a297ff98126c5b0d99409aad95c2"
+        }
+      ]
+    }
+  ],
+  "sha256": "b1fa9d2c0acdff8c5d3e3d1789f0601c4b3f011785e73af128606cf27a4d9622",
+  "version": "159.0.8154.113"
+}

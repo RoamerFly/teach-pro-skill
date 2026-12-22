@@ -20,6 +20,7 @@
   "background": "能跟着例子做，换条件时拿不准",
   "purpose": "解决日常配比问题",
   "outcome": "独立换算不同人数的用量并解释理由",
+  "intent": {"source":"learner","basis":"只学独立换算份量","turn":"lesson","sequence":["按份换算"]},
   "availability": "每天一次，每次最多 20 分钟",
   "session_minutes": 20,
   "pace": "长期跟学，没有截止日期",
@@ -32,9 +33,38 @@
 
 ## 从访谈推到首课
 
-仅跨阶段学习（`path`）在 `learner.json` 增加 `"foundations":{"domain":"初学和声，能听出旋律重复","support":"会用录音软件，读谱待确认","level":"new"}`。由现有回答归纳，无需增加固定问卷。`level` 表示目标领域起点，信息不足时按新手安排可跳过的铺垫，把未知项留待验证。自述和工具经验只用于选择解释方式或调整节奏。跳过具体先修要有对应的表现证据。
+复用六项回答。把学员表达与教师归纳分开。跨阶段时用下列片段替换对应的单题范围，按实际需求同步目标，合并到 `learner.json`，无私人画像的系统精讲把 `intent` 与必要的组织选择放入作者的 `course.json`。内容留在本地使命、画像和路线，公开课页与计划用去标识材料。
 
-明确选择围绕项目学习时，加 `"project_request":"希望从录制自己的第一首歌开始，边做边学"`。求职、结业作品和喜欢先看演示都可以配合系统学习。`adaptation` 写清从哪件熟悉的事引入，先解释哪个陌生点，何时再用到最终任务。
+```json
+{
+  "intent": {
+    "source":"learner", "basis":"先学会换算，最后能按不同人数独立调整菜单",
+    "turn":"lesson", "sequence":["换算份量","组合整份菜单"]
+  },
+  "foundations": {
+    "domain":"初次安排菜单", "support":"会用表格", "level":"new",
+    "areas":[{"name":"按份换算","source":"自述","status":"能跟做，独立换算待核"}]
+  }
+}
+```
+
+- `basis` 忠实概括学员要求和目标终点，`source` 为 `learner` 自述或 `context` 已确认上下文。未知或明确跳过用 `unknown` / `skipped`，说明待核之处，先给容易调整的示范。`turn` 是本轮 `lesson`、`course`、`question` 或 `practice`。时间短、只出一页都保留整门范围。
+- `sequence` 是教师从目标倒推的相依能力，按学习顺序列出。独立单题只列一项，对应 `topic`。多阶段至少两项，对应 `path`。例如只学一次换算可写 `"sequence":["按份换算"]`。实读时逐项从原需求找依据，对照使命与各阶段，重点看是否漏掉整条能力分支。相互矛盾先回读原需求，只有影响方向且仍有歧义时才补问。
+- 私教 `path` 另填 `foundations`，按目标领域定 `level`。`areas` 按需拆分先修、工具及目标能力并标来源和待确认处。`adaptation` 记下哪些信息改变讲法。单个问题可只写 `intent`。
+
+### 组织方式
+
+默认按依赖推进。将案例换成同类对象后，顺序依然成立时，案例通常承担示范。明确要求以交付作品决定进度时才选项目。将学员的主动选择按时间追加，例如
+
+```json
+{"project_request":[
+  {"at":"访谈第2轮","source":"learner","scope":"course","choice":"project","summary":"请围绕编完一本家宴菜单带我学，每回做一部分"},
+  {"at":"续课第3轮","source":"submitted","scope":"course","choice":"systematic","summary":"改回按知识顺序"},
+  {"at":"续课第4轮","source":"learner","scope":"menu","choice":"project","summary":"这阶段跟做一页菜单"}
+]}
+```
+
+`at` 定位对话或已提交选项。`source` 只接收学员自由表达 `learner` 和已提交选项 `submitted`。`summary` 保留最短引述或忠实摘要。最新 `course` 决定首课计划的全程 `approach`，并重置之前的局部例外。后续按阶段 ID 的选择只在该阶段有效，临时跟做写清恢复位置。自然语言和实际选项含义由教师核对。目的、期末作品、示范偏好、默认值与教师建议分别记入相应栏目。历史原话缺失时保留未知并按依赖教学。一次性实践请求直接带做。
 
 ## 持续维护
 

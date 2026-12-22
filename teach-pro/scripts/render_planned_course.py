@@ -15,7 +15,7 @@ from portable_course import TARGETS, attach
 from launchers import FILES, host_system
 from learning_views import compile_views
 from local_components import assemble
-from learner_profile import interview, learning_files
+from learner_profile import interview, learning_files, check_intent
 import shutil
 
 
@@ -175,13 +175,24 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
         for name, text in [('ENTRY-ASSESSMENT','本教程可直接开始，未收集入门作答。'), ('GLOSSARY','暂无已验证的术语掌握记录。'),
                            ('RESOURCES','各课使用的来源及锚点见教学计划。')]:
             write(course / (name+'.md'), text+'\n')
+        strict_start = coaching or require_entry or 'intent' in (learner if learner is not None else manifest)
         result = check_course(course, strict_plans=True, strict_exercises=True,
-                              require_entry=coaching or require_entry)
+                              require_entry=strict_start)
         if result['issues']:
             raise ValueError(json.dumps(result['issues'], ensure_ascii=False, indent=2))
         long_term = any(plan['mode'] == 'long-term' for plan in plans)
         if coaching and plans[0]['mode'] != 'long-term':
             raise ValueError('--coaching 要求教学计划标明 long-term')
+        if strict_start and long_term and learner is None:
+            raise ValueError('长期私教请使用 --coaching 并提供 learner.json，系统精讲请用 systematic')
+        alerts = check_intent(manifest, plans, learner, strict_start)
+        result['plan_warnings'].extend(alerts)
+        result['entry_review'] = {
+            'structure': 'passed', 'mode': plans[0]['mode'], 'formal_pages': len(plans),
+            'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'recorded')
+                     if strict_start else 'compatibility_only',
+            'teaching': 'not_performed', 'learner_evidence': 'not_assessed',
+            'next': '结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'}
         files, pending = learning_files(manifest, plans, learner)
         for name, text in files.items():
             write(course / (name + '.md'), text)
@@ -213,8 +224,9 @@ if __name__ == '__main__':
         course, report = render_with_report(args.source, args.output, runtime=args.runtime, cache=args.runtime_cache,
                                             coaching=args.coaching, require_entry=args.require_entry)
         if not args.json:
+            print(report['entry_review']['next'], file=sys.stderr)
             for warning in report['plan_warnings']:
-                if warning['code'] in ('PLAN_DEPTH_REVIEW', 'INTAKE_MISSING', 'ENTRY_MISSING'):
+                if warning['code'].startswith(('PLAN_DEPTH_', 'INTAKE_', 'ENTRY_', 'INTENT_', 'PROJECT_')):
                     print(f"{warning['file']} {warning['code']} {warning['message']}", file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else course)
     except (OSError, ValueError, KeyError, TypeError) as error:

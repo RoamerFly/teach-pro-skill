@@ -1,0 +1,215 @@
+{
+  "source": "4f5524ce090d571408b8136837aa419b052a6786",
+  "date": "2026-12-22 UTC+8",
+  "raw_sha256_before_markdown_formatting": {
+    "base/answer.md": "82cfb788c52d2a9e6ccbcda9ce3c313bc8ca7ff76c093f2465eac49ce569444e",
+    "after/answer.md": "4557daf8a5324a8a117eecc81c28a738806715662ae1ae65a25185ed2c67ec99",
+    "reader/first.md": "5fbda25321a9ea32be8220caffb593d35d11e0282ea5ad1ac9d44175ef52b417",
+    "reader/second.md": "14e037a8158e5f99d36874b0585fea2027e3ccc2b45b548e8839975cc64a9f17",
+    "classroom/request.md": "0ba772b205da4701cef20c4dcc315ba961d1d965d4e7c2351c83a1ee64820c76"
+  },
+  "diff_after_blind_freeze": {
+    "scripts\\learner_profile.py": {
+      "before": "f0c33226805a6491e6e6530caec0f50b50506b9b835ebe52ee017d5ffb3d57b4",
+      "after": "00e8848d946a9774ca3162e290f3c1cf0b9c7b31761b036f4877e88bd1ba85f3"
+    },
+    "scripts\\readability.py": {
+      "before": "5fe4c3707847b067dc6c65651fff79cf27bc5eaf549c027a47017fb678f6c13d",
+      "after": "c0889dd6b3bb2c3b1bbcc578bc9e537113a2e9015880d74306685600bf92d820"
+    }
+  },
+  "first_course_builds": [
+    {
+      "exit": 2,
+      "issue": "ENTRY_ORDER"
+    },
+    {
+      "exit": 0,
+      "issue": "PLAN_DEPTH_REVIEW"
+    },
+    {
+      "exit": 0,
+      "issue": null
+    }
+  ],
+  "structure": {
+    "cli": {
+      "structurally_valid": true,
+      "pages_checked": 3,
+      "issues": [],
+      "visual_warnings": [],
+      "plan_warnings": [],
+      "semantic_review": "not_performed",
+      "entry_review": {
+        "structure": "passed",
+        "mode": "long-term",
+        "formal_pages": 1,
+        "scope": "recorded",
+        "teaching": "not_performed",
+        "learner_evidence": "not_assessed",
+        "next": "结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。"
+      }
+    },
+    "cli-map": {
+      "structurally_valid": true,
+      "pages_checked": 3,
+      "issues": [],
+      "visual_warnings": [],
+      "plan_warnings": [],
+      "semantic_review": "not_performed",
+      "entry_review": {
+        "structure": "passed",
+        "mode": "systematic",
+        "formal_pages": 1,
+        "scope": "recorded",
+        "teaching": "not_performed",
+        "learner_evidence": "not_assessed",
+        "next": "结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。"
+      }
+    },
+    "strict": {
+      "structurally_valid": true,
+      "pages_checked": 3,
+      "issues": [],
+      "visual_warnings": [],
+      "plan_warnings": [],
+      "semantic_review": "not_performed"
+    },
+    "legacy": {
+      "structurally_valid": true,
+      "pages_checked": 7,
+      "issues": [],
+      "visual_warnings": [
+        {
+          "file": "lessons/0001-mean-and-median.html",
+          "line": 69,
+          "code": "SVG_TEXT_SCALE",
+          "message": "宽 SVG 包含文字但未使用宽图容器；请在桌面分屏和浏览器放大时检查字号，必要时用 visual-figure--wide 与 --diagram-min-width 保持图内滚动。"
+        },
+        {
+          "file": "lessons/0001-mean-and-median.html",
+          "line": 91,
+          "code": "SVG_TEXT_SCALE",
+          "message": "宽 SVG 包含文字但未使用宽图容器；请在桌面分屏和浏览器放大时检查字号，必要时用 visual-figure--wide 与 --diagram-min-width 保持图内滚动。"
+        },
+        {
+          "file": "lessons/0002-gradient-descent.html",
+          "line": 91,
+          "code": "SVG_TEXT_SCALE",
+          "message": "宽 SVG 包含文字但未使用宽图容器；请在桌面分屏和浏览器放大时检查字号，必要时用 visual-figure--wide 与 --diagram-min-width 保持图内滚动。"
+        }
+      ],
+      "plan_warnings": [
+        {
+          "file": "lessons/0001-mean-and-median.html",
+          "line": 1,
+          "location": "main",
+          "code": "PLAN_MISSING",
+          "message": "新课须先建立 lesson-plans/0001-mean-and-median.json；旧课可继续使用，补计划后再做语义审查"
+        },
+        {
+          "file": "lessons/0002-gradient-descent.html",
+          "line": 1,
+          "location": "main",
+          "code": "PLAN_MISSING",
+          "message": "新课须先建立 lesson-plans/0002-gradient-descent.json；旧课可继续使用，补计划后再做语义审查"
+        },
+        {
+          "file": "lessons/0003-binary-search.html",
+          "line": 1,
+          "location": "main",
+          "code": "PLAN_MISSING",
+          "message": "新课须先建立 lesson-plans/0003-binary-search.json；旧课可继续使用，补计划后再做语义审查"
+        },
+        {
+          "file": "lessons/0004-reading-evidence.html",
+          "line": 1,
+          "location": "main",
+          "code": "PLAN_MISSING",
+          "message": "新课须先建立 lesson-plans/0004-reading-evidence.json；旧课可继续使用，补计划后再做语义审查"
+        }
+      ],
+      "semantic_review": "not_performed"
+    }
+  },
+  "final_page_sha256": "b1fa9d2c0acdff8c5d3e3d1789f0601c4b3f011785e73af128606cf27a4d9622",
+  "logs": {
+    "full": [
+      "----------------------------------------------------------------------",
+      "Ran 283 tests in 34.315s",
+      "",
+      "OK (skipped=10)"
+    ],
+    "limits": [
+      "----------------------------------------------------------------------",
+      "Ran 40 tests in 2.252s",
+      "",
+      "OK"
+    ],
+    "intake2": [
+      "----------------------------------------------------------------------",
+      "Ran 16 tests in 3.945s",
+      "",
+      "OK"
+    ],
+    "node": [
+      "ℹ tests 50",
+      "ℹ suites 0",
+      "ℹ pass 50",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 394.6665"
+    ],
+    "pkg": [
+      "----------------------------------------------------------------------",
+      "Ran 8 tests in 5.962s",
+      "",
+      "OK"
+    ],
+    "tutor": [
+      "light PASS 159.0.8154.113",
+      "dark PASS 159.0.8154.113"
+    ],
+    "states": [
+      "PASS light 159.0.8154.113",
+      "PASS dark 159.0.8154.113"
+    ],
+    "hw": [
+      "{\"passed\":true,\"layouts\":[{\"width\":1440,\"theme\":\"light\"},{\"width\":1440,\"theme\":\"dark\"},{\"width\":1024,\"theme\":\"light\"},{\"width\":1024,\"theme\":\"dark\"},{\"width\":800,\"theme\":\"light\"},{\"width\":800,\"theme\":\"dark\"}],\"mockCalls\":1,\"errors\":[],\"failedRequests\":[],\"externalRequests\":[]}"
+    ]
+  },
+  "skipped": [
+    "test_changed_destination_cannot_restore_key",
+    "test_corrupt_item_does_not_restore",
+    "test_disconnect_stays_off_then_blank_key_reenable",
+    "test_failed_delete_still_disconnects",
+    "test_forget_deletes_native_item_and_session",
+    "test_malformed_saved_kind_keeps_service_available",
+    "test_native_roundtrip_restart_no_provider_call_or_key_in_status",
+    "test_omitted_preference_defaults_to_device_storage",
+    "test_session_mode_removes_saved_secret",
+    "test_refuses_protected_parent_link_and_dangling_target_link"
+  ],
+  "pdf_text": {
+    "0-800.pdf": {
+      "pages": 6,
+      "offsets_no_spaces": {
+        "牛奶": 12,
+        "刻度": 43,
+        "三格": 822,
+        "酸奶": 2149
+      }
+    },
+    "0-1440.pdf": {
+      "pages": 6,
+      "offsets_no_spaces": {
+        "牛奶": 12,
+        "刻度": 43,
+        "三格": 822,
+        "酸奶": 2149
+      }
+    }
+  }
+}

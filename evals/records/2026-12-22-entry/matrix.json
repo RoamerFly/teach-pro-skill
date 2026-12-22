@@ -1,0 +1,185 @@
+{
+  "browser": "159.0.8154.113",
+  "cases": [
+    {
+      "case": "normal",
+      "width": 800,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    },
+    {
+      "case": "direct",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": [
+        "ENTRY_BODY",
+        "PLAN_STATIC"
+      ]
+    },
+    {
+      "case": "ancestor",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": [
+        "ENTRY_BODY",
+        "PLAN_STATIC"
+      ]
+    },
+    {
+      "case": "external",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": []
+    },
+    {
+      "case": "transparent",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": [
+        "ENTRY_BODY",
+        "PLAN_STATIC"
+      ]
+    },
+    {
+      "case": "zero",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "clipped",
+      "structural": []
+    },
+    {
+      "case": "overlay",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "covered",
+      "structural": []
+    },
+    {
+      "case": "responsive",
+      "width": 1440,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    },
+    {
+      "case": "responsive",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": []
+    },
+    {
+      "case": "optional",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": [
+        "ENTRY_BODY",
+        "PLAN_STATIC"
+      ]
+    },
+    {
+      "case": "answer",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": [
+        "ENTRY_BODY",
+        "PLAN_ANSWER_TEACHING",
+        "PLAN_STATIC"
+      ]
+    },
+    {
+      "case": "post-submit",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": []
+    },
+    {
+      "case": "removed",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "hidden",
+      "structural": []
+    },
+    {
+      "case": "screen-reader-only",
+      "width": 800,
+      "expected_visible": false,
+      "actual": "clipped",
+      "structural": []
+    },
+    {
+      "case": "scroll",
+      "width": 800,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    },
+    {
+      "case": "horizontal",
+      "width": 800,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    },
+    {
+      "case": "diagram",
+      "width": 800,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    },
+    {
+      "case": "replay",
+      "width": 800,
+      "expected_visible": true,
+      "actual": "visible",
+      "structural": []
+    }
+  ],
+  "zoom": [
+    {
+      "factor": 1.25,
+      "metrics": {
+        "width": 1152,
+        "ratio": 1.25,
+        "overflow": 0
+      },
+      "anchors": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "factor": 2,
+      "metrics": {
+        "width": 720,
+        "ratio": 2,
+        "overflow": 0
+      },
+      "anchors": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    }
+  ]
+}

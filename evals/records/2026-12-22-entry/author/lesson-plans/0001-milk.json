@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "0001-milk",
+  "page": "lessons/0001-milk.html",
+  "mode": "long-term",
+  "course_entry": {
+    "scope": "path",
+    "level": "new",
+    "approach": "systematic",
+    "stages": [
+      {
+        "id": "cups",
+        "title": "把两次用量画在同一把尺上",
+        "capability": "认清一杯的大小，找到能量出两次用量的等份，用格数读出总量和差距。",
+        "requires": []
+      },
+      {
+        "id": "rewrite",
+        "title": "给不同分母找共同刻度",
+        "capability": "离开图示，为有多份的分数选择公分母，改写后用原量检验。",
+        "requires": [
+          "cups"
+        ]
+      },
+      {
+        "id": "sum",
+        "title": "合并分次加入的原料",
+        "capability": "独立通分和相加，合并超过一杯的用量，化简并估算结果。",
+        "requires": [
+          "rewrite"
+        ]
+      },
+      {
+        "id": "gap",
+        "title": "比较用量和计算还缺多少",
+        "capability": "分清相差与剩余，排好减数顺序，处理相等、跨整杯及需要借一杯的情形，用加法验算。",
+        "requires": [
+          "rewrite",
+          "sum"
+        ]
+      },
+      {
+        "id": "recipe",
+        "title": "独立调整一份烘焙配方",
+        "capability": "读一张新配方，核对同种原料的计量单位，独立算出两次用量的和与差，用结果解释备料和调整量。",
+        "requires": [
+          "sum",
+          "gap"
+        ]
+      }
+    ],
+    "first_decision": "#decision",
+    "orientation": {
+      "object": "#milk",
+      "relationship": "#relationship",
+      "place": "#route"
+    },
+    "bridges": [
+      {
+        "concept_id": "portion",
+        "anchor": "#cup"
+      }
+    ]
+  },
+  "stage_id": "cups",
+  "goals": [
+    "用同一只量杯的刻度，把半杯和另一份牛奶换成同样大的小格，再数出两次的总量和差距"
+  ],
+  "starting_point": {
+    "assumptions": [
+      "先用同一把尺、等分和从左数格支撑读图，分数减法与通分从头示范。"
+    ],
+    "self_report": [
+      "知道半个和三分之一，能做同分母加法，分母不同时不知道如何开始。"
+    ],
+    "verified": []
+  },
+  "sources": [],
+  "concepts": [
+    {
+      "concept_id": "portion",
+      "name": "同一杯中的等份与实际用量",
+      "aliases": [
+        "分子",
+        "分母"
+      ],
+      "importance": "core",
+      "prerequisites": [],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#pieces",
+      "source_ids": [],
+      "examples": [
+        "#portions",
+        "#same-piece"
+      ],
+      "visualization": "对齐两根等长的容量条，以中点、三等分点和纹路区分两个分子相同但大小不同的量，换大杯时检验整杯基准。"
+    },
+    {
+      "concept_id": "division",
+      "name": "给两次用量换成同样大小的份",
+      "aliases": [
+        "通分",
+        "公分母"
+      ],
+      "importance": "core",
+      "prerequisites": [
+        "portion"
+      ],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#decision",
+      "source_ids": [],
+      "examples": [
+        "#rewrite-half",
+        "#rewrite-third"
+      ],
+      "visualization": "原有分界加粗，新增分界用虚线，令六格中的第三、第二格右边与原终点重合。"
+    },
+    {
+      "concept_id": "total",
+      "name": "接起两次用量求和",
+      "aliases": [
+        "总量"
+      ],
+      "importance": "core",
+      "prerequisites": [
+        "division"
+      ],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#join",
+      "source_ids": [],
+      "examples": [
+        "#join",
+        "#sum-gap"
+      ],
+      "visualization": "接在第三格之后的斜纹两格来自调馅，整杯保留最后一格空白。"
+    },
+    {
+      "concept_id": "difference",
+      "name": "从对齐的起点比较相差量",
+      "aliases": [
+        "差"
+      ],
+      "importance": "core",
+      "prerequisites": [
+        "division"
+      ],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#gap",
+      "source_ids": [],
+      "examples": [
+        "#gap",
+        "#check"
+      ],
+      "visualization": "将三格和两格左端对齐，框出多出来的一格，配对后保留同样的格宽。"
+    },
+    {
+      "concept_id": "test-scale",
+      "name": "用两个终点判断刻度是否可用",
+      "aliases": [
+        "等份数"
+      ],
+      "importance": "core",
+      "prerequisites": [
+        "division"
+      ],
+      "depth": 4,
+      "status": "explained",
+      "teaching_anchor": "#coarse",
+      "source_ids": [],
+      "examples": [
+        "#coarse",
+        "#fine"
+      ],
+      "visualization": "保持两段长度不变，切换格数后观察哪个圆点对准格线，不能只量准其中一段。"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "two-pours",
+      "anchor": "#two-pours",
+      "question": "两次都取一份，为什么份量不同？",
+      "depends_on": [],
+      "concept_ids": [
+        "portion"
+      ],
+      "reasoning_chain": [
+        "用等长条表示同一杯",
+        "比较同取一份的涂色长度",
+        "用同为三分之一杯的加法说明份的大小需一致"
+      ],
+      "worked_example_anchors": [
+        "#portions",
+        "#same-piece"
+      ],
+      "variation_anchor": "#size-change",
+      "boundaries": "杯子容量改变要先换成相同的单位。",
+      "transition": "找到两次用量都能数完的等份。"
+    },
+    {
+      "chapter_id": "sixths",
+      "anchor": "#sixths",
+      "question": "怎样让两段牛奶都正好占满整格？",
+      "depends_on": [
+        "two-pours"
+      ],
+      "concept_ids": [
+        "division"
+      ],
+      "reasoning_chain": [
+        "每个半杯平分成三格，全杯得六格",
+        "检查六格是否也能平分成三组",
+        "在原来的终点读出三格和两格并保持原量"
+      ],
+      "worked_example_anchors": [
+        "#decision",
+        "#rewrite-half",
+        "#rewrite-third"
+      ],
+      "variation_anchor": "#coarse",
+      "boundaries": "任一终点落在格子中间就不能直接数整格。",
+      "transition": "把同样大的小格接起来或对齐。"
+    },
+    {
+      "chapter_id": "join-and-compare",
+      "anchor": "#join-and-compare",
+      "question": "一共要备多少，揉面多用多少？",
+      "depends_on": [
+        "sixths"
+      ],
+      "concept_ids": [
+        "total",
+        "difference"
+      ],
+      "reasoning_chain": [
+        "三格后续接两格得五格",
+        "两段左对齐，先配对两格，只多出一格",
+        "用两格加回一格核对原量"
+      ],
+      "worked_example_anchors": [
+        "#join",
+        "#gap",
+        "#check"
+      ],
+      "variation_anchor": "#fine",
+      "boundaries": "同一原料同样大小的杯。比较两次的差距用较大量减较小量。",
+      "transition": "更改分格数验证结果是否依旧。"
+    },
+    {
+      "chapter_id": "scale",
+      "anchor": "#scale",
+      "question": "一杯只能分成六格吗？",
+      "depends_on": [
+        "sixths",
+        "join-and-compare"
+      ],
+      "concept_ids": [
+        "test-scale"
+      ],
+      "reasoning_chain": [
+        "检查三格为什么无法量准两次",
+        "把六格再细分，改成十二格并算回",
+        "改变第二次的用量，检查两种合用的刻度"
+      ],
+      "worked_example_anchors": [
+        "#coarse",
+        "#fine"
+      ],
+      "variation_anchor": "#new-pair",
+      "boundaries": "刻度可以有多种，取用的量和一杯大小必须保持一致。",
+      "transition": "换酸奶独立选刻度并求和与差。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "yogurt",
+      "anchor": "#yogurt",
+      "required_concepts": [
+        "portion",
+        "division",
+        "total",
+        "difference",
+        "test-scale"
+      ],
+      "required_depth": 4,
+      "operations": [
+        "选一种可等分为两组和五组的刻度",
+        "把两次用量写成相同大小的格数",
+        "接起来求总量",
+        "以多减少求差并保留杯作单位"
+      ],
+      "teaching_evidence": [
+        {
+          "concept_id": "portion",
+          "anchor": "#pieces"
+        },
+        {
+          "concept_id": "division",
+          "anchor": "#decision"
+        },
+        {
+          "concept_id": "total",
+          "anchor": "#join"
+        },
+        {
+          "concept_id": "difference",
+          "anchor": "#gap"
+        },
+        {
+          "concept_id": "test-scale",
+          "anchor": "#coarse"
+        }
+      ],
+      "answer_example_anchors": [
+        "#same-piece",
+        "#rewrite-half",
+        "#rewrite-third",
+        "#join",
+        "#gap",
+        "#new-pair"
+      ],
+      "transfer": "换同单位的另一种配料，保持第一段长度，将另一段改成五分之一，独立选择同一刻度。",
+      "required": true,
+      "minutes": 2,
+      "kind": "formal"
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "view-markings",
+      "anchor": "#view-markings",
+      "concept_ids": [
+        "division",
+        "test-scale"
+      ],
+      "type": "scene",
+      "inputs": [
+        "n 每杯 3、6 或 12 格"
+      ],
+      "model": "有限选择，整杯宽 240，固定左端 64。半杯终点 184，三分之一杯终点 144，按 n 等分，每段分别占 n/2 和 n/3 格。在三个选项中仅 n=3 时第一个终点不对齐。",
+      "states": [
+        "六格，三格与两格",
+        "三格，一格半与一格",
+        "十二格，六格与四格",
+        "恢复六格"
+      ],
+      "expected_output": "三格对准一个终点，六格和十二格对准两个。每格的量为 1/n 杯，终点位置不变。",
+      "static_anchor": "#fine",
+      "assets": [
+        "assets/learning-view.js",
+        "assets/learning-view.css"
+      ],
+      "design": {
+        "strategy": "Adapt",
+        "observation": "对齐两次用量的圆点和下方格线，检验一种刻度能否同时量出两次用量。",
+        "invariant": "只换刻度，整杯、两次用量与它们的端点保持不变。"
+      }
+    }
+  ],
+  "budget": {
+    "teaching_minutes": 10,
+    "exploration_minutes": 3,
+    "assessment_minutes": 2
+  }
+}

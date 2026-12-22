@@ -17,9 +17,10 @@
         "scope": {"enum": ["topic", "path"]},
         "level": {"enum": ["new", "familiar"]},
         "approach": {"enum": ["systematic", "project"]},
+        "first_decision": {"$ref": "#/$defs/anchor"},
         "stages": {"type": "array", "minItems": 2, "items": {
           "type": "object", "required": ["id", "title", "requires"],
-          "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "requires": {"$ref": "#/$defs/strings"}}
+          "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "capability": {"$ref": "#/$defs/text"}, "requires": {"$ref": "#/$defs/strings"}}
         }},
         "orientation": {"type": "object", "required": ["object", "relationship", "place"], "properties": {
           "object": {"$ref": "#/$defs/anchor"}, "relationship": {"$ref": "#/$defs/anchor"}, "place": {"$ref": "#/$defs/anchor"}

@@ -1,0 +1,147 @@
+"""Offline first reading and optional Chromium observations. No user data or external model."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from check_teaching_plan import Anchors
+
+
+def targets(root, page):
+    path = root / 'lesson-plans' / (page.stem + '.json')
+    if not path.resolve().is_relative_to(root) or not path.is_file():
+        raise ValueError('请选择带公开计划的正式课')
+    plan = json.loads(path.read_text(encoding='utf-8-sig'))
+    parsed = Anchors(page.read_text(encoding='utf-8-sig'))
+    points = {}
+
+    def add(ref, role):
+        url = urlsplit(ref)
+        if url.path and url.path != plan['page']:
+            return
+        key = unquote(url.fragment)
+        points.setdefault(key, []).append(role)
+
+    entry = plan.get('course_entry', {})
+    for role, ref in entry.get('orientation', {}).items():
+        add(ref, role)
+    for bridge in entry.get('bridges', []):
+        add(bridge['anchor'], 'bridge')
+    if 'first_decision' in entry:
+        add(entry['first_decision'], 'decision')
+    for concept in plan['concepts']:
+        if concept['status'] in ('explained', 'practiced'):
+            add(concept['teaching_anchor'], 'concept')
+            for ref in concept['examples']:
+                add(ref, 'example')
+    for chapter in plan['chapters']:
+        for ref in chapter['worked_example_anchors']:
+            add(ref, 'example')
+    for task in plan['exercises']:
+        add(task['anchor'], 'question')
+    return [dict(id=k, roles=sorted(set(points[k]))) for k in sorted(
+        points, key=lambda k: parsed.ids[k][0][1] if k in parsed.ids else -1)]
+
+
+def observe(tab, items, printing=False):
+    source = Path(__file__).with_name('entry_probe.js').read_text(encoding='utf-8')
+    rows = tab.evaluate(source, dict(items=items, print=printing))
+    for row in rows:
+        text = row['text']
+        row['text_digest'] = hashlib.sha256(''.join(text.split()).encode('utf8')).hexdigest()
+        row['text'] = text[:100]
+    return rows
+
+
+def initial_reading(tab):
+    # Fresh static context. No HTML attributes, answer key, local answers or planning metadata.
+    return tab.evaluate("""() => {
+      for (const el of document.querySelectorAll('script,style,template,details,dialog,textarea,select,button,[data-homework-feedback],[data-feedback],.quiz-feedback,[hidden],[aria-hidden=true],.sr-only')) el.remove();
+      const article = document.querySelector('main article.lesson-body') || document.querySelector('main article');
+      if (!article || !article.getClientRects().length) return '';
+      return article.innerText.trim();
+    }""")
+
+
+TIPS = {
+    'hidden': '核对目标、父级、反馈条件与脚本替换，恢复先行正文',
+    'transparent': '检查文字颜色、透明度与字号',
+    'missing': '恢复正文定位和首次解释',
+    'order': '检查脚本重排与前置先后',
+    'covered': '移开固定遮罩并复查键盘路径',
+    'clipped': '解除裁切或在图旁提供完整可视说明',
+    'empty': '检查文本范围与实际布局',
+    'inspect': '抽样点受遮挡、变化或超出视口，实看滚动、交互和等价说明',
+}
+
+
+def classify(rows, report, baseline):
+    for row in rows:
+        if (row['status'] == 'visible' and 'question' not in row['roles']
+                and row['text_digest'] != baseline[row['id']]):
+            row['status'] = 'inspect'
+        if row['status'] != 'visible':
+            row['action'] = TIPS[row['status']]
+            if row['status'] != 'inspect':
+                report['status'] = 'failed'
+            elif report['status'] == 'observed':
+                report['status'] = 'review'
+
+
+def audit(page, output, browser_path, width, height, steps):
+    try:
+        from playwright.sync_api import sync_playwright, Error
+    except ImportError:
+        return dict(status='unverified', reason='待安装可选的 Python Playwright 后实测')
+    root = page.parent.parent
+    items = targets(root, page)
+    if not items:
+        return dict(status='unverified', reason='无可测锚点，请实读首个判断与示范')
+    report = dict(page=page.relative_to(root).as_posix(), status='observed', environments=[],
+                  sha256=hashlib.sha256(page.read_bytes()).hexdigest())
+    baseline = {}
+    try:
+        with sync_playwright() as pw:
+            try:
+                browser = pw.chromium.launch(executable_path=browser_path)
+            except Error:
+                return dict(status='unverified', reason='未能启动浏览器，检查 --browser 路径')
+            report['version'] = browser.version
+            for name, w, h, js, theme in [
+                    ('static', width, height, False, 'light'), ('desktop', width, height, True, 'light'),
+                    ('split', 800, 650, True, 'dark'), ('print', width, height, False, 'light')]:
+                env = dict(name=name, width=w, height=h, script=js, theme=theme)
+                report['environments'].append(env)
+                with browser.new_context(viewport=dict(width=w, height=h), java_script_enabled=js,
+                                         color_scheme=theme, offline=True, service_workers='block') as ctx:
+                    tab = ctx.new_page()
+                    tab.set_default_timeout(4000)
+                    tab.emulate_media(media='print' if name == 'print' else 'screen')
+                    tab.goto(page.as_uri())
+                    tab.wait_for_timeout(250)
+                    rows = env['anchors'] = observe(tab, items, name == 'print')
+                    if name == 'static':
+                        baseline = {r['id']: r['text_digest'] for r in rows}
+                    classify(rows, report, baseline)
+                    if js and steps:
+                        for op in steps:
+                            el = tab.locator(op['selector'])
+                            if op['action'] == 'click':
+                                el.click()
+                            elif op['action'] == 'press':
+                                el.press(op['value'])
+                            elif op['action'] == 'fill':
+                                el.fill(op['value'])
+                            env.setdefault('steps', []).append(tab.locator(op.get('observe', op['selector'])).is_visible())
+                        env['after_steps'] = observe(tab, items)
+                        classify(env['after_steps'], report, baseline)
+                        if not all(env['steps']) and report['status'] != 'failed':
+                            report['status'] = 'review'
+                    if name == 'static':
+                        (output / 'reading.txt').write_text(initial_reading(tab), encoding='utf-8')
+            browser.close()
+    except Error as exc:
+        report.update(status='failed', reason=str(exc).splitlines()[0])
+    return report

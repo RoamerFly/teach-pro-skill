@@ -41,6 +41,17 @@ def schedule(key, budget, total, limit=None):
     return parts
 
 
+def hidden_inline(style):
+    """Literal inline declarations only. Resolve selectors, variables and layout in a browser."""
+    props = {}
+    for part in re.sub(r'/\*.*?\*/', '', style.lower(), flags=re.S).split(';'):
+        name, _, value = part.partition(':')
+        props[name.strip()] = re.sub(r'!\s*important\s*$', '', value).strip()
+    return (props.get('display') == 'none' or props.get('visibility') in ('hidden', 'collapse')
+            or props.get('content-visibility') == 'hidden'
+            or bool(re.fullmatch(r'(?:0+(?:\.0*)?|\.0+)%?', props.get('opacity', ''))))
+
+
 class Anchors(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
@@ -54,12 +65,13 @@ class Anchors(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        hidden = ('hidden' in attrs or attrs.get('aria-hidden') == 'true'
-                  or bool(re.search(r'display\s*:\s*none', attrs.get('style') or '', re.I))
+        hidden = ('hidden' in attrs or (attrs.get('aria-hidden') or '').lower() == 'true'
+                  or hidden_inline(attrs.get('style') or '')
+                  or tag == 'template' or (tag == 'dialog' and 'open' not in attrs)
                   or any(item[1] for item in self.stack))
         # A closed disclosure is readable on demand but is not a static fallback.
         hidden = hidden or (tag == 'details' and 'open' not in attrs)
-        answer = 'data-homework' in attrs or 'data-quiz' in attrs or attrs.get('data-exercise') == 'open' or any(item[2] for item in self.stack)
+        answer = any(k in attrs for k in ('data-homework', 'data-homework-response', 'data-homework-feedback')) or 'data-quiz' in attrs or attrs.get('data-exercise') == 'open' or any(item[2] for item in self.stack)
         if tag == 'main' and 'data-teaching-plan' in attrs:
             self.required = True
         if tag == 'main':
@@ -199,11 +211,11 @@ def schema_errors(value, schema, document, location='$'):
             yield location, '数值超出契约范围'
 
 
-def check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error):
+def check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error, missing):
     """Validate the observable bridge from course entry to the first lesson."""
     base = '$.course_entry'
     if entry['scope'] == 'topic':
-        if entry.get('stages'):
+        if entry.get('stages') or entry.get('bridges') or entry.get('orientation'):
             error(base, 'ENTRY_SCOPE', '多阶段学习请用 path，单个问题用 topic')
         return {}
     stages = {}
@@ -214,6 +226,8 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
         for dep in stage['requires']:
             if dep not in stages:
                 error(loc, 'ENTRY_ORDER', '阶段先修须在前面列出：' + dep)
+        if not stage.get('capability', '').strip():
+            missing(loc, 'ENTRY_CAPABILITY', 'capability 请写本阶段结束后能独立作出的判断或操作')
         stages[stage['id']] = stage
     if not stages:
         error(base, 'ENTRY_STAGE', '先列出从基础到目标的阶段与依赖，再选第一课')
@@ -245,6 +259,16 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
     for key in sorted(roots - seen):
         error(base, 'ENTRY_BRIDGE', '请补上从已知经验到起始概念的讲解：' + key)
 
+    decision = entry.get('first_decision')
+    action = passage(decision, base + '.first_decision') if decision else None
+    if not decision:
+        missing(base, 'ENTRY_DECISION', '用 first_decision 定位首个陌生判断的带做段落，实读其中间步骤')
+    if action is not None:
+        for task in exercises.values():
+            if task['kind'] == 'formal':
+                pos = anchor(task['anchor'], '$.exercises')
+                if pos and pos[0] == first and action >= pos[1]:
+                    error(base, 'ENTRY_ORDER', '首个陌生判断的带做须先于正式题')
     orientation = entry.get('orientation')
     if entry['level'] == 'new' and entry['approach'] == 'systematic' and not orientation:
         error(base, 'ENTRY_ORIENTATION', '零基础系统课先说明研究对象、主要关系和本课位置，提供正文锚点')
@@ -261,6 +285,8 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
                     pos = anchor(task['anchor'], '$.exercises')
                     if pos and pos[0] == first:
                         demands.append(pos[1])
+            if action is not None and max(points) > action:
+                error(base, 'ENTRY_ORDER', '在首个陌生判断前或同一段内完成铺垫')
             if demands and max(points) >= min(demands):
                 error(base, 'ENTRY_ORDER', '先建立整体认识，再进入跟做、独立操作或必答题')
     return stages
@@ -391,8 +417,8 @@ def check_teaching_plans(course, strict=False, require_entry=False):
                 error(location, 'PLAN_ANCHOR', '锚点不存在或重复：' + value)
                 return None
             node = matches[0]
-            if static and node[2]:
-                error(location, 'PLAN_STATIC', '静态替代须在初始 HTML 可见，不能位于隐藏区或关闭的 details')
+            if (static or teaching) and node[2]:
+                error(location, 'PLAN_STATIC', '正文证据请放到初始可见的正文，检查本节点和父级的隐藏、弹窗与折叠状态')
             if teaching and node[3]:
                 error(location, 'PLAN_ANSWER_TEACHING', '题目或答案区中的首次解释不能作为先教证据；请补到正文')
             result = (target_name, node[1])
@@ -498,14 +524,24 @@ def check_teaching_plans(course, strict=False, require_entry=False):
                 if dep in concepts and dep not in verified and positions.get(dep) and positions.get(key):
                     if not precedes(positions[dep], positions[key]):
                         error('$.concepts.' + key, 'PLAN_ORDER', '先修概念 ' + dep + ' 须先讲；总览可独立标为预览')
+        if page_name != first and 'course_entry' in plan:
+            emit(file, '$.course_entry', 'ENTRY_SCOPE', '整门范围由首节正式课声明，请在后续课只写 stage_id',
+                 warning=not require_entry)
         if page_name == first:
+            def missing(location, code, message):
+                emit(file, location, code, message, warning=not require_entry)
+
             entry = plan.get('course_entry')
             if entry:
-                stages = check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error)
+                stages = check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error, missing)
+                if entry['scope'] == 'topic' and 'stage_id' in plan:
+                    error('$.stage_id', 'ENTRY_SCOPE', '有阶段归属时请核对整门路线并使用 path')
             elif require_entry or plan['mode'] in ('long-term', 'systematic'):
                 emit(file, '$.course_entry', 'ENTRY_MISSING',
                      '尚未核对整门课的起点。先区分目标领域与辅助技能，声明学习范围和方式，再对照首课铺垫。',
                      warning=not require_entry)
+        if page_name != first and entry and entry['scope'] == 'topic' and 'stage_id' in plan:
+            error('$.stage_id', 'ENTRY_SCOPE', '首课标为 topic，后续阶段缺少整门课路线')
         if stages and page_name in formal:
             stage = plan.get('stage_id')
             if stage not in stages:
@@ -668,9 +704,13 @@ def check_teaching_plans(course, strict=False, require_entry=False):
     if require_entry and (not first or first not in found):
         emit(first or 'lessons', '$.course_entry', 'ENTRY_MISSING', '请提供首节正式课及其起点计划')
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
+            'first_read': {'status': 'not_performed', 'page': first,
+                           'next': '先仅凭需求、基础与可见正文找出第一处陌生判断，复述中间步骤，再核对计划、反馈和范围。'},
+            'progress': {'covered_stages': [k for k in stages if k in visited],
+                         'learner_evidence': 'not_assessed'},
             'course_entry': {k: entry[k] for k in ('scope', 'level', 'approach')} if entry else None,
             'warnings': warnings, 'depth_review': depth_review, 'budget_exceptions': exceptions, 'semantic_review': 'not_performed',
-            'limits': '校验公开计划、引用和顺序。解释、依据与示范深度需结合正文复核。检查器不读取答案、聊天或密钥。'}
+            'limits': '结构结果与教学复核、学员表现分别记录。校验公开计划、引用和顺序。解释、依据与示范深度需结合正文复核。检查器不读取答案、聊天或密钥。'}
 
 
 def main():
