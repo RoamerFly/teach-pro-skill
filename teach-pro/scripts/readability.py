@@ -128,7 +128,9 @@ def classify(rows, report, baseline):
 
 def fingerprint(page, steps):
     """Version the public lesson, dependencies and action sequence without recording entries."""
-    root = page.parent.parent
+    # Normalize both sides of the containment check (short paths, /var aliases).
+    root = page.parent.parent.resolve()
+    page = root / page.parent.name / page.name
     state = hashlib.sha256()
     files = [page, root / 'lesson-plans' / (page.stem + '.json'),
              Path(__file__), Path(__file__).with_name('entry_probe.js')]

@@ -35,5 +35,7 @@ class PresentationTests(unittest.TestCase):
             versions.add(fingerprint(page, actions))
             versions.add(fingerprint(page, actions[::-1]))
             self.assertEqual(len(versions), 7)
+            alias = root / 'assets' / '..' / 'lessons' / page.name
+            self.assertEqual(fingerprint(page, actions), fingerprint(alias, actions))
             self.assertEqual(fingerprint(page, [dict(action='fill', selector='input', value='a')]),
                              fingerprint(page, [dict(action='fill', selector='input', value='b')]))
