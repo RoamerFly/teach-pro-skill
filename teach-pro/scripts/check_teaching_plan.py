@@ -215,7 +215,7 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
     """Validate the observable bridge from course entry to the first lesson."""
     base = '$.course_entry'
     if entry['scope'] == 'topic':
-        if entry.get('stages') or entry.get('bridges') or entry.get('orientation'):
+        if entry.get('stages') or entry.get('bridges') or entry.get('orientation') or entry.get('landscape'):
             error(base, 'ENTRY_SCOPE', '多阶段学习请用 path，单个问题用 topic')
         return {}
     stages = {}
@@ -289,6 +289,35 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
                 error(base, 'ENTRY_ORDER', '在首个陌生判断前或同一段内完成铺垫')
             if demands and max(points) >= min(demands):
                 error(base, 'ENTRY_ORDER', '先建立整体认识，再进入跟做、独立操作或必答题')
+    landscape = entry.get('landscape')
+    if landscape:
+        loc = base + '.landscape'
+        assigned, names, questions = set(), set(), set()
+        for i, area in enumerate(landscape['areas']):
+            at = f'{loc}.areas[{i}]'
+            for key, known in [('name', names), ('question', questions)]:
+                normalized = ''.join(area[key].split()).casefold().rstrip('。？?')
+                if not normalized or normalized in known:
+                    error(at, 'FIELD_DUPLICATE', '请按各方向独有的问题划分，合并重复名称与问题')
+                known.add(normalized)
+            ids = area['stages']
+            if len(set(ids)) != len(ids) or not set(ids) <= stages.keys():
+                error(at, 'FIELD_STAGE', '每个方向只引用实际阶段 ID，同一阶段填一次')
+            assigned.update(ids)
+        if stages.keys() - assigned:
+            error(loc, 'FIELD_STAGE', '以下阶段还没有对应的领域问题：' + '、'.join(sorted(stages.keys() - assigned)))
+        if not action:
+            error(loc, 'FIELD_ORDER', '用 first_decision 定位首个陌生判断')
+        refs = [landscape[k] for k in ('overview', 'contrast', 'transfer')]
+        points = [passage(ref, loc + '.' + k) for k, ref in zip(('overview', 'contrast', 'transfer'), refs)]
+        if None not in points:
+            overview, contrast, transfer = points
+            if action and not (overview < action < transfer and contrast < transfer):
+                error(loc, 'FIELD_ORDER', '先交代领域关系，再带做首个判断。对照另一类问题后回到可迁移的判断')
+            readings = [page.passages(ref) for ref in refs]
+            if len(set(points)) < 3 or any(not (body - other) for i, body in enumerate(readings)
+                                            for j, other in enumerate(readings) if i != j):
+                error(loc, 'FIELD_PASSAGE', '全景、不同问题的对照和迁移分别指向有独立内容的正文段落')
     return stages
 
 
@@ -703,7 +732,14 @@ def check_teaching_plans(course, strict=False, require_entry=False):
             emit(name, 'main', 'PLAN_MISSING', '新课须先建立 lesson-plans/' + Path(name).stem + '.json；旧课可继续使用，补计划后再做语义审查', not (strict or page.required))
     if require_entry and (not first or first not in found):
         emit(first or 'lessons', '$.course_entry', 'ENTRY_MISSING', '请提供首节正式课及其起点计划')
+    landscape = (entry or {}).get('landscape')
+    coverage = []
+    if landscape:
+        for area in landscape['areas']:
+            coverage.append({'name': area['name'], 'planned': area['stages'],
+                             'with_lessons': [s for s in area['stages'] if s in visited]})
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
+            'field_review': {'areas': coverage, 'semantic_review': 'not_performed'},
             'first_read': {'status': 'not_performed', 'page': first,
                            'next': '先仅凭需求、基础与可见正文找出第一处陌生判断，复述中间步骤，再核对计划、反馈和范围。'},
             'progress': {'covered_stages': [k for k in stages if k in visited],

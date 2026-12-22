@@ -27,6 +27,9 @@ def targets(root, page):
     entry = plan.get('course_entry', {})
     for role, ref in entry.get('orientation', {}).items():
         add(ref, role)
+    if 'landscape' in entry:
+        for role in ('overview', 'contrast', 'transfer'):
+            add(entry['landscape'][role], 'field_' + role)
     for bridge in entry.get('bridges', []):
         add(bridge['anchor'], 'bridge')
     if 'first_decision' in entry:

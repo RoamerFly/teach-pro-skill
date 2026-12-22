@@ -18,6 +18,20 @@
         "level": {"enum": ["new", "familiar"]},
         "approach": {"enum": ["systematic", "project"]},
         "first_decision": {"$ref": "#/$defs/anchor"},
+        "landscape": {
+          "type": "object", "required": ["overview", "contrast", "transfer", "areas"],
+          "properties": {
+            "overview": {"$ref": "#/$defs/anchor"}, "contrast": {"$ref": "#/$defs/anchor"},
+            "transfer": {"$ref": "#/$defs/anchor"}, "later": {"$ref": "#/$defs/text"},
+            "areas": {"type": "array", "minItems": 2, "items": {
+              "type": "object", "required": ["name", "question", "stages"],
+              "properties": {
+                "name": {"$ref": "#/$defs/text"}, "question": {"$ref": "#/$defs/text"},
+                "stages": {"$ref": "#/$defs/nonemptyStrings"}
+              }
+            }}
+          }
+        },
         "stages": {"type": "array", "minItems": 2, "items": {
           "type": "object", "required": ["id", "title", "requires"],
           "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "capability": {"$ref": "#/$defs/text"}, "requires": {"$ref": "#/$defs/strings"}}

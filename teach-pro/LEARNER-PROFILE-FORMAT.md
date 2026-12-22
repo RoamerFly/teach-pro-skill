@@ -39,7 +39,7 @@
 {
   "intent": {
     "source":"learner", "basis":"先学会换算，最后能按不同人数独立调整菜单",
-    "turn":"lesson", "sequence":["换算份量","组合整份菜单"]
+    "turn":"lesson", "breadth":"focused", "sequence":["换算份量","组合整份菜单"]
   },
   "foundations": {
     "domain":"初次安排菜单", "support":"会用表格", "level":"new",
@@ -50,6 +50,7 @@
 
 - `basis` 忠实概括学员要求和目标终点，`source` 为 `learner` 自述或 `context` 已确认上下文。未知或明确跳过用 `unknown` / `skipped`，说明待核之处，先给容易调整的示范。`turn` 是本轮 `lesson`、`course`、`question` 或 `practice`。时间短、只出一页都保留整门范围。
 - `sequence` 是教师从目标倒推的相依能力，按学习顺序列出。独立单题只列一项，对应 `topic`。多阶段至少两项，对应 `path`。例如只学一次换算可写 `"sequence":["按份换算"]`。实读时逐项从原需求找依据，对照使命与各阶段，重点看是否漏掉整条能力分支。相互矛盾先回读原需求，只有影响方向且仍有歧义时才补问。
+- `path` 的 `intent.breadth` 记录整门范围。上例只学用量调整。若学员要系统掌握整个领域，即使从一次换算进入，也用 `field`，在[领域全貌](KNOWLEDGE-PLANNING-SPEC.md#领域全貌与案例边界)安排其他分支。`focused` 的依据应能从学员限定的范围中找到。教师自己选择的示例不改变原范围。
 - 私教 `path` 另填 `foundations`，按目标领域定 `level`。`areas` 按需拆分先修、工具及目标能力并标来源和待确认处。`adaptation` 记下哪些信息改变讲法。单个问题可只写 `intent`。
 
 ### 组织方式

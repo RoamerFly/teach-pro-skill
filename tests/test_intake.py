@@ -51,6 +51,7 @@ class InterviewTests(unittest.TestCase):
             self.assertNotIn('私有用途', file.read_text(encoding='utf8'))
 
     def path_course(self):
+        self.learner['intent']['breadth'] = 'focused'
         self.learner.update(purpose='为餐饮求职准备', preferences='先看图解和完整示范',
                             foundations=dict(domain='没有学过配比', support='会用电子表格', level='new'))
         self.learner['intent'].update(basis='从平均分开始，进而独立调整配方', sequence=['均分', '调整配方'])

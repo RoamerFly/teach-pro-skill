@@ -11,6 +11,7 @@ import sys
 
 from course_runtime import SKILL, install_runtime, render
 from check_course import check_course
+from check_teaching_plan import schema_errors
 from portable_course import TARGETS, attach
 from launchers import FILES, host_system
 from learning_views import compile_views
@@ -27,6 +28,30 @@ def plain(value):
 
 def write(path, content):
     path.write_text(content, encoding='utf-8')
+
+
+def field_map(plan):
+    """Render only the public plan. Future stages are descriptions, never dead links."""
+    entry = plan.get('course_entry')
+    if not isinstance(entry, dict) or 'landscape' not in entry:
+        return {}
+    schema = json.loads((SKILL / 'schemas/teaching-plan.schema.json').read_text(encoding='utf8'))
+    if any(schema_errors(entry, schema['properties']['course_entry'], schema)):
+        return {}  # The standard checker reports precise schema locations.
+    field = entry['landscape']
+    stages = {s['id']: s for s in entry.get('stages', [])}
+    rows = []
+    for area in field['areas']:
+        labels = '、'.join(plain(stages[k]['title']) for k in area['stages'] if k in stages)
+        rows.append(f'<article class="phase-card"><h3>{plain(area["name"])}</h3>'
+                    f'<p>{plain(area["question"])}</p><strong>{labels}</strong></article>')
+    route = ''.join(f'<li><strong>{plain(s["title"])}</strong>　{plain(s["capability"])}</li>'
+                    for s in stages.values() if s.get("capability"))
+    later = '<p>延伸方向 · ' + plain(field['later']) + '</p>' if 'later' in field else ''
+    return dict(FIELD_LINK='<a href="#field-map">查看全貌与学习路线</a>',
+                FIELD_MAP='<section id="field-map" class="content-section"><h2>这门课研究什么</h2>'
+                          f'<div class="phase-grid">{"".join(rows)}</div>'
+                          f'<h2>学习路线</h2><ol>{route}</ol>{later}</section>')
 
 
 def without_entry(template, values):
@@ -94,7 +119,8 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             (course / folder).mkdir()
         common = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE=title, COURSE_SLUG=slug,
                       COURSE_DESCRIPTION=description, COURSE_PHASE="")
-        # The ordered course list already carries the route for planned courses.
+        plan_texts = [read('lesson-plans/'+key+'.json') for key in ids]
+        plans = [json.loads(text) for text in plan_texts]
         rows = []
         for key, module in zip(ids, modules):
             summary = plain(module["summary"])
@@ -106,7 +132,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
         values = dict(common, COURSE_NAVIGATION=nav('./lessons/'),
                       GENERATED_LESSON_CARDS='<div class="course-outline">'+''.join(rows)+'</div>',
                       CURRENT_PAGE_NAV='<li><a href="#lessons">课程列表</a></li>' if len(ids) > 1 else '')
-        home = without_entry('course-index.html', values)
+        home = without_entry('course-index.html', {**values, **field_map(plans[0])})
         home = re.sub(r'<!-- optional-coaching -->.*?<!-- /optional-coaching -->', '', home, flags=re.S)
         if len(ids) == 1:
             home = re.sub(r'<!-- optional-outline -->.*?<!-- /optional-outline -->', '', home, flags=re.S)
@@ -127,12 +153,9 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             write(destination, without_entry('reference.html', values))
         if (source / 'BUILD-RECORD.md').is_file():
             write(course / 'BUILD-RECORD.md', read('BUILD-RECORD.md'))
-        plans = []
         view_runtime_installed = False
         for i, (key, module) in enumerate(zip(ids, modules)):
-            plan_text = read('lesson-plans/'+key+'.json')
-            plan = json.loads(plan_text)
-            plans.append(plan)
+            plan_text, plan = plan_texts[i], plans[i]
             toc = []
             for chapter in plan['chapters']:
                 anchor = chapter['anchor'].lstrip('#')
@@ -185,14 +208,16 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             raise ValueError('--coaching 要求教学计划标明 long-term')
         if strict_start and long_term and learner is None:
             raise ValueError('长期私教请使用 --coaching 并提供 learner.json，系统精讲请用 systematic')
-        alerts = check_intent(manifest, plans, learner, strict_start)
+        alerts = check_intent(manifest, plans, learner, strict_start, new_course=coaching or require_entry)
         result['plan_warnings'].extend(alerts)
         result['entry_review'] = {
             'structure': 'passed', 'mode': plans[0]['mode'], 'formal_pages': len(plans),
             'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'recorded')
                      if strict_start else 'compatibility_only',
             'teaching': 'not_performed', 'learner_evidence': 'not_assessed',
-            'next': '结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'}
+            'next': '结构通过，教学内容待复核。遮住主案例，按原需求核对各方向、差异、先修与迁移。'
+                    if plans[0].get('course_entry', {}).get('landscape') else
+                    '结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'}
         files, pending = learning_files(manifest, plans, learner)
         for name, text in files.items():
             write(course / (name + '.md'), text)

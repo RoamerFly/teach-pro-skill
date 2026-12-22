@@ -38,7 +38,7 @@ def interview(data):
     return data
 
 
-def check_intent(manifest, plans, learner, strict):
+def check_intent(manifest, plans, learner, strict, *, new_course=False):
     """Private author inputs. Return only dispositions, never interview text."""
     plan = plans[0]
     entry = plan.get('course_entry')
@@ -98,6 +98,19 @@ def check_intent(manifest, plans, learner, strict):
         raise ValueError(location + ' INTENT_SEQUENCE 请合并重复能力')
     if (len(steps) > 1) != (entry['scope'] == 'path'):
         raise ValueError(location + ' ENTRY_SCOPE 多项相依能力用 path，单个独立问题用 topic，请对照使命和路线')
+    # Duration and number of stages do not identify the breadth of a subject.
+    breadth = intent.get('breadth')
+    if 'breadth' in intent and breadth not in ('field', 'focused'):
+        raise ValueError(location + ' INTENT_BREADTH 请按原始范围选择 field 或 focused')
+    if breadth == 'field' and (entry['scope'] != 'path' or not entry.get('landscape')):
+        raise ValueError(location + ' FIELD_MISSING 整个领域用 path，在首课 course_entry.landscape 关联各方向、阶段和正文')
+    if breadth == 'focused' and entry.get('landscape'):
+        raise ValueError(location + ' INTENT_BREADTH 单项范围和领域路线不一致，请回读原需求')
+    if entry['scope'] == 'path' and not breadth and plan['mode'] in ('systematic', 'long-term'):
+        message = '按整门需求填 intent.breadth，领域或综合能力用 field，明确的单项技能用 focused'
+        if new_course:
+            raise ValueError(location + ' INTENT_BREADTH ' + message)
+        issues.append(dict(file=location, line=1, location='$.intent', code='INTENT_BREADTH', message=message))
     if intent['source'] in ('unknown', 'skipped'):
         issues.append(dict(file=location, line=1, location='$.intent', code='INTENT_PENDING',
                            message='范围暂定，保留易调整的示范并在续课核对'))
@@ -155,6 +168,15 @@ def learning_files(manifest, plans, learner):
             for part in base.get('areas', []):
                 profile.append('- ' + line(part['name']) + ' · ' + line(part['source']) + ' · ' + line(part['status']))
         names = {s['id']: line(s['title']) for s in entry['stages']}
+        if 'landscape' in entry:
+            field = entry['landscape']
+            route.extend(['', '## 领域问题与学习阶段', ''])
+            for area in field['areas']:
+                titles = '、'.join(names[key] for key in area['stages'])
+                route.append(f"- **{line(area['name'])}**　{line(area['question'])}　→ {titles}")
+            if field.get('later'):
+                route.extend(['', '延伸方向 · ' + line(field['later'])])
+            route.append('续课时对照各方向的阶段目标、已讲内容和独立表现，保留尚未展开的方向。')
         route.extend(['', '## 阶段与先修关系', ''])
         for index, stage in enumerate(entry['stages'], 1):
             deps = '、'.join(names[key] for key in stage['requires'])

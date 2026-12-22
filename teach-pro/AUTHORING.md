@@ -13,6 +13,8 @@ python -B -X utf8 scripts/preview_course.py "<新课程目录>" --json
 
 按可用时间安排讲解、探索和作答。单节总量超过一次可用时间时，拆课或在计划的 `budget` 中加 `"sessions":[{"minutes":15,"stop":"看完示范并核对第一步"},{"minutes":10,"stop":"换条件独立操作"}]`。分段分钟之和等于三项预算之和，每段都在可用时间内，停点用学员能找到的任务命名。核对课页、画像、路线和报告的 `intake.pending`、`session_limit_checked`，保留完整示范和必要练习。
 
+多阶段新课在 `intent` 写 `breadth`。整门领域或综合能力选 `field`，按[领域全貌与案例边界](KNOWLEDGE-PLANNING-SPEC.md#领域全貌与案例边界)完成首课 `course_entry.landscape`。明确的局部技能选 `focused`。构建器会把领域问题与阶段写入首页及 `ROADMAP.md`，首页提供跳转。未来阶段只展示能力目标，补充页可用于展开单独资料。复建旧作者材料时，原有 `path` 若缺少范围判断，普通构建保留提醒；新建模式要求明确选择。已生成课程可按原样校验和续课。
+
 ### 换机与离线启动
 
 根据学习者实际使用的系统和架构选择入口。目标未指定时，标准构建命令检测生成机，按[默认模板](templates/launchers.md)只生成一个启动文件，写入课程根目录。Skill 包内保留 Markdown 和 Python 构建工具。手工建课时由 AI 选取对应代码块，保留参数透传和相对路径，Unix 入口赋予执行权限。
