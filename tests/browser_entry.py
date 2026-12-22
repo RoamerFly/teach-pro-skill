@@ -41,7 +41,7 @@ def run(source, output, browser):
     output.mkdir(parents=True)
     results = []
     with TemporaryDirectory() as temp, sync_playwright() as pw:
-        root = Path(temp) / 'copy'
+        root = Path(temp).resolve() / 'copy'
         shutil.copytree(source, root)
         page = next((root / 'lessons').glob('*.html'))
         text = page.read_text(encoding='utf-8')

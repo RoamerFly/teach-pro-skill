@@ -41,8 +41,10 @@ class FieldMapTests(unittest.TestCase):
         self.assertEqual([a['with_lessons'] for a in areas], [['share'], []])
         self.assertEqual([a['planned'] for a in areas], [['share','apply'], ['room']])
         self.assertIn('排出可通行的桌椅布局', page)
-        lesson = next((t.target/'lessons').glob('*.html'))
-        points = {x['id']:x['roles'] for x in targets(t.target, lesson)}
+        # Match the preview CLI when the OS aliases the temporary directory.
+        root = t.target.resolve()
+        lesson = next((root/'lessons').glob('*.html'))
+        points = {x['id']:x['roles'] for x in targets(root, lesson)}
         self.assertIn('field_overview', points['relation'])
         self.assertIn('field_transfer', points['back'])
         self.assertIn('field_contrast', points['compare'])
