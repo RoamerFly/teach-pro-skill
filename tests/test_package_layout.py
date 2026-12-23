@@ -39,10 +39,24 @@ class PackageLayoutTests(unittest.TestCase):
     def test_cross_document_and_example_links_keep_source_locations(self):
         html = self.files['teach-pro/HTML-OUTPUT-SPEC.md'][1].decode()
         self.assertIn('(./templates/quiz.html)', html)
-        self.assertIn('(./LOCAL-SYNC-SPEC.md)', html)
+        self.assertIn('(./COURSE-WORKSPACE-SPEC.md#本地同步)', html)
         example = self.files['teach-pro/references/examples/statistics-adaptive/README.md'][1].decode()
         self.assertIn('(../../../LESSON-DELIVERY-POLICY.md)', example)
         self.assertIn('(../../../SKILL.md)', example)
+
+    def test_every_top_level_guide_is_reachable_from_the_entry(self):
+        pending = ['teach-pro/SKILL.md']
+        seen = set()
+        while pending:
+            key = pending.pop()
+            if key in seen:
+                continue
+            seen.add(key)
+            for name in re.findall(r'\]\((?:\./)?([A-Za-z0-9-]+\.md)(?:#[^)]*)?\)', self.files[key][1].decode()):
+                pending.append('teach-pro/' + name)
+        guides = {k for k in self.files if k.endswith('.md') and k.count('/') == 1}
+        self.assertEqual(guides, seen)
+        self.assertFalse(any('/fixtures/' in k for k in self.files))
 
     def test_broken_reference_and_missing_metadata_fail_before_writing(self):
         for edit, message in [(b'\n[Missing](./missing-file.md)\n', 'Broken'), (None, 'Missing Skill field')]:

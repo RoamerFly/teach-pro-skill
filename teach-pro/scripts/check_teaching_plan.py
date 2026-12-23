@@ -313,11 +313,17 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
     # A supporting skill can help with delivery but cannot discharge a different root.
     roots = {key for key, item in concepts.items() if not item['prerequisites'] and key not in verified}
     seen = set()
-    for item in entry.get('bridges', []):
+    for index, item in enumerate(entry.get('bridges', [])):
         key = item['concept_id']
-        loc = base + '.bridges'
-        if key not in roots or key in seen:
-            error(loc, 'ENTRY_BRIDGE', '每个未核验的起始概念对应一次铺垫：' + key)
+        loc = f'{base}.bridges[{index}]'
+        if key not in roots:
+            reason = ('请核对 concepts 中的概念 ID' if key not in concepts else
+                      '已有核验依据，从 bridges 移除此项' if key in verified else
+                      '已有先修，保留正文铺垫，从 bridges 移除此项')
+            error(loc, 'ENTRY_BRIDGE', f'{key} · {reason}')
+            continue
+        if key in seen:
+            error(loc, 'ENTRY_BRIDGE', f'{key} · 铺垫重复，保留首次引入的一个锚点')
             continue
         seen.add(key)
         pos = passage(item['anchor'], loc)

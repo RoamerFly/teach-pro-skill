@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');
-const {create,advance}=require('../teach-pro/references/examples/agent-loop/agent-loop.js');
+const {create,advance}=require('./fixtures/agent-loop/agent-loop.js');
 const run=(scenario,budget)=>{let s=create(scenario,budget),iterations=0;while(!s.done){s=advance(s);assert(++iterations<=5);}return s;};
 test('normal lesson replay obtains evidence in two tool calls and finishes on round three',()=>{
  const state=run('normal',4);assert.equal(state.calls,2);assert.equal(state.round,3);assert.equal(state.status,'摘要完成');assert(state.result.includes('2.4.1'));assert.equal(state.observations.filter(o=>o.kind==='advisory').length,1);

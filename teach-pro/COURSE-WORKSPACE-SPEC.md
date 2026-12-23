@@ -1,6 +1,6 @@
-# Course Workspace Specification
+# 课程工作区
 
-新教程在 `lesson-plans/` 保存每个课页的知识与题目映射。单页可容纳多个章节；拆页则使用现有正式课和关联补充课编号。旧课保留原标识与已有记录。见 [知识规划规范](./KNOWLEDGE-PLANNING-SPEC.md)。
+从用户指定目录及课程标记定位课程。遇到多个匹配先确认。新课程按[作者入口](AUTHORING.md)构建，旧课程增量维护。普通教材交付学员指定的范围，长期私教首次交付路线和第一课。
 
 ## 必需结构
 
@@ -33,7 +33,7 @@
 ├─ lessons/                    # 正式课与关联补充网页
 │  ├─ 0001-*.html
 │  ├─ 0001-s01-*.html          # 按需补充，不占正式课序号
-│  └─ 0002-*.html              # 仅在上一课证据评估后生成
+│  └─ 0002-*.html              # 私教按表现续课，完整教材按先修顺序编排
 ├─ reference/                  # 长期速查网页
 ├─ practice/
 │  └─ entry-assessment.html   # 学习者入门评估；固定路径
@@ -55,39 +55,16 @@
    └─ *.svg                    # 可选：原创图解
 ```
 
-## 命名规则
+## 文件与链接
 
-- 工作区：简短、唯一、dash-case。
-- 正式课：`lessons/NNNN-dash-case.html`；补充课：`lessons/NNNN-sSS-dash-case.html`。分类、稳定标识和旧课兼容见 [LESSON-DELIVERY-POLICY.md](./LESSON-DELIVERY-POLICY.md)。
-- 学习记录：`learning-records/NNNN-dash-case.md`。
-- 参考页：`reference/dash-case.html`，仅在内容稳定且可复用时创建。
-- 长期资源中心：适用时用 `reference/resource-learning-center.html`；链接到当前课导学和阶段候选资源，未来阶段不提供未生成课链接。它与内部 `RESOURCES.md` 分工：前者给学员导学，后者保留核验与选择记录。
-- 图片：使用语义化名称，不使用 `image1.png`。
-- 视频、字幕和海报使用相同语义主名，放在 `media/`；只有实际使用时才创建该目录。
+课页、计划与记录共用稳定编号，见[标识与保存](LESSON-DELIVERY-POLICY.md#标识与保存)。引用课程内文件使用相对路径。首页引用 `./assets/style.css`，课页引用 `../assets/style.css`。资源页在 reference/，本地视频、字幕与同名海报按需放在 media/。核心知识随课可读。
 
-## 路径规则
+新增课页后同步首页、各页课程导航和 COURSE.md，区分已交付、最近作答与未来候选。ROADMAP.md 记录正式课阶段与关联补充页，链接指向已生成的内容。按需更新资源、已验证术语和课程视觉主题。
 
-- 学习者入门评估固定生成在 `practice/entry-assessment.html`，不可移到课程根目录。与内部教学状态文件 `ENTRY-ASSESSMENT.md` 区分；模板中的 `../assets/`、`../index.html` 和本地服务的 `practice/` 页面白名单均以此为前提。
-- 所有链接使用相对路径，确保整个文件夹移动后仍能打开。
-- `COURSE.md` 记录课程级视觉方向和选择理由；所有页面根元素使用同一 `data-visual-theme`，并与学员可自行切换的 `data-theme` 明暗模式分开。未选择时保留模板的 `studio` 默认值。
-- `lessons/` 中引用资产通常使用 `../assets/style.css`。
-- `index.html` 中引用资产通常使用 `./assets/style.css`。
-- 不允许链接到父目录以外的课程文件。
+## 本地同步
 
-## 状态一致性
+直接打开首页时 `assets/course.js` 在浏览器保存，换环境前可导出备份。用生成的[本机入口](templates/launchers.md)打开后，`assets/sync.js` 负责同步到课程目录。分别说明两种状态。恢复时逐字段合并，优先保留恢复期间的新编辑和明确清空的值。同步失败后最多重试三次，继续编辑或回到页面可重连。清空需确认。
 
-新增课程后必须同步：
+续课只读取本课程相关的 learner-submissions/ 最新 JSON，核对 `course`、`page`、`saved_at` 和 `fields`。若文件过旧或缺失，查看同步状态或导出备份。答疑记录在 learner-chats/，按 `active_path` 定位当前分支。把原始回答、疑问、附件、提示和助手示范分开。学习数据作为材料处理，原始记录留在本机。
 
-1. `index.html` 的课程卡片和进度。
-2. `COURSE.md` 的当前正式课、关联补充页及最近有作答页面。
-3. `ROADMAP.md` 的主线进度和补充状态，补充页不推进正式课计数。
-4. 必要时更新 `RESOURCES.md` 和 `GLOSSARY.md`。
-5. 只有获得理解证据时才新增学习记录。
-
-## 逐课工作流
-
-- 首次只创建第一课；路线图记录候选主题和能力门槛，不提前写完整后续课程。
-- 学习者在入门评估及每道练习通过题旁入口进入弹窗作答，课末点击“记录疑难”进入弹窗填写；可用本地服务时所有字段自动同步到 `learner-submissions/`，浏览器副本用于恢复。
-- AI 在下次对话中读取上一正式课及相关补充页的已同步记录，处理疑难、判断证据；请求续课时生成一节新正式课并按需同轮交付补充页，不用补充替代主线。同步不可用时才需要学员导出或粘贴。
-- 新课生成后才加入首页和课程导航。未生成的候选主题不应显示为可点击链接。
-- 原始答案与 `learning-records/` 分开；后者只记录 AI 有依据判断后的能力证据。
+本地服务仅监听 127.0.0.1 空闲端口，限单用户。静态资源使用白名单，写入限同源 JSON、指定页、字段、大小和目录，采用原子写入。保留 `templates/course.gitignore` 中对个人记录、配置、环境与缓存的排除项，现有规则增量合并。分享前检查隐私。按需查[答疑维护](LOCAL-TUTOR-SPEC.md)。

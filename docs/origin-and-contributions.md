@@ -10,10 +10,10 @@
 
 | 环节 | Teach Pro 的具体工作 | 实现与依据 |
 | --- | --- | --- |
-| 确定起点 | 首次跟学结合六项访谈安排起点和学习时长，区分自述、暂时假设和实际作答。认识术语、理解原理和动手实践各有不同的讲法。 | [教学模式](../teach-pro/TEACHING-MODES.md) · [知识规划](../teach-pro/KNOWLEDGE-PLANNING-SPEC.md) |
+| 确定起点 | 首次跟学结合六项访谈安排起点和学习时长，区分自述、暂时假设和实际作答。认识术语、理解原理和动手实践各有不同的讲法。 | [教学模式](../teach-pro/SKILL.md#从学习者这次要做的事开始) · [知识规划](../teach-pro/KNOWLEDGE-PLANNING-SPEC.md) |
 | 组织讲解 | 先讲必要知识，再带做完整示范。练习围绕已经解释过的内容，课后资料标明相关位置和阅读任务。 | [正式课设计](../teach-pro/DAILY-LESSON-FORMAT.md) · [练习设计](../teach-pro/EXERCISE-FORMAT.md) |
 | 设计交互 | 按知识关系选择图解、参数实验、步骤回放或原文标注。教学 Agent 可以复用和组合现有示例，也可以编写专属组件。 | [设计索引](../teach-pro/template-library/INDEX.md) · [组件扩展](../teach-pro/template-library/extension/author.md) |
-| 记录与答疑 | 本地服务把作答、疑难和对话按课保存。提问时可以带入刚填写的内容，切换问题版本后沿选中分支继续讨论。 | [本地同步](../teach-pro/LOCAL-SYNC-SPEC.md) · [课内答疑](../teach-pro/LOCAL-TUTOR-SPEC.md) |
+| 记录与答疑 | 本地服务把作答、疑难和对话按课保存。提问时可以带入刚填写的内容，切换问题版本后沿选中分支继续讨论。 | [本地同步](../teach-pro/COURSE-WORKSPACE-SPEC.md#本地同步) · [课内答疑](../teach-pro/LOCAL-TUTOR-SPEC.md) |
 | 安排下一课 | 结合解释、应用和换题表现调整难度。正式课推进新目标，相关补充课分别处理具体难点，同一课可关联多节补充课。 | [逐课交付](../teach-pro/LESSON-DELIVERY-POLICY.md) · [课程工作区](../teach-pro/COURSE-WORKSPACE-SPEC.md) |
 | 构建与迁移 | 按目标桌面系统生成启动入口，提供课程构建与资源升级工具。适配的便携课程可在同系统、同架构的电脑之间迁移。 | [课程构建](../teach-pro/AUTHORING.md) · [便携课程说明](../README.md#生成新课时选择环境) |
 

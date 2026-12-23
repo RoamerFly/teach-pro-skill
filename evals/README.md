@@ -29,6 +29,8 @@ python scripts/build_representative_courses.py ../representative
 
 ## 教学行为检查
 
+[教学指南精简与独立授课对照](./records/2026-12-23-lean/README.md)包含包内差异、桌面实测与复现步骤。开发用[流程案例](../tests/fixtures/agent-loop/README.md)和[界面案例](../tests/fixtures/interface-design/README.md)由仓库构建器读取。
+
 使用独立课程目录和模拟学员，按 [三项教学关卡](./teaching-gates.md) 验证访谈、第一课和动态续课。[概念条件复核标准](./concept-boundary-rubric.md)用于核对解释、图注、例题与练习的一致性。
 
 - [TeleAgent 高等数学运行记录](./records/2026-11-27-teleagent-live.json)：自然学习请求、访谈、网页作答、补充课与新正式课。

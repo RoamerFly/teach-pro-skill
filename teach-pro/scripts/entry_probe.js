@@ -300,7 +300,7 @@
     if(reading) {
       if(!lesson) return {text:'',incomplete:true,issues:[]}
       const chunks=[], issues=[], inactive=[], sources=[], layout=[]
-      const panels=new Map()
+      const panels=new Map(), alternateFrames=new Map()
       for(const op of lesson.querySelectorAll('[aria-controls]')) {
         if(op.matches(':disabled')||op.tabIndex<0||!op.getClientRects().length) continue
         for(const id of op.getAttribute('aria-controls').split(/\s+/)) {
@@ -328,6 +328,24 @@
           continue
         }
         const ref={anchor:p.closest('[id]')?.id || '',paragraph:index.indexOf(block)+1}
+        // V2 retains a full print fallback per preset. Keep every fragment location,
+        // but report one review item per frame. A mounted control is not proof of use.
+        if(part.status==='hidden' && group?.matches('figure.learning-view[data-model] > section[data-scene-frame="example"]')) {
+          const scene=group.parentElement
+          if(scene.querySelector(':scope > [data-scene-frame="live"]:not([hidden])') &&
+             scene.querySelector('.scene-actions button:not(:disabled)')?.getClientRects().length) {
+            if(!alternateFrames.has(group)) {
+              const preset=[...scene.querySelectorAll(':scope > [data-scene-frame="example"]')].indexOf(group)+1
+              const item={...ref,status:'hidden',accessibility:'unverified',preset,fragments:[]}
+              alternateFrames.set(group,item)
+              issues.push(item)
+              chunks.push({sep:'\n',value:'〔图解预设 '+preset+' 待切换核对〕'})
+              previous=undefined
+            }
+            alternateFrames.get(group).fragments.push({...ref,source:part.source})
+            continue
+          }
+        }
         if(part.status!=='space' && (part.source!=='text'||p.closest('[aria-hidden=true],sup,sub,svg'))) {
           sources.push({...ref,source:part.source,aria_hidden:!!p.closest('[aria-hidden=true]')})
         }

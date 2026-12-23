@@ -157,6 +157,18 @@ class InterviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ENTRY_ORIENTATION'):
             self.build()
 
+    def test_bridge_explains_which_edit_the_author_needs(self):
+        entry = self.path_course()
+        for key, reason in [('scale', '已有先修'), ('unit', '铺垫重复'), ('other', '概念 ID')]:
+            with self.subTest(key=key):
+                entry['bridges'][1:] = [dict(concept_id=key, anchor='#relation')]
+                with self.assertRaisesRegex(ValueError, reason) as result:
+                    self.build()
+                self.assertIn('bridges[1]', str(result.exception))
+        entry['bridges'].clear()
+        with self.assertRaisesRegex(ValueError, '请补上'):
+            self.build()
+
     def test_container_with_no_explanation_before_concept_is_not_a_bridge(self):
         entry = self.path_course()
         body = next((self.source / 'bodies').glob('*.html'))

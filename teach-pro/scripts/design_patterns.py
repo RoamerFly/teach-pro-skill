@@ -10,6 +10,7 @@ LIBRARY = Path(__file__).resolve().parents[1] / "template-library"
 def catalog(root=LIBRARY):
     entries = json.loads((root / "manifest.json").read_text(encoding="utf-8"))["patterns"]
     by_id = {}
+    headings = {}
     for entry in entries:
         key = entry["id"]
         if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in by_id:
@@ -22,6 +23,11 @@ def catalog(root=LIBRARY):
                 allowed.append((LIBRARY.parent / "references/examples").resolve())
             if relative.is_absolute() or not any(path.is_relative_to(base) for base in allowed) or not path.is_file():
                 raise ValueError(f"Invalid {field} for {key}")
+            if field == "entry" and "section" in entry:
+                if path not in headings:
+                    headings[path] = re.findall(r"^## ([a-z][a-z0-9-]*)$", path.read_text(encoding="utf-8"), re.M)
+                if entry["section"] != key or headings[path].count(key) != 1:
+                    raise ValueError(f"Missing or ambiguous guide section: {key}")
         by_id[key] = entry
     for entry in entries:
         if set(entry["combine"]) - by_id.keys():
@@ -53,6 +59,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     matches = lookup(args.tags)
     for entry in matches:
-        print(entry["id"], entry["entry"], entry.get("composition", ""), entry.get("curated", entry.get("preview", "")), " + ".join(entry["combine"]))
+        target = entry["entry"] + ("#" + entry["section"] if "section" in entry else "")
+        print(entry["id"], target, entry.get("composition", ""), entry.get("curated", entry.get("preview", "")), " + ".join(entry["combine"]))
     if not matches:
         print("Invent: template-library/extension/author.md")

@@ -15,7 +15,7 @@ import preview_course
 
 class DesktopAuthoringTests(unittest.TestCase):
     def test_scope_is_explicit_in_the_authoring_path(self):
-        for name in ('SKILL.md', 'AUTHORING.md', 'QUALITY-CHECKLIST.md',
+        for name in ('SKILL.md', 'AUTHORING.md',
                      'TEACHING-QUALITY-GATES.md'):
             text = (SKILL / name).read_text('utf-8')
             self.assertIn('800×650', text, name)

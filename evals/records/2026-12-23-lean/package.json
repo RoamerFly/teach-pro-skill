@@ -1,0 +1,37 @@
+{
+  "before": {
+    "sha256": "180f9f57427a5e310ffe58625cd6fc541c345a66b3f4f74a63ed125cf338fa9d",
+    "zip_bytes": 616133,
+    "file_count": 163,
+    "unpacked_bytes": 1479992,
+    "md_count": 52,
+    "md_chars": 122950,
+    "guide_count": 26,
+    "guide_chars": 105401,
+    "entry_chars": 6380,
+    "five_guides_chars": 33929,
+    "guide_cues": 135,
+    "indexed_patterns": 16
+  },
+  "after": {
+    "sha256": "8c0197f6acfb0d63655a5c7b07175ba28b986dbcea4e1787297dd541f3e39638",
+    "zip_bytes": 498030,
+    "file_count": 126,
+    "unpacked_bytes": 1245806,
+    "md_count": 24,
+    "md_chars": 55417,
+    "guide_count": 15,
+    "guide_chars": 39421,
+    "entry_chars": 2012,
+    "five_guides_chars": 13842,
+    "guide_cues": 13,
+    "indexed_patterns": 16
+  },
+  "changed_scripts": [
+    "scripts/check_teaching_plan.py",
+    "scripts/design_patterns.py",
+    "scripts/entry_probe.js"
+  ],
+  "runtime_files": 31,
+  "runtime_diff": []
+}

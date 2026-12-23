@@ -10,7 +10,7 @@ import shutil
 from build_example import SKILL, build as build_base, render
 from launchers import FILES, host_system
 
-SOURCE = SKILL / 'references/examples/interface-design'
+SOURCE = Path(__file__).resolve().parents[1] / 'tests/fixtures/interface-design'
 LESSON = '0001-actions-states-and-feedback.html'
 TITLE = '交互设计系统学习：概念、原理与案例'
 PHASES = [

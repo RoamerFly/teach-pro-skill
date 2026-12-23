@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {initial,transition}=require('../teach-pro/references/examples/interface-design/window-behavior.js');
+const {initial,transition}=require('./fixtures/interface-design/window-behavior.js');
 test('window, process and task change independently along the background path',()=>{
  const original=initial();let s=transition(original,'close');assert(s.prompt);s=transition(s,'background');assert.equal(s.surface,'tray');assert(s.process);assert.equal(s.task,'running');
  s=transition(s,'tick');assert.equal(s.progress,60);s=transition(s,'restore');assert.equal(s.surface,'window');assert.equal(s.progress,60);assert.equal(original.progress,40);
@@ -22,7 +22,7 @@ test('reachable states preserve task progress and process invariants for repeate
   for(const action of actions)for(const remember of [false,true])queue.push(transition(s,action,remember));
  }assert(seen.size>30);
 });
-const search=require('../teach-pro/references/examples/interface-design/search-flow.js');
+const search=require('./fixtures/interface-design/search-flow.js');
 test('search state paths distinguish empty input, empty results and failure with retry',()=>{
  let s=search.initial();s=search.transition(s,'search','  ');assert.equal(s.phase,'idle');
  s=search.transition(s,'search','天文学');assert.equal(s.phase,'loading');s=search.transition(s,'resolve');assert.equal(s.phase,'empty');

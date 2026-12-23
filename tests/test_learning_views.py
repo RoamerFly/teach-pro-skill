@@ -77,6 +77,9 @@ class Views(unittest.TestCase):
     def test_index(self):
         entries = catalog()
         self.assertIn("state-trace", entries["aligned-comparison"]["combine"])
+        for key, entry in entries.items():
+            self.assertEqual(entry["section"], key)
+            self.assertIn("## " + key, (LIBRARY / entry["entry"]).read_text(encoding="utf8").splitlines())
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root/"demo").touch()
@@ -84,6 +87,18 @@ class Views(unittest.TestCase):
             for rows in ([base,base],[dict(base,entry="../outside")],[dict(base,combine=["missing"])]):
                 (root/"manifest.json").write_text(json.dumps({"patterns":rows}))
                 with self.assertRaises(ValueError): catalog(root)
+
+    def test_index_rejects_dangling_or_ambiguous_guide_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            row = dict(id="a", entry="guide", section="a", example="guide", combine=[])
+            (root / "manifest.json").write_text(json.dumps({"patterns": [row]}))
+            for contents in ("## b", "## a\n## a"):
+                (root / "guide").write_text(contents)
+                with self.assertRaisesRegex(ValueError, "guide section"):
+                    catalog(root)
+            (root / "guide").write_text("## a")
+            self.assertEqual(catalog(root), {"a": row})
 
 
 if __name__ == "__main__":

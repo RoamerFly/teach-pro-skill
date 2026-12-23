@@ -7,7 +7,7 @@ import re
 import shutil
 from build_example import SKILL, build as build_minimal, render
 
-SOURCE = SKILL / 'references/examples/agent-loop'
+SOURCE = Path(__file__).resolve().parents[1] / 'tests/fixtures/agent-loop'
 LESSON = '0001-agent-loop-and-runtime.html'
 
 
