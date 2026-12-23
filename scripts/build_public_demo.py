@@ -15,6 +15,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'example/showcase'
 COURSE = 'modern-ui-ux-handbook/'
+SUBJECTS = ('photography', 'economics', 'music')
+READER = ('style.css', 'course.js', 'interactive.css', 'interactive.js',
+          'learning-view.css', 'learning-view.js', 'homework.css', 'homework.js')
+TRIAL_FILE = re.compile(
+    r'index\.html|(?:lessons|reference)/[a-z0-9-]+\.html|'
+    r'assets/components/local-[a-z0-9-]+/component\.(?:js|css)|preview\.png'
+)
 PREVIEWS = 'docs/handbook/'
 SHOWCASE = 'example/showcase/'
 FORBIDDEN = {'learner.json', 'LEARNER-PROFILE.md', 'learning-records', 'learner-submissions', 'learner-chats', '.teach-runtime', '.teach-portable', '.teach-asset-backups', '.git', '__pycache__', '.tutor-settings.json', '.env'}
@@ -60,9 +67,12 @@ def load_package_module():
     return module
 
 def select_showcase(source):
-    """Publish the landing page and one static course from the same snapshot."""
+    """Share only the reading runtime across the three public first lessons."""
     public = {}
     for name, (_, data) in source.items():
+        if name.startswith('teach-pro/assets/') and name.removeprefix('teach-pro/assets/') in READER:
+            public['subjects/shared/' + posixpath.basename(name)] = data
+            continue
         if name.startswith(PREVIEWS) and name.endswith('.png'):
             public[name] = data
             continue
@@ -71,7 +81,18 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
+        elif rel.startswith('subjects/') and rel != 'subjects/reader.js':
+            _, subject, path = rel.split('/', 2)
+            if subject not in SUBJECTS or not TRIAL_FILE.fullmatch(path):
+                raise ValueError('Unexpected public trial asset: ' + rel)
+            if path.endswith('.html'):
+                # Keep the same HTML usable from a checkout and from a project Pages subpath.
+                folder = posixpath.dirname(name)
+                local = posixpath.relpath('teach-pro/assets', folder) + '/'
+                shared = posixpath.relpath(SHOWCASE + 'subjects/shared', folder) + '/'
+                data = data.replace(local.encode(), shared.encode())
         elif rel not in {'assets/teach-pro.png', 'assets/showcase.css', 'assets/showcase.js',
+                          'subjects/reader.js',
                           'assets/moments/moments.js', 'assets/moments/lib.js',
                           'assets/moments/counter-rolls/moment.js', 'assets/moments/counter-rolls/moment.css'}:
             if not rel.startswith(COURSE) or Path(rel).suffix not in {'.html', '.css', '.js', '.png'}:
@@ -101,6 +122,14 @@ def build(output, ref='HEAD'):
     revision, source = snapshot(ref)
     package = load_package_module()
     public = select_showcase(source)
+    for subject in SUBJECTS:
+        prefix = f'subjects/{subject}/'
+        if prefix + 'index.html' not in public or prefix + 'preview.png' not in public or not any(
+                path.startswith(prefix + 'lessons/') for path in public):
+            raise ValueError('Incomplete trial: ' + subject)
+    for asset in READER:
+        if 'subjects/shared/' + asset not in public:
+            raise ValueError('Missing reading asset: ' + asset)
     public['downloads/modern-ui-ux-handbook.zip'] = course_archive(public)
     skill = {n: pair for n, pair in source.items() if n.startswith('teach-pro/')}
     package.validate_skill_files(skill)

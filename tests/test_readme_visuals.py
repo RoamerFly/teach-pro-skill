@@ -61,8 +61,10 @@ class ReadmeVisualTests(unittest.TestCase):
 
     def test_showcase_images_have_descriptive_alt_text(self):
         images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', README)
-        self.assertEqual({Path(path).name for _, path in images},
-                         {p.name for p in (ROOT / 'docs/handbook').glob('*.png')})
+        expected = {p.relative_to(ROOT) for p in (ROOT / 'docs/handbook').glob('*.png')}
+        expected.update(Path('example/showcase/subjects') / key / 'preview.png'
+                        for key in ('photography', 'economics', 'music'))
+        self.assertEqual({Path(path) for _, path in images}, expected)
         for alt, path in images:
             self.assertGreater(len(alt), 12)
             self.assertTrue((ROOT / path).is_file())
@@ -144,8 +146,18 @@ class ReadmeVisualTests(unittest.TestCase):
         self.assertIn(f'{len(names)} 个中英文术语', README)
         self.assertIn(f'{len(names)} 组中英文用语', index)
 
-    def test_only_ui_course_is_featured(self):
+    def test_full_ui_course_and_three_first_lessons(self):
         base = 'https://roamerfly.github.io/teach-pro-skill/'
+        for subject in ('photography', 'economics', 'music'):
+            root = 'example/showcase/subjects/' + subject + '/'
+            prefix = base + 'subjects/' + subject + '/'
+            self.assertIn('](' + prefix + ')', README)
+            lesson, = (ROOT / root / 'lessons').glob('*.html')
+            link = prefix + 'lessons/' + lesson.name
+            self.assertIn('](' + link + ')', README)
+            match = re.search(re.escape('](./' + root + 'preview.png)](' + link + '#') + r'([\w-]+)\)', README)
+            self.assertIsNotNone(match, subject)
+            self.assertIn('id="' + match[1] + '"', lesson.read_text(encoding='utf-8'))
         for suffix in ('/', '/downloads/modern-ui-ux-handbook.zip'):
             self.assertIn(base.rstrip('/') + suffix, README)
         for file in ('README.md', 'teach-pro/README.md', 'example/showcase/README.md', 'example/showcase/index.html'):

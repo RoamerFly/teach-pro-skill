@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学途智伴 Teach Pro · 自适应教学 Skill</title>
-  <meta name="description" content="学途智伴让 AI Agent 根据你的目标生成交互式网页教材，按作答和疑问安排下一课。了解教学流程，试写学习请求，下载安装 Skill。">
+  <meta name="description" content="学途智伴让 AI Agent 根据目标编写交互式教材，按作答和疑问安排下一课。试学摄影、经济学和音乐，或浏览完整的 UI 设计课程。">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#f4f9f4">
@@ -26,7 +26,7 @@
   <a class="brand" href="index.html"><img src="assets/teach-pro.png" width="44" height="44" alt="">学途智伴 <span>Teach Pro</span></a>
   <button id="nav-toggle" aria-expanded="false" aria-controls="links">菜单</button>
   <div id="links">
-    <a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">课程案例</a><a href="#experience">安装指南</a>
+    <a href="#subjects">跨学科试学</a><a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">UI 课程</a><a href="#experience">安装指南</a>
     <a class="github" href="https://github.com/RoamerFly/teach-pro-skill">访问 GitHub ↗</a>
   </div>
 </nav></header>
@@ -38,7 +38,7 @@
         <p>说出学习目标，让 AI 按你的基础编写交互式网页教材。再说一句「继续上课」，它会根据上次的练习和疑问接着教。</p>
         <div class="actions">
           <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
-          <a class="plain" href="#experience">查看安装指南</a>
+          <a class="plain" href="#subjects">在线试学</a>
         </div>
         <p class="platform">Windows &nbsp; / &nbsp; macOS &nbsp; / &nbsp; Linux</p>
       </div>
@@ -61,10 +61,48 @@
     </div>
     </div>
   </section>
+  <section id="subjects" class="subject-shelf" aria-labelledby="subject-title">
+    <div class="wrap">
+      <h2 id="subject-title">同一个 Skill，三门课的不同教法</h2>
+      <p class="subject-intro">三个 Agent 分别用同一版学途智伴，根据模拟学习需求独立编写路线和第一课。选一门，试试课里的实验。<a href="https://github.com/RoamerFly/teach-pro-skill/blob/main/evals/records/2026-12-23-cross-3.md">查看盲测记录</a></p>
+      <div class="subject-picker" aria-label="试学科目" role="group" hidden>
+        <button aria-controls="trial-photography" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>摄影</button>
+        <button aria-controls="trial-economics" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 21h12M3 8l18-3M6 8l-4 7a5 5 0 0 0 8 0L6 8Zm12-2-4 7a5 5 0 0 0 8 0l-4-7Z"/></svg>经济学</button>
+        <button aria-controls="trial-music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l13-3v12M8 10l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>音乐</button>
+      </div>
+      <article class="trial" id="trial-photography">
+        <div>
+          <h3>摄影 · 取景与画面取舍</h3>
+          <p>会调色，旅行时想拍好风景，也想给家人拍自然的人像。每天能学 40 分钟。</p>
+          <p>同一片湖，画框大小不变。把白框向右移，看看什么时候能同时留下人物的手势和远处的船。</p>
+          <div class="actions"><a class="primary" href="subjects/photography/lessons/0001-framing.html">进入摄影第一课</a><a href="subjects/photography/index.html">三个月路线</a></div>
+        </div>
+        <div class="trial-screen"><img src="subjects/photography/preview.png" alt="湖面上的取景框与选中的画面" loading="lazy"></div>
+      </article>
+      <article class="trial" id="trial-economics">
+        <div>
+          <h3>经济学 · 免费活动的机会成本</h3>
+          <p>平时会记家庭收支，想看懂经济新闻，也想弄明白日常选择背后的道理。每天能学 35 分钟。</p>
+          <p>小夏选了免费的木刻课。把可用时间从 85 分钟调到 90 分钟，看看她放弃的最佳选择发生了什么变化。</p>
+          <div class="actions"><a class="primary" href="subjects/economics/lessons/0001-choices.html">进入经济学第一课</a><a href="subjects/economics/index.html">半年路线</a></div>
+        </div>
+        <div class="trial-screen"><img src="subjects/economics/preview.png" alt="用时间线比较木刻课、诗歌会和观鸟团，找出可参加的最佳备选" loading="lazy"></div>
+      </article>
+      <article class="trial" id="trial-music">
+        <div>
+          <h3>音乐 · 拍子和节奏</h3>
+          <p>喜欢跟着流行歌哼唱，想把拍子打稳，再编一小段自己的旋律。没有乐器，每天能学 25 分钟。</p>
+          <p>先听两遍《河灯》，跟着低鼓轻敲桌面。给后句第三拍添上两声，再听改版，试试手还能不能保持原来的速度。</p>
+          <div class="actions"><a class="primary" href="subjects/music/lessons/0001-listen-and-tap.html">进入音乐第一课</a><a href="subjects/music/index.html">两个月路线</a></div>
+        </div>
+        <div class="trial-screen"><img src="subjects/music/preview.png" alt="《河灯》的两句节奏格和试听控件，后句第三拍可选择不同的声音数量" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
   <section id="workflow" class="block">
     <div class="wrap pair split">
       <div>
-        <h2>学途智伴怎样教你学完一门课</h2>
+        <h2>从学习目标到下一课</h2>
         <p class="lead">从第一次说出目标，到换个会话接着学，选一步看看课程里留下了什么。</p>
         <div class="steps" role="group" aria-label="四步教学流程">
           <button aria-pressed="true" data-step="0">01　确定学习起点</button>
@@ -119,7 +157,7 @@
       <div class="demo lab" data-ui="lesson" aria-labelledby="demo-title">
       <div class="chrome"><i></i><i></i><i></i><span>01 &nbsp; / &nbsp; 按钮</span></div>
       <div class="pad">
-        <h3 id="demo-title">点一下文字，会直接执行吗？</h3>
+        <h3 id="demo-title">分裂按钮与菜单按钮</h3>
         <div class="switch" aria-label="选择要体验的组件" role="group"><button aria-pressed="true" data-mode="split">分裂按钮</button><button aria-pressed="false" data-mode="menu">菜单按钮</button></div>
         <div class="canvas">
           <div class="widget">

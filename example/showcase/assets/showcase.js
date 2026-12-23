@@ -1,4 +1,37 @@
 'use strict';
+// Every preview loads the experiment from its actual lesson, only when visible.
+const picker = document.querySelector('.subject-picker');
+const subjects = [...picker.querySelectorAll('button')];
+const showLesson = (button) => {
+  for (const item of subjects) {
+    const active = item === button;
+    item.setAttribute('aria-pressed', String(active));
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    const screen = panel.querySelector('.trial-screen');
+    // Removing the previous frame stops playback and releases its audio context.
+    if (!active) screen.querySelector('iframe')?.remove();
+    else if (location.protocol !== 'file:' && !screen.querySelector('iframe')) {
+      const frame = document.createElement('iframe');
+      frame.title = panel.querySelector('h3').textContent + ' · 课内实验';
+      frame.dataset.liveLesson = '';
+      frame.loading = 'lazy';
+      frame.src = panel.querySelector('.primary').href;
+      screen.append(frame);
+    }
+  }
+};
+subjects.forEach(button => button.addEventListener('click', () => {
+  showLesson(button);
+  const address = new URL(location.href);
+  address.searchParams.set('subject', button.getAttribute('aria-controls').replace(/^trial-/, ''));
+  address.hash = 'subjects';
+  if (location.protocol !== 'file:') history.replaceState(history.state, '', address);
+}));
+const requested = new URLSearchParams(location.search).get('subject');
+showLesson(subjects.find(item => item.getAttribute('aria-controls') === 'trial-' + requested) || subjects[0]);
+picker.hidden = false;
+
 const el = id => document.getElementById(id);
 const modes = document.querySelectorAll('[data-mode]');
 const widget = document.querySelector('.widget');

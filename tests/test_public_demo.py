@@ -26,17 +26,32 @@ class PublicDemoTests(unittest.TestCase):
         with self.assertRaises(ValueError): MODULE.validate({'index.html': b'<a href="/course/">go</a>'})
     def test_external_links_allowed(self):
         MODULE.validate({'index.html': b'<a href="https://example.com/">go</a>'})
-    def test_only_ui_course_is_published_and_downloaded(self):
+    def test_ui_download_is_separate_from_trials(self):
         source = {MODULE.SHOWCASE + name: (None, b'content') for name in (
             'index.html', MODULE.COURSE + 'index.html', MODULE.COURSE + 'assets/lesson.js',
-            'other/index.html', 'assets/demo.mp4', 'cover.html')}
+            'subjects/music/lessons/0001-beat.html', 'other/index.html', 'assets/demo.mp4', 'cover.html')}
         public = MODULE.select_showcase(source)
         paths = {MODULE.COURSE + 'index.html', MODULE.COURSE + 'assets/lesson.js'}
-        self.assertEqual(set(public), paths | {'index.html'})
+        self.assertEqual(set(public), paths | {'index.html', 'subjects/music/lessons/0001-beat.html'})
         with ZipFile(io.BytesIO(MODULE.course_archive(public))) as archive:
             self.assertEqual(set(archive.namelist()), paths)
             for name in paths:
                 self.assertEqual(archive.read(name), public[name])
+
+    def test_trials_reuse_the_reader_without_local_services_or_private_data(self):
+        page = 'subjects/photography/lessons/0001-light.html'
+        src = {MODULE.SHOWCASE + name: (None, b'') for name in ('index.html', MODULE.COURSE + 'index.html')}
+        src.update({MODULE.SHOWCASE + page: (None, b'<script src="../../../../../teach-pro/assets/course.js"></script>'),
+                    'teach-pro/assets/course.js': (None, b'reader'), 'teach-pro/assets/tutor.js': (None, b'private')})
+        public = MODULE.select_showcase(src)
+        self.assertIn(b'../../shared/course.js', public[page])
+        self.assertEqual(public['subjects/shared/course.js'], b'reader')
+        self.assertNotIn('subjects/shared/tutor.js', public)
+        MODULE.validate(public)
+        for item in ('learner.json', 'settings.html', 'NOTES.md', 'learner-chats/x.html',
+                     'assets/components/local-test/config.json', 'start-course.cmd', 'assets/other.js'):
+            with self.subTest(item=item), self.assertRaises(ValueError):
+                MODULE.select_showcase({**src, MODULE.SHOWCASE + 'subjects/music/' + item: (None, b'')})
 
     def test_showcase_avatar_stays_outside_skill(self):
         icon = MODULE.SHOWCASE + 'assets/teach-pro.png'
@@ -86,11 +101,31 @@ class PublicDemoTests(unittest.TestCase):
         links = MODULE.Links()
         links.feed((folder / 'index.html').read_text(encoding='utf-8'))
         for link in links.paths:
-            if not link.startswith(MODULE.COURSE):
+            if not link.startswith((MODULE.COURSE, 'subjects/')):
                 continue
             page, _, anchor = link.partition('#')
-            body = (folder / page).read_text(encoding='utf-8')
+            self.assertTrue((folder / page).is_file(), link)
             if anchor:
+                body = (folder / page).read_text(encoding='utf-8')
                 self.assertIn(f'id="{anchor}"', body)
+
+    def test_public_subjects_are_active_lessons(self):
+        folder = ROOT / MODULE.SHOWCASE
+        home = (folder / 'index.html').read_text(encoding='utf-8')
+        for key in MODULE.SUBJECTS:
+            with self.subTest(subject=key):
+                trial = folder / 'subjects' / key
+                self.assertIn(f'aria-controls="trial-{key}"', home)
+                card = home.split(f'id="trial-{key}"', 1)[1].split('</article>', 1)[0]
+                lesson, = (trial / 'lessons').glob('*.html')
+                for path in (trial / 'preview.png', trial / 'index.html', lesson):
+                    self.assertIn(path.relative_to(folder).as_posix(), card)
+                body = lesson.read_text(encoding='utf-8')
+                self.assertIn('data-interactive="', body)
+                self.assertIn('data-exercise="', body)
+                for page in (lesson, trial / 'index.html'):
+                    source = page.read_text(encoding='utf-8')
+                    self.assertIn(f'index.html?subject={key}#subjects', source)
+                    self.assertNotRegex(source, r'(?i)(?:settings\.html|/(?:tutor|sync)\.js|localhost|file:///|[A-Z]:\\)')
 
 if __name__ == '__main__': unittest.main()

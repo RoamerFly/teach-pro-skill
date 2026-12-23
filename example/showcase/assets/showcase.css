@@ -199,3 +199,41 @@ dd,code{font: .94em/1.8 Consolas,monospace;overflow-wrap:anywhere}
   .bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px}
   .bottom b{grid-column:1/-1}
 }
+
+.subject-shelf{background:var(--paper);padding:clamp(48px,4.6vw,72px) 0;border-bottom:1px solid var(--line)}
+.subject-shelf h2{font-size:clamp(29px,3.15vw,45px);margin:0 0 12px}
+.subject-intro{margin:0;font-size:18px;color:var(--muted)}
+.subject-intro a{display:inline-block;text-decoration:underline;text-underline-offset:.2em}
+.subject-picker:not([hidden]){display:flex;gap:clamp(20px,3vw,44px);border-bottom:1px solid var(--line);margin-top:24px}
+.subject-picker button{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;color:var(--muted);min-height:60px;padding:4px 6px;border-bottom:3px solid transparent}
+.subject-picker svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.subject-picker button:hover,.subject-picker button[aria-pressed=true]{color:var(--teal);border-color:currentColor;transform:none}
+.trial:not([hidden]){display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:32px}
+.trial h3{font-size:clamp(23px,2vw,29px);line-height:1.45;margin:0}
+.trial p{margin:16px 0}
+.trial p:first-of-type{color:var(--muted)}
+.trial .actions{margin:24px 0 0;gap:20px}
+.trial .actions a{display:inline-flex;align-items:center;min-height:44px}
+.trial .actions .primary{padding-inline:18px}
+.trial-screen{display:grid;align-items:center;background:white;overflow:hidden;border:1px solid var(--line);border-radius:16px}
+.trial-screen>*{grid-area:1/1;min-width:0;width:100%;border:none}
+.trial-screen img{display:block;max-height:470px;object-fit:contain}
+.trial-screen iframe{visibility:hidden}
+.trial-screen iframe[data-ready]{visibility:visible}
+.trial-screen:has(iframe[data-ready]) img{display:none}
+@media(min-width:931px){
+  .subject-shelf{scroll-margin-top:80px}
+  #links{gap:clamp(16px,2vw,28px)}
+}
+@media(max-width:930px){
+  .trial:not([hidden]){grid-template-columns:1fr;gap:20px;margin-top:20px}
+  .trial p{margin:10px 0}
+}
+@media(max-width:580px){
+  .subject-shelf{padding-block:40px}
+  .subject-picker:not([hidden]){justify-content:space-between;gap:0;margin-top:14px}
+  .subject-picker button{padding-inline:1px;font-size:16px;gap:6px;min-height:52px}
+  .subject-picker svg{width:18px}
+  .trial .actions{gap:12px;margin-top:16px}
+  .trial .actions a{width:auto;font-size:16px}
+}

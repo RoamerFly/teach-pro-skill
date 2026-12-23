@@ -7,9 +7,11 @@
     ·
     <a href="#快速开始">快速开始</a>
     ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/">在线体验一门课</a>
+    <a href="https://roamerfly.github.io/teach-pro-skill/#subjects">跨学科试学</a>
     ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip">下载离线教材</a>
+    <a href="https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/">完整 UI 课程</a>
+    ·
+    <a href="https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip">下载 UI 教材</a>
     ·
     <a href="#已有课程升级">已有课程升级</a>
   </p>
@@ -18,6 +20,20 @@
 学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
 
 **[1.3.3 更新](./docs/releases/1.3.3.md)**　长期跟学会先确认可用时间，长课按你的节奏设置停点。作答时能看清答案存在哪里，复制回答、记录实验和中断生成也有即时反馈。[给已有课程更新界面](#更新共享界面资源)
+
+## 跨学科试学
+
+有人想拍好旅行照，有人想读懂经济新闻，还有人想跟着歌打稳拍子。我们把这三份模拟需求分别交给三个互不共享对话的 Agent。它们使用同一份 Teach Pro，自行决定第一课讲什么、怎样示范、如何练习。
+
+**[在展示页切换三门课](https://roamerfly.github.io/teach-pro-skill/#subjects)**，或点击下方浏览器截图，直接操作对应实验。
+
+| 课内实验 | 从学习目标到第一课 |
+| --- | --- |
+| [![平移湖景中的白色取景框，比较山、船和人物在成片中的位置](./example/showcase/subjects/photography/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0001-framing.html#frame-lab) | **摄影 · 每天 40 分钟**<br><br>会调色，想拍好风景和家人。先看同一片湖的两种取景，再平移白框，试着同时留下指向帆船的手势和完整的船身。<br><br>[摄影第一课](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0001-framing.html) · [三个月路线](https://roamerfly.github.io/teach-pro-skill/subjects/photography/) |
+| [![活动用时和离馆时间的对照图，九十分钟时观鸟团成为最佳备选](./example/showcase/subjects/economics/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html#view-afternoon) | **经济学 · 每天 35 分钟**<br><br>会记收支，想理解日常选择和经济新闻。把可用时间从 85 分钟调到 90 分钟。木刻课依旧免费，选它时放弃的最佳机会却变了。<br><br>[经济学第一课](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html) · [半年路线](https://roamerfly.github.io/teach-pro-skill/subjects/economics/) |
+| [![原创短曲河灯的两句节奏格，在后句第三拍加入两个声音](./example/showcase/subjects/music/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html#river-song) | **音乐 · 每天 25 分钟**<br><br>想跟着歌拍稳节奏，手边没有乐器。先听两遍原创短曲《河灯》，跟着低鼓打拍子。再给后半句添两声，听听旋律变密时，手要不要跟着加快。<br><br>[音乐第一课](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html) · [两个月路线](https://roamerfly.github.io/teach-pro-skill/subjects/music/) |
+
+在线展示每门课的**学习路线和完整第一课**。作答保存在当前浏览器。需要根据自己的学习记录生成下一课，请在本地使用 Skill。[第三轮独立盲测记录](./evals/records/2026-12-23-cross-3.md)
 
 ## 从一句话开始
 
@@ -32,7 +48,7 @@
 
 [亲手试这两种按钮](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html#try-actions) · [了解学途智伴如何教学](https://roamerfly.github.io/teach-pro-skill/) · [浏览课程源码](./example/showcase/modern-ui-ux-handbook/)
 
-### 学习画像怎样影响一节课
+### 学习画像与课程安排
 
 第一次请它长期带学时，Agent 会先用你已经说过的信息，再补问缺少的部分。**可用时间会在第一轮确认**。时间不固定可以直接说，也可以先开讲，之后再补充。
 
@@ -44,7 +60,7 @@
 
 例如你说「工作日每次只有 20 分钟，想学会向 AI 描述工具栏」，第一段可以先辨认两种按钮，下一段再写出保存和另存的交互要求。**时间决定每次学多少，实际作答帮助判断哪些内容已经掌握。**
 
-### 怎样根据作答继续教学
+### 根据作答调整下一课
 
 在本地跟课时，假设题目是「分享前每次都要选链接或图片，该用哪种按钮？」
 
@@ -108,14 +124,14 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 直接阅读或操作教材，打开 `index.html` 即可。**要接着学**，请用启动脚本打开课程，作答、疑难和聊天会保存到课程目录。换到新会话后，让教学 Agent 打开同一目录，告诉它「根据我的作答继续下一课」。
 
-## 一门课里有什么
+## 课内功能
 
 - **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[试试微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab)
 - **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看按钮课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html)
 - **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
 - **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.3.md#桌面使用与升级)
 
-### 怎样确认操作成功
+### 操作反馈
 
 - **作业和实验**　「实验数据已填入本课记录」表示数据已填进作业。「已保存到浏览器」表示留在当前浏览器。看到「已写入课程目录」后，教学 Agent 才能从该目录读取这次提交。保存失败时请先导出备份。
 - **课内答疑**　复制问题、回答或代码后会看到对勾和确认文字。切换版本、添加附件和停止生成时会显示进度。停止请求失败后可以重试。
@@ -248,7 +264,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       学途智伴展示页与《认识 UI 组件与交互设计》案例源码
+example/       学途智伴展示页、三门跨学科试学课和完整 UI 课程
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查
