@@ -23,11 +23,16 @@
           "properties": {
             "overview": {"$ref": "#/$defs/anchor"}, "contrast": {"$ref": "#/$defs/anchor"},
             "transfer": {"$ref": "#/$defs/anchor"}, "later": {"$ref": "#/$defs/text"},
+            "foundations": {"type": "array", "minItems": 1, "items": {
+              "type": "object", "required": ["concept_id", "distinction"],
+              "properties": {"concept_id": {"$ref": "#/$defs/id"}, "distinction": {"$ref": "#/$defs/anchor"}}
+            }},
             "areas": {"type": "array", "minItems": 2, "items": {
               "type": "object", "required": ["name", "question", "stages"],
               "properties": {
                 "name": {"$ref": "#/$defs/text"}, "question": {"$ref": "#/$defs/text"},
-                "stages": {"$ref": "#/$defs/nonemptyStrings"}
+                "stages": {"$ref": "#/$defs/nonemptyStrings"},
+                "intro": {"$ref": "#/$defs/anchor"}, "defer": {"$ref": "#/$defs/text"}
               }
             }}
           }

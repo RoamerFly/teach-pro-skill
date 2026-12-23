@@ -1,10 +1,11 @@
 """Check links between public teaching, private intent and future stages."""
 import json
+import os
 import unittest
 
 import test_intake as fixtures
 from check_course import check_course
-from readability import targets
+from readability import audit, targets
 from render_planned_course import render_with_report
 
 
@@ -20,13 +21,21 @@ class FieldMapTests(unittest.TestCase):
             '<p id="compare">安排座位还得看通道和桌子的形状，杯数相同的两桌未必能坐同样多的人。</p>'
             '<p id="place">', 1).replace('</section>',
             '<p id="back">估算消耗可按份换算。排座还要看空间，先在平面图上摆一次桌椅。</p></section>', 1)
+        partial = partial.replace('<p id="relation">', '<p id="basis">把一壶平均分，每个人得到的一份就是人均用量。备料时要分清总量和人均量。</p><p id="relation">')
+        t.plan['concepts'][0]['teaching_anchor'] = '#basis'
         body.write_text(partial, encoding='utf8')
         self.body = body
         entry['stages'].append(dict(id='room', title='规划座位', requires=[], capability='排出可通行的桌椅布局'))
         self.field = entry['landscape'] = dict(
             overview='#relation', contrast='#compare', transfer='#back', later='按场地需求再学照明',
-            areas=[dict(name='用量与配比', question='怎样备料？', stages=['share','apply']),
-                   dict(name='座位与动线', question='怎样放置桌椅？', stages=['room'])])
+            foundations=[dict(concept_id='unit', distinction='#relation')],
+            areas=[dict(name='用量与配比', question='怎样备料？', stages=['share','apply'], intro='#basis'),
+                   dict(name='座位与动线', question='怎样放置桌椅？', stages=['room'], intro='#compare')])
+
+    def legacy(self):
+        del self.field['foundations']
+        for area in self.field['areas']:
+            del area['intro']
 
     def test_field_is_visible_without_leaking_or_promoting_a_future_stage(self):
         t = self.t
@@ -48,6 +57,95 @@ class FieldMapTests(unittest.TestCase):
         self.assertIn('field_overview', points['relation'])
         self.assertIn('field_transfer', points['back'])
         self.assertIn('field_contrast', points['compare'])
+        self.assertIn('field_intro', points['compare'])
+        self.assertIn('field_distinction', points['relation'])
+        self.assertIn('0001-scale-a-recipe.html#compare">怎样放置桌椅？', page)
+
+    def test_depth_is_not_when_coaching_begins(self):
+        self.t.plan['concepts'][0]['depth'] = 3
+        self.t.build()
+
+    @unittest.skipUnless(os.environ.get('TEACH_PRO_BROWSER'), 'set TEACH_PRO_BROWSER for rendered opening')
+    def test_read_the_opening_without_the_authors_choice_or_solution(self):
+        self.t.build()
+        root = self.t.target.resolve()
+        out = root.parent/'observed'
+        out.mkdir()
+        result = audit(next((root/'lessons').glob('*.html')),out,os.environ['TEACH_PRO_BROWSER'],1280,850,[])
+        self.assertIn(result['status'], ('observed','review'), result.get('reason'))
+        opening = (out/'opening.txt').read_text(encoding='utf8')
+        self.assertIn('备料时', opening)
+        self.assertIn('形状', opening)
+        self.assertNotIn('反推聚餐', opening)
+        self.assertNotIn('12 克', opening)
+        self.assertTrue((out/'reading.txt').read_text(encoding='utf8').startswith(opening))
+
+    def test_names_and_questions_do_not_count_as_explanations(self):
+        initial = self.body.read_text(encoding='utf8')
+        for ref, text, code in [('basis', '单位用量', 'FIELD_FOUNDATION'),
+                                ('compare', '怎样放置桌椅？', 'FIELD_AREA')]:
+            previous = initial.split(f'<p id="{ref}">')[1].split('</p>')[0]
+            self.body.write_text(initial.replace(previous,text), encoding='utf8')
+            with self.assertRaisesRegex(ValueError, code):
+                self.t.build()
+
+    def test_legacy_field_rebuild_but_check_new_coaching_and_course(self):
+        self.legacy()
+        t = self.t
+        with self.assertRaisesRegex(ValueError,'FIELD_FOUNDATION'):
+            t.build()
+        rebuilt = render_with_report(t.source, t.target)[1]
+        self.assertIn('FIELD_FOUNDATION', [w['code'] for w in rebuilt['plan_warnings']])
+        self.assertFalse(check_course(t.target, require_entry=True)['issues'])
+        t.plan['mode'] = 'systematic'
+        t.plan_file.write_text(json.dumps(t.plan), encoding='utf8')
+        (t.source/'learner.json').unlink()
+        course = t.source/'course.json'
+        course.write_text(json.dumps(dict(json.loads(course.read_text(encoding='utf8')),
+                                          intent=t.learner['intent'])), encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'FIELD_FOUNDATION'):
+            render_with_report(t.source,t.target.parent/'fresh',require_entry=True)
+
+    def test_deferred_branch_keeps_a_reason_and_later_stage(self):
+        self.entry['stages'].append(dict(id='flow',title='组织服务',requires=['room'],capability='安排上菜路线'))
+        self.field['areas'].append(dict(name='服务',question='如何分工？',stages=['flow'],defer='确定动线后安排人员。'))
+        report=self.t.build()
+        self.assertTrue(report['teaching_plan']['field_review']['areas'][-1]['deferred'])
+        for path in ('index.html','ROADMAP.md'):
+            self.assertIn('确定动线后安排人员。', self.t.read(path))
+
+    def test_late_or_shared_introductions_and_unsupported_concept(self):
+        for field, key, value, code in [
+            (self.field['areas'][1], 'intro', '#basis', 'FIELD_AREA'),
+            (self.field['areas'][1], 'intro', '#per-cup', 'FIELD_OPENING'),
+            (self.field['areas'][1], 'intro', '#place', 'FIELD_CHOICE'),
+            (self.field['areas'][0], 'defer', '后续学习', 'FIELD_AREA'),
+            (self.field['foundations'][0], 'concept_id', 'absent', 'FIELD_FOUNDATION'),
+            (self.field['foundations'][0], 'distinction', '#basis', 'FIELD_DISTINCTION'),
+            (self.field['foundations'][0], 'distinction', '#object', 'FIELD_DISTINCTION'),
+            (self.field['foundations'][0], 'distinction', '#back', 'FIELD_OPENING'),
+            (self.t.plan['concepts'][0], 'status', 'introduced', 'FIELD_FOUNDATION'),
+            (self.entry, 'first_decision', '#place', 'FIELD_OPENING')]:
+            old = field.get(key)
+            field[key] = value
+            with self.subTest(key=key,value=value),self.assertRaisesRegex(ValueError,code):
+                self.t.build()
+            if old is None:
+                del field[key]
+            else:
+                field[key] = old
+
+    def test_wide_container_or_copy_cannot_count_as_orientation(self):
+        initial = self.body.read_text(encoding='utf8')
+        extended = initial.replace('<p id="compare">', '<div id="outer"><p id="compare">').replace('</section>', '</div></section>', 1)
+        self.body.write_text(extended, encoding='utf8')
+        self.field['areas'][1]['intro'] = '#outer'
+        with self.assertRaisesRegex(ValueError, 'FIELD_OPENING'):
+            self.t.build()
+        duplicate = initial.split('<p id="basis">')[1].split('</p>')[0]
+        self.body.write_text(initial.replace('<p id="compare">', f'<p id="outer">{duplicate}</p><p id="compare">'), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'FIELD_AREA'):
+            self.t.build()
 
     def test_mismatched_field_or_missing_explicit_breadth(self):
         intent = self.t.learner['intent']
@@ -111,6 +209,7 @@ class FieldMapTests(unittest.TestCase):
         self.assertIn('&lt;em&gt;空间&lt;/em&gt;', self.t.read('index.html'))
 
     def test_delayed_contrast_for_familiar_but_not_new_learners(self):
+        self.legacy()
         self.field['contrast'] = '#cup-example'
         with self.assertRaisesRegex(ValueError, 'FIELD_OPENING'):
             self.t.build()

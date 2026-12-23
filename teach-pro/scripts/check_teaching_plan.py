@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import math
 import re
@@ -58,6 +59,7 @@ class Anchors(HTMLParser):
         self.ids, self.stack, self.exercises, self.links = {}, [], [], set()
         self.blocks = {}
         self.body_start = {}
+        self.body_end = {}
         self.block_number = 0
         self.required = False
         self.kind = None
@@ -105,6 +107,7 @@ class Anchors(HTMLParser):
                 if in_body:
                     # A container ID alone can precede the task while all its text follows it.
                     self.body_start.setdefault(frame[4], len(self.ids))
+                    self.body_end[frame[4]] = len(self.ids)
                 blocks = self.blocks.setdefault(frame[4], {})
                 blocks.setdefault(self.stack[-1][5], []).append(data)
 
@@ -211,6 +214,71 @@ def schema_errors(value, schema, document, location='$'):
             yield location, '数值超出契约范围'
 
 
+def check_field_opening(entry, page, concepts, action, passage, error):
+    """Check public evidence before the first coached decision, not mastery or prose quality."""
+    field = entry['landscape']
+    loc = '$.course_entry.landscape'
+    opening = entry.get('orientation', {})
+    if not action or not opening:
+        error(loc, 'FIELD_OPENING', '用 orientation 标出开场，first_decision 定位首次带做')
+        return
+
+    def span(ref, path):
+        start = passage(ref, path)
+        if start is None:
+            return None
+        end = page.body_end[unquote(urlsplit(ref).fragment)]
+        if end >= action:
+            error(path, 'FIELD_OPENING', '请定位首次带做之前读完的具体讲解，避开跨越示范的整章：' + ref)
+        return start, end
+
+    place = span(opening['place'], '$.course_entry.orientation.place')
+
+    def before_choice(ref, path):
+        interval = span(ref, path)
+        if interval and place and interval[1] >= place[0]:
+            error(path, 'FIELD_CHOICE', '先解释共同基础与方向差异，再用 orientation.place 说明选取本次判断的依据')
+        return interval
+
+    for role in ('object', 'relationship'):
+        before_choice(opening[role], '$.course_entry.orientation.' + role)
+    for role in ('overview', 'contrast'):
+        before_choice(field[role], loc + '.' + role)
+    # Disallow a single container or copies of one passage standing in for multiple directions.
+    readings = []
+    for i, area in enumerate(field['areas']):
+        path = f'{loc}.areas[{i}]'
+        if ('intro' in area) == ('defer' in area):
+            error(path, 'FIELD_AREA', '给出这一方向在开场的 intro，或用 defer 说明后置所需的先修')
+        elif 'intro' in area:
+            before_choice(area['intro'], path + '.intro')
+            labels = {''.join(area[k].split()).casefold().rstrip('。？?') for k in ('name', 'question')}
+            readings.append({p for p in page.passages(area['intro']) if p.casefold().rstrip('。？?') not in labels})
+        elif entry['stages'] and entry['stages'][0]['id'] in area['stages']:
+            error(path, 'FIELD_AREA', '首阶段涉及的方向需要可见讲解')
+    counts = Counter(p for body in readings for p in body)
+    if len(readings) < 2 or any(not any(counts[p] == 1 for p in body) for body in readings):
+        error(loc, 'FIELD_AREA', '至少并看两个方向，每个 intro 须有独立可读内容，定位到具体段落或表格行')
+
+    seen = set()
+    for i, item in enumerate(field['foundations']):
+        key = item['concept_id']
+        path = f'{loc}.foundations[{i}]'
+        concept = concepts.get(key)
+        if key in seen or not concept or concept['status'] not in ('explained', 'practiced'):
+            error(path, 'FIELD_FOUNDATION', '逐个引用本课实际解释的基础概念，核对 concept_id 和 status：' + key)
+            continue
+        seen.add(key)
+        ref = concept['teaching_anchor']
+        definition = before_choice(ref, '$.concepts.' + key + '.teaching_anchor')
+        boundary = before_choice(item['distinction'], path + '.distinction')
+        if definition and page.passages(ref) == {''.join(concept['name'].split())}:
+            error(path, 'FIELD_FOUNDATION', '概念名称之后还需用熟悉的现象解释含义：' + key)
+        if definition and boundary and (definition[1] >= boundary[0]
+                or not (page.passages(item['distinction']) - page.passages(ref))):
+            error(path, 'FIELD_DISTINCTION', '先从熟悉的现象解释含义，再用另一段说明相邻概念或适用边界：' + key)
+
+
 def check_course_entry(entry, first, page, concepts, positions, verified, exercises, anchor, error, missing):
     """Validate the observable bridge from course entry to the first lesson."""
     base = '$.course_entry'
@@ -270,6 +338,9 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
                 if pos and pos[0] == first and action >= pos[1]:
                     error(base, 'ENTRY_ORDER', '首个陌生判断的带做须先于正式题')
     orientation = entry.get('orientation')
+    landscape = entry.get('landscape')
+    # A definition can appear early even if the learner will apply it later.
+    foundations = {item['concept_id'] for item in (landscape or {}).get('foundations', [])}
     if entry['level'] == 'new' and entry['approach'] == 'systematic' and not orientation:
         error(base, 'ENTRY_ORIENTATION', '零基础系统课先说明研究对象、主要关系和本课位置，提供正文锚点')
     if orientation:
@@ -279,7 +350,8 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
             if len(set(points)) != len(points):
                 error(base, 'ENTRY_ORIENTATION', '为对象、关系和位置分别定位实际解释段落')
             demands = [p[1] for key, p in positions.items()
-                       if p and p[0] == first and concepts[key]['depth'] >= 3 and key not in verified]
+                       if p and p[0] == first and concepts[key]['depth'] >= 3
+                       and key not in verified and key not in foundations]
             for task in exercises.values():
                 if task['kind'] == 'formal' and task['required']:
                     pos = anchor(task['anchor'], '$.exercises')
@@ -289,7 +361,6 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
                 error(base, 'ENTRY_ORDER', '在首个陌生判断前或同一段内完成铺垫')
             if demands and max(points) >= min(demands):
                 error(base, 'ENTRY_ORDER', '先建立整体认识，再进入跟做、独立操作或必答题')
-    landscape = entry.get('landscape')
     if landscape:
         loc = base + '.landscape'
         assigned, names, questions = set(), set(), set()
@@ -308,6 +379,10 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
             error(loc, 'FIELD_STAGE', '以下阶段还没有对应的领域问题：' + '、'.join(sorted(stages.keys() - assigned)))
         if not action:
             error(loc, 'FIELD_ORDER', '用 first_decision 定位首个陌生判断')
+        if foundations:
+            check_field_opening(entry, page, concepts, action, passage, error)
+        elif any('intro' in area or 'defer' in area for area in landscape['areas']):
+            error(loc, 'FIELD_FOUNDATION', '给方向加了开场定位后，请一并定位开场基础概念的解释与辨析')
         roles = ('overview', 'contrast', 'transfer')
         refs = [landscape[k] for k in roles]
         points = [passage(landscape[k], loc + '.' + k) for k in roles]
@@ -742,6 +817,7 @@ def check_teaching_plans(course, strict=False, require_entry=False):
     if landscape:
         for area in landscape['areas']:
             coverage.append({'name': area['name'], 'planned': area['stages'],
+                             'intro': area.get('intro'), 'deferred': 'defer' in area,
                              'with_lessons': [s for s in area['stages'] if s in visited]})
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
             'field_review': {'areas': coverage, 'semantic_review': 'not_performed'},

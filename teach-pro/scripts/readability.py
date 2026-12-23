@@ -30,6 +30,11 @@ def targets(root, page):
     if 'landscape' in entry:
         for role in ('overview', 'contrast', 'transfer'):
             add(entry['landscape'][role], 'field_' + role)
+        for area in entry['landscape']['areas']:
+            if 'intro' in area:
+                add(area['intro'], 'field_intro')
+        for item in entry['landscape'].get('foundations', []):
+            add(item['distinction'], 'field_distinction')
     for bridge in entry.get('bridges', []):
         add(bridge['anchor'], 'bridge')
     if 'first_decision' in entry:
@@ -157,6 +162,8 @@ def audit(page, output, browser_path, width, height, steps):
         return dict(status='unverified', reason='待安装可选的 Python Playwright 后实测')
     root = page.parent.parent
     items = targets(root, page)
+    cutoff = next((v['id'] for v in items if 'place' in v['roles']), None) if any(
+        'field_distinction' in v['roles'] for v in items) else None
     if not items:
         return dict(status='unverified', reason='无可测锚点，请实读首个判断与示范')
     report = dict(page=page.relative_to(root).as_posix(), status='observed', environments=[],
@@ -204,7 +211,12 @@ def audit(page, output, browser_path, width, height, steps):
 
                     def capture(label, records, after=False):
                         # Capture pre-action pixels only. Keep each comparison tied to its own frame.
-                        view = probe(tab, reading=True, after=after)
+                        view = probe(tab, reading=True, after=after, stopBefore=cutoff if label == 'static' else None)
+                        opening = view.pop('opening', None)
+                        if opening and not view.get('leaked'):
+                            excerpt = output / 'opening.txt'
+                            excerpt.write_text(opening, encoding='utf-8')
+                            view['opening'] = {'file': excerpt.name, 'sha256': hashlib.sha256(excerpt.read_bytes()).hexdigest()}
                         mask = tab.locator(view.pop('mask') + ',[data-homework-response]') if 'mask' in view else None
                         path = 'reading.txt' if label == 'static' else label + '.txt'
                         text = view.pop('text')

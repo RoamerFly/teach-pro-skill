@@ -110,6 +110,13 @@ def check_intent(manifest, plans, learner, strict, *, new_course=False):
         raise ValueError(location + ' FIELD_MISSING 整个领域用 path，在首课 course_entry.landscape 关联各方向、阶段和正文')
     if breadth == 'focused' and entry.get('landscape'):
         raise ValueError(location + ' INTENT_BREADTH 单项范围和领域路线不一致，请回读原需求')
+    if (breadth == 'field' and entry['level'] == 'new' and entry['approach'] == 'systematic'
+            and not entry['landscape'].get('foundations')):
+        message = ('首次系统入门先讲清共同概念与边界。按知识规划在 landscape.foundations 关联'
+                   '概念及辨析段，areas 用 intro 定位开场讲解或用 defer 说明后置依据。')
+        if new_course:
+            raise ValueError(location + ' FIELD_FOUNDATION ' + message)
+        issues.append(dict(file=location, line=1, location='$.intent', code='FIELD_FOUNDATION', message=message))
     if entry['scope'] == 'path' and not breadth and plan['mode'] in ('systematic', 'long-term'):
         message = '按整门需求填 intent.breadth，领域或综合能力用 field，明确的单项技能用 focused'
         if new_course:
@@ -177,7 +184,8 @@ def learning_files(manifest, plans, learner):
             route.extend(['', '## 领域问题与学习阶段', ''])
             for area in field['areas']:
                 titles = '、'.join(names[key] for key in area['stages'])
-                route.append(f"- **{line(area['name'])}**　{line(area['question'])}　→ {titles}")
+                note = '　' + line(area['defer']) if 'defer' in area else ''
+                route.append(f"- **{line(area['name'])}**　{line(area['question'])}　→ {titles}{note}")
             if field.get('later'):
                 route.extend(['', '延伸方向 · ' + line(field['later'])])
             route.append('续课时对照各方向的阶段目标、已讲内容和独立表现，保留尚未展开的方向。')

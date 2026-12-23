@@ -1,5 +1,5 @@
 // All temporary observations live in this call. Paint order is captured before scrolling.
-({items, reading, after, paint}) => {
+({items, reading, after, paint, stopBefore}) => {
   const lesson = document.querySelector('main article.lesson-body, main article')
   const feedback = '[data-homework-feedback],[data-quiz-feedback],[data-feedback],.quiz-feedback,.answer,[data-answer],[data-solution],[data-answer-key],[data-rubric],[data-grading]'
   const secret = 'dialog,[contenteditable]:not([contenteditable=false]),[data-save-key],.tutor-chat,[data-private],[data-author],[data-chat],[data-homework-response],.homework-paper'
@@ -309,10 +309,15 @@
         }
       }
       const index=[...lesson.querySelectorAll(blocks)]
-      let previous, row
+      const stop=stopBefore && document.getElementById(stopBefore)
+      let previous, row, cut
       for(const part of fragments(lesson)) {
         const p=part.node.parentElement
         const block=p.closest('svg text')||p.closest(blocks)||p
+        if(stop && cut===undefined && stop.contains(p)) {
+          // Do not include the selection or the subsequent demonstration in the opening.
+          cut=previous===block ? chunks.length-1 : chunks.length
+        }
         const group=p.closest('[hidden]')
         if(part.status==='space' && previous!==block && !p.closest('pre,code')) continue
         if(part.status==='hidden' && group && panels.get(group.id)==='awaiting_action') continue
@@ -361,8 +366,10 @@
       }
       const media=[...lesson.querySelectorAll('svg,img,video,audio,canvas,math')].filter(e=>!e.closest(skip)&&!closed(e))
         .map(e=>({anchor:e.closest('[id]')?.id||'',type:e.localName,review:'核对图示、声音或过程与文字的对应关系'}))
-      const text=chunks.map(r=>r.sep+(r.gap?'〔此处未读到〕':r.pre?r.value:r.value.replace(/[ \t\r]+/g,' ').trim())).join('').replace(/^\n|\n$/g,'')
-      return {text,issues,inactive,sources,layout,panels:Object.fromEntries(panels),media,leaked,
+      const lines=chunks.map(r=>r.sep+(r.gap?'〔此处未读到〕':r.pre?r.value:r.value.replace(/[ \t\r]+/g,' ').trim()))
+      const text=lines.join('').replace(/^\n|\n$/g,'')
+      const opening=cut>0 && !leaked ? lines.slice(0,cut).join('').trim() : undefined
+      return {text,opening,issues,inactive,sources,layout,panels:Object.fromEntries(panels),media,leaked,
               fidelity:leaked?'blocked':issues.length?'review':media.length||layout.length?'needs_original':'text_observed',
               incomplete:!!(issues.length||leaked),mask}
     }

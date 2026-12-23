@@ -33,7 +33,7 @@ def write(path, content):
 def field_map(plan):
     """Render only the public plan. Future stages are descriptions, never dead links."""
     entry = plan.get('course_entry')
-    if not isinstance(entry, dict) or 'landscape' not in entry:
+    if not isinstance(entry, dict) or 'landscape' not in entry or not isinstance(plan.get('page'), str):
         return {}
     schema = json.loads((SKILL / 'schemas/teaching-plan.schema.json').read_text(encoding='utf8'))
     if any(schema_errors(entry, schema['properties']['course_entry'], schema)):
@@ -43,8 +43,14 @@ def field_map(plan):
     rows = []
     for area in field['areas']:
         labels = '、'.join(plain(stages[k]['title']) for k in area['stages'] if k in stages)
+        question = plain(area['question'])
+        if 'intro' in area:
+            target = plain(plan['page'] + '#' + area['intro'].split('#', 1)[1])
+            question = f'<a href="./{target}">{question}</a>'
+        elif 'defer' in area:
+            question += '　' + plain(area['defer'])
         rows.append(f'<article class="phase-card"><h3>{plain(area["name"])}</h3>'
-                    f'<p>{plain(area["question"])}</p><strong>{labels}</strong></article>')
+                    f'<p>{question}</p><strong>{labels}</strong></article>')
     route = ''.join(f'<li><strong>{plain(s["title"])}</strong>　{plain(s["capability"])}</li>'
                     for s in stages.values() if s.get("capability"))
     later = '<p>延伸方向 · ' + plain(field['later']) + '</p>' if 'later' in field else ''
@@ -215,7 +221,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'unreviewed')
                      if strict_start else 'compatibility_only',
             'teaching': 'not_performed', 'learner_evidence': 'not_assessed',
-            'next': '结构通过，教学内容待复核。遮住主案例，按原需求核对各方向、差异、先修与迁移。'
+            'next': '结构通过，教学内容待复核。先读至首次带做前，遮住主案例和目录，解释领域、相邻概念与方法差异。再核对先修、选例与迁移。'
                     if plans[0].get('course_entry', {}).get('landscape') else
                     '结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'}
         files, pending = learning_files(manifest, plans, learner)
