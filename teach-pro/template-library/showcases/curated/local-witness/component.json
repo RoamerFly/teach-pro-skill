@@ -1,7 +1,7 @@
 {
   "type": "local-witness",
   "version": 1,
-  "title": "一条记录能推翻哪句话",
+  "title": "条件命题与反例",
   "mechanism": "证据与反例",
   "goal": "条件句只排除前件成立而后件不成立的组合；反过来读会排除另一组。",
   "inputs": "选择一句话和一份记录",

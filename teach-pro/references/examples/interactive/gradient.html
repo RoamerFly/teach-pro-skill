@@ -1,16 +1,16 @@
 <section id="gradient-problem">
-  <h2>怎样把“误差更小”变成计算步骤？</h2>
+  <h2>误差与损失函数</h2>
   <div class="prose-grid"><div><h3>把误差写成可比较的损失</h3><p>假设一个模型只用参数x预测某个目标，而目标值是0。预测为3时偏差是3，预测为−3时偏差是−3；两者距离目标一样远。把偏差平方，得到损失<span class="inline-formula">L(x) = x<sup>2</sup></span>，两个位置的损失都为9，x=0时损失为0。损失把当前预测与目标的差距变成一个可比较的数字，<strong>优化就是寻找损失更低的参数</strong>。</p></div>
   <div><h3>用三个量描述更新</h3><p>本课用这一维函数建立更新模型：<span class="inline-concept">x：参数</span>、<span class="inline-concept">L：损失</span>、<span class="inline-concept">η：学习率</span>。换到实际机器学习，参数可以是很多个权重，损失也可能由许多样本共同计算；但先在一条曲线上看懂“在哪里、往哪走、走多远”，会让后面的向量公式有清楚的几何含义。本课的收敛阈值由特定函数推导，换函数时需要重新分析。</p></div></div>
 </section>
 <section id="gradient-slope">
-  <h2>梯度告诉我们当前位置的变化方向</h2>
+  <h2>梯度与变化方向</h2>
   <p>想象把x稍微增大一点，观察损失是升高还是降低。对L(x)=x²，导数是2x；在一维情况下，这就是梯度。x=3时梯度6，说明在这个位置向右小幅移动会使损失上升，向左小幅移动会使损失下降。x=−3时梯度−6，向右移动会降低损失。梯度为正或为负描述当前位置的变化方向，绝对值描述局部变化的陡峭程度。</p>
   <p>可以直接从差值看这件事：令一次很小的变化为h，损失差为(x+h)²−x²=2xh+h²。除以h得到2x+h，再让h趋近0，就得到导数2x。这个展开把“局部坡度”和代数连接起来：小范围内，损失变化约为梯度乘以参数变化。</p>
   <p>在x=0时梯度为0，而且平方损失已经达到最小值。对本例，这两件事在同一位置成立。学习更复杂函数时，还要检查驻点周围的形状；本课先借助可直接看见的谷底建立直觉，再研究每一步为什么可能跨过它。</p>
 </section>
 <section id="gradient-update" class="walkthrough lesson-wide" data-interactive="walkthrough" data-remember="true">
-  <h2>从下降方向得到更新公式</h2>
+  <h2>参数更新公式</h2>
   <p>为了让损失在当前位置下降，我们沿<strong>梯度的反方向</strong>移动：新参数=旧参数−学习率×梯度。学习率η控制移动的尺度，梯度负责方向和局部陡峭程度。对当前函数，把梯度2x代入，得到<span class="inline-formula">x<sub>next</sub> = x − η·2x = (1−2η)x</span>。这个等式可以预测一次变化，也可以反复使用来追踪整个过程。</p>
   <div class="walkthrough-controls" data-walkthrough-controls hidden><button type="button" data-walkthrough-previous>上一步</button><button type="button" data-walkthrough-next>下一步</button><p data-walkthrough-status role="status" aria-live="polite"></p><button type="button" data-walkthrough-view aria-pressed="false">展开全部讲读</button></div>
   <div class="walkthrough-layout"><div class="table-wrap"><table><caption>起点3、学习率0.2：点步骤对照计算</caption><thead><tr><th>步</th><th>本步起点</th><th>起点梯度2x</th><th>位移</th><th>更新后位置</th><th>更新后损失</th></tr></thead><tbody><tr data-walkthrough-node="gradient-step-one"><td><button disabled type="button" data-walkthrough-go="gradient-step-one">第1步</button></td><td>3</td><td>6</td><td>−1.2</td><td>1.8</td><td>3.24</td></tr><tr data-walkthrough-node="gradient-step-two"><td><button disabled type="button" data-walkthrough-go="gradient-step-two">第2步</button></td><td>1.8</td><td>3.6</td><td>−0.72</td><td>1.08</td><td>1.1664</td></tr><tr data-walkthrough-node="gradient-step-three"><td><button disabled type="button" data-walkthrough-go="gradient-step-three">第3步</button></td><td>1.08</td><td>2.16</td><td>−0.432</td><td>0.648</td><td>0.419904</td></tr></tbody></table></div>
@@ -19,7 +19,7 @@
   <section id="gradient-step-three" data-walkthrough-step><h3>把单步计算连成轨迹</h3><p>第三步梯度为2.16，位移为−0.432，位置到0.648，损失到0.419904。参数连续乘以<span class="inline-formula">1−2η = 0.6</span>，所以越来越接近0。</p><p>回看三行数据，<strong>起点更新、梯度重算、损失下降</strong>连接成同一个过程。接下来在实验台按同样顺序执行，对照数字与曲线。</p></section></div></div>
 </section>
 <section id="gradient-lab" class="learning-lab" data-interactive="gradient">
-  <h2>沿着损失曲线走一步</h2>
+  <h2>单步梯度下降</h2>
   <p>目标：看懂学习率怎样改变更新路径。标记的位置是参数 x，曲线高度是损失 L(x)=a·x²，谷底 x=0 是精确最优点。</p>
   <div data-homework data-homework-optional data-homework-title="探索前预测（选填）"><p data-homework-question>a=1、起点x=3、学习率η=1，执行三步更新后，参数分别会到哪里？损失会下降吗？用更新公式说明你的预测，再操作验证。</p><label for="gradient-prediction">你的预测与理由</label><textarea rows="2" id="gradient-prediction" data-save-key="lesson-0002-gradient-prediction" placeholder="写下预测，再把学习率调到1验证。"></textarea></div>
   <div class="lab-workbench">
@@ -40,19 +40,19 @@
   <p data-interactive-error hidden role="status"></p>
   <p class="lab-rule" data-output="rule">x_next = x − η·2ax = (1−2ηa)x</p>
   <p>完整一步：a=1、x=3、η=0.2，梯度2x=6，位移−0.2×6=−1.2，所以新位置1.8，损失1.8²=3.24。当前位置梯度供下一步使用，本步位移来自刚执行的更新。</p>
-  <div class="content-pair"><div><h3>方向来自梯度，距离来自学习率</h3><p>x为正时梯度为正，减去正数会向左走；x为负时梯度为负，减去负数会向右走。两边都先朝谷底走。学习率决定这一步走多远：同一个位置，较大的η产生更大的位移。</p></div><div><h3>越过谷底后，看振幅是否缩小</h3><p>每步的位置都是上一步乘上系数1−2ηa。系数为负时会换到谷底另一侧；绝对值小于1时距离逐步缩小，等于1时距离不变，大于1时距离增大。观察轨迹的左右交替，再对照损失的变化，就能区分震荡收敛与发散。</p></div></div>
+  <div class="content-pair"><div><h3>方向来自梯度，距离来自学习率</h3><p>x为正时梯度为正，减去正数会向左走；x为负时梯度为负，减去负数会向右走。两边都先朝谷底走。学习率决定这一步走多远：同一个位置，较大的η产生更大的位移。</p></div><div><h3>振幅变化</h3><p>每步的位置都是上一步乘上系数1−2ηa。系数为负时会换到谷底另一侧；绝对值小于1时距离逐步缩小，等于1时距离不变，大于1时距离增大。观察轨迹的左右交替，再对照损失的变化，就能区分震荡收敛与发散。</p></div></div>
   <p>对 L(x)=a·x²：0&lt;η&lt;1/a 时收敛；η=1/(2a) 一步到0；η=1/a 在非零起点等幅震荡；η&gt;1/a 从非零起点发散；η=0 保持原位。先比较0.05、0.5、1、1.2，再将 a 改为2检验阈值。</p>
   <label for="gradient-record">实验记录</label><textarea readonly rows="2" id="gradient-record" data-experiment-record data-save-key="lesson-0002-gradient-record" placeholder="记录一条轨迹，作为解释的依据。"></textarea>
   <noscript><p>纸笔替代：a=1、x=3、η=1 的三个更新是−3、3、−3，损失始终9。改为a=2时，η=0.25一步到0。</p></noscript>
 </section>
 <section id="gradient-convergence">
-  <h2>为什么跨过谷底也可能收敛？</h2>
+  <h2>越过最低点后的收敛条件</h2>
   <p>把更新系数记作<span class="inline-formula">q = 1−2ηa</span>，则每步满足x_next=q·x。连续更新k步后，位置为<span class="inline-formula">x<sub>k</sub> = q<sup>k</sup>·x<sub>0</sub></span>。绝对值小于1的数不断相乘会趋近0，因此只要<strong>|q|&lt;1</strong>，位置就越来越靠近0。把−1&lt;1−2ηa&lt;1解开，在a&gt;0时得到<span class="inline-formula">0 &lt; η &lt; 1/a</span>。</p>
   <p>q的符号决定是否换边，大小决定离谷底的距离怎样变化。a=1、η=0.75时q=−0.5，起点3依次变为−1.5、0.75、−0.375：每次跨到另一侧，距离却减半，损失也持续下降。η=1时q=−1，位置在3与−3间来回，损失始终9；η=1.2时q=−1.4，距离逐步放大。用这些对照，可以把“左右震荡”和“最终发散”分开理解。</p>
   <p>η=0.5、a=1时q=0，恰好一步到谷底，这是当前二次函数的特殊结构。将a改成2，坡度变为4x，适合一步到0的学习率变成0.25。相同学习率作用于不同陡峭程度时，会产生不同的更新幅度；实际调参时，要结合损失变化、参数尺度与目标函数判断。</p>
 </section>
 <section id="gradient-code-reading">
-  <h2>用一小段代码复现表中的过程</h2>
+  <h2>梯度下降的代码实现</h2>
   <div class="code-explainer"><pre><code class="language-python">x, learning_rate, curvature = 3.0, 0.2, 1.0
 for step in range(3):
     gradient = 2 * curvature * x

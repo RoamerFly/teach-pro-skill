@@ -55,7 +55,7 @@ def field_map(plan):
                     for s in stages.values() if s.get("capability"))
     later = '<p>延伸方向 · ' + plain(field['later']) + '</p>' if 'later' in field else ''
     return dict(FIELD_LINK='<a href="#field-map">查看全貌与学习路线</a>',
-                FIELD_MAP='<section id="field-map" class="content-section"><h2>这门课研究什么</h2>'
+                FIELD_MAP='<section id="field-map" class="content-section"><h2>学习方向</h2>'
                           f'<div class="phase-grid">{"".join(rows)}</div>'
                           f'<h2>学习路线</h2><ol>{route}</ol>{later}</section>')
 

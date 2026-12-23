@@ -39,6 +39,16 @@ class InterviewTests(unittest.TestCase):
         self.path_course()
         self.assertNotIn('领域全貌', self.build()['entry_review']['next'])
 
+    def test_sample_navigation_names_topics_and_keeps_the_exercise_question(self):
+        self.build()
+        body = self.read(self.plan['page'])
+        for chapter in self.plan['chapters']:
+            label = chapter['title']
+            self.assertIn(f'<h2>{label}</h2>', body)
+            self.assertIn(f'#{chapter["anchor"].lstrip("#")}">{label}</a>', self.read('index.html'))
+            self.assertNotIn('？', label)
+        self.assertIn('要称多少克糖？', body)
+
     def test_chapter_titles_and_legacy_labels_use_the_authors_words(self):
         left, right = self.plan['chapters']
         left['question'] = '旧目录文字'

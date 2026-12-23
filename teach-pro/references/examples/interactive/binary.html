@@ -1,5 +1,5 @@
 <section id="binary-lab" class="learning-lab" data-interactive="binary">
-  <h2>为什么每次能排除一半？</h2>
+  <h2>二分查找的区间缩减</h2>
   <p>二分查找维护包含所有可能位置的闭区间 [low,high]。数组升序时，若中点值小于目标，左侧连同中点都可以排除；若大于目标，排除右侧连同中点。mid=floor((low+high)/2)。</p>
   <div data-homework data-homework-optional data-homework-title="探索前预测（选填）"><p data-homework-question>在升序数组1、3、5、7、9、11、13中寻找11，位置从0开始。第一次比较的中点在哪里，比较后保留哪些位置？说明排除另一部分的依据。</p><label for="binary-prediction">你的预测与理由</label><textarea id="binary-prediction" rows="2" data-save-key="lesson-0003-binary-prediction"></textarea></div>
   <div class="lab-workbench">

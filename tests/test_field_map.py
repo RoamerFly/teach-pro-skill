@@ -101,6 +101,7 @@ class FieldMapTests(unittest.TestCase):
         report = t.build()
         page = t.read('index.html')
         self.assertIn('href="#field-map"', page)
+        self.assertIn('<h2>学习方向</h2>', page)
         for s in ['怎样放置桌椅？','用量与配比','规划座位','按场地需求再学照明']:
             self.assertIn(s, page)
             self.assertIn(s, t.read('ROADMAP.md'))
