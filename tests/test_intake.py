@@ -35,6 +35,10 @@ class InterviewTests(unittest.TestCase):
     def read(self, name):
         return (self.target / name).read_text(encoding='utf8')
 
+    def test_focused_lesson_uses_local_question(self):
+        self.path_course()
+        self.assertNotIn('领域全貌', self.build()['entry_review']['next'])
+
     def test_private_interview_and_distinct_evidence(self):
         self.plan['starting_point']['self_report'] = ['会做饮料']
         report = self.build()

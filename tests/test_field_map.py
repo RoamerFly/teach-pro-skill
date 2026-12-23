@@ -1,6 +1,7 @@
 """Check links between public teaching, private intent and future stages."""
 import json
 import os
+import time
 import unittest
 
 import test_intake as fixtures
@@ -42,6 +43,32 @@ class FieldMapTests(unittest.TestCase):
         del self.field['foundations']
         for area in self.field['areas']:
             del area['intro']
+
+    def test_field_first_read_locates_early_application_without_blocking(self):
+        self.t.plan['concepts'][0]['depth'] = 3
+        report = self.t.build()
+        self.assertTrue(report['structurally_valid'])
+        cue = report['entry_review']['next']
+        self.assertIn('#basis', cue)
+        self.assertNotIn('#per-cup', cue)
+        self.assertEqual(report['teaching_plan']['first_read']['status'], 'not_performed')
+        self.assertEqual(report['teaching_plan']['first_read']['next'], cue)
+
+    def test_field_explanation_before_overview_is_expected(self):
+        cue = self.t.build()['entry_review']['next']
+        self.assertIn('领域全貌', cue)
+        self.assertNotIn('#basis', cue)
+
+    def test_existing_knowledge_and_explicit_projects_keep_their_own_entry(self):
+        self.t.plan['concepts'][0]['depth'] = 3
+        self.entry['level'] = self.t.learner['foundations']['level'] = 'familiar'
+        self.assertNotIn('领域全貌', self.t.build()['entry_review']['next'])
+        self.entry['level'] = self.t.learner['foundations']['level'] = 'new'
+        self.entry['approach'] = 'project'
+        self.t.learner['project_request'] = [dict(source='learner', at='第一次访谈', scope='course',
+                                                  choice='project', summary='围绕这次家宴边做边学')]
+        self.t.target = self.t.target.parent/'project'
+        self.assertNotIn('领域全貌', self.t.build()['entry_review']['next'])
 
     def test_field_is_visible_without_leaking_or_promoting_a_future_stage(self):
         t = self.t
@@ -131,10 +158,16 @@ class FieldMapTests(unittest.TestCase):
                 tab.goto((self.t.target/'index.html').as_uri())
                 tab.locator('#field-map .phase-card a').last.click()
                 tab.wait_for_url('**/0001-scale-a-recipe.html#compare')
-                tab.wait_for_function("""() => {
-                  const top = document.querySelector('#compare').getBoundingClientRect().top;
-                  return top >= document.querySelector('.lesson-toolbar').getBoundingClientRect().bottom && top < innerHeight
-                }""", timeout=2500)
+                # A script-disabled document need not run a page-side animation callback.
+                deadline = time.monotonic() + 2.5
+                while True:
+                    top, bottom, height = tab.evaluate("""() => [
+                        document.querySelector('#compare').getBoundingClientRect().top,
+                        document.querySelector('.lesson-toolbar').getBoundingClientRect().bottom, innerHeight]""")
+                    if bottom <= top < height or time.monotonic() >= deadline:
+                        break
+                    tab.wait_for_timeout(50)
+                self.assertTrue(bottom <= top < height, (js, top, bottom, height))
                 tab.close()
             app.close()
 

@@ -407,6 +407,33 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
     return stages
 
 
+FIRST_READ = '教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'
+
+
+def first_read_prompt(plan, page, concepts):
+    """Use the public reading order as a review cue, never as a semantic verdict."""
+    entry = plan.get('course_entry') or {}
+    field = entry.get('landscape')
+    if not field or entry['level'] != 'new' or entry['approach'] != 'systematic':
+        return FIRST_READ
+
+    def start(ref):
+        return page.body_start.get(unquote(urlsplit(ref).fragment), math.inf)
+
+    prompt = '先读 opening.txt，遮住案例后试讲领域全貌，换个目标说明不同方向怎样配合。'
+    overview = start(field['overview'])
+    if overview != math.inf:
+        early = {c['teaching_anchor'] for c in concepts.values()
+                 if c['status'] in ('explained', 'practiced') and c['depth'] >= 3
+                 and start(c['teaching_anchor']) < overview}
+        if early:
+            prompt += ('全景前已引入后续操作所用概念（' + '、'.join(sorted(early, key=lambda r: (start(r), r))) +
+                       '）。逐处核对，先讲共同含义，分支术语移到用时。')
+    if plan.get('interactions'):
+        prompt += '对照示范逐步操作，分别说明哪些结果当下改变、哪些要等下一步。'
+    return prompt
+
+
 def check_teaching_plans(course, strict=False, require_entry=False):
     """Only public lesson HTML, lesson-plans JSON and asset existence are inspected."""
     root = Path(course).resolve()
@@ -447,6 +474,7 @@ def check_teaching_plans(course, strict=False, require_entry=False):
                     if page.kind != 'supplement' and not re.match(r'lessons/\d{4}-s\d{2}-', name))
     first = formal[0] if formal else None
     entry, stages, visited = None, {}, set()
+    first_read = FIRST_READ
     found = set()
     for path in plans:
         file = path.relative_to(root).as_posix()
@@ -806,6 +834,8 @@ def check_teaching_plans(course, strict=False, require_entry=False):
                 if plan.get('mode') != 'exam' and not reason and (assessment / total > .15 or count > (8 if plan.get('delivery') == 'multi-chapter' else 3)):
                     emit(file, '$.budget', 'PLAN_BUDGET_REVIEW', '教学型模式正式作答超过 15% 或推荐题量；精简重复任务，必要例外须写明理由', True)
         if len(issues) == errors_before:
+            if page_name == first:
+                first_read = first_read_prompt(plan, page, concepts)
             rows = review_depth(plan, page, concepts, chapters)
             if rows:
                 depth_review[page_name] = rows
@@ -828,8 +858,7 @@ def check_teaching_plans(course, strict=False, require_entry=False):
     return {'valid': not issues, 'plans_checked': len(checked), 'plan_files': checked, 'issues': issues,
             'field_review': {'areas': coverage, 'semantic_review': 'not_performed'},
             'scope_review': {'status': 'not_performed', 'basis': 'public_structure_only'},
-            'first_read': {'status': 'not_performed', 'page': first,
-                           'next': '先仅凭需求、基础与可见正文找出第一处陌生判断，复述中间步骤，再核对计划、反馈和范围。'},
+            'first_read': {'status': 'not_performed', 'page': first, 'next': first_read},
             'progress': {'covered_stages': [k for k in stages if k in visited],
                          'learner_evidence': 'not_assessed'},
             'course_entry': {k: entry[k] for k in ('scope', 'level', 'approach')} if entry else None,
