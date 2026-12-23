@@ -71,13 +71,38 @@ def check(browser, address, width):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     for slug, exercise in checks.items():
         page.locator(f'[aria-controls="trial-{slug}"]').click()
+        targets = page.locator(f'#trial-{slug} .followup a').evaluate_all('aa => aa.map(a => a.href)')
+        assert len(targets) == 2
         page.locator(f'#trial-{slug} .actions a:not(.primary)').click()
         assert urlsplit(page.url).path.endswith(f'/subjects/{slug}/index.html')
-        assert page.locator('a[data-reading-link]').count() == 1
-        page.locator('a[data-reading-link]').click()
+        assert page.locator('a[data-reading-link]').count() == 3
+        page.locator('a[data-reading-link]').first.click()
         assert page.locator('article.lesson-body').count() == 1
         assert not page.locator('a[href*="settings.html"]').count()
         exercise(page)
+        for target in targets:
+            page.locator('.pager-next').click()
+            assert page.url == target
+            controls = page.locator('#compare .view-controls button')
+            controls.first.wait_for()
+            assert controls.count() >= 2
+            for button in controls.all():
+                button.click()
+                assert page.locator('#compare [data-view-state]:visible h4').inner_text() == button.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            if slug == 'music':
+                page.locator('#play').click()
+                page.wait_for_function("document.querySelector('#sound-state').textContent.includes('第一句')")
+                page.locator('#stop').click()
+            start = page.locator('[data-homework-open]').first
+            field = page.locator('dialog[open] textarea:visible').first
+            start.click()
+            field.fill(target)
+            page.locator('dialog[open] .homework-finish').click()
+            page.reload()
+            start.click()
+            assert field.input_value() == target
+            page.keyboard.press('Escape')
         page.locator('.tutor-open').click()
         page.locator(f'#trial-{slug}:visible').wait_for()
     assert not issues, issues

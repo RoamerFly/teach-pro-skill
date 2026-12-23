@@ -33,7 +33,19 @@
 | [![活动用时和离馆时间的对照图，九十分钟时观鸟团成为最佳备选](./example/showcase/subjects/economics/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html#view-afternoon) | **经济学 · 每天 35 分钟**<br><br>会记收支，想理解日常选择和经济新闻。把可用时间从 85 分钟调到 90 分钟。木刻课依旧免费，选它时放弃的最佳机会却变了。<br><br>[经济学第一课](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html) · [半年路线](https://roamerfly.github.io/teach-pro-skill/subjects/economics/) |
 | [![原创短曲河灯的两句节奏格，在后句第三拍加入两个声音](./example/showcase/subjects/music/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html#river-song) | **音乐 · 每天 25 分钟**<br><br>想跟着歌拍稳节奏，手边没有乐器。先听两遍原创短曲《河灯》，跟着低鼓打拍子。再给后半句添两声，听听旋律变密时，手要不要跟着加快。<br><br>[音乐第一课](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html) · [两个月路线](https://roamerfly.github.io/teach-pro-skill/subjects/music/) |
 
-在线展示每门课的**学习路线和完整第一课**。作答保存在当前浏览器。需要根据自己的学习记录生成下一课，请在本地使用 Skill。[第三轮独立盲测记录](./evals/records/2026-12-23-cross-3.md)
+### 从第一次作答到第二课
+
+三位独立的模拟学员分别试学一门课。另一位 Agent 依据保存的答案、操作记录和疑问安排续课。每门课都在原定的每日时长内，留出一段时间处理个人疑问，再沿主线学习。
+
+| 学科 | 学员表现与安排 | 第 1 课副课 | 第 2 课 |
+| --- | --- | --- | --- |
+| **摄影** · 追问原理 | 能从车头和洞口的距离读出动势，又问换广角和退后几步拍出来是否一样。先比较人和山的大小，再挪动机位露出被挡住的书角。 | [广角与后退](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0001-s01-perspective.html)（10 分钟） | [站位与遮挡](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0002-position.html)（30 分钟） |
+| **经济学** · 辨清因果 | 能找出放弃的最佳选择，却拿不准多出的 15 人次能否全算作活动效果。先对照两种可能，再算多留十分钟的得失。 | [新增人次与净影响](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-s01-visits.html)（12 分钟） | [多留十分钟的得失](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0002-margin.html)（23 分钟） |
+| **音乐** · 校正动作 | 一共拍了四下，第二拍却跟着两个字拍了两次，第三拍漏了。先听出哪一下抢早了，再试试低鼓停下时能否拍稳。 | [第二声和空拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-s01-rest.html)（10 分钟） | [低鼓停一拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0002-pulse.html)（15 分钟） |
+
+在线版可体验这三条已生成的学习路线，作答保存在当前浏览器。要让 Agent 根据你自己的记录继续编课，请使用本地 Skill。
+
+[独立生课记录](./evals/records/2026-12-23-cross-3.md) · [模拟作答与续课依据](./evals/records/cross-3-followup.md)
 
 ## 从一句话开始
 

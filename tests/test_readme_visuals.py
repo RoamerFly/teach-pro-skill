@@ -152,7 +152,10 @@ class ReadmeVisualTests(unittest.TestCase):
             root = 'example/showcase/subjects/' + subject + '/'
             prefix = base + 'subjects/' + subject + '/'
             self.assertIn('](' + prefix + ')', README)
-            lesson, = (ROOT / root / 'lessons').glob('*.html')
+            pages = sorted((ROOT / root / 'lessons').glob('*.html'))
+            for page in pages:
+                self.assertIn('](' + prefix + 'lessons/' + page.name + ')', README)
+            lesson = next(p for p in pages if p.name.startswith('0001-') and '-s01-' not in p.name)
             link = prefix + 'lessons/' + lesson.name
             self.assertIn('](' + link + ')', README)
             match = re.search(re.escape('](./' + root + 'preview.png)](' + link + '#') + r'([\w-]+)\)', README)

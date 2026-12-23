@@ -117,14 +117,23 @@ class PublicDemoTests(unittest.TestCase):
                 trial = folder / 'subjects' / key
                 self.assertIn(f'aria-controls="trial-{key}"', home)
                 card = home.split(f'id="trial-{key}"', 1)[1].split('</article>', 1)[0]
-                lesson, = (trial / 'lessons').glob('*.html')
+                pages = sorted((trial / 'lessons').glob('*.html'))
+                self.assertEqual(len(pages), 3)
+                lesson, = [p for p in pages if p.name.startswith('0001-') and '-s01-' not in p.name]
+                for prefix in ('0001-s01-', '0002-'):
+                    follow, = [p for p in pages if p.name.startswith(prefix)]
+                    self.assertIn(follow.relative_to(folder).as_posix(), card)
+                    self.assertIn('data-view-state', follow.read_text(encoding='utf-8'))
                 for path in (trial / 'preview.png', trial / 'index.html', lesson):
                     self.assertIn(path.relative_to(folder).as_posix(), card)
                 body = lesson.read_text(encoding='utf-8')
                 self.assertIn('data-interactive="', body)
                 self.assertIn('data-exercise="', body)
-                for page in (lesson, trial / 'index.html'):
+                for page in (*pages, trial / 'index.html'):
                     source = page.read_text(encoding='utf-8')
+                    for item in pages:
+                        title = item.read_text(encoding='utf-8').split('<h1>')[1].split('</h1>')[0]
+                        self.assertIn(f'/{item.name}">{title}</a>', source)
                     self.assertIn(f'index.html?subject={key}#subjects', source)
                     self.assertNotRegex(source, r'(?i)(?:settings\.html|/(?:tutor|sync)\.js|localhost|file:///|[A-Z]:\\)')
 

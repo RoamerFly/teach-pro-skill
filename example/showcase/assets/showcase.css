@@ -215,6 +215,10 @@ dd,code{font: .94em/1.8 Consolas,monospace;overflow-wrap:anywhere}
 .trial .actions{margin:24px 0 0;gap:20px}
 .trial .actions a{display:inline-flex;align-items:center;min-height:44px}
 .trial .actions .primary{padding-inline:18px}
+.followup{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.trial .followup p{margin:6px 0 10px;font-size:16px;line-height:1.7}
+.followup a{display:flex;align-items:baseline;gap:12px;padding:5px 0}
+.followup a span{min-width:4em;color:var(--muted);font-size:14px}
 .trial-screen{display:grid;align-items:center;background:white;overflow:hidden;border:1px solid var(--line);border-radius:16px}
 .trial-screen>*{grid-area:1/1;min-width:0;width:100%;border:none}
 .trial-screen img{display:block;max-height:470px;object-fit:contain}
