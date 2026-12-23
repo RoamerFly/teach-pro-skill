@@ -1631,8 +1631,8 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
   text-decoration: underline dotted var(--accent);
   text-underline-offset: .22em;
 }
-.lesson-body :where(blockquote, mark)[id] {
-  scroll-margin-block-start: calc(var(--lesson-toolbar-height, 76px) + 1rem);
+.lesson-body :where(blockquote[id], mark[id], :target) {
+  scroll-margin-block-start: max(2.25rem, calc(var(--lesson-toolbar-height, 5rem) + 1rem));
 }
 .process-steps { list-style: none; counter-reset: lesson-step; padding: 0; margin: 1rem 0; }
 .process-steps > li {

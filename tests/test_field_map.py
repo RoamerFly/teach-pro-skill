@@ -80,6 +80,24 @@ class FieldMapTests(unittest.TestCase):
         self.assertNotIn('12 克', opening)
         self.assertTrue((out/'reading.txt').read_text(encoding='utf8').startswith(opening))
 
+    @unittest.skipUnless(os.environ.get('TEACH_PRO_BROWSER'), 'set TEACH_PRO_BROWSER for fragment links')
+    def test_field_intro_links_land_below_toolbar(self):
+        from playwright.sync_api import sync_playwright
+        self.t.build()
+        with sync_playwright() as pw:
+            app = pw.chromium.launch(executable_path=os.environ['TEACH_PRO_BROWSER'])
+            for js in (True, False):
+                tab = app.new_page(offline=True, java_script_enabled=js, viewport={'width':800, 'height':650})
+                tab.goto((self.t.target/'index.html').as_uri())
+                tab.locator('#field-map .phase-card a').last.click()
+                tab.wait_for_url('**/0001-scale-a-recipe.html#compare')
+                tab.wait_for_function("""() => {
+                  const top = document.querySelector('#compare').getBoundingClientRect().top;
+                  return top >= document.querySelector('.lesson-toolbar').getBoundingClientRect().bottom && top < innerHeight
+                }""", timeout=2500)
+                tab.close()
+            app.close()
+
     def test_names_and_questions_do_not_count_as_explanations(self):
         initial = self.body.read_text(encoding='utf8')
         for ref, text, code in [('basis', '单位用量', 'FIELD_FOUNDATION'),
