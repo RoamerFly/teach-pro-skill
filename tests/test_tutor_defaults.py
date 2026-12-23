@@ -5,7 +5,6 @@ import tempfile
 import sys
 import subprocess
 import threading
-import time
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -146,6 +145,14 @@ class DefaultTutorTests(unittest.TestCase):
                         'base_url': 'http://127.0.0.1:11434/v1', 'api_key': '', 'max_tokens': 4096}
         token = self.request('/api/tutor/bootstrap')['token']
         release = threading.Event()
+        committed = threading.Event()
+        save = tutor.save_history
+        def write(root, data):
+            # A polling reader can hold the target open during atomic replacement on Windows.
+            result = save(root, data)
+            if data['messages'][-1]['role'] == 'assistant':
+                committed.set()
+            return result
         def model(config, messages, emit):
             emit('分段中文')
             if not release.wait(3):
@@ -153,7 +160,7 @@ class DefaultTutorTests(unittest.TestCase):
             return tutor.parse_answer({'choices': [{'message': {'content': '分段中文完整回答'}, 'finish_reason': 'stop'}]})
         headers = {'Origin': self.base, 'Sec-Fetch-Site': 'same-origin', 'X-Teach-Token': token, 'Content-Type': 'application/json'}
         request = Request(self.base + '/api/tutor/chat-stream/0001-intro', data=b'{"message":"Help?"}', headers=headers)
-        with patch.object(tutor, 'model_request', side_effect=model):
+        with patch.object(tutor, 'model_request', side_effect=model), patch.object(tutor, 'save_history', side_effect=write):
             try:
                 reader = urlopen(request, timeout=5)
                 self.assertIn('application/x-ndjson', reader.headers['Content-Type'])
@@ -167,11 +174,9 @@ class DefaultTutorTests(unittest.TestCase):
                 reader.close()
             finally:
                 release.set()
-            for _ in range(100):
-                saved = tutor.history(self.root, '0001-intro')
-                if saved['messages'][-1]['role'] == 'assistant':
-                    break
-                time.sleep(.02)
+            self.assertTrue(committed.wait(2), 'assistant reply was not persisted after disconnect')
+            saved = tutor.history(self.root, '0001-intro')
+            self.assertEqual(saved['messages'][-1]['role'], 'assistant')
             self.assertEqual(saved['messages'][-1]['content'], '分段中文完整回答')
             self.assertEqual(saved['messages'][-1]['status'], 'complete')
 

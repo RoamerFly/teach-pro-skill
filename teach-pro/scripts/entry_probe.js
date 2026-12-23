@@ -2,7 +2,8 @@
 ({items, reading, after, paint, stopBefore}) => {
   const lesson = document.querySelector('main article.lesson-body, main article')
   const feedback = '[data-homework-feedback],[data-quiz-feedback],[data-feedback],.quiz-feedback,.answer,[data-answer],[data-solution],[data-answer-key],[data-rubric],[data-grading]'
-  const secret = 'dialog,[contenteditable]:not([contenteditable=false]),[data-save-key],.tutor-chat,[data-private],[data-author],[data-chat],[data-homework-response],.homework-paper'
+  const privateScope = 'dialog,[contenteditable]:not([contenteditable=false]),.tutor-chat,[data-private],[data-author],[data-chat],[data-homework-response],.homework-paper'
+  const secret = privateScope+',[data-save-key]'
   const skip = [feedback,secret,'nav,[data-homework-open],script,style,template,noscript,svg title,svg desc,textarea,option'].join(',')
   const blocks = 'p,h1,h2,h3,h4,h5,h6,li,td,th,caption,summary,figcaption,div,pre,dt,dd,blockquote,section'
   const scroll = new Map([[window, [scrollX, scrollY]]])
@@ -224,7 +225,7 @@
       if(p!==el && p.matches('details:not([open])')&&!p.querySelector(':scope > summary')?.contains(el)) return true
     return false
   }
-  function fragments(root) {
+  function fragments(root, publicPrompt=false) {
     const parts=[]
     function add(node,text,source,status) {
       const p=node.parentElement
@@ -283,7 +284,7 @@
       }
       pseudo(el,'after')
     }
-    if(!root.closest(skip) && !closed(root)) visit(root)
+    if((publicPrompt || !root.closest(skip)) && !closed(root)) visit(root)
     return parts
   }
   function formatted(part) {
@@ -382,8 +383,25 @@
           part.text=part.text.replace(/[\t\n\r ]+/g,' ')
         row.value+=formatted(part)
       }
-      const media=[...lesson.querySelectorAll('svg,img,video,audio,canvas,math')].filter(e=>!e.closest(skip)&&!closed(e))
-        .map(e=>({anchor:e.closest('[id]')?.id||'',type:e.localName,review:'核对图示、声音或过程与文字的对应关系'}))
+      const graphics=[...lesson.querySelectorAll('svg,img,video,audio,canvas,math')].filter(e=>!e.closest(skip)&&!closed(e))
+      const media=graphics.map(e=>({anchor:e.closest('[id]')?.id||'',type:e.localName,review:'核对图示、声音或过程与文字的对应关系'}))
+      // Geometry only. A figure fitting the initial screen says nothing about comprehension.
+      const graphic=graphics.find(e=>e.matches('figure > svg,figure > img,figure > canvas') &&
+        e.getBoundingClientRect().width && getComputedStyle(e).visibility==='visible')
+      if(graphic && !leaked) {
+        const fig=graphic.parentElement, box=fig.getBoundingClientRect()
+        const sizes=[]
+        for(const t of graphic.querySelectorAll('text,tspan')) {
+          const m=t.getScreenCTM?.(), style=getComputedStyle(t)
+          if(m && t.getBoundingClientRect().width && style.visibility==='visible')
+            sizes.push(parseFloat(style.fontSize)*Math.hypot(m.c,m.d))
+        }
+        media[graphics.indexOf(graphic)].firstFigure={
+          bottomPx:Math.ceil(box.bottom+scrollY), viewportPx:innerHeight,
+          overflowX:Math.max(0,fig.scrollWidth-fig.clientWidth),
+          minSvgTextPx:sizes.length?Math.round(Math.min(...sizes)*10)/10:null
+        }
+      }
       const lines=chunks.map(r=>r.sep+(r.gap?'〔此处未读到〕':r.pre?r.value:r.value.replace(/[ \t\r]+/g,' ').trim()))
       const text=lines.join('').replace(/^\n|\n$/g,'')
       const opening=cut>0 && !leaked ? lines.slice(0,cut).join('').trim() : undefined
@@ -391,14 +409,29 @@
               fidelity:leaked?'blocked':issues.length?'review':media.length||layout.length?'needs_original':'text_observed',
               incomplete:!!(issues.length||leaked),mask}
     }
+    // Homework moves a live quiz into a dialog. Measure its public prompt in reading order.
+    // A saved wrapper still masks the options, answers and notes in the full reading.
+    function quizPrompt(quiz) {
+      const prompts=quiz.querySelectorAll(':scope > [data-homework-question]')
+      if(prompts.length!==1 || quiz.matches(privateScope+','+feedback)) return null
+      const prompt=prompts[0]
+      if(prompt.matches(skip) || prompt.querySelector(skip+',input,select')) return null
+      if(lesson.contains(quiz)) return quiz.parentElement.closest(skip)?null:prompt
+      if(!quiz.closest('dialog[data-homework-dialog]')) return null
+      const matches=[...lesson.querySelectorAll('.homework-entry > .homework-question > *')]
+        .filter(e=>!e.closest(skip) && e.textContent.trim()===prompt.textContent.trim())
+      return matches.length===1?matches[0]:null
+    }
     let previous
     const rows=items.map(item=>{
-      const el=document.getElementById(item.id)
+      const target=document.getElementById(item.id)
+      const prompt=item.roles?.includes('question') && target?.matches('[data-quiz]') && quizPrompt(target)
+      const el=prompt||target
       const row={...item,text:'',status:'visible'}
       if (!el || !lesson?.contains(el)) row.status='missing'
       else if (previous && (previous.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING)) row.status='order'
       else {
-        const pieces=fragments(el).filter(p=>p.status!=='space')
+        const pieces=fragments(el,!!prompt).filter(p=>p.status!=='space')
         const bad=pieces.filter(p=>!legible(p.status))
         const rect=el.getBoundingClientRect()
         row.box=[rect.width,rect.height].map(Math.round)
@@ -410,7 +443,7 @@
           row.loss=bad.map(p=>({fragment:pieces.indexOf(p)+1,reason:p.status}))
         } else if (pieces.some(p=>p.status==='inspect')) row.status='inspect'
       }
-      if (el) previous=el
+      if (el && lesson?.contains(el)) previous=el
       return row
     })
     if (leaked && rows.length) {rows[0].status='leak';rows[0].premature_feedback=true}

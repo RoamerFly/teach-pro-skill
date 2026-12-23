@@ -167,10 +167,11 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
                 anchor = chapter['anchor'].lstrip('#')
                 if not re.fullmatch(r'[A-Za-z][\w.:-]*', anchor):
                     raise ValueError('chapter.anchor must be a local section ID: '+anchor)
-                toc.append(f'<li><a href="#{anchor}">{plain(chapter["question"])}</a></li>')
+                label = plain(chapter.get('title', chapter.get('question')))
+                toc.append(f'<li><a href="#{anchor}">{label}</a></li>')
             if len(ids) == 1 and len(toc) > 1:
                 chapters = ''.join(toc).replace('href="#', f'href="./lessons/{key}.html#')
-                outline = f'<nav class="chapter-links" aria-label="按问题阅读"><ol>{chapters}</ol></nav>'
+                outline = f'<nav class="chapter-links" aria-label="章节目录"><ol>{chapters}</ol></nav>'
                 home = home.replace('</article>', '</article>' + outline, 1)
             body, styles, scripts = assemble(read('bodies/'+key+'.html'), read, course)
             values = dict(common, LESSON_NUMBER=key[:4], LESSON_KIND='formal', LESSON_LABEL=f'第 {int(key[:4])} 课',

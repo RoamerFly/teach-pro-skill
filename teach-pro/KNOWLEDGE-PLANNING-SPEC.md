@@ -8,8 +8,6 @@
 
 **从不同成果倒推先修。** 先找共同基础，再安排分支特有的能力及汇合点。时间短可分期，保留终点。
 
-**零基础全领域首课。** 开篇脱离案例也能读懂。先用熟悉的话讲各方向和概念层次，再引入分支术语。随后用可复做的小示范讲清结果的来路，让学员能指回全图。
-
 ### 首课计划
 
 单一问题用 `"course_entry":{"scope":"topic","level":"new","approach":"systematic"}`。多阶段即使本次只写一课也用 `path`。以下为计划片段，示意字段和引用位置，替换为实际能力、阶段及正文锚点。
@@ -41,7 +39,7 @@
 
 | 字段 | 对应材料 |
 | --- | --- |
-| `areas` | 每个主要方向一项 `{"name":"方向名","question":"这个方向能解决的独有问题","stages":["阶段ID"]}`。覆盖全部主要方向，各阶段都有归属，基础或综合阶段可以共享。按实际领域拆分，两个不同方向是结构下限。分阶段的 `capability` 交代实际学什么、学到哪一步、怎么检验。 |
+| `areas` | 每个主要方向一项 `{"name":"方向名","question":"方向的独特用途","stages":["阶段ID"]}`。覆盖全部主要方向，各阶段都有归属，基础或综合阶段可以共享。按实际领域拆分，两个不同方向是结构下限。分阶段的 `capability` 交代实际学什么、学到哪一步、怎么检验。 |
 | `overview` | 首个陌生判断前，解释主要方向各自面对的问题与共同基础，读者能把一个新问题放回相应方向。`orientation.relationship` 讲清本领域的概念关系；两者可共用确实同时讲清这两件事的材料 |
 | `contrast` | 对照需要不同方法的问题，讲清依据有何差异。零基础系统入门放在 `first_decision` 前，已有基础或项目主线可在示范后对照 |
 | `transfer` | 在 `first_decision` 与对照之后，示范哪些判断能带走、哪些条件会改变方法，回扣后续方向。可以复用变式，另出题按教学需要决定 |
@@ -51,11 +49,11 @@
 
 **零基础系统学领域**（`field + new + systematic`）另需核对以下三件事。
 
-1. `course.json` 顶层 `subject` 写学员使用的领域短名，省略时取整门标题。课程标题和首课标题均含该名称。首课接上能回答的基础问题，局部案例放在相应小节。
+1. `course.json` 顶层 `subject` 写学员使用的领域短名，省略时取整门标题。课程和首课标题均含该名称。首课从学科基础讲起，局部案例放在相应小节。
 2. `landscape.foundations` 复用 `concepts`，例如 `[{"concept_id":"term","distinction":"#compare"}]`。用 `explained` 或 `practiced` 的概念，先在 `teaching_anchor` 解释，再在独立段落辨析相近含义。多个概念可共享一段辨析。
 3. 每个当下介绍的方向以 `intro` 定位讲解或表格行。并看至少两个方向，各有内容，涵盖首阶段全部方向。其余方向可用 `defer` 说明需要先学什么。已有讲解可兼任定位。
 
-正文先讲领域全貌与方向差异，随用随讲读懂全貌所需的基础。`orientation.place` 单独说明本次学习的位置。`first_decision` 带做跨方向判断，`transfer` 换情境解释如何选。分支细节随对应任务展开。
+正文先用日常语言讲领域全貌、方向差异和共同基础，脱离案例也能读懂。`orientation.place` 说明本课位置。`first_decision` 在图旁带做跨方向判断，留一个近似选择供读者自验。具体案例走完后，`transfer` 换情境解释如何选。
 
 ## 课页字段
 
@@ -68,7 +66,7 @@
 | `starting_point` | `assumptions` 初学假设、`self_report` 用户自述、`verified` 有证据的先修分别存放；未知保留未知 |
 | `sources` | 每项 `source_id`、`version`、课程内来源说明 `anchor`；说明中列原文章节/页/公式/图表及来源与教学示意的边界 |
 | `concepts` | `concept_id`、`name`、`aliases` 中英文名称/别名、`importance`、`prerequisites`、`depth`、`status`、`teaching_anchor`、`source_ids`、`examples`、`visualization` |
-| `chapters` | `chapter_id`、`anchor`、`question` 本章问题、`depends_on`、`concept_ids`、`reasoning_chain`、`worked_example_anchors`、可选 `variation_anchor`（变式或条件变化的可见正文）、`boundaries`、`transition` |
+| `chapters` | `chapter_id`、`anchor`、`title` 目录标题（兼容旧字段 `question`）、`depends_on`、`concept_ids`、`reasoning_chain`、`worked_example_anchors`、可选 `variation_anchor`（变式或条件变化的可见正文）、`boundaries`、`transition` |
 | `exercises` | `exercise_id`、`anchor`、`required_concepts`、`required_depth`、`operations`、`teaching_evidence`、`answer_example_anchors`、`transfer`、`required`、`minutes`、`kind` |
 | `interactions` | `interaction_id`、`anchor`、`concept_ids`、`type`、`inputs`、`model`、`states`、`expected_output`、`static_anchor`、`assets` |
 | `budget` | `teaching_minutes`、`exploration_minutes`、`assessment_minutes`；必要时 `exception_reason`，写明相应的学习需要 |

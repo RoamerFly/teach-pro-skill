@@ -73,8 +73,9 @@
       "teaching_anchor": {"$ref": "#/$defs/anchor"}, "source_ids": {"$ref": "#/$defs/strings"},
       "examples": {"$ref": "#/$defs/anchors"}, "visualization": {"type": "string"}
     }}},
-    "chapters": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["chapter_id", "anchor", "question", "depends_on", "concept_ids", "reasoning_chain", "worked_example_anchors", "boundaries", "transition"], "properties": {
-      "chapter_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"}, "question": {"$ref": "#/$defs/text"},
+    "chapters": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["chapter_id", "anchor", "depends_on", "concept_ids", "reasoning_chain", "worked_example_anchors", "boundaries", "transition"],
+      "anyOf": [{"required": ["title"]}, {"required": ["question"]}], "properties": {
+      "chapter_id": {"$ref": "#/$defs/id"}, "anchor": {"$ref": "#/$defs/anchor"}, "title": {"$ref": "#/$defs/text"}, "question": {"$ref": "#/$defs/text"},
       "depends_on": {"$ref": "#/$defs/strings"}, "concept_ids": {"$ref": "#/$defs/nonemptyStrings"},
       "reasoning_chain": {"$ref": "#/$defs/strings"}, "worked_example_anchors": {"$ref": "#/$defs/anchors"},
       "variation_anchor": {"$ref": "#/$defs/anchor"}, "boundaries": {"$ref": "#/$defs/text"}, "transition": {"$ref": "#/$defs/text"}

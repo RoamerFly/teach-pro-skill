@@ -54,6 +54,15 @@ class TeachingPlanTests(unittest.TestCase):
             self.plan = value
             self.assertIn('PLAN_SCHEMA', self.codes())
 
+    def test_title_and_question_fallback(self):
+        chapter = self.plan['chapters'][0]
+        del chapter['question']
+        self.assertIn('PLAN_SCHEMA', self.codes())
+        chapter['title'] = '   '
+        self.assertIn('PLAN_SCHEMA', self.codes())
+        chapter['title'] = 'A ratio at work'
+        self.assertTrue(self.check()['valid'])
+
     def test_nonfinite_and_huge_numbers_are_reported(self):
         for value in (float('nan'), float('inf'), 10 ** 400, True):
             self.plan = baseline()

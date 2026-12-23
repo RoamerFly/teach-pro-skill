@@ -1516,6 +1516,26 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
 .content-heading-number { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 1.8em; padding: .12em .35em; border-radius: .35em; background: var(--accent-soft); color: var(--accent); font-size: .68em; font-weight: 750; line-height: 1.6; font-variant-numeric: tabular-nums; }
 .content-heading-text { min-width: 0; overflow-wrap: anywhere; }
 .lesson-body { container: lesson-reading / inline-size; }
+/* Keep the opening map together, respecting its author's legibility floor. */
+@media screen {
+  .lesson-body > section:first-child > figure.visual-figure--wide:first-of-type > svg[viewBox][width="100%"]:not([height]) {
+    display: block;
+    margin-inline: auto;
+    max-inline-size: max(var(--diagram-min-width, 100%), 68vh);
+  }
+  .lesson-page .learning-objectives + .lesson-body > section:first-child:has(> figure > svg) {
+    margin-block-start: .25rem;
+  }
+}
+@media screen and (max-height: 840px) {
+  .lesson-page .learning-objectives:has(+ .lesson-body > section:first-child > figure:first-of-type > svg) { margin-block: .25rem 0; }
+  .lesson-body > section:first-child > .prose-flow:has(+ figure:first-of-type > svg) {
+    margin-block: .5rem; line-height: 1.55;
+  }
+  .lesson-body > section:first-child > .prose-flow:has(+ figure:first-of-type > svg) > p { margin-block: .45rem; }
+  .lesson-body > section:first-child > figure:first-of-type:has(> svg) { margin-block-start: .5rem; }
+  .lesson-body > section:first-child > figure:first-of-type:has(> svg) > figcaption { padding-block: .3rem; }
+}
 .lesson-body > section { display: flow-root; }
 .reading-inset { float: right; width: min(37%, 20rem); margin: .3rem 0 1rem 1.5rem; }
 .reading-inset svg, .reading-inset img { display: block; width: 100%; height: auto; }

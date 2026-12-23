@@ -53,7 +53,7 @@
     {
       "chapter_id": "one-cup",
       "anchor": "#one-cup",
-      "question": "怎样求每杯用量？",
+      "title": "两杯和五杯怎样才能一样甜？",
       "depends_on": [],
       "concept_ids": [
         "unit"
@@ -71,7 +71,7 @@
     {
       "chapter_id": "batch",
       "anchor": "#batch",
-      "question": "怎样求整批用量？",
+      "title": "用每杯的份量算整批",
       "depends_on": [
         "one-cup"
       ],

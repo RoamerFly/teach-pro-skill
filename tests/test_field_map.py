@@ -59,6 +59,32 @@ class FieldMapTests(unittest.TestCase):
         self.assertIn('领域全貌', cue)
         self.assertNotIn('#basis', cue)
 
+    def test_cluster_uses_first_occurrences_not_plan_length(self):
+        self.t.plan['concepts'][0]['name'] = '总量、人均量与余量'
+        original = self.body.read_text(encoding='utf8')
+        for suffix, expected in [('<strong>余量</strong>留待下次。', True),
+                                 ('</p><p>算清余量。再对照总量、人均量与余量。', False),
+                                 ('<span hidden>余量</span>', False)]:
+            with self.subTest(suffix=suffix):
+                self.body.write_text(original.replace('总量和人均量。', '总量和人均量。' + suffix), encoding='utf8')
+                self.t.target = self.t.target.parent / ('trial-' + str(len(suffix)))
+                result = self.t.build()
+                self.assertTrue(result['structurally_valid'])
+                cue = result['entry_review']['next']
+                self.assertEqual('同段集中命名，复读#basis' in cue, expected)
+                self.assertNotIn('余量', cue)
+
+    def test_unplanned_definitions_in_public_body_only(self):
+        terms = '明暗之差称为<strong>反差</strong>。画面范围叫作取景范围。清晰的纵深范围叫景深。'
+        revised = self.body.read_text(encoding='utf8').replace('<p id="basis">',
+            f'<p id="public">{terms}</p><p id="hidden" hidden>{terms}</p>'
+            '<p id="pair">约定的长度叫一尺，十分之一称为一寸。</p><p id="basis">')
+        self.body.write_text(revised, encoding='utf8')
+        cue = self.t.build()['entry_review']['next']
+        self.assertIn('同段集中命名，复读#public。', cue)
+        for hidden in ('#hidden', '#pair', '景深'):
+            self.assertNotIn(hidden, cue)
+
     def test_existing_knowledge_and_explicit_projects_keep_their_own_entry(self):
         self.t.plan['concepts'][0]['depth'] = 3
         self.entry['level'] = self.t.learner['foundations']['level'] = 'familiar'

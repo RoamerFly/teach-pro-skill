@@ -63,8 +63,8 @@ def check_field_title(manifest):
     if not re.search(pattern, normalized(manifest['title'])):
         raise ValueError('course.json FIELD_SUBJECT 课程标题应含所学领域，subject 可取标题中的领域短名')
     if not re.search(pattern, normalized(manifest['lessons'][0]['title'])):
-        raise ValueError('course.json FIELD_TITLE 首课标题要点明所学领域及基础问题。长课程名可用 subject 指定其中的领域短名。'
-                         '把案例问题放回小节，核对目标、讲解与小结是否都在回答同一个学科问题。')
+        raise ValueError('course.json FIELD_TITLE 首课标题要点明所学领域。长课程名可用 subject 指定其中的领域短名。'
+                         '局部案例放在相应小节，核对目标、讲解与小结是否围绕本课主题。')
 
 
 def check_intent(manifest, plans, learner, strict, *, new_course=False):

@@ -1,0 +1,42 @@
+{
+ "before": {
+  "sha256": "172ce235d5df8262f4bddc226250590b94d2578fa43f60f22da47df02d468968",
+  "zip_bytes": 497443,
+  "file_count": 126,
+  "unpacked_bytes": 1245279,
+  "md_count": 24,
+  "md_chars": 54921,
+  "guide_count": 15,
+  "guide_chars": 38925,
+  "entry_chars": 1837,
+  "five_guides_chars": 13424,
+  "guide_cues": 13,
+  "indexed_patterns": 16
+ },
+ "after": {
+  "sha256": "efd258c57180631220c8a505d67c83e27db65ff3a2b803615118da1514f18e8d",
+  "zip_bytes": 498940,
+  "file_count": 126,
+  "unpacked_bytes": 1250229,
+  "md_count": 24,
+  "md_chars": 54756,
+  "guide_count": 15,
+  "guide_chars": 38760,
+  "entry_chars": 1834,
+  "five_guides_chars": 13276,
+  "guide_cues": 12,
+  "indexed_patterns": 16
+ },
+ "changed_scripts": [
+  "scripts/check_teaching_plan.py",
+  "scripts/entry_probe.js",
+  "scripts/learner_profile.py",
+  "scripts/preview_course.py",
+  "scripts/render_planned_course.py"
+ ],
+ "runtime_files": 31,
+ "runtime_diff": [
+  "assets/style.css",
+  "schemas/teaching-plan.schema.json"
+ ]
+}

@@ -39,6 +39,21 @@ class InterviewTests(unittest.TestCase):
         self.path_course()
         self.assertNotIn('领域全貌', self.build()['entry_review']['next'])
 
+    def test_chapter_titles_and_legacy_labels_use_the_authors_words(self):
+        left, right = self.plan['chapters']
+        left['question'] = '旧目录文字'
+        left['title'] = '比例与用量 <示意>'
+        right['question'] = right.pop('title') + '？'
+        self.assertTrue(self.build()['structurally_valid'])
+        for page in ('index.html', self.plan['page']):
+            text = self.read(page)
+            self.assertIn('比例与用量 &lt;示意&gt;', text)
+            self.assertIn(right['question'], text)
+            self.assertNotIn('旧目录文字', text)
+        self.assertIn('aria-label="章节目录"', self.read('index.html'))
+        body = (self.source / 'bodies' / Path(self.plan['page']).name).read_text(encoding='utf8')
+        self.assertIn(body.strip(), self.read(self.plan['page']))
+
     def test_private_interview_and_distinct_evidence(self):
         self.plan['starting_point']['self_report'] = ['会做饮料']
         report = self.build()

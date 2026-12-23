@@ -196,6 +196,12 @@ def main():
             print(args.browser_out / 'entry.json')
             for env in result['browser'].get('environments', []):
                 for label, view in env.get('readings', {}).items():
+                    if label == env['name'] and env.get('media') == 'screen':
+                        for item in view.get('media', []):
+                            if fig := item.get('firstFigure'):
+                                size = fig['minSvgTextPx']
+                                print(label, f"首图含图注底边 {fig['bottomPx']}/{fig['viewportPx']} px，"
+                                      f"横向溢出 {fig['overflowX']} px" + (f"，图中文字最小约 {size} px" if size else ''))
                     if view.get('leaked'):
                         print(label, '反馈提前出现，暂停盲读')
                     elif view['incomplete']:

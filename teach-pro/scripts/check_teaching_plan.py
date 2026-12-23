@@ -194,6 +194,8 @@ def schema_errors(value, schema, document, location='$'):
         yield location, '值必须为 ' + repr(schema['const'])
     if 'enum' in schema and value not in schema['enum']:
         yield location, '请使用以下值之一：' + '、'.join(map(str, schema['enum']))
+    if 'anyOf' in schema and all(any(schema_errors(value, option, document, location)) for option in schema['anyOf']):
+        yield location, '缺少章节标题 title（旧计划可用 question）'
     if isinstance(value, dict):
         for key in schema.get('required', []):
             if key not in value:
@@ -410,6 +412,27 @@ def check_course_entry(entry, first, page, concepts, positions, verified, exerci
 FIRST_READ = '教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'
 
 
+def naming_clusters(page, taught):
+    """Use the innermost public anchor once per paragraph, including unplanned definitions."""
+    paragraphs = {block: (ref, ''.join(parts)) for ref in page.body_start
+                  for block, parts in page.blocks[ref].items()}
+    mentions = {}
+    for concept in taught:
+        ref = unquote(urlsplit(concept['teaching_anchor']).fragment)
+        names = re.split('[、,，]', concept['name'])
+        if len(names) > 1:
+            names[-1:] = re.split(r'以及|与|和|\s+and\s+', names[-1], maxsplit=1)
+        for term in map(str.strip, names):
+            for block in page.blocks.get(ref, {}):
+                if block in paragraphs and term and term in paragraphs[block][1]:
+                    mentions.setdefault(block, set()).add(term)
+                    break
+    # A single planned idea can introduce multiple names in the actual explanation.
+    naming = re.compile(r'(?:称为|称作|简称|记作|叫[作做]?)\s*(?=[\w“「])')
+    return list(dict.fromkeys('#' + ref for block, (ref, passage) in sorted(paragraphs.items())
+                              if len(mentions.get(block, ())) >= 3 or len(naming.findall(passage)) >= 3))
+
+
 def first_read_prompt(plan, page, concepts):
     """Use the public reading order as a review cue, never as a semantic verdict."""
     entry = plan.get('course_entry') or {}
@@ -420,15 +443,19 @@ def first_read_prompt(plan, page, concepts):
     def start(ref):
         return page.body_start.get(unquote(urlsplit(ref).fragment), math.inf)
 
-    prompt = '先读 opening.txt，遮住案例后试讲领域全貌，换个目标说明不同方向怎样配合。'
+    prompt = '对照首图和 opening.txt，遮住案例试讲领域全貌。读者能在哪里先独立判断一次，再核对依据？'
+    taught = [c for c in concepts.values() if c['status'] in ('explained', 'practiced')
+              and urlsplit(c['teaching_anchor']).path in ('', plan['page'])]
     overview = start(field['overview'])
     if overview != math.inf:
-        early = {c['teaching_anchor'] for c in concepts.values()
-                 if c['status'] in ('explained', 'practiced') and c['depth'] >= 3
+        early = {c['teaching_anchor'] for c in taught if c['depth'] >= 3
                  and start(c['teaching_anchor']) < overview}
         if early:
             prompt += ('全景前已引入后续操作所用概念（' + '、'.join(sorted(early, key=lambda r: (start(r), r))) +
                        '）。逐处核对，先讲共同含义，分支术语移到用时。')
+    dense = naming_clusters(page, taught)
+    if dense:
+        prompt += '同段集中命名，复读' + '、'.join(dense) + '。保留当下要用的名称，其余先说作用，移到第一次使用时再教。'
     if plan.get('interactions'):
         prompt += '对照示范逐步操作，分别说明哪些结果当下改变、哪些要等下一步。'
     return prompt
@@ -701,7 +728,6 @@ def check_teaching_plans(course, strict=False, require_entry=False):
         for key, chapter in chapters.items():
             loc = '$.chapters.' + key
             chapter_positions[key] = anchor(chapter.get('anchor'), loc + '.anchor')
-            text(chapter.get('question'), loc + '.question')
             for field in ('reasoning_chain', 'worked_example_anchors'):
                 values = strings(chapter.get(field), loc + '.' + field)
                 if field == 'worked_example_anchors':
