@@ -214,6 +214,15 @@ def audit(page, output, browser_path, width, height, steps):
                         view = probe(tab, reading=True, after=after, stopBefore=cutoff if label == 'static' else None)
                         opening = view.pop('opening', None)
                         if opening and not view.get('leaked'):
+                            # Keep framing separate so reading the opening never gives away the recap.
+                            env['focus'] = {
+                                key: tab.locator(selector).all_inner_texts() for key, selector in (
+                                    ('title', 'main .lesson-toolbar-context h1:visible'),
+                                    ('summary', 'main .lesson-toolbar-context .lead:visible'),
+                                    ('goals', 'main > #orientation:visible'),
+                                    ('chapters', 'article.lesson-body > section > h2:visible, article.lesson-body > h2:visible'),
+                                    ('takeaway', 'main > #mental-model > p:visible'))
+                            }
                             excerpt = output / 'opening.txt'
                             excerpt.write_text(opening, encoding='utf-8')
                             view['opening'] = {'file': excerpt.name, 'sha256': hashlib.sha256(excerpt.read_bytes()).hexdigest()}

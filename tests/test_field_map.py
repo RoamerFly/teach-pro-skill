@@ -7,6 +7,7 @@ import test_intake as fixtures
 from check_course import check_course
 from readability import audit, targets
 from render_planned_course import render_with_report
+from learner_profile import check_field_title
 
 
 class FieldMapTests(unittest.TestCase):
@@ -16,6 +17,11 @@ class FieldMapTests(unittest.TestCase):
         self.addCleanup(t.doCleanups)
         self.entry = entry = t.path_course()
         t.learner['intent'].update(breadth='field', basis='私人范围：系统学习餐饮设计')
+        self.manifest = t.source / 'course.json'
+        self.course = json.loads(self.manifest.read_text(encoding='utf8'))
+        self.course.update(title='餐饮设计 · 从备料到用餐空间', subject='餐饮设计')
+        self.course['lessons'][0]['title'] = '认识餐饮设计中的用量和空间'
+        self.manifest.write_text(json.dumps(self.course), encoding='utf8')
         body = next((t.source / 'bodies').glob('*.html'))
         partial = body.read_text(encoding='utf8').replace('<p id="place">',
             '<p id="compare">安排座位还得看通道和桌子的形状，杯数相同的两桌未必能坐同样多的人。</p>'
@@ -61,6 +67,36 @@ class FieldMapTests(unittest.TestCase):
         self.assertIn('field_distinction', points['relation'])
         self.assertIn('0001-scale-a-recipe.html#compare">怎样放置桌椅？', page)
 
+    def test_new_course_rejects_case_as_field_title_but_keeps_old_material(self):
+        self.course['lessons'][0]['title'] = '两杯茶够喝吗？'
+        self.manifest.write_text(json.dumps(self.course), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'FIELD_TITLE'):
+            self.t.build()
+        render_with_report(self.t.source, self.t.target)
+        self.assertIn('两杯茶够喝吗？', self.t.read('index.html'))
+
+    def test_public_name_uses_real_words_and_supports_mixed_scripts(self):
+        for subject, title, lesson, code in [
+                ('ＡＢ 排版','AB排版基础','认识 AB 排版中的字距',None),
+                ('art','The art of print','Start here','FIELD_TITLE'),
+                ('声部','声部与和声','声部分工',None),
+                ('C++','C++','理解 C++ 的类型',None),
+                ('·','天文 · 观测','· 入门','FIELD_SUBJECT'),
+                ('茶杯','餐饮设计','茶杯有多大','FIELD_SUBJECT')]:
+            with self.subTest(subject=subject):
+                data = dict(subject=subject,title=title,lessons=[dict(title=lesson)])
+                if code:
+                    with self.assertRaisesRegex(ValueError,code):
+                        check_field_title(data)
+                else:
+                    check_field_title(data)
+
+    def test_title_follows_learning_scope_on_both_pages(self):
+        self.t.build()
+        title = '第 1 课 · ' + self.course['lessons'][0]['title']
+        self.assertGreaterEqual(self.t.read('index.html').count(title), 2)
+        self.assertIn('<h1>'+title+'</h1>', self.t.read('lessons/0001-scale-a-recipe.html'))
+
     def test_depth_is_not_when_coaching_begins(self):
         self.t.plan['concepts'][0]['depth'] = 3
         self.t.build()
@@ -74,6 +110,10 @@ class FieldMapTests(unittest.TestCase):
         result = audit(next((root/'lessons').glob('*.html')),out,os.environ['TEACH_PRO_BROWSER'],1280,850,[])
         self.assertIn(result['status'], ('observed','review'), result.get('reason'))
         opening = (out/'opening.txt').read_text(encoding='utf8')
+        focus = result['environments'][0]['focus']
+        self.assertIn(self.course['lessons'][0]['title'], focus['title'][0])
+        self.assertTrue(all(focus.values()), focus)
+        self.assertNotIn(focus['takeaway'][0], opening)
         self.assertIn('备料时', opening)
         self.assertIn('形状', opening)
         self.assertNotIn('反推聚餐', opening)

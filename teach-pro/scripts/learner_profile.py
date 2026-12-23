@@ -6,6 +6,8 @@ import hashlib
 from html import escape
 import json
 from pathlib import Path
+import re
+import unicodedata
 from check_teaching_plan import schedule
 
 FIELDS = {
@@ -40,6 +42,29 @@ def interview(data):
                 for part in areas):
             raise ValueError('foundations.areas 请分别记录能力、来源与已知或待核范围')
     return data
+
+
+def check_field_title(manifest):
+    """Only check the public name. Whether the lesson actually teaches it needs reading."""
+    def normalized(value):
+        text = unicodedata.normalize('NFKC', value).casefold() if isinstance(value, str) else ''
+        return ' '.join(text.split())
+
+    subject = normalized(manifest.get('subject', manifest['title']))
+    if not any(ch.isalnum() for ch in subject):
+        raise ValueError('course.json FIELD_SUBJECT 用 subject 写出学员想学的领域名称')
+    # Allow typographic spacing at script changes. Keep word boundaries for Latin names.
+    parts = re.findall(r'[a-z0-9]+|[^a-z0-9\s]', subject)
+    pattern = r'\s*'.join(map(re.escape, parts))
+    if re.match('[a-z0-9]', subject):
+        pattern = '(?<![a-z0-9])' + pattern
+    if re.search('[a-z0-9]$', subject):
+        pattern += '(?![a-z0-9])'
+    if not re.search(pattern, normalized(manifest['title'])):
+        raise ValueError('course.json FIELD_SUBJECT 课程标题应含所学领域，subject 可取标题中的领域短名')
+    if not re.search(pattern, normalized(manifest['lessons'][0]['title'])):
+        raise ValueError('course.json FIELD_TITLE 首课标题要点明所学领域及基础问题。长课程名可用 subject 指定其中的领域短名。'
+                         '把案例问题放回小节，核对目标、讲解与小结是否都在回答同一个学科问题。')
 
 
 def check_intent(manifest, plans, learner, strict, *, new_course=False):
@@ -110,13 +135,15 @@ def check_intent(manifest, plans, learner, strict, *, new_course=False):
         raise ValueError(location + ' FIELD_MISSING 整个领域用 path，在首课 course_entry.landscape 关联各方向、阶段和正文')
     if breadth == 'focused' and entry.get('landscape'):
         raise ValueError(location + ' INTENT_BREADTH 单项范围和领域路线不一致，请回读原需求')
-    if (breadth == 'field' and entry['level'] == 'new' and entry['approach'] == 'systematic'
-            and not entry['landscape'].get('foundations')):
+    opening = breadth == 'field' and entry['level'] == 'new' and entry['approach'] == 'systematic'
+    if opening and not entry['landscape'].get('foundations'):
         message = ('首次系统入门先讲清共同概念与边界。按知识规划在 landscape.foundations 关联'
                    '概念及辨析段，areas 用 intro 定位开场讲解或用 defer 说明后置依据。')
         if new_course:
             raise ValueError(location + ' FIELD_FOUNDATION ' + message)
         issues.append(dict(file=location, line=1, location='$.intent', code='FIELD_FOUNDATION', message=message))
+    if opening and new_course:
+        check_field_title(manifest)
     if entry['scope'] == 'path' and not breadth and plan['mode'] in ('systematic', 'long-term'):
         message = '按整门需求填 intent.breadth，领域或综合能力用 field，明确的单项技能用 focused'
         if new_course:

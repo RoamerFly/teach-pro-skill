@@ -221,7 +221,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
             'scope': ('pending' if any(w['code'] == 'INTENT_PENDING' for w in alerts) else 'unreviewed')
                      if strict_start else 'compatibility_only',
             'teaching': 'not_performed', 'learner_evidence': 'not_assessed',
-            'next': '结构通过，教学内容待复核。先读至首次带做前，遮住主案例和目录，解释领域、相邻概念与方法差异。再核对先修、选例与迁移。'
+            'next': '先读 opening.txt 解释领域与概念关系。再用 entry.json 的 focus 并看课名、目标、章名与小结，逐节追问它回答了哪个学科问题。只剩案例细节或频繁换故事时重选示范。'
                     if plans[0].get('course_entry', {}).get('landscape') else
                     '结构通过，教学内容待复核。核对原需求、起点、首个独立判断和可见示范。'}
         files, pending = learning_files(manifest, plans, learner)

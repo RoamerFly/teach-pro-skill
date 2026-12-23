@@ -82,7 +82,9 @@ python -B -X utf8 scripts/render_planned_course.py "references/examples/recipe-r
 
 ### 浏览器记录
 
-零基础系统领域新课按[领域全貌与案例边界](KNOWLEDGE-PLANNING-SPEC.md#领域全貌与案例边界)填写 `landscape.foundations` 和各方向的 `intro` 或 `defer`。下方 `--entry` 在静态首读中另存 `opening.txt`，截到 `orientation.place` 之前。先用这段和同期原图核对学科全貌，再看完整示范。缺失、泄题或出现未读片段时对照原页，优先检查定位、遮挡和图文关系。
+零基础系统领域新课按[领域全貌与案例边界](KNOWLEDGE-PLANNING-SPEC.md#领域全貌与案例边界)填写 `landscape.foundations` 和各方向的 `intro` 或 `defer`。首课标题写清领域及本课要理解的关系。`course.json` 顶层可用 `subject` 标明整门标题中的完整领域短名，省略时取整门标题。新建 `field + new + systematic` 时，两级标题都需出现该名称。例如整门为“地理学 · 读懂生活空间”，`subject` 为“地理学”，首课为“地理学怎样解释位置、环境与人的活动”。案例中的小问题放在对应讲解处。
+
+下方 `--entry` 在静态首读中另存 `opening.txt`，截到 `orientation.place` 之前。先用这段和同期原图核对学科全貌，再看完整示范。最后在 `entry.json` 的静态环境中对读 `focus` 的课名、简介、目标、章节和小结。缺失、泄题或出现未读片段时对照原页，优先检查定位、遮挡和图文关系。
 
 首课在下方预览命令追加 `--entry`，指定实际正式课 `--page`。课程外的新目录保存 `entry.json`、禁用脚本的 `reading.txt`、桌面与分屏及打印样式各自的读稿。逐环境核对片段序号、文本摘要、缺失位置、控件与媒体。`--steps` 可重放必要操作，另读操作后材料。操作前后能否取得依据分别核实。演示操作用合成数据，填表后只核对位置。
 
