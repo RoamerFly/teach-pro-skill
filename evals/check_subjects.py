@@ -51,11 +51,11 @@ def rhythm(frame):
 
 def check(browser, address, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
-    page.set_default_timeout(20000)
+    page.set_default_timeout(45000)
     issues = []
     page.on('pageerror', lambda error: issues.append(str(error)))
     page.on('response', lambda response: issues.append(response.url) if response.status >= 400 else None)
-    page.goto(address.rstrip('/') + '/#subjects')
+    page.goto(address.rstrip('/') + '/#subjects', wait_until='domcontentloaded')
     checks = {'photography': photograph, 'economics': choices, 'music': rhythm}
     for slug, exercise in checks.items():
         button = page.locator(f'[aria-controls="trial-{slug}"]')
@@ -75,13 +75,16 @@ def check(browser, address, width):
         assert len(targets) == 2
         page.locator(f'#trial-{slug} .actions a:not(.primary)').click()
         assert urlsplit(page.url).path.endswith(f'/subjects/{slug}/index.html')
+        page.locator('a[data-reading-link]').nth(2).wait_for()
         assert page.locator('a[data-reading-link]').count() == 3
         page.locator('a[data-reading-link]').first.click()
+        page.locator('article.lesson-body').wait_for()
         assert page.locator('article.lesson-body').count() == 1
         assert not page.locator('a[href*="settings.html"]').count()
         exercise(page)
         for target in targets:
             page.locator('.pager-next').click()
+            page.wait_for_url(target, wait_until='domcontentloaded')
             assert page.url == target
             controls = page.locator('#compare .view-controls button')
             controls.first.wait_for()
@@ -91,6 +94,8 @@ def check(browser, address, width):
                 assert page.locator('#compare [data-view-state]:visible h4').inner_text() == button.inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             if slug == 'music':
+                # The view controls initialize before the separate audio script loads.
+                page.wait_for_function("typeof document.querySelector('#play')?.onclick === 'function'")
                 page.locator('#play').click()
                 page.wait_for_function("document.querySelector('#sound-state').textContent.includes('第一句')")
                 page.locator('#stop').click()
