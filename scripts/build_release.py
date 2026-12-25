@@ -163,7 +163,8 @@ def build_files(files, output, revision, tag=None, extract=False):
         if not name.startswith('teach-pro/'):
             raise ValueError('Only the Skill directory belongs in a Skill release')
         check_member(name, data)
-    for required in ['SKILL.md', 'VERSION.md', 'UPSTREAM-LICENSE', 'assets/vendor/marked.LICENSE', 'assets/vendor/dompurify.LICENSE']:
+    for required in ['SKILL.md', 'VERSION.md', 'UPSTREAM-LICENSE', 'assets/vendor/marked.LICENSE', 'assets/vendor/dompurify.LICENSE',
+                     'assets/vendor/anime/anime.umd.min.js', 'assets/vendor/anime/anime.LICENSE']:
         if 'teach-pro/' + required not in files:
             raise ValueError('Missing release file: ' + required)
     match = re.search(r'^- Version: (\S+)\s*$', files['teach-pro/VERSION.md'][1].decode('utf-8'), re.M)

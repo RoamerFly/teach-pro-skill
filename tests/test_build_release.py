@@ -112,7 +112,8 @@ class BuildReleaseTests(unittest.TestCase):
 
     def test_snapshot_uses_git_blob_bytes_for_licenses_json_and_markdown(self):
         revision, files = release.snapshot('HEAD')
-        for name in ['teach-pro/UPSTREAM-LICENSE', 'teach-pro/assets/vendor/marked.LICENSE',
+        for name in ['teach-pro/assets/vendor/anime/anime.umd.min.js', 'teach-pro/assets/vendor/anime/anime.LICENSE',
+                     'teach-pro/UPSTREAM-LICENSE', 'teach-pro/assets/vendor/marked.LICENSE',
                      'teach-pro/references/examples/statistics-adaptive/cases.json', 'teach-pro/SKILL.md']:
             blob = subprocess.check_output(['git', 'show', revision + ':' + name], cwd=ROOT)
             self.assertEqual(files[name][1], blob, name)

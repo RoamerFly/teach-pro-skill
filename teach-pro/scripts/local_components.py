@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
 
 MARKER = re.compile(r'<!-- component: (local-[a-z][a-z0-9-]{0,48}) ([a-z][a-z0-9-]{0,48}) -->')
 
@@ -54,6 +55,15 @@ def assemble(body, read, course):
             raise ValueError(f'{prefix}component.json: list component.js in assets; add component.css if used')
         if not all(name in ('component.js', 'component.css') for name in assets) or len(assets) != len(set(assets)):
             raise ValueError(f'{prefix}component.json: assets accepts component.js and component.css once each')
+        motion = meta.get('motion')
+        if motion is not None and motion != 'anime':
+            raise ValueError(f'{prefix}component.json: expected motion "anime"')
+        if motion:
+            vendor = Path('assets/vendor/anime')
+            target = Path(course) / vendor
+            if not target.exists():
+                shutil.copytree(Path(__file__).resolve().parents[1] / vendor, target)
+            scripts['anime'] = '<script src="../assets/vendor/anime/anime.umd.min.js"></script>'
         for filename in assets:
             asset = 'assets/components/' + kind + '/' + filename
             destination = Path(course) / asset

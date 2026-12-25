@@ -1,0 +1,24 @@
+{
+  "type": "local-roll",
+  "version": 1,
+  "motion": "anime",
+  "goal": "比较匀速滚动时轮心和轮缘的轨迹",
+  "inputs": [
+    "进度"
+  ],
+  "outputs": [
+    "位置",
+    "观察说明"
+  ],
+  "initial": {
+    "progress": 0
+  },
+  "checks": [
+    "半圈后标记点距地面多少"
+  ],
+  "fallback": "半圈时标记点在最高处，距地面两个半径。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

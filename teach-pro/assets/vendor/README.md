@@ -8,3 +8,7 @@
 - DOMPurify 包校验：`sha512-sqo+pNp3qRhCIpbgRi1y8Tgk27Bo2Ry7w0dC1NBeNTdZChWjz9Xb/KOoZbRP/R6pQZ80Qw8YhXw13hWWBbMRnQ==`
 
 升级时重新核实来源、许可和测试，不直接修改发行脚本。
+
+## 课程动效
+
+[Anime.js 5.1.0](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447) 的原始 UMD 文件及 [MIT 许可证](anime/anime.LICENSE) 仅随声明使用的课程部署。Git 原件 SHA-256 为 `9df840054841d06180fd6c745210647316baaef08b63b066497c38c4590defd2`。

@@ -21,7 +21,7 @@ def install_runtime(output: Path, course_slug: str, system=None) -> None:
     assets.mkdir()
     for name in ('style.css', 'course.js', 'sync.js', 'interactive.css', 'interactive.js', 'homework.js', 'homework.css', 'tutor.js', 'tutor-settings.js', 'tutor-markdown.js'):
         shutil.copy2(SKILL / 'assets' / name, assets / name)
-    shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    shutil.copytree(SKILL / 'assets/vendor', assets / 'vendor', ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'anime'))
     for name in ('serve_course.py', 'tutor_chat.py', 'credential_store.py'):
         shutil.copy2(SKILL / 'assets' / name, output / name)
     launcher = write_entry(output, system)

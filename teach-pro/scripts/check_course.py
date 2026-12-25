@@ -356,6 +356,10 @@ def check_course(root, strict_plans=False, strict_exercises=False, require_entry
         if interactive:
             scripts = {n.attrs.get('src', '').split('/')[-1] for n in page.nodes if n.tag == 'script'}
             styles = {n.attrs.get('href', '').split('/')[-1] for n in page.nodes if n.tag == 'link'}
+            if 'anime.umd.min.js' in scripts:
+                license_file = root / 'assets/vendor/anime/anime.LICENSE'
+                if not inside(license_file) or not license_file.is_file():
+                    issue(relative, 1, 'MOTION_LICENSE', '请随课程保留 Anime.js 的 MIT 许可。')
             if 'interactive.js' not in scripts or 'interactive.css' not in styles:
                 issue(relative, 1, 'INTERACTIVE_ASSETS', '交互页需加载共享interactive.js与interactive.css')
             for lab in interactive:

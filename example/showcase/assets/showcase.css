@@ -241,3 +241,7 @@ dd,code{font: .94em/1.8 Consolas,monospace;overflow-wrap:anywhere}
   .trial .actions{gap:12px;margin-top:16px}
   .trial .actions a{width:auto;font-size:16px}
 }
+
+.motion-link { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line) }
+.motion-link strong { font-size:22px }
+.motion-link p { margin:3px 0;color:var(--muted) }

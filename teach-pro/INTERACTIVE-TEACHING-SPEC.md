@@ -6,6 +6,8 @@
 
 在 [关系索引](template-library/INDEX.md) 查一两个合适条目。可直接复用（Reuse）、改变表达（Adapt）、用同一状态联动多视图（Compose），也可[原创局部组件](template-library/extension/author.md)（Invent）。按贴合程度选择。计划里可用 design 写 strategy、observation、invariant 和可选 pattern_ids。正文就近说明看哪里、操作什么、怎样解释变化。注意[图解对照](template-library/anti-patterns/README.md)与[页面排版](HTML-OUTPUT-SPEC.md)。
 
+变化的中间过程有教学价值时，用[可控动效](template-library/motion/README.md)。轨迹展示方向，拖动参数检验因果，暂停在转折点让读者预测下一步。图、数值与解说读同一个状态。离散事件按发生顺序切换，连续量按学科模型计算，缓动只用于视觉衔接。
+
 ## 实例契约
 
 点击后让学习者在当前视野内看到结果。切换、播放和步进直接改变画面及选中态。通过 `c.on` 绑定的复位按钮标明 `data-action="reset"`，用 `data-reset-notice` 写明复位结果。其他结果不明显的操作，可在成功时派发 `document.dispatchEvent(new CustomEvent('teach:notice', {detail: {text: '已恢复初始视图'}}))`。弹窗操作在弹窗内反馈。耗时操作标明进度并防止重复提交，失败时给出可执行的下一步。区分填入记录、保存到浏览器和写入课程目录。

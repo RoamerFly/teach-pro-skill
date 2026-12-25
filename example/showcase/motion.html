@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动效实验室 · 学途智伴</title>
+<link rel="stylesheet" href="motion/roll.css">
+<link rel="stylesheet" href="motion/trip.css">
+<style>
+:root {color-scheme:light dark;--bg:#f2f7f5;--surface:white;--text:#123735;--muted:#425f5c;--accent:#006e61;--border:#bad6cf}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1c20;--surface:#172b31;--text:#ebf8f6;--muted:#b6d3d1;--accent:#69dfc6;--border:#385859}}
+body {background:var(--bg);color:var(--text);margin:0 auto;font:18px/1.7 system-ui,"Microsoft YaHei",sans-serif;width:min(92%,880px);padding:2rem 0 4rem}
+nav {display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+a,b {color:var(--accent);font-weight:700;text-underline-offset:5px}
+h1 {font-size:clamp(32px,4vw,46px);margin:1.2rem 0 0;letter-spacing:.02em}
+h2 {font-size:1.45rem;margin:2rem 0 .4rem}
+p {margin:.25rem 0;color:var(--muted)}
+figcaption {border-top:1px solid var(--border);padding-top:.8rem}
+section {break-inside:avoid}
+@media print {nav,footer{display:none}body{font-size:14px;padding:0}svg{max-height:200px}}
+</style>
+</head>
+<body>
+<nav><a href="index.html#subjects">← 学途智伴 · 跨学科试学</a><a href="#trip-demo">跳到行程图 ↓</a></nav>
+<main>
+<h1>动效实验室</h1>
+<p>按下一步停在关键位置，或用滑块来回比较。选中滑块后也可以按方向键微调。</p>
+<section><h2><b>01</b>　滚动中的两条轨迹</h2>
+<p>盯住橙点，想象它是轮胎上的一滴油漆。轮心平直向前，油漆会走出什么形状？</p>
+<!-- roll -->
+</section>
+<section id="trip-demo"><h2><b>02</b>　行程图上的两分钟</h2>
+<p>把时间从第 4 分钟拖到第 6 分钟。观察横坐标和纵坐标，哪一个变了？</p>
+<!-- trip -->
+</section>
+</main>
+<footer>这两份教学参考来自 Skill 内的开放组件库，使用本地 <a href="motion/anime.LICENSE">Anime.js · MIT</a>。<a href="index.html#experience">使用学途智伴</a></footer>
+<script src="subjects/shared/interactive.js"></script>
+<script src="motion/anime.umd.min.js"></script>
+<script src="motion/roll.js"></script>
+<script src="motion/trip.js"></script>
+</body>
+</html>

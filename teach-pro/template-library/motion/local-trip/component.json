@@ -1,0 +1,24 @@
+{
+  "type": "local-trip",
+  "version": 1,
+  "motion": "anime",
+  "goal": "从里程曲线识别停留",
+  "inputs": [
+    "进度"
+  ],
+  "outputs": [
+    "位置",
+    "观察说明"
+  ],
+  "initial": {
+    "progress": 0
+  },
+  "checks": [
+    "第 4 分钟到第 6 分钟走了多远"
+  ],
+  "fallback": "第 4 到第 6 分钟里程保持 3 千米。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

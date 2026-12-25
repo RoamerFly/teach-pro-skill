@@ -105,6 +105,20 @@ def select_showcase(source):
     return public
 
 
+def add_motion_demo(source, public):
+    """Build the live gallery from the two shipped examples, with no learner files."""
+    page = source[SHOWCASE + 'motion.html'][1]
+    for kind in ('roll', 'trip'):
+        prefix = 'teach-pro/template-library/motion/local-' + kind + '/'
+        fragment = source[prefix + 'fragment.html'][1].replace(b'{{instance}}', kind.encode())
+        page = page.replace(f'<!-- {kind} -->'.encode(), fragment)
+        for ext in ('css', 'js'):
+            public[f'motion/{kind}.{ext}'] = source[prefix + 'component.' + ext][1]
+    for name in ('anime.umd.min.js', 'anime.LICENSE'):
+        public['motion/' + name] = source['teach-pro/assets/vendor/anime/' + name][1]
+    public['motion.html'] = page
+
+
 def course_archive(public):
     with io.BytesIO() as raw:
         with ZipFile(raw, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
@@ -122,6 +136,7 @@ def build(output, ref='HEAD'):
     revision, source = snapshot(ref)
     package = load_package_module()
     public = select_showcase(source)
+    add_motion_demo(source, public)
     for subject in SUBJECTS:
         prefix = f'subjects/{subject}/'
         if prefix + 'index.html' not in public or prefix + 'preview.png' not in public or not any(
