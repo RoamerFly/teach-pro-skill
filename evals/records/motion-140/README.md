@@ -29,4 +29,4 @@
 - 运行 `python scripts/build_public_demo.py <新目录>`，然后运行 `python evals/check_motion.py <构建目录内motion.html的file地址> <截图目录>`。Windows Chrome 159 在断网 1440×650、800×650 下通过。验证暂停与恢复、键盘停点、复位、并发播放、销毁重挂、深色与减少动态效果、无脚本图文、打印 PDF。双组件同时播放采样 60 帧，帧间隔中位数约 16.7 毫秒，仅代表本机该次测量。
 - `python -B -m unittest discover -s tests` 在 Python 3.11.9 下运行 332 项，331 通过，1 项因 Windows 目录符号链接权限跳过。需设置 TEACH_PRO_BROWSER 和 TEACH_PRO_CHROMIUM，凭据测试在隔离环境使用 keyring 25.7.0。流式专项 40 项、Node 测试 50 项均通过。
 - 本地试装包来自 2f23e77，仅对打包输入替换版本号为 1.4.0。137 文件，555211 字节，ZIP CRC 和逐文件校验通过。SHA-256 为 `142f34c6d0ed7cadb3d36754880f11490d5c99b6bcf12383027f029829dc8249`。使用解压目录作为 EXAMPLE_SKILL_ROOT，运行 scripts/build_representative_courses.py，五门原有教材均通过严格检查且未引入 Anime.js。
-- 三平台 CI、技能市场、TeleAgent 导入和真人学习成效另行验证。未创建正式标签。
+- 提交 81501a2 的 [三平台构建](https://github.com/RoamerFly/teach-pro-skill/actions/runs/51707267223)、[迁移检查](https://github.com/RoamerFly/teach-pro-skill/actions/runs/51707267148)和 [Pages 部署](https://github.com/RoamerFly/teach-pro-skill/actions/runs/51707267245) 均成功。线上 Chrome 1440、800 与无脚本复测通过。技能市场、TeleAgent 导入和真人学习成效另行验证。未创建正式标签。
