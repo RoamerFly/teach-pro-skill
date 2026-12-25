@@ -4,6 +4,12 @@
 
 首页介绍学途智伴的教学流程、学习方式和安装方法。首屏展示三种模拟作答与对应的续课安排。学习请求生成器在浏览器内按主题生成文本，复制到启用了 Skill 的 Agent 后使用。
 
+## 动效试学
+
+[在线体验](https://roamerfly.github.io/teach-pro-skill/#studio) · [摄影](./studio/photography/) · [经济学](./studio/economics/) · [音乐](./studio/music/) · [UI 设计](./studio/ui/) · [验证记录](../../evals/records/motion-studio.md)
+
+每门课包含一份路线和一节可操作的完整首课。仓库里的课页直接读取 `teach-pro/assets/`。Pages 构建时，四门课共用 `subjects/shared/` 的阅读资源和 `motion/` 下的本地 Anime.js。音乐实验单独带有试听片段。主页预览使用静帧，选择课程后才加载实验。
+
 ## 跨学科试学
 
 [摄影](./subjects/photography/) · [经济学](./subjects/economics/) · [音乐](./subjects/music/) · [在线操作](https://roamerfly.github.io/teach-pro-skill/#subjects) · [第三轮独立盲测记录](../../evals/records/2026-12-23-cross-3.md)

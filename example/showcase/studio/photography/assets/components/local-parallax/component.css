@@ -1,0 +1,19 @@
+[data-interactive="local-parallax"] {
+  color:#f7f4e9; background:#12343d; padding:clamp(.7rem,2vw,1.4rem); margin:1.25rem 0;
+  border:1px solid #476568; border-radius:1rem;
+  & .vf-meta, & .vf-reading, & .vf-panel {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; line-height:1.5; font-size:1rem;}
+  & .vf-meta {margin:0 0 .7rem; color:#cce5df;}
+  & .vf-meta strong {color:#fff1c6; font-size:1.13rem;}
+  & svg {display:block; width:100%; height:auto; border-radius:.5rem; overflow:hidden;}
+  & .vf-reading {margin:.65rem 0; font-variant-numeric:tabular-nums; color:#f3f8f1;}
+  & .vf-reading b {color:#ffcf87;}
+  & .vf-panel {gap:.5rem;}
+  & input {accent-color:#ffcf87; flex:1; min-width:6rem; margin:0 .4rem; cursor:pointer;}
+  & button {padding:.4em .8em; font:inherit; font-weight:650; color:#fff9e0; background:#254953; border:1px solid #83a7aa; border-radius:.55rem; cursor:pointer;}
+  & button[data-play] {color:#12343d; background:#ffce85; border-color:#ffce85;}
+  & button:hover {border-color:#fff9df;}
+  & :focus-visible {outline:3px solid #ffdf97; outline-offset:2px;}
+  & figcaption {color:#cce5df; line-height:1.55; font-size:.94rem; margin:.75rem 0 0;}
+  & [hidden], &:not(.is-interactive) .vf-panel {display:none;}
+}
+@media print { [data-interactive="local-parallax"] { print-color-adjust:exact; & .vf-panel { display:none; } } }

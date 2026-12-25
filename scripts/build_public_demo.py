@@ -67,7 +67,7 @@ def load_package_module():
     return module
 
 def select_showcase(source):
-    """Share only the reading runtime across the three public first lessons."""
+    """Share the reading runtime across public lessons. Keep private course files local."""
     public = {}
     for name, (_, data) in source.items():
         if name.startswith('teach-pro/assets/') and name.removeprefix('teach-pro/assets/') in READER:
@@ -81,15 +81,20 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
-        elif rel.startswith('subjects/') and rel != 'subjects/reader.js':
-            _, subject, path = rel.split('/', 2)
-            if subject not in SUBJECTS or not TRIAL_FILE.fullmatch(path):
+        elif rel.startswith(('studio/', 'subjects/')) and rel != 'subjects/reader.js':
+            section, subject, path = rel.split('/', 2)
+            allowed = (*SUBJECTS, 'ui') if section == 'studio' else SUBJECTS
+            if subject not in allowed or not (
+                TRIAL_FILE.fullmatch(path) or rel == 'studio/music/media/listen.mp4'
+            ):
                 raise ValueError('Unexpected public trial asset: ' + rel)
             if path.endswith('.html'):
                 # Keep the same HTML usable from a checkout and from a project Pages subpath.
                 folder = posixpath.dirname(name)
                 local = posixpath.relpath('teach-pro/assets', folder) + '/'
                 shared = posixpath.relpath(SHOWCASE + 'subjects/shared', folder) + '/'
+                engine = posixpath.relpath(SHOWCASE + 'motion', folder) + '/'
+                data = data.replace((local + 'vendor/anime/').encode(), engine.encode())
                 data = data.replace(local.encode(), shared.encode())
         elif rel not in {'assets/teach-pro.png', 'assets/showcase.css', 'assets/showcase.js',
                           'subjects/reader.js',

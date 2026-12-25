@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto" data-visual-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课 · UI 组件与交互设计 · 按钮的外观与行为 | UI 组件与交互设计 · 向 AI 说清界面需求</title>
+  <meta name="description" content="从星标的选中状态到分裂按钮的两个点击区，亲手试出不同结果。">
+  <link rel="stylesheet" href="../../../../../teach-pro/assets/style.css">
+  <link rel="stylesheet" href="../../../../../teach-pro/assets/interactive.css">
+<link rel="stylesheet" href="../assets/components/local-variants/component.css">
+<link rel="stylesheet" href="../assets/components/local-split/component.css">
+</head>
+<body data-course-key="ui-interactions">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <div class="page-shell">
+    <aside id="course-sidebar" class="sidebar" aria-label="课程导航">
+      <a class="trial-return" href="../../../index.html#studio">返回动效课</a>
+      <div class="brand-block">
+        <span class="eyebrow"></span>
+        <a class="course-title" href="../index.html">UI 组件与交互设计 · 向 AI 说清界面需求</a>
+      </div>
+      <nav class="sidebar-section" aria-label="当前页面导航">
+        <h2>本课目录</h2>
+        <ol class="toc-list" data-toc>
+          <li><a href="#map">界面里的对象与动作</a></li><li><a href="#styles">按钮的外观与用途</a></li><li><a href="#split">分裂按钮的两个点击区</a></li><li><a href="#brief">给 AI 的交互说明</a></li>
+        </ol>
+      </nav>
+      <nav class="sidebar-section" aria-label="全部课程">
+        <h2>课程目录</h2>
+        <ol class="course-list">
+          <li><a href="./0001-buttons.html">第 1 课 · UI 组件与交互设计 · 按钮的外观与行为</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="main-content" class="content lesson-page" data-lesson-kind="formal" data-related-lesson="" data-teaching-plan="1.0">
+      <header id="lesson-tutor" class="lesson-hero lesson-toolbar" data-lesson-number="0001" aria-label="本课工具栏">
+        <div class="lesson-toolbar-actions"><a class="tutor-open" href="../../../index.html#studio">换门课</a></div>
+        <div class="lesson-toolbar-context">
+          <h1>第 1 课 · UI 组件与交互设计 · 按钮的外观与行为</h1>
+          <p class="lead">从星标的选中状态到分裂按钮的两个点击区，亲手试出不同结果。</p>
+        </div>
+        <button type="button" class="lesson-toolbar-toggle" aria-label="收起顶部工具栏" aria-expanded="true" hidden></button>
+      </header>
+      <section id="orientation" class="content-section learning-objectives" aria-label="本课目标">
+        <p>辨认按钮外观与行为；说明分裂按钮两个区域的执行时机，写出 AI 可实现的交互需求。</p>
+      </section>
+      <article class="lesson-body teaching-article">
+        <section id="map"><h2>界面里的对象与动作</h2>
+<p id="object">UI 是用户界面。屏幕上的文字告诉你眼前有什么，能动手的区域让你做选择、改内容或发出指令。<strong>交互设计</strong>要安排好从人动手到界面回应的整个过程，让人知道刚才做成了什么，接下来还能做什么。</p>
+<p id="observe">看图里的星标。第一眼能看见一个空心图形，点一下才发现它会变实心。再点一下，它又回到空心。画出第一幅图，只交代了故事的开头。</p>
+<figure class="visual-figure visual-figure--wide" style="--diagram-min-width:560px">
+<svg viewBox="0 0 640 224" role="img" width="100%" aria-label="界面的四个方向围绕同一个任务。左侧安排位置和入口，下方确定操作，右侧给出反馈。星标从空心变为实心表示加入收藏。">
+<rect width="640" height="224" rx="18" fill="#13243d"/>
+<g stroke="#7d9fc4" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="M194 60L268 100M194 167L268 125M448 60L374 100M448 167L374 125"/></g>
+<rect x="226" y="73" width="188" height="78" rx="16" fill="#fff"/>
+<g stroke="#bb581e" stroke-width="2" stroke-linejoin="round"><path d="M265 90l7 14 16 2-12 12 3 16-14-8-14 8 3-16-12-12 16-2Z" fill="none"/><path d="M375 90l7 14 16 2-12 12 3 16-14-8-14 8 3-16-12-12 16-2Z" fill="#ffb75a"/></g>
+<path d="M303 112h32m-10-10 10 10-10 10" stroke="#3754bb" stroke-width="3" fill="none"/>
+<g font-size="19" font-weight="700" fill="#80e6c6"><text x="24" y="42">布局与导航</text><text x="454" y="42">信息展示</text><text x="24" y="160">输入与动作</text><text x="454" y="160">状态与反馈</text></g>
+<g font-size="17" fill="#f3f7ff"><text x="24" y="70">在哪找到它</text><text x="454" y="70">认出操作对象</text><text x="24" y="188">点一下切换收藏</text><text x="454" y="188">实心表示已收藏</text></g>
+</svg>
+<figcaption>把星标放在作品旁，人才知道收藏哪一件。图中箭头表示一次点击，收藏结果留在原处。</figcaption>
+</figure>
+<p id="relation">把界面里分工明确、可以重复使用的单元叫作<strong>组件</strong>。同一种组件在不同时间可以有不同的<strong>状态</strong>，用来表示眼下的情况。动作让状态发生变化，界面再把变化表现出来。这条关系能用来读懂按钮、输入框，也能用来向 AI 解释一个完整页面。</p>
+<p id="distinction">一行有五件作品，每件旁边各有一颗星，页面里就有五个星标按钮。收藏第一件，变化的是第一颗星的状态。新画一颗实心星叠在第二件旁边，会让人误以为收藏了两件。</p>
+<p id="overview">看图的上半边。布局和导航安排去哪里找，信息展示帮助人认清对象。再看下半边。输入和动作决定能填什么、能触发什么，状态和反馈让人确认结果。四个方向共用同一个问题——此刻，用户在对哪个对象做什么？最后要把这些关系写成能逐项检查的界面需求。</p>
+<ul>
+<li id="area-1"><strong>布局与导航</strong>给入口一个能找到的位置。常看收藏的人需要一个能返回收藏列表的入口。</li>
+<li id="area-2"><strong>信息展示</strong>把作品名、缩略图和作者放在一起，让同名的两件作品也能被区分。</li>
+<li id="area-0"><strong>输入与动作</strong>决定如何表达意图。点击星标可以收藏，在搜索框输入作品名则是给出查找条件。</li>
+<li id="area-3"><strong>状态与反馈</strong>交代动作的结果。收藏成功时星标填实，失败时恢复空心并告诉用户可以重试。</li>
+</ul>
+<p id="contrast">入口埋在三层页面里，要沿导航路径找绕路的地方。入口就在眼前，点完却不知道有没有生效，就该对照操作前后的画面。前者要数走了几步，后者要看能否认出新状态。</p>
+<p id="place">今天从图的左下角进入，学用按钮发出动作，再顺着箭头看反馈。30 分钟里，用 20 分钟看图和读例子，6 分钟试两组控件，最后留 4 分钟写一条给 AI 的需求。</p>
+<p id="worked">沿图走一次。读者说“点了星星，不知道收藏的是哪张图”。他已找到入口，也能发出动作。再检查上半边，发现五张图共用一个漂在角落的星标，没写当前对象。先把星标放回每张图的标题行，再规定点击后只填实这一行的星标。验收时点第二行，第一行和第三行都应该保持原样。</p>
+<p>换个条件。每张图旁都有星标，收藏确实成功了，五颗星却一直空心。先在图中选一个方向，再核对。</p>
+<details><summary>核对图中的方向</summary><p>看右下角的状态与反馈。对象已经清楚，缺少的是操作成功的信号。把对应的星标填实，刷新后仍按收藏结果显示。</p></details>
+</section>
+<section id="styles"><h2>按钮的外观与用途</h2>
+<p id="appear">按钮（Button）让人发出指令。观察同一行的“预览”，先找铺满底色的<strong>实心按钮</strong>，再看只画边线的<strong>描边按钮</strong>和只露出文字的<strong>文字按钮</strong>。这里用底色引导视线，用边线表示次要选择，把低频辅助动作放轻。主次说的是任务的重要程度，实心和描边说的是画法。</p>
+<p id="style-demo">例如在写稿页，最常做的是看效果，就把“预览”做成实心。换到交稿前的确认页，主要任务成了“提交”，把实心让给“提交”，“预览”改为描边。两处点预览都只看效果。若另有“清空草稿”，它会移除内容，应写明对象，配合警示色和确认步骤，避免与常用动作混淆。</p>
+<p id="toggle">最右侧用图形代替文字，叫<strong>图标按钮</strong>（Icon Button）。星标在两次点击之间保留选中结果，按行为又属于<strong>切换按钮</strong>（Toggle Button）。给它一个可被读屏软件读出的名称“收藏”，用 <code>aria-pressed</code> 表达是否选中。一个按钮可以同时有两种称呼。</p>
+<p>先分别点一次三个“预览”，再点两次星标。按住鼠标别松手，观察按钮略微下沉。松手后再看哪项变化留了下来。</p>
+<figure id="samples" data-interactive="local-variants">
+<div class="samples">
+  <div><button type="button" disabled data-sample="实心">预览</button><span>实心 · Filled</span></div>
+  <div><button type="button" disabled data-sample="描边">预览</button><span>描边 · Outlined</span></div>
+  <div><button type="button" disabled data-sample="文字">预览</button><span>文字 · Text</span></div>
+  <div><button type="button" disabled data-star aria-label="收藏" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 2L15 8.4L22 9.3L17 14.3L18.3 21.6L12 18.1L5.7 21.6L7 14.3L2 9.3L9 8.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg></button><span>图标 · Icon</span></div>
+</div>
+<div class="readout"><output>模拟预览 0 次 · 未收藏</output><button type="button" data-action="reset" data-reset-notice="已清零预览并取消收藏">重置</button></div>
+<figcaption>前三个按钮各点一次，预览共触发三次。星标连点两次，收藏先开后关，预览次数保持不变。</figcaption>
+</figure>
+<p id="states">鼠标移上去出现亮边，叫悬停（Hover）。按住时的短暂下沉叫按下（Active）。用 Tab 键移动时，外圈标出当前键盘焦点（Focus），按空格可激活按钮。松手或移走鼠标，星标依然填实，这才是选中（Selected）。把这几种变化分开写，AI 就知道哪些效果需要保留。</p>
+<p id="transfer">把收藏换成“刷新列表”。仍要说清刷新哪一列、用户点哪里、结果在哪里看。刷新每点一次都执行一次，没有开关两态。等待时可写“刷新中”，成功后更新列表和时间。请求失败则保留旧列表，提示“刷新失败，请重试”，让按钮恢复可用。</p>
+</section>
+<section id="split"><h2>分裂按钮的两个点击区</h2>
+<p id="split-rule">做海报的人通常导出 PNG 图片，偶尔需要 PDF 文档。让最常用的格式一步可达，同时把其他格式收进箭头里，这种组合叫<strong>分裂按钮</strong>（Split Button）。左边主区执行默认动作，右边箭头区只展开菜单。中间那条细线是两个点击区的边界。</p>
+<p id="split-demo">先看“箭头选格式”的播放过程。第 1 秒，箭头翻转，菜单中有 PDF 和 JPG 两项，此时还没有请求。第 3 秒，指针选中 PDF，菜单收起，请求数变为 1。第 4 秒停住，按钮显示导出中，文件数仍为 0。到第 5 秒，文件数才变为 1，主区恢复“导出 PNG”。</p>
+<figure id="export-lab" data-interactive="local-split">
+<div class="board">
+  <div class="mock">
+    <div class="art">
+      <svg viewBox="0 0 300 96" role="img" aria-label="海报画面，落日下的群山与飞鸟" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="export-lab-sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff8e77"/><stop offset="1" stop-color="#ffdda0"/></linearGradient></defs>
+        <path fill="url(#export-lab-sky)" d="M0 0H300V96H0Z"/>
+        <circle cx="211" cy="45" r="31" fill="#fff2b9"/>
+        <path fill="#cf636a" d="M0 39L28 22L92 63L142 38L180 56L214 48L239 54L300 15V96H0Z"/>
+        <path fill="#753f66" d="M0 39L28 44L42 38L132 77L160 65L190 71L249 45L272 52L300 37V96H0Z"/>
+        <path fill="#222c51" d="M0 42L40 62L75 59L148 88L216 79L247 65L262 68L300 49V96H0Z"/>
+        <path fill="none" stroke="#483957" stroke-width="2" stroke-linecap="round" d="M109 18q6 0 9 5q2-6 8-8M92 26q5 0 7 4q2-4 6-5M137 11q4 1 6 4q2-5 6-5"/>
+      </svg>
+    </div>
+    <div class="fileline"><strong>暮色山脊</strong><span>海报 / 01</span></div>
+    <div class="target">
+      <div class="pair">
+        <button type="button" class="main" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>导出 PNG</span></button>
+        <button type="button" class="more" aria-label="其他导出格式" aria-expanded="false" aria-controls="export-lab-options" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      </div>
+      <div class="options" id="export-lab-options" hidden>
+        <button type="button" data-format="PDF">导出 PDF <small>文档</small></button>
+        <button type="button" data-format="JPG">导出 JPG <small>图片</small></button>
+      </div>
+      <div class="receipt"><strong>尚未生成文件</strong><span>主区直出 · 箭头展开</span></div>
+      <div class="pointer" aria-hidden="true" hidden><i></i><svg viewBox="0 0 32 36"><path d="M3 3L28 19L17 20L12 31Z" fill="#ff7651" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <div class="trace">
+    <div class="kicker">分裂按钮 <span>SPLIT BUTTON</span></div>
+    <div class="paths">
+      <button type="button" data-route="PNG" aria-pressed="false">主区直出</button>
+      <button type="button" data-route="PDF" aria-pressed="true">箭头选格式</button>
+    </div>
+    <div class="phase" role="status">准备导出</div>
+    <div class="explain">试点箭头，看看请求数会不会增加。</div>
+    <div class="metrics"><div>发起请求<b data-count>0</b></div><div>生成文件<b data-file>0</b></div></div>
+  </div>
+</div>
+<div class="controller">
+  <div class="scrub"><input type="range" aria-label="单次导出模拟时间，单位为秒" min="0" max="6" step="0.01" value="0"><span class="clock">0.00 s</span></div>
+  <div class="keys"><button type="button" data-play>播放</button><button type="button" data-back>上一步</button><button type="button" data-step>下一步</button><button type="button" data-action="reset" data-reset-notice="已回到箭头演示起点">重置</button></div>
+</div>
+<figcaption>每次演示只跟踪一次导出，数字随时间轴回溯。主区直接发起 PNG 请求。箭头只展开选项，选中格式才发起请求。完成时才有文件。这里模拟导出，电脑上不会创建文件。</figcaption>
+</figure>
+<p id="direct">现在改选“主区直出”，再拖到第 1 秒。指针落在左边，已经有一次请求。两条路径同在第 1 秒，却相差一个决定——左边替你选好了格式，右边还在等你选。时间轴用来放慢观察，实际使用时，菜单应一直等到人选择或收起。</p>
+<p id="manual">自己操作一遍。重置后点海报下的箭头，按 Esc，再看请求数。重新展开，用 Tab 移到 JPG 后按回车，观察文件名。导出中两区都暂时禁用，重复点击不追加请求。启用减少动态效果时，可用“下一步”逐段看，手动选格式会直接显示结果。</p>
+<p id="boundary">如果业务规定每次都要先选格式，就把整块做成<strong>菜单按钮</strong>（Menu Button）。点文字和箭头都会展开同一份菜单。若只需要导出 PNG，直接提供一个普通按钮就够了。观察陌生界面时，先找分隔线，再用实际行为核实主区有没有独立动作。</p>
+</section>
+<section id="brief"><h2>给 AI 的交互说明</h2>
+<p id="describe">“做一个蓝色导出按钮，带箭头”能画出外形，点文字会发生什么仍有两种解读。把写法改成四步。先指明组件放在哪里，再交代外观和文案，接着逐个写出触发条件与结果，最后补上等待、退出和失败时的处理。</p>
+<blockquote id="prompt">在海报编辑器右上角放一个蓝色实心分裂按钮，中间用浅色竖线分区。左侧写“导出 PNG”，点击后立即导出 PNG。右侧下箭头的可访问名称为“其他导出格式”，点击只展开菜单，选择 PDF 或 JPG 后才导出相应文件。Esc 收起菜单并把焦点还给箭头。导出中显示进度并禁用两区，成功后显示文件名，失败时提示重试。结束后恢复可用，默认格式保持 PNG。</blockquote>
+<p id="test">拿到 AI 做的页面，按三条路径试。先开菜单再退出，应该没有文件。选一次 PDF，等待时再点主区，最终只能有一个 PDF。完成后再点主区，应该得到 PNG。若第三次仍得到 PDF，就补写“菜单选择仅影响本次导出”。失败提示也要在能模拟失败的页面上单独验证。</p>
+<p id="variant">若团队决定每次手选格式，只改相关句子即可。“改成蓝色实心菜单按钮，文案为‘导出’，点文字或箭头均只展开格式菜单。选中 PNG、PDF 或 JPG 后发起一次对应导出。”验收时点文字也应该先看到选项。</p>
+</section>
+<section id="practice" data-exercise="open" data-homework-title="写出发送按钮的行为"><h2>练习 · 邮件编辑器</h2>
+<p data-homework-question>给 AI 写一段邮件编辑器底部的按钮需求。发送是页面主操作。最常用的是直接发出，偶尔要选“定时发送”打开时间设置，打开设置时邮件应留在草稿箱。请写明组件名称、外观与文案、不同区域的行为、如何取消，以及直接发送尚未完成时如何防止重复操作。再写一条你会实际检查的结果。</p>
+<div data-homework-response><label for="mail-spec">你的需求与验收方法</label><textarea rows="6" id="mail-spec" data-save-key="lesson-0001-mail-spec"></textarea>
+<details data-homework-feedback><summary>查看提示</summary><p>想想海报的两条路径。哪一步等同于展开菜单？打开时间设置后，用户还有哪个决定没做？</p></details>
+<details data-homework-feedback><summary>查看示范与核对依据</summary><p>在编辑器底部放实心分裂按钮。左侧“立即发送”发出当前邮件，右侧箭头只展开菜单。选“定时发送”打开时间设置，保留草稿，确认时间后才安排发送。Esc 收起菜单，取消设置返回草稿。直接发送时显示“发送中”并禁用两区，失败后提示重试并恢复按钮。测试时选定时再取消，草稿仍在，已发送和定时列表均无新增。</p><p>也可以检查连续两次点击只发出一封。若只写“点右侧定时发送”，AI 可能跳过时间确认。把展开、设置和确认分开写就能消除这个歧义。</p></details></div>
+<p>下一课会把“选一项就执行”和“选一项先保留”放在一起比较。如果还拿不准某个按钮的叫法，带上它的外观和两次点击后的变化继续提问。</p>
+</section>
+      </article>
+      <section id="mental-model" class="content-section mental-model">
+        <h2>要点回顾</h2>
+        <p>描述按钮时，把外观、点击位置、动作和反馈分别说清。</p>
+      </section>
+      <section id="review-plan" class="content-section">
+        <h2>复习安排</h2>
+        <p>比较“点立即发送”和“打开定时设置”后，邮件各自应该在哪里。</p>
+      </section>
+      <section id="learning-input" class="content-section callout note">
+        <h2>本课疑难记录</h2>
+        <label for="lesson-questions">疑难与希望继续讨论的问题</label>
+        <textarea id="lesson-questions" rows="2" data-save-key="lesson-0001-questions" placeholder="还有哪里没想明白？"></textarea>
+        <div class="learning-input-actions">
+          <button type="button" data-save-export>导出记录</button>
+          <button type="button" data-save-clear>清空本课记录</button>
+          <span class="save-status" data-save-status aria-live="polite">尚未填写</span>
+        </div>
+      </section>
+      <nav class="lesson-pager" aria-label="课程翻页">
+        <a class="pager-home" href="../index.html">返回课程首页</a>
+      </nav>
+      <dialog class="homework-dialog" data-homework-dialog aria-label="本课作业"></dialog>
+    </main>
+  </div>
+  <script src="../../../../../teach-pro/assets/course.js"></script>
+  <script src="../../../../../teach-pro/assets/interactive.js"></script>
+<script src="../assets/components/local-variants/component.js"></script>
+<script src="../../../../../teach-pro/assets/vendor/anime/anime.umd.min.js"></script>
+<script src="../assets/components/local-split/component.js"></script>
+  <script src="../../../subjects/reader.js"></script>
+</body>
+</html>

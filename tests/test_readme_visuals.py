@@ -64,7 +64,19 @@ class ReadmeVisualTests(unittest.TestCase):
         expected = {p.relative_to(ROOT) for p in (ROOT / 'docs/handbook').glob('*.png')}
         expected.update(Path('example/showcase/subjects') / key / 'preview.png'
                         for key in ('photography', 'economics', 'music'))
+        expected.update(Path('docs/studio') / (key + '.gif')
+                        for key in ('photography', 'economics', 'music', 'ui'))
         self.assertEqual({Path(path) for _, path in images}, expected)
+        for key in ('photography', 'economics', 'music', 'ui'):
+            branch = ROOT / 'example/showcase/studio' / key
+            lesson, = (branch / 'lessons').glob('*.html')
+            gif = ROOT / 'docs/studio' / (key + '.gif')
+            self.assertTrue(gif.read_bytes().startswith(b'GIF89a'))
+            url = 'https://roamerfly.github.io/teach-pro-skill/studio/' + key + '/lessons/' + lesson.name
+            preview = re.search(r'!\[([^\]]+)\]\(\./docs/studio/' + key + r'\.gif\)\]\('
+                                + re.escape(url) + r'#([a-z0-9-]+)\)', README)
+            self.assertIsNotNone(preview, key)
+            self.assertIn('id="' + preview[2] + '"', lesson.read_text(encoding='utf-8'))
         for alt, path in images:
             self.assertGreater(len(alt), 12)
             self.assertTrue((ROOT / path).is_file())

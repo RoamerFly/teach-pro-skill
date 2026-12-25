@@ -7,7 +7,7 @@
     ·
     <a href="#快速开始">快速开始</a>
     ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/#subjects">跨学科试学</a>
+    <a href="https://roamerfly.github.io/teach-pro-skill/#studio">跨学科试学</a>
     ·
     <a href="https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/">完整 UI 课程</a>
     ·
@@ -19,17 +19,34 @@
 
 学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
 
-**[打开动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)**　把轮子停在半圈，比较轮心和轮缘的高度。再把行程图从第 4 分钟拖到第 6 分钟，看看停车时图上的点怎样移动。课程按需携带本地 Anime.js，可离线播放、暂停、拖动和逐步观察。[查看两门独立生成的短课](./evals/records/motion-140/README.md)
-
-**[1.4.0 发布预览](./docs/releases/1.4.0.md)**　从学科全貌到第一课，再按作答和疑问调整下一课。[体验三种续课安排](https://roamerfly.github.io/teach-pro-skill/#subjects)
-
-**[1.3.3 更新](./docs/releases/1.3.3.md)**　长期跟学会先确认可用时间，长课按你的节奏设置停点。作答时能看清答案存在哪里，复制回答、记录实验和中断生成也有即时反馈。[给已有课程更新界面](#更新共享界面资源)
+**[试学开发版](https://roamerfly.github.io/teach-pro-skill/#studio)** · [1.4.0 预览说明](./docs/releases/1.4.0.md) · [1.3.3 正式版说明](./docs/releases/1.3.3.md)
 
 ## 跨学科试学
 
-有人想拍好旅行照，有人想读懂经济新闻，还有人想跟着歌打稳拍子。我们把这三份模拟需求分别交给三个互不共享对话的 Agent。它们使用同一份 Teach Pro，自行决定第一课讲什么、怎样示范、如何练习。
+四个独立的 Agent 根据不同的学习需求，用同一份开发版 Skill 分别编写了**学习路线和第一课**。下面是 Chrome 中实际操作的无声动图。点击画面进入实验，试着先猜结果，再动手验证。
 
-**[在展示页切换三门课](https://roamerfly.github.io/teach-pro-skill/#subjects)**，或点击下方浏览器截图，直接操作对应实验。
+| **摄影 · 机位与视差** | **经济学 · 时间的机会成本** |
+| --- | --- |
+| [![海湾取景器中，向右移动相机使草帽和远处的灯塔分开](./docs/studio/photography.gif)](https://roamerfly.github.io/teach-pro-skill/studio/photography/lessons/0001-camera-position.html#bay)<br>向右挪半米，再挪到一米。观察帽檐和灯塔之间的空隙，找出更适合拍照的位置。<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/photography/lessons/0001-camera-position.html#bay) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/photography/lessons/0001-camera-position.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/photography/index.html) | [![公交和快船同时出发，第三单收入抵过快船多花的票钱](./docs/studio/economics.gif)](https://roamerfly.github.io/teach-pro-skill/studio/economics/lessons/0001-economics.html#crossing)<br>让快船先到，看看第几单能赚回多付的 12 元。把每单报酬从 5 元换成 2 元，再选一次。<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/economics/lessons/0001-economics.html#crossing) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/economics/lessons/0001-economics.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/economics/index.html) |
+
+| **音乐 · 低鼓与拍子** | **UI 设计 · 分裂按钮** |
+| --- | --- |
+| [![跟随鼓点上下起落的光点和两段录音中细响的变化](./docs/studio/music.gif)](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html#groove)<br>先跟着低鼓拍手，再跳到后半段。听到细碎的声音变多时，手需要跟着加快吗？<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html#groove) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/music/index.html) | [![海报导出按钮展开格式菜单后，模拟请求数与文件数依次改变](./docs/studio/ui.gif)](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html#export-lab)<br>先点箭头，观察请求数。再播放演示，停在第 4 秒，比较请求数和文件数。<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html#export-lab) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/ui/index.html) |
+
+课程按需加载本地 Anime.js。你可以按自己的节奏观察变化。音乐示例请进入课内播放声音。[动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)还有车轮运动和行程图两种示范。[查看生成与验证记录](./evals/records/motion-studio.md)
+
+### 从第一次作答到第二课
+
+[另一组三门课](https://roamerfly.github.io/teach-pro-skill/#subjects)展示了学途智伴怎样持续跟学。三位独立的模拟学员分别试学一门课。另一位 Agent 依据保存的答案、操作记录和疑问安排续课。每门课都在原定的每日时长内，留出一段时间处理个人疑问，再沿主线学习。
+
+| 学科 | 学员表现与安排 | 第 1 课副课 | 第 2 课 |
+| --- | --- | --- | --- |
+| **摄影** · 追问原理 | 能从车头和洞口的距离读出动势，又问换广角和退后几步拍出来是否一样。先比较人和山的大小，再挪动机位露出被挡住的书角。 | [广角与后退](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0001-s01-perspective.html)（10 分钟） | [站位与遮挡](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0002-position.html)（30 分钟） |
+| **经济学** · 辨清因果 | 能找出放弃的最佳选择，却拿不准多出的 15 人次能否全算作活动效果。先对照两种可能，再算多留十分钟的得失。 | [新增人次与净影响](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-s01-visits.html)（12 分钟） | [多留十分钟的得失](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0002-margin.html)（23 分钟） |
+| **音乐** · 校正动作 | 一共拍了四下，第二拍却跟着两个字拍了两次，第三拍漏了。先听出哪一下抢早了，再试试低鼓停下时能否拍稳。 | [第二声和空拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-s01-rest.html)（10 分钟） | [低鼓停一拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0002-pulse.html)（15 分钟） |
+
+<details>
+<summary>查看这三门续课案例的第一课与实验截图</summary>
 
 | 课内实验 | 从学习目标到第一课 |
 | --- | --- |
@@ -37,15 +54,7 @@
 | [![活动用时和离馆时间的对照图，九十分钟时观鸟团成为最佳备选](./example/showcase/subjects/economics/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html#view-afternoon) | **经济学 · 每天 35 分钟**<br><br>会记收支，想理解日常选择和经济新闻。把可用时间从 85 分钟调到 90 分钟。木刻课依旧免费，选它时放弃的最佳机会却变了。<br><br>[经济学第一课](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-choices.html) · [半年路线](https://roamerfly.github.io/teach-pro-skill/subjects/economics/) |
 | [![原创短曲河灯的两句节奏格，在后句第三拍加入两个声音](./example/showcase/subjects/music/preview.png)](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html#river-song) | **音乐 · 每天 25 分钟**<br><br>想跟着歌拍稳节奏，手边没有乐器。先听两遍原创短曲《河灯》，跟着低鼓打拍子。再给后半句添两声，听听旋律变密时，手要不要跟着加快。<br><br>[音乐第一课](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-listen-and-tap.html) · [两个月路线](https://roamerfly.github.io/teach-pro-skill/subjects/music/) |
 
-### 从第一次作答到第二课
-
-三位独立的模拟学员分别试学一门课。另一位 Agent 依据保存的答案、操作记录和疑问安排续课。每门课都在原定的每日时长内，留出一段时间处理个人疑问，再沿主线学习。
-
-| 学科 | 学员表现与安排 | 第 1 课副课 | 第 2 课 |
-| --- | --- | --- | --- |
-| **摄影** · 追问原理 | 能从车头和洞口的距离读出动势，又问换广角和退后几步拍出来是否一样。先比较人和山的大小，再挪动机位露出被挡住的书角。 | [广角与后退](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0001-s01-perspective.html)（10 分钟） | [站位与遮挡](https://roamerfly.github.io/teach-pro-skill/subjects/photography/lessons/0002-position.html)（30 分钟） |
-| **经济学** · 辨清因果 | 能找出放弃的最佳选择，却拿不准多出的 15 人次能否全算作活动效果。先对照两种可能，再算多留十分钟的得失。 | [新增人次与净影响](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0001-s01-visits.html)（12 分钟） | [多留十分钟的得失](https://roamerfly.github.io/teach-pro-skill/subjects/economics/lessons/0002-margin.html)（23 分钟） |
-| **音乐** · 校正动作 | 一共拍了四下，第二拍却跟着两个字拍了两次，第三拍漏了。先听出哪一下抢早了，再试试低鼓停下时能否拍稳。 | [第二声和空拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0001-s01-rest.html)（10 分钟） | [低鼓停一拍](https://roamerfly.github.io/teach-pro-skill/subjects/music/lessons/0002-pulse.html)（15 分钟） |
+</details>
 
 在线版可体验这三条已生成的学习路线，作答保存在当前浏览器。要让 Agent 根据你自己的记录继续编课，请使用本地 Skill。
 
@@ -280,7 +289,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
-example/       学途智伴展示页、三门跨学科试学课和完整 UI 课程
+example/       学途智伴展示页、四门动效首课、三组续课案例和完整 UI 课程
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
 tests/         运行、页面与发布回归检查

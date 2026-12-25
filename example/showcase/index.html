@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学途智伴 Teach Pro · 自适应教学 Skill</title>
-  <meta name="description" content="学途智伴让 AI Agent 根据目标编写交互式教材，按作答和疑问安排下一课。试学摄影、经济学和音乐，或浏览完整的 UI 设计课程。">
+  <meta name="description" content="学途智伴让 AI Agent 根据目标编写交互式教材，按作答和疑问安排下一课。动手试学摄影、经济学、音乐和 UI 设计，再看三种续课安排。">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#f4f9f4">
@@ -26,7 +26,7 @@
   <a class="brand" href="index.html"><img src="assets/teach-pro.png" width="44" height="44" alt="">学途智伴 <span>Teach Pro</span></a>
   <button id="nav-toggle" aria-expanded="false" aria-controls="links">菜单</button>
   <div id="links">
-    <a href="#subjects">跨学科试学</a><a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">UI 课程</a><a href="#experience">安装指南</a>
+    <a href="#studio">跨学科试学</a><a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">UI 课程</a><a href="#experience">安装指南</a>
     <a class="github" href="https://github.com/RoamerFly/teach-pro-skill">访问 GitHub ↗</a>
   </div>
 </nav></header>
@@ -38,7 +38,7 @@
         <p>说出学习目标，让 AI 按你的基础编写交互式网页教材。再说一句「继续上课」，它会根据上次的练习和疑问接着教。</p>
         <div class="actions">
           <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
-          <a class="plain" href="#subjects">在线试学</a>
+          <a class="plain" href="#studio">在线试学</a>
         </div>
         <p class="platform">Windows &nbsp; / &nbsp; macOS &nbsp; / &nbsp; Linux</p>
       </div>
@@ -61,10 +61,42 @@
     </div>
     </div>
   </section>
+  <section id="studio" class="subject-shelf" aria-labelledby="studio-title">
+    <div class="wrap">
+      <h2 id="studio-title">在第一课里，动手改一个条件</h2>
+      <p class="subject-intro">四个独立的 Agent 用同一份学途智伴编写了四门课的路线和第一课。点击画面进入实验，也可以先读讲解，再跟着示范操作。</p>
+      <div class="studio-grid">
+        <article>
+          <header><h3>摄影 · 机位与视差</h3><a href="studio/photography/index.html" aria-label="摄影学习路线">学习路线 ↗</a></header>
+          <p>向右挪半米，再挪到一米。观察帽檐和灯塔之间的空隙，找出更适合拍照的位置。</p>
+          <a class="studio-shot" href="studio/photography/lessons/0001-camera-position.html#bay" aria-label="操作摄影实验 · 机位与视差"><img src="studio/photography/preview.png" alt="海湾取景器中，向右移动相机使草帽和远处的灯塔分开" loading="lazy"></a>
+          <div><a href="studio/photography/lessons/0001-camera-position.html#bay">亲手操作 →</a><a href="studio/photography/lessons/0001-camera-position.html">从头读第一课</a></div>
+        </article>
+        <article>
+          <header><h3>经济学 · 时间的机会成本</h3><a href="studio/economics/index.html" aria-label="经济学学习路线">学习路线 ↗</a></header>
+          <p>让快船先到，看看第几单能赚回多付的 12 元。把每单报酬从 5 元换成 2 元，再选一次。</p>
+          <a class="studio-shot" href="studio/economics/lessons/0001-economics.html#crossing" aria-label="操作经济学实验 · 时间的机会成本"><img src="studio/economics/preview.png" alt="公交和快船同时出发，第三单收入抵过快船多花的票钱" loading="lazy"></a>
+          <div><a href="studio/economics/lessons/0001-economics.html#crossing">亲手操作 →</a><a href="studio/economics/lessons/0001-economics.html">从头读第一课</a></div>
+        </article>
+        <article>
+          <header><h3>音乐 · 低鼓与拍子</h3><a href="studio/music/index.html" aria-label="音乐学习路线">学习路线 ↗</a></header>
+          <p>先跟着低鼓拍手，再跳到后半段。听到细碎的声音变多时，手需要跟着加快吗？</p>
+          <a class="studio-shot" href="studio/music/lessons/0001-pulse.html#groove" aria-label="操作音乐实验 · 低鼓与拍子"><img src="studio/music/preview.png" alt="跟随鼓点上下起落的光点和两段录音中细响的变化" loading="lazy"></a>
+          <div><a href="studio/music/lessons/0001-pulse.html#groove">亲手操作 →</a><a href="studio/music/lessons/0001-pulse.html">从头读第一课</a></div>
+        </article>
+        <article>
+          <header><h3>UI 设计 · 分裂按钮</h3><a href="studio/ui/index.html" aria-label="UI 设计学习路线">学习路线 ↗</a></header>
+          <p>先点箭头，观察请求数。再播放演示，停在第 4 秒，比较请求数和文件数。</p>
+          <a class="studio-shot" href="studio/ui/lessons/0001-buttons.html#export-lab" aria-label="操作UI 设计实验 · 分裂按钮"><img src="studio/ui/preview.png" alt="海报导出按钮展开格式菜单后，模拟请求数与文件数依次改变" loading="lazy"></a>
+          <div><a href="studio/ui/lessons/0001-buttons.html#export-lab">亲手操作 →</a><a href="studio/ui/lessons/0001-buttons.html">从头读第一课</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
   <section id="subjects" class="subject-shelf" aria-labelledby="subject-title">
     <div class="wrap">
       <h2 id="subject-title">从第一课的作答，到三种续课安排</h2>
-      <p class="subject-intro">三位独立的模拟学员学完第一课，留下了不同的答案和疑问。切换科目，试一试第一课的实验，再看看学途智伴怎样安排副课和第二课。<a href="https://github.com/RoamerFly/teach-pro-skill/blob/main/evals/records/cross-3-followup.md">查看续课记录</a></p>
+      <p class="subject-intro">在另一组课程中，三位独立的模拟学员学完第一课，留下了不同的答案和疑问。切换科目，试一试第一课的实验，再看看学途智伴怎样安排副课和第二课。<a href="https://github.com/RoamerFly/teach-pro-skill/blob/main/evals/records/cross-3-followup.md">查看续课记录</a></p>
       <div class="subject-picker" aria-label="试学科目" role="group" hidden>
         <button aria-controls="trial-photography" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>摄影</button>
         <button aria-controls="trial-economics" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 21h12M3 8l18-3M6 8l-4 7a5 5 0 0 0 8 0L6 8Zm12-2-4 7a5 5 0 0 0 8 0l-4-7Z"/></svg>经济学</button>

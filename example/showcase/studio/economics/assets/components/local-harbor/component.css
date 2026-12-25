@@ -1,0 +1,12 @@
+[data-interactive="local-harbor"] {
+  margin:1.2rem auto; max-width:48rem; color:var(--text); font-variant-numeric: tabular-nums;
+  & svg{display:block;width:100%;height:auto;border-radius:16px; font-family:inherit}
+  & .dock-ui {display:flex; align-items:center; flex-wrap:wrap; gap:.52rem; margin-top:.7rem}
+  & button{border:1px solid var(--border);border-radius:.55rem;color:inherit;background:var(--surface);font:inherit;font-size:.92rem;cursor:pointer;padding:.38rem .75rem}
+  & button[data-play], & button[aria-pressed="true"]{background:#115761;border-color:#115761;color:white}
+  & input{flex:1;min-width:85px;accent-color:#148679;cursor:pointer}
+  & output{display:block;font-weight:600;margin-top:.6rem}
+  & figcaption {margin-top:.55rem}
+  & [hidden], &:not(.is-interactive) .dock-ui{display:none}
+}
+@media print{[data-interactive="local-harbor"] .dock-ui{display:none}}

@@ -1,0 +1,19 @@
+[data-interactive="local-variants"] {
+  margin:1.2rem auto; container-type:inline-size;
+  & .samples {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; background:#edf2fc; padding:24px 8px; border-radius:14px; color:#1b3050}
+  & .samples div {display:grid; justify-items:center; gap:10px; font-size:14px}
+  & button {font:inherit; font-size:16px; font-weight:600; color:#304dbf; background:transparent; border:1.5px solid transparent; border-radius:8px; padding:0 22px; height:44px; cursor:pointer}
+  & [data-sample="实心"] {background:#3852c8; color:white}
+  & [data-sample="描边"] {border-color:#3852c8}
+  & [data-star] {display:grid; place-items:center; border-radius:50%; padding:0; width:44px; background:white}
+  & [aria-pressed="true"] {color:#96420c; background:#ffe3a5}
+  & [aria-pressed="true"] path {fill:currentColor}
+  & button:hover {box-shadow:0 0 0 4px #5364bd29}
+  & button:active {transform:translateY(2px)}
+  & button:focus-visible {outline:3px solid #da6b34; outline-offset:2px}
+  & .readout {display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:10px 0}
+  & .readout button {font-size:15px; height:36px; padding:0 12px; color:var(--text); border-color:var(--border)}
+  &:not(.is-interactive) .readout {display:none}
+}
+@container(max-width:460px){[data-interactive="local-variants"] .samples {grid-template-columns:1fr 1fr}}
+@media print{[data-interactive="local-variants"] .readout {display:none} [data-interactive="local-variants"] .samples {print-color-adjust:exact}}

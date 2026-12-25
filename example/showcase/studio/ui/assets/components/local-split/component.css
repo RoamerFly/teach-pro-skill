@@ -1,0 +1,55 @@
+[data-interactive="local-split"] {
+  margin:1.3rem auto; container-type:inline-size; color:var(--text);
+  & [hidden], &:not(.is-interactive) :is(.controller,.paths) {display:none}
+  & button {font:inherit; line-height:1.35; border:1px solid transparent; border-radius:8px; padding:.52rem .8rem; cursor:pointer; min-width:0; min-height:2.5rem; font-weight:600}
+  & button:hover {filter:brightness(.93)}
+  & button:focus-visible, & input:focus-visible {outline:3px solid #fd9563; outline-offset:3px; z-index:2}
+  & button:active {transform:translateY(1px)}
+  & .board {background:radial-gradient(#ffffff15 .85px,transparent 1px) 0 0/16px 16px,#13243d; padding:clamp(16px,4cqi,36px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(16px,5cqi,44px); border-radius:18px; color:#f8fafc; font-size:16px; line-height:1.5}
+  & .mock {background:white; color:#142840; border-radius:14px; padding:12px; box-shadow:0 9px 28px #0010206e; width:100%; max-width:334px; justify-self:center; box-sizing:border-box}
+  & .art svg {display:block; width:100%; height:88px; border-radius:8px}
+  & .fileline,& .kicker,& .scrub,& .target button[data-format] {display:flex; align-items:center; justify-content:space-between; gap:8px}
+  & .fileline{margin:11px 2px}
+  & .fileline span,& .options small {color:#576481; font-size:13px; font-weight:500}
+  & .target {position:relative; height:156px}
+  & .pair {display:grid; grid-template-columns:minmax(0,1fr) 50px; gap:1px}
+  & .pair button {display:flex; align-items:center;justify-content:center;gap:8px; height:48px; position:relative; background:#3852c8; color:white; padding:0 3px; border-radius:8px 0 0 8px}
+  & .pair .more {border-radius:0 8px 8px 0}
+  & .pair svg {display:block; width:21px; height:21px}
+  & .pair .more[aria-expanded="true"] svg {transform:rotate(180deg)}
+  & .pair .more[aria-expanded="true"] {background:#263483}
+  & .pair button[aria-disabled="true"] {cursor:wait; background:#576785}
+  & .options {position:absolute; top:55px; width:100%; z-index:1; box-sizing:border-box; padding:4px; box-shadow:0 4px 14px #15234325; border:1px solid #cbd4e4; border-radius:10px; background:white}
+  & .options button {width:100%; background:white; color:#13243d; height:44px; padding:0 12px}
+  & .options :is(button:hover,button.aim) {background:#e8eeff; color:#243fa5}
+  & .receipt {height:96px; margin-top:8px; border-radius:8px; display:grid; text-align:center; align-content:center; background:#f1f5fa; color:#546580; font-size:14px; gap:5px}
+  & .receipt strong {font-size:16px; color:#304269}
+  & .receipt.ok {background:#e1f8ef; color:#096345}
+  & .receipt.ok strong {color:#0e684f}
+  & .pointer {position:absolute; z-index:5; top:0; left:0; pointer-events:none; width:34px; height:38px; filter:drop-shadow(0 3px 3px #12173550)}
+  & .pointer i {width:46px; height:46px; border:3px solid #ff946a; position:absolute; top:-21px; left:-21px; border-radius:100%}
+  & .pointer svg {width:100%; height:100%; position:relative}
+  & .kicker {font-size:21px; font-weight:700; flex-wrap:wrap; gap:2px 6px; color:white}
+  & .kicker span {font:600 11px/1.5 ui-monospace,monospace; color:#afc4e1; letter-spacing:.08em}
+  & .paths {display:flex; margin:14px 0 20px; gap:4px; border-radius:10px; background:#09182d; padding:4px}
+  & .paths button {flex:1; padding:.4rem .1rem; font-size:15px; color:#d6e5ff; background:transparent}
+  & .paths button[aria-pressed="true"] {color:#0d3938; background:#80e6c6}
+  & .phase {color:#80e6c6; font-size:clamp(22px,4cqi,30px); font-weight:700; line-height:1.4}
+  & .explain {margin:5px 0 14px; min-height:3.1em; color:#eef4ff}
+  & .metrics {display:grid; grid-template-columns:1fr 1fr; gap:16px; border-top:1px solid #ffffff40; padding-top:12px; color:#b7c8df; font-size:14px}
+  & .metrics b {display:block; font:600 28px/1.2 ui-monospace,monospace; color:white; margin-top:3px}
+  & .controller {font-size:15px; margin-top:12px}
+  & .scrub input {flex:1; min-width:0; cursor:pointer; height:28px; padding:0; accent-color:var(--accent)}
+  & .clock {font:600 14px monospace; min-width:6ch}
+  & .keys {display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+  & .keys button {color:var(--text); background:var(--surface); border-color:var(--border)}
+  & .keys [data-play] {background:#3852c8; color:white; border-color:#3852c8; min-width:5rem}
+  & .keys [data-action] {margin-left:auto}
+  & figcaption {margin-top:12px}
+}
+@container (max-width:540px) {
+  [data-interactive="local-split"] .board {grid-template-columns:1fr}
+  [data-interactive="local-split"] .metrics b {display:inline; margin-left:8px; font-size:21px}
+  [data-interactive="local-split"] .explain {min-height:0}
+}
+@media print { [data-interactive="local-split"] :is(.paths,.pointer,.controller) {display:none} [data-interactive="local-split"] .board {print-color-adjust:exact} }

@@ -101,13 +101,35 @@ class PublicDemoTests(unittest.TestCase):
         links = MODULE.Links()
         links.feed((folder / 'index.html').read_text(encoding='utf-8'))
         for link in links.paths:
-            if not link.startswith((MODULE.COURSE, 'subjects/')):
+            if not link.startswith((MODULE.COURSE, 'subjects/', 'studio/')):
                 continue
             page, _, anchor = link.partition('#')
             self.assertTrue((folder / page).is_file(), link)
             if anchor:
                 body = (folder / page).read_text(encoding='utf-8')
                 self.assertIn(f'id="{anchor}"', body)
+
+    def test_motion_courses_share_player_and_only_publish_lesson_media(self):
+        folder = ROOT / MODULE.SHOWCASE
+        home = (folder / 'index.html').read_text(encoding='utf-8')
+        src = {MODULE.SHOWCASE + name: (None, b'') for name in ('index.html', MODULE.COURSE + 'index.html')}
+        for f in (folder / 'studio').rglob('*'):
+            if f.is_file():
+                src[f.relative_to(ROOT).as_posix()] = (None, f.read_bytes())
+        public = MODULE.select_showcase(src)
+        for key in (*MODULE.SUBJECTS, 'ui'):
+            prefix = 'studio/' + key + '/'
+            lesson, = [name for name in public if name.startswith(prefix + 'lessons/')]
+            self.assertIn(lesson + '#', home)
+            self.assertIn(prefix + 'index.html', home)
+            self.assertIn(prefix + 'preview.png', public)
+            self.assertIn(b'../../../motion/anime.umd.min.js', public[lesson])
+            for invalid in (b'tutor.js', b'sync.js', b'settings.html', b'/api/', b'file:///'):
+                self.assertNotIn(invalid, public[lesson])
+        self.assertIn('studio/music/media/listen.mp4', public)
+        for item in ('music/media/extra.mp4', 'ui/learner.json', 'music/.tutor-settings.json'):
+            with self.assertRaises(ValueError):
+                MODULE.select_showcase({**src, MODULE.SHOWCASE + 'studio/' + item: (None, b'')})
 
     def test_public_subjects_are_active_lessons(self):
         folder = ROOT / MODULE.SHOWCASE
