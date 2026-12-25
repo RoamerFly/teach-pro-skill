@@ -24,3 +24,7 @@ python -m http.server 8000 --directory _site
 ```
 
 访问 [本地展示页](http://localhost:8000/)。构建脚本从指定 Git 提交读取展示页、[预览图](../../docs/handbook/)、课程和 Skill，校验本地链接。试学课共用 `subjects/shared/` 下的阅读、练习和图解资源。下载区分别提供 Skill 包和 UI 教材包，两者均独立于试学课。构建清单见 `build-audit.json`。
+
+## 动效实验室
+
+[播放与拖动](https://roamerfly.github.io/teach-pro-skill/motion.html) · 构建时将 Skill 的两份静态图文和对应组件装入 motion.html。请从构建输出打开，源码中的同名文件是页面模板。
