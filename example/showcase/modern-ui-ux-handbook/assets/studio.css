@@ -95,6 +95,7 @@
 .album[data-look="2"],.styles-art.v3>div{border:4px solid #1b293e;border-radius:0;background:#95eeae;box-shadow:5px 5px #1b293e;font:bold 20px monospace;letter-spacing:2px}
 .album[data-look="3"],.styles-art.v4>div{background:repeating-linear-gradient(0deg,#371450 0 14px,#603377 14px 15px);color:#ffe3fd;text-shadow:0 0 6px #fc43c2;letter-spacing:2px;font-style:italic}
 .album[data-look="4"],.styles-art.v5>div{background:#fff8e9;font:italic bold 25px Georgia,serif;border-block:2px solid;border-radius:0;text-align:left}
+.mock .pic > svg[viewBox]:has(text){width:226px!important;height:auto}
 .pic{display:grid;justify-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere}
 .pic:is(.gradients-art,.palette-art,.liquid-art):before{content:"";display:block;width:154px;max-width:100%;height:74px;border-radius:12px;background:linear-gradient(130deg,#16438f,#933adb,#23cabe)}
 .gradients-art.v2:before{background:radial-gradient(circle,#16438f,#933adb,#23cabe)}.gradients-art.v3:before{background:conic-gradient(#16438f,#933adb,#23cabe,#16438f)}

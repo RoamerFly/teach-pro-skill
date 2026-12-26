@@ -46,6 +46,10 @@ def observation(item):
         raise ValueError('请核对辅助在目标动作中的作用 effect')
     if effect == 'replaced' or item.get('help') in ('teacher', 'replaced'):
         return 'unused', '目标动作由他人或工具完成'
+    if item.get('finished', True) is not True:
+        return 'unused', '目标动作尚未完成'
+    if effect == 'unknown' or (item.get('help') == 'ai' and effect is None):
+        return 'unused', '辅助作用待核'
     if kind == 'work' and not (item.get('verified') is True and item.get('equivalent') is True):
         return 'unused', '作品来源或等价性待核'
     if kind == 'difficulty':
@@ -58,8 +62,6 @@ def observation(item):
     if result != 'correct':
         return 'unused', '结果待核'
     help_type = item.get('help')
-    if effect == 'unknown':
-        return 'unused', '辅助作用待核'
     if kind == 'guided' or effect == 'cue' or (help_type == 'hint' and effect != 'access'):
         return 'guided', '关键一步有提示'
     if effect != 'access' and help_type not in ('none', 'access'):

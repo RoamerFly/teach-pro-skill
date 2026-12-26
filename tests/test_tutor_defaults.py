@@ -47,6 +47,24 @@ class DefaultTutorTests(unittest.TestCase):
         self.thread.start()
         self.base = f'http://127.0.0.1:{self.service.server_port}'
 
+    def test_local_media_and_byte_ranges(self):
+        media = self.root / 'media'
+        media.mkdir()
+        for name in ['track.mp3', 'track.wav', 'track.mp4', 'track.m4a', 'track.ogg', 'track.webm']:
+            (media / name).write_bytes(b'0123456789')
+            url = self.base + '/media/' + name
+            for value, expected in [('1-3',b'123'),('8-99',b'89'),('7-',b'789'),('-2',b'89')]:
+                with urlopen(Request(url, headers={'Range':'bytes='+value})) as r:
+                    self.assertEqual((r.status, r.read()), (206, expected))
+                    self.assertEqual(r.headers['Accept-Ranges'], 'bytes')
+            for value in ['10-', '-0', '8-1', '-','0-1,3-5']:
+                with self.assertRaises(HTTPError) as caught:
+                    urlopen(Request(url, headers={'Range':'bytes='+value}))
+                self.assertEqual(caught.exception.code, 416)
+                self.assertEqual(caught.exception.headers['Content-Range'], 'bytes */10')
+        (media / 'private.json').write_text('{}')
+        self.assertIsNone(server.allowed_static('/media/private.json'))
+
     def tearDown(self):
         self.service.shutdown()
         self.service.server_close()

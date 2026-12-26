@@ -1210,8 +1210,8 @@ h3 { margin: 1.2rem 0 .45rem; font-size: 1.08rem; }
 .lesson-toolbar.is-collapsed > :is(.lesson-toolbar-actions, .lesson-toolbar-context) { display: none; }
 .lesson-toolbar-context > div { min-width: 0; }
 .lesson-toolbar .eyebrow { display: none; }
-.lesson-toolbar :is(h1, .lesson-toolbar-title) { display: block; margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lesson-toolbar .lead { max-width: none; margin: .15rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lesson-toolbar :is(h1, .lesson-toolbar-title) { display: block; margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+.lesson-toolbar .lead { max-width: none; margin: .15rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
 .lesson-toolbar .tutor-open { font-size: .88rem; white-space: nowrap; }
 .lesson-details { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.2rem; margin: -.3rem 0 1rem; color: var(--muted); }
 .lesson-details .eyebrow { font-size: .73rem; font-weight: 500; letter-spacing: 0; }

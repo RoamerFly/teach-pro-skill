@@ -473,13 +473,37 @@
   if (figures.length) {
     const updateFigure = (figure) => {
       const overflow = window.getComputedStyle(figure).overflowX;
-      figure.classList.toggle('is-scrollable', ['auto', 'scroll'].includes(overflow)
-        && figure.scrollWidth > figure.clientWidth + 1);
+      const scrollable = ['auto', 'scroll'].includes(overflow) && figure.scrollWidth > figure.clientWidth + 1;
+      figure.classList.toggle('is-scrollable', scrollable);
+      if (scrollable && !figure.hasAttribute('tabindex')) {
+        figure.tabIndex = 0;
+        figure.dataset.scrollFocus = '';
+      } else if (!scrollable && figure.hasAttribute('data-scroll-focus')) {
+        figure.removeAttribute('tabindex');
+        delete figure.dataset.scrollFocus;
+      }
     };
     const updateFigures = () => figures.forEach(updateFigure);
     const observer = typeof ResizeObserver === 'function'
       ? new ResizeObserver(updateFigures) : null;
     figures.forEach((figure) => {
+      // Keep diagram labels legible at split-screen widths. Scale the whole
+      // drawing together so text stays anchored to the geometry it describes.
+      const svg = figure.querySelector(':scope > svg[viewBox]:not([height])');
+      if (svg && !figure.closest('[data-interactive]') && svg.viewBox.baseVal.width > 0) {
+        const width = svg.getBoundingClientRect().width;
+        let smallest = Infinity;
+        svg.querySelectorAll('text').forEach((label) => {
+          const matrix = label.getScreenCTM();
+          if (matrix && label.textContent.trim() && label.getClientRects().length) {
+            const size = parseFloat(getComputedStyle(label).fontSize) * Math.hypot(matrix.c, matrix.d);
+            if (size > 0) smallest = Math.min(smallest, size);
+          }
+        });
+        if (width && Number.isFinite(smallest)) {
+          svg.style.setProperty('--label-width', Math.ceil(Math.min(width * 14 / smallest, 2400)) + 'px');
+        }
+      }
       observer?.observe(figure);
       figure.querySelectorAll('img, svg').forEach((media) => observer?.observe(media));
       figure.addEventListener('load', updateFigures, true);

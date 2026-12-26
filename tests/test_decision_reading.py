@@ -33,6 +33,20 @@ class Evidence(unittest.TestCase):
                             self.assertEqual(answer['state'],'conflict' if base else 'gap')
                             self.assertEqual(answer['observations'][rows.index(added)]['role'],'gap')
 
+    def test_ai_effect_and_completion_apply_to_the_target_action(self):
+        action = row('application', help='ai', event='first')
+        for result in ('correct', 'gap'):
+            for extra in ({}, {'effect':'unknown'}, {'effect':'replaced'},
+                          {'effect':'access','finished':False}):
+                self.assertEqual(advice([dict(action, result=result, **extra)])['state'], 'unknown')
+        self.assertEqual(advice([dict(action, effect='cue')])['state'], 'guided')
+        self.assertEqual(advice([dict(action, effect='cue', result='gap')])['state'], 'gap')
+        independent = dict(action, effect='access')
+        self.assertEqual(advice([independent])['state'], 'sample')
+        transfer = row('transfer', task='changed', event='second')
+        self.assertEqual(advice([independent, transfer])['state'], 'ready')
+        self.assertNotEqual(advice([dict(action, effect='cue'), transfer])['state'], 'ready')
+
     def test_guided_and_unobserved(self):
         for kind in ['attempt','application','transfer','delayed','guided']:
             cue=row(kind,help='hint')

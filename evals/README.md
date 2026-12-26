@@ -12,6 +12,13 @@ node --test tests/course-demo-integrity.test.cjs
 
 检查覆盖课程结构、题后输入、启动器、作答同步、上下文、流式对话、分支与附件、凭据适配、统一安装包、校验值和引用完整性。跨平台检查由 `.github/workflows/release.yml` 执行。
 
+用已安装的 Playwright 和 Chrome 复测构建后的展示站。`SITE` 指向站点根目录，`REPORT.json` 写在站点外。桌面脚本扫描初态，操作验证覆盖四个实验，判读范围见[独立选型记录](records/independent-motion.md)。
+
+```sh
+python -X utf8 -B evals/check_desktop.py SITE REPORT.json
+python -X utf8 -B evals/check_studio.py SITE
+```
+
 ## 固定示例与开发工具
 
 从仓库根目录运行下列命令，输出目录需为新目录。示例由预写素材构建，用于复现页面和检查运行行为。可用环境变量 `EXAMPLE_SKILL_ROOT` 指向已解压的 `teach-pro/`，默认使用当前仓库的 Skill。

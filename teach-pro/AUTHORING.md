@@ -14,6 +14,7 @@
 ### 作者目录
 
 1. `course.json` 填 `slug/title/description`，`lessons` 依序给 `id/title/summary/takeaway/review`。系统学领域时用 `subject` 标明领域短名。新手首课标题和课程标题都包含该名称。
+   可选 `"media":["示意图.webp","演示.mp4","字幕.vtt"]`。文件平放于作者目录的 `media/`，课页用 `../media/文件名` 引用。支持 PNG、JPEG、WebP、AVIF、GIF、MP4、WebM、VTT、WAV、MP3、OGG、M4A。构建只拷贝清单内文件，报告列出大小与 SHA-256。
 2. `bodies/<id>.html` 写正文。用 HTML id 定位章节、定义、示范、变式与题目。章节 `title` 对应正文小节标题，序号自动生成。外部材料用纯文本或清理过的语义标签。精读时将原句、图表和公式对应到解释，可用 blockquote 和带 id 的 mark 标出关键原词。
 3. `lesson-plans/<id>.json` 用[课页字段](KNOWLEDGE-PLANNING-SPEC.md#课页字段)记录依赖与教学依据。多阶段从 `course_entry` 开始。计划和正文共享同一组锚点。用[清单](references/examples/recipe-ratios/course.json)、[正文](references/examples/recipe-ratios/bodies/0001-scale-a-recipe.html)、[计划](references/examples/recipe-ratios/lesson-plans/0001-scale-a-recipe.json)查最小可运行示例。
 4. 按需用 `references` 数组（`id/title/description`）和 `references/<id>.html`，课文链接 `../reference/<id>.html#段落锚点`。图解、互动与原创组件按[实例契约](INTERACTIVE-TEACHING-SPEC.md)选择。

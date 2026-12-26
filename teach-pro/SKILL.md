@@ -37,7 +37,7 @@ metadata:
 
 课名和各级标题用短语点明具体概念、关系或操作，避免用问句。正文按语境自选句式。新手先看各部分做什么，专业名称随用随讲。想动手的读者跟完示范，亲自改一处输入，先猜再看，分清哪些立即变、哪些等下一步、哪些保持原样。认识和选用重在样式、区别和专业说法。独立实现再讲原理和排错。
 
-按知识类型选[讲法](DAILY-LESSON-FORMAT.md)和[图解与交互](INTERACTIVE-TEACHING-SPEC.md)。需要追踪变化时，按[本地能力](template-library/extension/author.md)选择原生分步演示或已安装的动效扩展。讲解和示范占主要篇幅，[练习](EXERCISE-FORMAT.md)只检验已教或有掌握证据的动作。[延伸材料](RESOURCE-SELECTION-POLICY.md)服务于具体任务。
+按知识类型选[讲法](DAILY-LESSON-FORMAT.md)和[图解与交互](INTERACTIVE-TEACHING-SPEC.md)。静态比较用并列图，离散判断用分步控件。涉及连续变化或多阶段联动时，在 Skill 根目录运行 `python -X utf8 -B scripts/local_components.py` 探测可用能力，按[组件指南](template-library/extension/author.md)选最能看清转折的实现。讲解和示范占主要篇幅，[练习](EXERCISE-FORMAT.md)只检验已教或有掌握证据的动作。[延伸材料](RESOURCE-SELECTION-POLICY.md)服务于具体任务。
 
 ## 接着学
 

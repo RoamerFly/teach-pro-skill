@@ -1086,6 +1086,11 @@ h3 { margin: 1.2rem 0 .45rem; font-size: 1.08rem; }
   background: var(--surface);
   box-shadow: none;
 }
+@media screen {
+  .visual-figure { overflow-x: auto; }
+  .visual-figure > svg[viewBox]:not([height]) { min-width: var(--label-width, 0); }
+  .visual-figure.is-scrollable figcaption::before { content: "左右滚动查看全图。"; font-weight: 700; color: var(--accent); }
+}
 .visual-figure img { display: block; width: 100%; height: auto; background: var(--surface-2); }
 .visual-figure figcaption, .video-lesson figcaption {
   padding: .58rem .85rem .7rem;
@@ -1201,8 +1206,8 @@ h3 { margin: 1.2rem 0 .45rem; font-size: 1.08rem; }
 .lesson-toolbar.is-collapsed > :is(.lesson-toolbar-actions, .lesson-toolbar-context) { display: none; }
 .lesson-toolbar-context > div { min-width: 0; }
 .lesson-toolbar .eyebrow { display: none; }
-.lesson-toolbar :is(h1, .lesson-toolbar-title) { display: block; margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lesson-toolbar .lead { max-width: none; margin: .15rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lesson-toolbar :is(h1, .lesson-toolbar-title) { display: block; margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+.lesson-toolbar .lead { max-width: none; margin: .15rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
 .lesson-toolbar .tutor-open { font-size: .88rem; white-space: nowrap; }
 .lesson-details { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.2rem; margin: -.3rem 0 1rem; color: var(--muted); }
 .lesson-details .eyebrow { font-size: .73rem; font-weight: 500; letter-spacing: 0; }
@@ -1716,10 +1721,8 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
   .phase-grid, .lesson-grid { grid-template-columns: 1fr; }
   .evidence-summary .evidence-list { grid-template-columns: 1fr; }
   .lesson-card[data-status="current"] { grid-column: auto; }
-  .visual-figure { overflow-x: auto; }
   .visual-figure img { width: 850px; max-width: none; }
   .visual-figure--wide > svg { display: block; width: var(--diagram-min-width, 600px); max-width: none; }
-  .visual-figure.is-scrollable figcaption::before { content: "可左右滑动图查看完整结构。"; font-weight: 700; color: var(--accent); }
   .content-pair, .compare-grid { grid-template-columns: 1fr; }
   .content-pair--reverse > :first-child { order: 0; }
 }

@@ -19,8 +19,9 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-# Only replace the stock pre-merge server. Custom launchers and servers stay local.
+# Only replace recognized stock servers. Custom launchers and servers stay local.
 SERVICE = 'serve_course.py'
+SYNC_SERVICE = '11bfe2285878a443f75ffcb43125b8979072c584c4c3f8c08461ede46144e365'
 OLD_SERVICE = '9eba37f03024e24888da84c61f1df7e6b9f30d65d0540834be5360175bef9e2f'
 
 
@@ -53,7 +54,7 @@ def upgrade(course, apply=False):
               'preserved': 'lesson HTML, save keys, records, chats, settings and credentials'}
     server = root / SERVICE
     if server.is_file() and server.read_bytes() != (SKILL / 'assets' / SERVICE).read_bytes():
-        if server.stat().st_nlink == 1 and digest(server.read_bytes().replace(b'\r\n', b'\n')) == OLD_SERVICE:
+        if server.stat().st_nlink == 1 and digest(server.read_bytes().replace(b'\r\n', b'\n')) in (OLD_SERVICE, SYNC_SERVICE):
             changed.append(SERVICE)
         else:
             result['service_warning'] = '已保留自定义或其他版本的课程服务，请核对其逐题同步能力。'

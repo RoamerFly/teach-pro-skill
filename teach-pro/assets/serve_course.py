@@ -31,6 +31,9 @@ WRITE_LOCK = Lock()
 PAGE_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,79}\Z")
 FIELD_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,99}\Z")
 MAX_BYTES = 64 * 1024
+STREAMS = {".mp4": "video/mp4", ".webm": "video/webm", ".wav": "audio/wav",
+           ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".m4a": "audio/mp4"}
+MEDIA = set(STREAMS) | {".vtt", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"}
 
 
 def allowed_page(page: str) -> bool:
@@ -53,7 +56,9 @@ def allowed_static(raw_path: str) -> Path | None:
         pass
     elif len(parts) >= 2 and parts[0] == "assets" and Path(parts[-1]).suffix.lower() in (".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".woff2"):
         pass
-    elif len(parts) == 2 and parts[0] == "media" and Path(parts[-1]).suffix.lower() in (".mp4", ".webm", ".vtt", ".png", ".jpg", ".jpeg", ".webp"):
+    elif len(parts) == 2 and parts[0] == "media" and Path(parts[-1]).suffix.lower() in MEDIA:
+        if (ROOT / "media" / parts[-1]).resolve() != ROOT / "media" / parts[-1]:
+            return None
         pass
     else:
         return None
@@ -194,38 +199,55 @@ class CourseHandler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         try:
-            body = target.read_bytes()
+            with target.open("rb") as stream:
+                self._send_file(target, stream)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            return  # A player can abandon an in-flight request when seeking.
         except OSError:
             self.send_error(500)
-            return
-        content_type = "text/vtt" if target.suffix.lower() == ".vtt" else (mimetypes.guess_type(target.name)[0] or "application/octet-stream")
-        if content_type.startswith("text/") or target.suffix == ".js":
+
+    def _send_file(self, target, stream):
+        size = os.fstat(stream.fileno()).st_size
+        suffix = target.suffix.lower()
+        content_type = STREAMS.get(suffix) or ("text/vtt" if suffix == ".vtt" else mimetypes.guess_type(target.name)[0] or "application/octet-stream")
+        if content_type.startswith("text/") or suffix == ".js":
             content_type += "; charset=utf-8"
-        start = 0
-        end = len(body) - 1
-        ranged = False
-        if target.suffix.lower() in (".mp4", ".webm") and self.headers.get("Range"):
-            match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers["Range"])
-            if not match:
-                self.send_error(416)
+        start, end = 0, size - 1
+        ranged = suffix in STREAMS and self.headers.get("Range")
+        if ranged:
+            match = re.fullmatch(r"bytes=([0-9]{0,20})-([0-9]{0,20})", ranged)
+            if match and match[1]:
+                start = int(match[1])
+                if match[2]:
+                    end = min(end, int(match[2]))
+            elif match and match[2]:
+                start = max(0, size - int(match[2]))
+            else:
+                start = size
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
                 return
-            start = int(match.group(1))
-            end = int(match.group(2)) if match.group(2) else end
-            if start > end or end >= len(body):
-                self.send_error(416)
-                return
-            ranged = True
         self.send_response(206 if ranged else 200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(end - start + 1))
-        if target.suffix.lower() in (".mp4", ".webm"):
+        if suffix in STREAMS:
             self.send_header("Accept-Ranges", "bytes")
         if ranged:
-            self.send_header("Content-Range", f"bytes {start}-{end}/{len(body)}")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(body[start:end + 1])
+        stream.seek(start)
+        remaining = end - start + 1
+        while remaining:
+            chunk = stream.read(min(remaining, 128 * 1024))
+            if not chunk:
+                break
+            self.wfile.write(chunk)
+            remaining -= len(chunk)
 
     def do_POST(self) -> None:
         if not self._same_origin():

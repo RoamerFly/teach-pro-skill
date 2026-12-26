@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html import escape
 import json
 from pathlib import Path
@@ -71,6 +72,35 @@ def render_course(source, target):
     return course
 
 
+MEDIA = {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.mp4', '.webm', '.vtt', '.wav', '.mp3', '.ogg', '.m4a'}
+
+
+def install_media(source, course, names):
+    """Only explicitly selected files travel with the course."""
+    if not isinstance(names, list):
+        raise ValueError('media 应为文件名列表')
+    folder = source / 'media'
+    files = {}
+    for name in names:
+        if (not isinstance(name, str) or not re.fullmatch(r'[\w-][\w. -]*', name)
+                or Path(name).suffix.lower() not in MEDIA or name.casefold() in files
+                or re.fullmatch(r'(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])', name.split('.')[0].rstrip())):
+            raise ValueError(f'media 文件名、格式或重复项请核对 {name!r}')
+        path = folder / name
+        if (not path.is_file() or path.is_symlink() or folder.is_symlink()
+                or path.resolve() != path or not path.stat().st_size):
+            raise ValueError(f'media 需要作者目录内的非空普通文件 {name}')
+        dest = course / 'media' / name
+        dest.parent.mkdir(exist_ok=True)
+        digest = hashlib.sha256()
+        with path.open('rb') as src, dest.open('xb') as dst:
+            while chunk := src.read(262144):
+                digest.update(chunk)
+                dst.write(chunk)
+        files[name.casefold()] = dict(file='media/' + name, size=dest.stat().st_size, sha256=digest.hexdigest())
+    return list(files.values())
+
+
 def render_with_report(source, target, *, runtime='system', cache=None, coaching=False, require_entry=False):
     source = Path(source).resolve()
     target = Path(target).absolute()
@@ -121,6 +151,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
         course.mkdir()
         system = runtime.split('-')[0] if runtime in TARGETS else host_system()
         install_runtime(course, slug, system)
+        media = install_media(source, course, manifest.get('media', []))
         for folder in ('lessons', 'lesson-plans'):
             (course / folder).mkdir()
         common = dict(COURSE_TITLE=title, COURSE_SHORT_TITLE=title, COURSE_SLUG=slug,
@@ -233,6 +264,7 @@ def render_with_report(source, target, *, runtime='system', cache=None, coaching
                                             'message': '未提供首次访谈，学习时间待确认。新建长期私教请用 --coaching 和 learner.json。'})
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
+        result['media'] = media
         result['launcher'] = FILES[system]
         result['runtime'] = attach(course, runtime, cache)
         course.rename(target)

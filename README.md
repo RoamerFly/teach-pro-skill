@@ -119,7 +119,7 @@
 
 **可选的 [Anime.js 动效扩展](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro-anime.zip)**　搭配上面的主分支基础包使用。将扩展 ZIP 内的 `assets/` 和 `template-library/` 合并到 `teach-pro/` 根目录，与 `SKILL.md` 同级。保留同名目录内已有文件。进入该目录运行 `python -X utf8 -B scripts/local_components.py`，返回 `"anime": true` 即可使用。
 
-讲解运动轨迹、阶段变化时，Agent 可选择时间轴和拖动演示。一般图解、表格和分步操作使用原生组件。已生成教材自带所需资源，读者直接打开即可。
+讲解连续变化或多个阶段如何联动时，Agent 先检查本地能力，再决定是否使用可暂停、可拖动的时间轴。逐步推演可用原生按钮，辨析概念可用静态对照。生成的课程自带所用资源，读者直接打开即可。[查看三门短课如何选择演示方式](./evals/records/independent-motion.md)
 
 **命令行安装**　在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的环境中安装 Node.js 22.20+，运行以下命令并选择目标 Agent。
 
@@ -142,6 +142,8 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 ```
 
 想持续跟学，可以补一句「请长期带我学，根据我的作答安排下一课」。如果只想弄懂某个操作，直接提问即可。
+
+制作含图片、录音或视频的课程时，可把素材放入作者目录的 `media/`，在 [课程清单](./teach-pro/AUTHORING.md) 中按文件名选用。构建时会随课复制，并在报告中列出文件大小和 SHA-256。
 
 ### 运行课程
 
@@ -273,6 +275,8 @@ Agent 根据目标电脑选择[启动模板](./teach-pro/templates/launchers.md)
 ### 学习记录与旧课升级
 
 主分支开发版配套的本地服务按题同步。两个窗口分别写答案和疑难时，两条记录都能保留。同题发生冲突时，课程目录保留先写入的版本，另一份作答存到 `learner-submissions/history/`。看到提示后先复制当前输入，再刷新对照。
+
+续课时，Agent 按每一步实际得到的帮助判断学习证据。比如 AI 只转述题目，你自己完成推理，这一步仍可算独立完成。AI 提示了解题关键，就换个例子再试。AI 直接给出的答案和未完成的操作留待复核。
 
 作答记录区分草稿、确认完成和打开过题内提示或示范。新题复用旧字段时，系统会对照题面标识。识别到变化后，新题从空白开始，首次保存时另存旧版答案。旧记录缺少题面信息时，续课先核对原题。
 

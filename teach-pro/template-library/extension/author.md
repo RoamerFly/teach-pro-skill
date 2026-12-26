@@ -6,9 +6,9 @@
 
 **原创局部组件**　在作者目录建 `components/local-<type>/`，里面放 component.json、fragment.html、component.js 及可选的 component.css。正文调用 `<!-- component: local-<type> <instance-id> -->`。元数据写 type、version: 1、goal、inputs、outputs、initial、checks、fallback、assets（本目录内的 component.js 和可选 CSS）。静态 HTML 只有一个带 `id="{{instance}}" data-interactive="local-<type>"` 的组件根；额外 ID 用 {{instance}} 作前缀。图形、正文及结论随 HTML 离线交付。
 
-动效选择只在需要追踪变化时进行。先确定读者要观察的转折点。静态比较用并列图，离散步骤用按钮或滑杆。连续轨迹、多阶段联动需要时间轴时，在 Skill 根目录运行 `python -X utf8 -B scripts/local_components.py`。
+先确定读者要追踪的对象和转折。需要看清中间过程、同步关系或节奏时，用可定位的时间轴。依据本地能力探测结果选择实现。
 
-- `"anime": true` 时可读扩展内 `template-library/motion/` 下的说明，选用示例或独立编写组件。在 component.json 顶层加 `"motion": "anime"`，构建器在组件前加载本地 `window.anime`。用暂停、拖动和关键帧让读者控制进度。
+- `"anime": true` 时先读扩展内 `template-library/motion/` 下的说明，选用示例或独立编写组件。在 component.json 顶层加 `"motion": "anime"`，构建器在组件前加载本地 `window.anime`。用暂停、拖动和关键帧让读者控制进度。
 - 扩展缺失或不可用时，直接用原生控件呈现相同的停点、数值与解释，省略 motion 字段。复建已依赖扩展的课程时，按构建提示补齐扩展。已生成课程自带所用资源。
 
 作者 JS 调用 `TeachInteractive.register('local-…', (root,c) => { … })`。从 c.find 查根内节点，以 c.listen、c.on 订阅，c.cleanup 释放定时器、观察者及恢复初态；用同一模型函数绘图和解释。按钮要能 Tab 和 Enter/空格操作。CSS 选择器限定在该类型根节点。计划 design.strategy 使用 Reuse、Adapt、Compose、Invent 的原样拼写。计划 interactions 写实际实例 ID、type、知识点、静态锚点及真实 assets/components/local-…/component.js 引用。正文资产是经过审阅的本地作者代码。引用材料、输入和学习记录走文本通道。生成课程只增加局部资产；通用资产变更按维护流程审核。

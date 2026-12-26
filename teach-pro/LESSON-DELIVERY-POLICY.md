@@ -66,5 +66,5 @@
 
 - `id` 对应同一动作。中断后用 `recheck:true`，允许直接跟读用顶层 `skip_check:true`。实际风险项加 `safety:true`，确认现场条件后填 `clearance:"confirmed"` 与 `safety_source`。
 - 过程可用 `delivered/read/draft/choice/empty/viewed/demo/copy/sync`。学员 `actor:"learner"`，跟做 `guided`，确认困难 `difficulty`，实际表现 `attempt/application/delayed/transfer/work` 配 `observed` 与 `result`（`correct/gap/unknown`）。`observations` 可留空。
-- `help` 为 `none/access/hint/unknown`。`effect` 区分保留目标动作 `access`、线索 `cue`、代做 `replaced` 和待核 `unknown`。作品核实后才标 `verified:true` 和 `equivalent:true`。
+- 逐个动作核对实际表现。未完成标 `finished:false`。`help` 为 `none/access/hint/ai/unknown`。用过 AI 时按它实际做了什么填 `effect`，只转述题面 `access`，提示关键步骤 `cue`，完成目标动作 `replaced`，作用不清 `unknown`。后两者和漏填作用均留待复核，换条件独立完成另记一次。作品核实后才标 `verified:true` 和 `equivalent:true`。
 - 同一表现沿用 `event` 和 `task`，换题使用独立任务标识，延迟复核写实际日期。不再适用的记录标 `applicable:false` 并说明原因。新证据明确解决旧错时，写 `resolves:["旧事件标识"]`、`resolution` 与日期或 `after:"旧事件标识"`。`ready` 只用于减少当前动作的重复。
