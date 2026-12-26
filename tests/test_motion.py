@@ -5,16 +5,21 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 SKILL = Path(__file__).resolve().parents[1] / 'teach-pro'
 sys.path.insert(0, str(SKILL / 'scripts'))
 from course_runtime import install_runtime
+import local_components
 from local_components import assemble
 from check_course import check_course
 
 
+EXTENSION = SKILL.parent / 'extensions/anime'
+
+
 def source(name):
-    return (SKILL / 'template-library/motion' / name.removeprefix('components/')).read_text('utf8')
+    return (EXTENSION / 'template-library/motion' / name.removeprefix('components/')).read_text('utf8')
 
 
 class MotionTests(unittest.TestCase):
@@ -38,11 +43,31 @@ class MotionTests(unittest.TestCase):
         self.assertNotIn('anime', tags)
         self.assertFalse(self.vendor.exists())
 
+    @patch.object(local_components, 'SKILL', EXTENSION)
+    def test_existing_custom_runtime_is_preserved(self):
+        self.vendor.mkdir(parents=True)
+        custom = self.vendor / 'anime.umd.min.js'
+        custom.write_bytes(b'custom')
+        with self.assertRaisesRegex(ValueError, '已有不同'):
+            local_components.install_anime(self.course)
+        self.assertEqual(custom.read_bytes(), b'custom')
+
     def test_only_reviewed_dependency_can_be_selected(self):
         with self.assertRaisesRegex(ValueError, 'motion'):
             assemble('<!-- component: local-roll test -->',
                      lambda name: source(name).replace('"anime"', '"../../custom.js"'), self.course)
 
+    def test_base_reports_missing_extension_only_on_demand(self):
+        with patch.object(local_components, 'SKILL', self.course):
+            self.assertEqual(assemble('text', source, self.course), ('text', '', ''))
+            with self.assertRaisesRegex(ValueError, 'teach-pro-anime.zip'):
+                assemble('<!-- component: local-trip train -->', source, self.course)
+            self.vendor.mkdir(parents=True)
+            (self.vendor / 'anime.umd.min.js').write_bytes(b'not the reviewed version')
+            with self.assertRaisesRegex(ValueError, '校验失败'):
+                local_components.anime_files()
+
+    @patch.object(local_components, 'SKILL', EXTENSION)
     def test_single_copy_multiple_pages_and_license(self):
         for slug in ('a', 'b'):
             body, _, tags = assemble('<!-- component: local-roll a --><!-- component: local-roll b -->'

@@ -30,7 +30,7 @@ SECRET = re.compile(rb'(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_.-]{24,}|-----BEGIN (?:RS
 def snapshot(ref):
     revision = subprocess.check_output(['git', 'rev-parse', ref], cwd=ROOT, text=True).strip()
     raw = subprocess.check_output(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
-                                   'archive', '--format=zip', revision, '--', 'teach-pro', PREVIEWS, SHOWCASE], cwd=ROOT)
+                                   'archive', '--format=zip', revision, '--', 'teach-pro', 'extensions/anime', PREVIEWS, SHOWCASE], cwd=ROOT)
     with ZipFile(io.BytesIO(raw)) as archive:
         files = {i.filename: (i, archive.read(i)) for i in archive.infolist() if not i.is_dir()}
     return revision, files
@@ -81,7 +81,7 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
-            data = data.replace(b'../../teach-pro/assets/vendor/anime/anime.LICENSE', b'motion/anime.LICENSE')
+            data = data.replace(b'../../extensions/anime/assets/vendor/anime/anime.LICENSE', b'motion/anime.LICENSE')
         elif rel.startswith(('studio/', 'subjects/')) and rel != 'subjects/reader.js':
             section, subject, path = rel.split('/', 2)
             allowed = (*SUBJECTS, 'ui') if section == 'studio' else SUBJECTS
@@ -95,7 +95,8 @@ def select_showcase(source):
                 local = posixpath.relpath('teach-pro/assets', folder) + '/'
                 shared = posixpath.relpath(SHOWCASE + 'subjects/shared', folder) + '/'
                 engine = posixpath.relpath(SHOWCASE + 'motion', folder) + '/'
-                data = data.replace((local + 'vendor/anime/').encode(), engine.encode())
+                vendor = posixpath.relpath('extensions/anime/assets/vendor/anime', folder) + '/'
+                data = data.replace(vendor.encode(), engine.encode())
                 data = data.replace(local.encode(), shared.encode())
         elif rel not in {'assets/teach-pro.png', 'assets/showcase.css', 'assets/showcase.js',
                           'subjects/reader.js',
@@ -115,13 +116,13 @@ def add_motion_demo(source, public):
     """Build the live gallery from the two shipped examples, with no learner files."""
     page = source[SHOWCASE + 'motion.html'][1]
     for kind in ('roll', 'trip'):
-        prefix = 'teach-pro/template-library/motion/local-' + kind + '/'
+        prefix = 'extensions/anime/template-library/motion/local-' + kind + '/'
         fragment = source[prefix + 'fragment.html'][1].replace(b'{{instance}}', kind.encode())
         page = page.replace(f'<!-- {kind} -->'.encode(), fragment)
         for ext in ('css', 'js'):
             public[f'motion/{kind}.{ext}'] = source[prefix + 'component.' + ext][1]
     for name in ('anime.umd.min.js', 'anime.LICENSE'):
-        public['motion/' + name] = source['teach-pro/assets/vendor/anime/' + name][1]
+        public['motion/' + name] = source['extensions/anime/assets/vendor/anime/' + name][1]
     public['motion.html'] = page
 
 
@@ -162,6 +163,7 @@ def build(output, ref='HEAD'):
                 package.write_member(archive, name, data, info)
         public['downloads/teach-pro.zip'] = raw.getvalue()
     package.check_zip_size(len(public['downloads/teach-pro.zip']))
+    public['downloads/teach-pro-anime.zip'] = package.extension_archive(source, skill)
     public['.nojekyll'] = b''
     validate(public)
     report = {'source_revision': revision, 'status': 'pass', 'local_links': 'pass',

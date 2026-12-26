@@ -14,3 +14,4 @@
 
 # Preserve byte identity of the verified distribution, including mixed EOLs.
 teach-pro/** -text whitespace=cr-at-eol
+extensions/anime/** -text whitespace=cr-at-eol

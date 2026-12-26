@@ -76,14 +76,14 @@ class PublicDemoTests(unittest.TestCase):
         vendor = ROOT / 'teach-pro/assets/vendor'
         provenance = (vendor / 'README.md').read_text(encoding='utf-8')
         url = provenance.split('[Anime.js ')[1].split('](')[1].split(')')[0]
-        license_path = 'teach-pro/assets/vendor/anime/anime.LICENSE'
+        license_path = 'extensions/anime/assets/vendor/anime/anime.LICENSE'
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn(url, readme)
         self.assertIn('](./' + license_path + ')', readme)
         sources = [MODULE.SHOWCASE + path for path in ('index.html', 'motion.html', MODULE.COURSE + 'index.html')]
-        sources += [f'teach-pro/template-library/motion/local-{kind}/{file}'
+        sources += [f'extensions/anime/template-library/motion/local-{kind}/{file}'
                     for kind in ('roll', 'trip') for file in ('fragment.html', 'component.js', 'component.css')]
-        sources += [license_path, 'teach-pro/assets/vendor/anime/anime.umd.min.js']
+        sources += [license_path, 'extensions/anime/assets/vendor/anime/anime.umd.min.js']
         src = {name: (None, (ROOT / name).read_bytes()) for name in sources}
         public = MODULE.select_showcase(src)
         MODULE.add_motion_demo(src, public)
@@ -101,6 +101,7 @@ class PublicDemoTests(unittest.TestCase):
         intro, case = page.split('<section class="block case" id="labs">')
         self.assertIn('学途智伴 · 自适应教学 Skill', intro)
         self.assertIn('href="downloads/teach-pro.zip"', intro)
+        self.assertIn('href="downloads/teach-pro-anime.zip"', case)
         self.assertNotIn(MODULE.COURSE, intro)
         self.assertEqual(intro.count('data-level="'), 3)
         self.assertEqual(intro.count('data-step="'), 4)

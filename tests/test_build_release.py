@@ -1,9 +1,10 @@
-"""Single Skill ZIP, stable version checks, extraction boundaries and checksums."""
+"""Core and optional overlay, stable version checks, extraction boundaries and checksums."""
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from zipfile import ZipFile, ZipInfo
@@ -102,6 +103,32 @@ class BuildReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Credential-like'):
                 release.check_member('teach-pro/example.md', value)
 
+    def test_overlay_installs_next_to_skill_md_and_preserves_core(self):
+        ext = {p.relative_to(ROOT).as_posix(): (None, p.read_bytes())
+               for p in (ROOT / 'extensions/anime').rglob('*') if p.is_file()}
+        sources = {**self.files, **ext}
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            result = release.build_files(sources, output, 'test', extract=True)
+            installed = output / 'teach-pro'
+            check = [sys.executable, '-X', 'utf8', '-B', 'scripts/local_components.py']
+            def ready():
+                return json.loads(subprocess.check_output(check, cwd=installed))['anime']
+            self.assertFalse(ready())
+            extension = output / result['extension']['file']
+            self.assertEqual(extension.name, 'teach-pro-anime.zip')
+            with ZipFile(extension) as archive:
+                self.assertEqual({str(Path(n).parts[0]) for n in archive.namelist()}, {'assets','template-library'})
+                archive.extractall(installed)
+            self.assertTrue(ready())
+            for name, (_, data) in self.files.items():
+                self.assertEqual((output/name).read_bytes(), data)
+            for name in ('assets/vendor/anime/anime.LICENSE', 'SKILL.md'):
+                bad = dict(sources)
+                bad['extensions/anime/' + name] = (None, b'invalid')
+                with self.assertRaises(ValueError):
+                    release.extension_archive(bad, self.files)
+
     def test_same_source_builds_identical_archives(self):
         with tempfile.TemporaryDirectory() as temporary:
             first = release.build_files(self.files, Path(temporary)/'a', 'source')
@@ -112,7 +139,7 @@ class BuildReleaseTests(unittest.TestCase):
 
     def test_snapshot_uses_git_blob_bytes_for_licenses_json_and_markdown(self):
         revision, files = release.snapshot('HEAD')
-        for name in ['teach-pro/assets/vendor/anime/anime.umd.min.js', 'teach-pro/assets/vendor/anime/anime.LICENSE',
+        for name in ['extensions/anime/assets/vendor/anime/anime.umd.min.js', 'extensions/anime/assets/vendor/anime/anime.LICENSE',
                      'teach-pro/UPSTREAM-LICENSE', 'teach-pro/assets/vendor/marked.LICENSE',
                      'teach-pro/references/examples/statistics-adaptive/cases.json', 'teach-pro/SKILL.md']:
             blob = subprocess.check_output(['git', 'show', revision + ':' + name], cwd=ROOT)

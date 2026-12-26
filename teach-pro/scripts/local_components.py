@@ -3,7 +3,43 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-import shutil
+from hashlib import sha256
+
+SKILL = Path(__file__).resolve().parents[1]
+ANIME = Path('assets/vendor/anime')
+RUNTIME = {
+    'anime.umd.min.js': '9df840054841d06180fd6c745210647316baaef08b63b066497c38c4590defd2',
+    'anime.LICENSE': '3f3e835a9952cfc2a6ca836fb95b3257c981f24fa3ef51249055acb09931897b',
+}
+
+
+def anime_files():
+    files = {}
+    for name, expected in RUNTIME.items():
+        path = SKILL / ANIME / name
+        if not path.is_file():
+            raise ValueError('未安装完整的 Anime.js 扩展。将 teach-pro-anime.zip 解压到 SKILL.md 所在目录，'
+                             '或用原生控件实现相同的分步观察。')
+        data = path.read_bytes()
+        if sha256(data).hexdigest() != expected:
+            raise ValueError(f'Anime.js 扩展文件校验失败，请重新解压匹配的扩展包：{name}')
+        files[name] = data
+    return files
+
+
+def install_anime(course):
+    files = anime_files()
+    target = Path(course) / ANIME
+    if target.is_symlink() or not target.resolve().is_relative_to(Path(course).resolve()):
+        raise ValueError('Anime.js 资源目录应位于当前课程内。')
+    target.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        dest = target / name
+        if dest.is_symlink() or (dest.exists() and dest.read_bytes() != data):
+            raise ValueError(f'已有不同的动效文件，请先核对：{name}')
+        if not dest.exists():
+            dest.write_bytes(data)
+
 
 MARKER = re.compile(r'<!-- component: (local-[a-z][a-z0-9-]{0,48}) ([a-z][a-z0-9-]{0,48}) -->')
 
@@ -59,10 +95,8 @@ def assemble(body, read, course):
         if motion is not None and motion != 'anime':
             raise ValueError(f'{prefix}component.json: expected motion "anime"')
         if motion:
-            vendor = Path('assets/vendor/anime')
-            target = Path(course) / vendor
-            if not target.exists():
-                shutil.copytree(Path(__file__).resolve().parents[1] / vendor, target)
+            if 'anime' not in scripts:
+                install_anime(course)
             scripts['anime'] = '<script src="../assets/vendor/anime/anime.umd.min.js"></script>'
         for filename in assets:
             asset = 'assets/components/' + kind + '/' + filename
@@ -79,3 +113,12 @@ def assemble(body, read, course):
     if '<!-- component:' in result:
         raise ValueError('Invalid local component marker')
     return result, '\n'.join(styles.values()), '\n'.join(scripts.values())
+
+
+if __name__ == '__main__':
+    try:
+        anime_files()
+    except ValueError as exc:
+        print(json.dumps({'anime': False, 'detail': str(exc)}, ensure_ascii=False))
+    else:
+        print(json.dumps({'anime': True, 'version': '5.1.0'}))

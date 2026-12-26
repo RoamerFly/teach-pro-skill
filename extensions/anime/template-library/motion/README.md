@@ -7,7 +7,7 @@
 | 同一物体两点的轨迹 | [滚动与摆线](local-roll/component.js) | 拖到半圈，比较轮心和轮缘。一个角度驱动整幅图。 |
 | 一个量随时间分段变化 | [行程与停留](local-trip/component.js) | 在图上定位停车区间，看时间继续走而里程保持不变。 |
 
-复制所需的 local- 目录到作者材料的 components 下，在正文放 `<!-- component: local-roll wheel -->` 或 `<!-- component: local-trip train -->`。也可按[组件契约](../extension/author.md)独立设计。在 component.json 顶层声明 `"motion":"anime"` 即可使用本地 Anime.js 5.1.0，构建时按页加载 UMD，直接读 `window.anime`。
+复制所需的 local- 目录到作者材料的 components 下，在正文放 `<!-- component: local-roll wheel -->` 或 `<!-- component: local-trip train -->`。也可按基础包中的组件契约独立设计。在 component.json 顶层声明 `"motion":"anime"` 即可使用本地 Anime.js 5.1.0，构建时按页加载 UMD，直接读 `window.anime`。
 
 - 连续变化可用 `anime.animate(state, {x: [0, 1], ease: 'linear', autoplay: false, onUpdate: draw})`，分段则用 `anime.createTimeline({autoplay: false})`。时间单位为毫秒。用真实输入算结果，画面只呈现此刻的值。
 - 在组件根内取元素。先画可读的静态图，运行时再启用控制。滑块拖动先暂停，键盘也能定位，暂停时保留当前解释。减少动态效果时用停点切换。避免每帧播报或记录学习成绩。

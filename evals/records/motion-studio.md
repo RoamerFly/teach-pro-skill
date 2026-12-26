@@ -28,3 +28,18 @@ python -B evals/check_studio.py ../teach-studio-preview
 ```
 
 本轮 Windows 桌面 Chrome 直接加载构建后的静态页面，1440、640 像素浅色，800 像素深色并开启减少动态效果。四个实验共 12 组通过，核对入口定位、操作、状态数值、复位和页面横向溢出。首页另查 960 像素窗口。无头 Chrome 默认输出下本机媒体时钟曾停在约 0.02 秒。测试使用 `--disable-audio-output` 验证真实媒体时钟和组件状态，未验收实体扬声器、其他浏览器或其他操作系统。
+
+## 基础包与动效扩展
+
+在仓库根目录用下列命令检查。构建目录选未使用的路径，`--extract` 只安装基础包。扩展包内两个目录直接合并到含 SKILL.md 的根目录。
+
+```sh
+python -B -m unittest discover -s tests -p "test_build_release.py"
+python -B -m unittest discover -s tests -p "test_motion.py"
+python -B scripts/build_release.py ../teach-split --extract
+python -B -X utf8 ../teach-split/teach-pro/scripts/local_components.py
+python -m zipfile -e ../teach-split/teach-pro-anime.zip ../teach-split/teach-pro
+python -B -X utf8 ../teach-split/teach-pro/scripts/local_components.py
+```
+
+首次检查应返回 `"anime": false`，安装后为 `"anime": true`。基础包 126 个文件，扩展 11 个文件，路径无重叠。单独的基础包可以生成一般课程，安装扩展后一般课程仍不带引擎。选择动效的课程自带所需脚本和 MIT 许可。这次重建沿用原作者材料，未新增独立生课评测。

@@ -8,7 +8,7 @@
 
 [在线体验](https://roamerfly.github.io/teach-pro-skill/#studio) · [摄影](./studio/photography/) · [经济学](./studio/economics/) · [音乐](./studio/music/) · [UI 设计](./studio/ui/) · [验证记录](../../evals/records/motion-studio.md)
 
-每门课包含一份路线和一节可操作的完整首课。仓库里的课页直接读取 `teach-pro/assets/`。Pages 构建时，四门课共用 `subjects/shared/` 的阅读资源和 `motion/` 下的本地 [Anime.js 5.1.0](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447)（Julian Garnier，[MIT 许可证](../../teach-pro/assets/vendor/anime/anime.LICENSE)）。音乐实验单独带有试听片段。主页预览使用静帧，选择课程后才加载实验。
+每门课包含一份路线和一节可操作的完整首课。仓库里的课页直接读取 `teach-pro/assets/`。Pages 构建时，四门课共用 `subjects/shared/` 的阅读资源和 `motion/` 下的本地 [Anime.js 5.1.0](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447)（Julian Garnier，[MIT 许可证](../../extensions/anime/assets/vendor/anime/anime.LICENSE)）。音乐实验单独带有试听片段。主页预览使用静帧，选择课程后才加载实验。
 
 ## 跨学科试学
 

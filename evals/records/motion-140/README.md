@@ -1,6 +1,6 @@
 # 动态教材试作与核验
 
-[体验动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html) · [作者参考](../../../teach-pro/template-library/motion/README.md) · [验收程序](../../check_motion.py)
+[体验动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html) · [作者参考](../../../extensions/anime/template-library/motion/README.md) · [验收程序](../../check_motion.py)
 
 ## 两次独立生成
 

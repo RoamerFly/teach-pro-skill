@@ -6,6 +6,7 @@ on:
       - 'example/showcase/**'
       - 'docs/handbook/**'
       - 'teach-pro/**'
+      - 'extensions/anime/**'
       - 'scripts/build_public_demo.py'
       - 'scripts/build_release.py'
       - 'tests/test_public_demo.py'

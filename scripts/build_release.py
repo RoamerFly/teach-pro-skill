@@ -1,4 +1,4 @@
-"""Build one reproducible Skill package from a committed Git revision."""
+"""Build reproducible Skill and optional motion packages from a committed Git revision."""
 import argparse
 import hashlib
 import io
@@ -152,19 +152,48 @@ def extract_archive(archive_path, output):
 def snapshot(ref='HEAD'):
     revision = subprocess.check_output(['git', 'rev-parse', '--verify', ref + '^{commit}'], cwd=ROOT, text=True).strip()
     raw = subprocess.check_output(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
-                                   'archive', '--format=zip', revision, '--', 'teach-pro'], cwd=ROOT)
+                                   'archive', '--format=zip', revision, '--', 'teach-pro', 'extensions/anime'], cwd=ROOT)
     with ZipFile(io.BytesIO(raw)) as archive:
         files = {info.filename: (info, archive.read(info)) for info in archive.infolist() if not info.is_dir()}
     return revision, files
 
 
+def extension_archive(source, skill):
+    """Overlay relative to SKILL.md. Reject stray files and any collision with core."""
+    prefix = 'extensions/anime/'
+    overlay = {n[len(prefix):]: pair for n, pair in source.items() if n.startswith(prefix)}
+    expected = {'assets/vendor/anime/anime.umd.min.js', 'assets/vendor/anime/anime.LICENSE',
+                'template-library/motion/README.md'}
+    for kind in ('roll', 'trip'):
+        expected.update(f'template-library/motion/local-{kind}/{name}'
+                        for name in ('component.css', 'component.js', 'component.json', 'fragment.html'))
+    if set(overlay) != expected:
+        raise ValueError('Unexpected or missing Anime.js extension files: ' + str(sorted(set(overlay) ^ expected)))
+    installed = {'teach-pro/' + n: pair for n, pair in overlay.items()}
+    if skill.keys() & installed.keys():
+        raise ValueError('Anime.js extension overlaps the base Skill')
+    validate_skill_files({**skill, **installed})
+    # Compare against the pin in the packaged source, without executing that source.
+    loader = skill['teach-pro/scripts/local_components.py'][1].decode('utf8')
+    for name in ('anime.umd.min.js', 'anime.LICENSE'):
+        if digest(overlay['assets/vendor/anime/' + name][1]) not in loader:
+            raise ValueError('Anime.js extension checksum mismatch: ' + name)
+    with io.BytesIO() as raw:
+        with ZipFile(raw, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
+            for name, (info, data) in sorted(overlay.items()):
+                write_member(archive, name, data, info)
+        return raw.getvalue()
+
+
 def build_files(files, output, revision, tag=None, extract=False):
+    source = files
+    files = {n: pair for n, pair in files.items() if not n.startswith('extensions/anime/')}
+    extension = extension_archive(source, files) if len(source) != len(files) else None
     for name, (_, data) in files.items():
         if not name.startswith('teach-pro/'):
             raise ValueError('Only the Skill directory belongs in a Skill release')
         check_member(name, data)
-    for required in ['SKILL.md', 'VERSION.md', 'UPSTREAM-LICENSE', 'assets/vendor/marked.LICENSE', 'assets/vendor/dompurify.LICENSE',
-                     'assets/vendor/anime/anime.umd.min.js', 'assets/vendor/anime/anime.LICENSE']:
+    for required in ['SKILL.md', 'VERSION.md', 'UPSTREAM-LICENSE', 'assets/vendor/marked.LICENSE', 'assets/vendor/dompurify.LICENSE']:
         if 'teach-pro/' + required not in files:
             raise ValueError('Missing release file: ' + required)
     match = re.search(r'^- Version: (\S+)\s*$', files['teach-pro/VERSION.md'][1].decode('utf-8'), re.M)
@@ -197,11 +226,21 @@ def build_files(files, output, revision, tag=None, extract=False):
                 'archive': {'file': filename, 'bytes': archive_path.stat().st_size,
                             'sha256': digest(archive_path.read_bytes()), 'members': len(files),
                             'source_byte_parity': True}}
+    if extension:
+        extra = f'Teach-Pro-{version}-anime.zip' if tag else 'teach-pro-anime.zip'
+        (output / extra).write_bytes(extension)
+        with ZipFile(io.BytesIO(extension)) as archive:
+            if archive.testzip() is not None:
+                raise ValueError('Invalid Anime.js extension ZIP')
+            manifest['extension'] = {'file': extra, 'bytes': len(extension), 'sha256': digest(extension),
+                                     'members': len(archive.namelist()), 'extract_into': 'teach-pro/'}
     if extract:
         extract_archive(archive_path, output)
     manifest_path = output / 'release-manifest.json'
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     sums = {filename: manifest['archive']['sha256']}
+    if extension:
+        sums[extra] = digest(extension)
     sums[manifest_path.name] = digest(manifest_path.read_bytes())
     (output / 'SHA256SUMS').write_text(''.join(f'{sha}  {name}\n' for name, sha in sorted(sums.items())), encoding='utf-8')
     return manifest
