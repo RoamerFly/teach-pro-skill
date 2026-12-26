@@ -1,0 +1,24 @@
+{
+  "type": "local-shear",
+  "version": 1,
+  "motion": "anime",
+  "goal": "拖动上边，分清垂直高度和斜边",
+  "inputs": [
+    "上边水平位移"
+  ],
+  "outputs": [
+    "形状",
+    "底、高和面积"
+  ],
+  "initial": {
+    "offset": 0
+  },
+  "checks": [
+    "拉斜后面积和斜边各怎样变化"
+  ],
+  "fallback": "底长 6 格，高 3 格，面积始终为 18 平方格。沿水平方向平移上边，底和高都保持不变。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

@@ -113,9 +113,9 @@ def select_showcase(source):
 
 
 def add_motion_demo(source, public):
-    """Build the live gallery from the two shipped examples, with no learner files."""
+    """Build the live gallery from the shipped examples, with no learner files."""
     page = source[SHOWCASE + 'motion.html'][1]
-    for kind in ('roll', 'trip'):
+    for kind in ('roll', 'trip', 'shear', 'damping', 'relay', 'stable', 'phrase'):
         prefix = 'extensions/anime/template-library/motion/local-' + kind + '/'
         fragment = source[prefix + 'fragment.html'][1].replace(b'{{instance}}', kind.encode())
         page = page.replace(f'<!-- {kind} -->'.encode(), fragment)

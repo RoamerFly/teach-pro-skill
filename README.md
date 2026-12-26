@@ -35,7 +35,7 @@
 
 四门课的场景、操作和反馈由生课 Agent 根据学习目标设计。动画播放与时间轴使用 Julian Garnier 开发的 [Anime.js 5.1.0](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447)，按需随课离线加载，附 [MIT 许可证](./extensions/anime/assets/vendor/anime/anime.LICENSE)。
 
-音乐示例请进入课内播放声音。[动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)还有车轮运动和行程图两种示范。[查看生成与验证记录](./evals/records/motion-studio.md)
+音乐示例请进入课内播放声音。[动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)有轨迹、行程、拖拽、振动、消息传递、排序和语句七种可操作示范。[按教学目标选择 API](./extensions/anime/template-library/motion/capabilities.md)。[首课生成记录](./evals/records/motion-studio.md) · [扩展验证与维护](./evals/records/motion-extension.md)
 
 ### 从第一次作答到第二课
 

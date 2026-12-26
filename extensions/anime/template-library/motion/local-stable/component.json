@@ -1,0 +1,23 @@
+{
+  "type": "local-stable",
+  "version": 1,
+  "motion": "anime",
+  "goal": "观察相等元素在稳定排序前后的相对次序",
+  "inputs": [
+    "排序或还原"
+  ],
+  "outputs": [
+    "每个元素的新位置与同值元素的先后"
+  ],
+  "initial": {
+    "sorted": false
+  },
+  "checks": [
+    "同为 3 的甲和丙谁在前面"
+  ],
+  "fallback": "按数字从小到大排。原来排在 3 丙前面的 3 甲，排完仍在它之前。相等元素保留原来的相对次序，这就是稳定性。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

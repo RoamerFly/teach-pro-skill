@@ -1,0 +1,14 @@
+[data-interactive="local-shear"] {
+  margin: 1.25rem auto; color: var(--text); padding: clamp(.8rem, 2vw, 1.5rem);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+  & svg { display:block; width:100%; max-width:43rem; margin:auto; height:auto; }
+  & .transport { display:flex; gap:.65rem; align-items:center; flex-wrap:wrap; }
+  & input { min-width:6rem; flex:1; accent-color:var(--accent); }
+  & button { padding:.45em .85em; border-radius:.55em; color:inherit; font:inherit; font-weight:600; cursor:pointer; background:var(--surface); border:1px solid var(--accent); }
+  & button:first-child { background:var(--accent); color:var(--surface); }
+  & output { display:block; margin:.75rem auto; font-weight:650; font-variant-numeric:tabular-nums; }
+  & figcaption { margin-top:.9rem; color:inherit; }
+  & [data-handle] { cursor: ew-resize; }
+  & [hidden], &:not(.is-interactive) .transport { display:none; }
+}
+@media print { [data-interactive="local-shear"] .transport { display:none; } }

@@ -1,0 +1,9 @@
+<figure id="{{instance}}" data-interactive="local-stable">
+  <p>原序　3 甲　·　1 乙　·　3 丙　·　2 丁</p>
+  <ol aria-label="当前顺序">
+    <li data-n="3">3 甲</li><li data-n="1">1 乙</li><li data-n="3">3 丙</li><li data-n="2">2 丁</li>
+  </ol>
+  <output>排序后　1 乙 → 2 丁 → 3 甲 → 3 丙</output>
+  <div class="transport"><button type="button" data-sort>稳定排序</button><button type="button" data-action="reset">还原</button></div>
+  <figcaption>按数字从小到大排。原来排在 3 丙前面的 3 甲，排完仍在它之前。相等元素保留原来的相对次序，这就是稳定性。</figcaption>
+</figure>

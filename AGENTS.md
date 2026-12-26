@@ -9,3 +9,4 @@
 - TeleAgent behavioral testing uses the 智鉴 Agent course as the main case. Preserve original submissions and use isolated copies for synthetic browser tests.
 
 - Publish a new version or create/push a release tag only when the user explicitly requests that release. Routine updates stay as unpublished development work; commits and pushes to main remain authorized.
+- After a verified update to Teach Pro or its motion extension on the maintainer’s workstation, run `python -B scripts/install_local.py` from the committed checkout. Confirm the installation matches both archives, the motion probe succeeds, and manual invocation remains enabled. Keep the previous installation outside the active skills directory. Never run this installer from CI.

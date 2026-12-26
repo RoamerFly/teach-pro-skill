@@ -1,11 +1,16 @@
 # 可控动效
 
-当读者需要追踪位置、速度或阶段转换时，先选一个能说明关系的停点，再安排初态、操作与结果。静态比较就能看懂的内容用图或表。
+先确定学习者要看清的变化。用下表找相邻的思路，或查[动效能力索引](capabilities.md)自行组合 API。静态比较用图或表。
 
 | 观察任务 | 可运行源码 | 试一试 |
 | --- | --- | --- |
 | 同一物体两点的轨迹 | [滚动与摆线](local-roll/component.js) | 拖到半圈，比较轮心和轮缘。一个角度驱动整幅图。 |
 | 一个量随时间分段变化 | [行程与停留](local-trip/component.js) | 在图上定位停车区间，看时间继续走而里程保持不变。 |
+| 拖动变形与不变量 | [平行四边形](local-shear/component.js) | 拖动上边，对比斜边和高。 |
+| 同步读数与衰减 | [阻尼振动](local-damping/component.js) | 停在第 1 秒对照两条曲线。 |
+| 多对象与先后顺序 | [并行与转发](local-relay/component.js) | 比较第 2 秒的收件数。 |
+| 布局变化与身份跟踪 | [稳定排序](local-stable/component.js) | 观察两个相同数字所带的名字。 |
+| 文字结构与语义 | [限定词位置](local-phrase/component.js) | 移动 only，核对意思。 |
 
 复制所需的 local- 目录到作者材料的 components 下，在正文放 `<!-- component: local-roll wheel -->` 或 `<!-- component: local-trip train -->`。也可按基础包中的组件契约独立设计。在 component.json 顶层声明 `"motion":"anime"` 即可使用本地 Anime.js 5.1.0，构建时按页加载 UMD，直接读 `window.anime`。
 

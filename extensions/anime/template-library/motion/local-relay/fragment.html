@@ -1,0 +1,23 @@
+<figure id="{{instance}}" data-interactive="local-relay">
+  <svg viewBox="0 0 500 266" role="img" aria-label="上方四路并行，下方逐站转发。方块是发送端，圆圈是收件站">
+    <g fill="currentColor" font-size="16"><text x="16" y="22">同时发送</text><text x="16" y="194">逐站转发</text></g>
+    <g fill="none" stroke="currentColor" opacity=".5"><path d="M46 96H76L202 42H430 M76 96L202 78H430 M76 96L202 114H430 M76 96L202 150H430 M46 230H430"/></g>
+    <path d="M34 84h24v24H34Z M34 218h24v24H34Z" fill="var(--accent)"/>
+    <circle cx="430" cy="42" r="10" data-parallel stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle cx="142" cy="230" r="10" data-chain stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle data-packet cx="46" cy="96" r="5" fill="#df8425"/>
+    <circle cx="430" cy="78" r="10" data-parallel stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle cx="238" cy="230" r="10" data-chain stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle data-packet cx="46" cy="96" r="5" fill="#df8425"/>
+    <circle cx="430" cy="114" r="10" data-parallel stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle cx="334" cy="230" r="10" data-chain stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle data-packet cx="46" cy="96" r="5" fill="#df8425"/>
+    <circle cx="430" cy="150" r="10" data-parallel stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle cx="430" cy="230" r="10" data-chain stroke="var(--accent)" stroke-width="2" fill="var(--surface)"/>
+    <circle data-packet cx="46" cy="96" r="5" fill="#df8425"/>
+    <circle data-single cx="46" cy="230" r="5" fill="#df8425"/>
+  </svg>
+  <output aria-live="off">0 秒 · 两组都刚发出消息</output>
+  <div class="transport"><button type="button" data-play>播放</button><input type="range" min="0" max="4" step="0.01" value="0" aria-label="经过的秒数"><button type="button" data-step>下一步</button><button type="button" data-action="reset">重置</button></div>
+  <figcaption>设每段传递用 1 秒，同时发送的四份副本都在第 1 秒到达。逐站转发时，最后一站要到第 4 秒才收到。忽略处理时间和带宽竞争。</figcaption>
+</figure>

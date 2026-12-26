@@ -1,0 +1,22 @@
+name: Check Anime.js upstream
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 4 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/anime/assets/vendor/anime/**'
+      - 'scripts/check_anime_upstream.py'
+      - '.github/workflows/anime-upstream.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/check_anime_upstream.py

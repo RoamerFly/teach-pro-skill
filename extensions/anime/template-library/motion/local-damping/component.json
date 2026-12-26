@@ -1,0 +1,24 @@
+{
+  "type": "local-damping",
+  "version": 1,
+  "motion": "anime",
+  "goal": "比较同一振动频率下两种衰减包络",
+  "inputs": [
+    "经过时间"
+  ],
+  "outputs": [
+    "位移与平衡位置",
+    "两条振幅包络的相对大小"
+  ],
+  "initial": {
+    "t": 0
+  },
+  "checks": [
+    "一秒后哪条曲线的振幅更大"
+  ],
+  "fallback": "两条示意曲线每秒各振动一次，起始位移均为 1。青色振幅衰减较慢，橙色较快。一秒后两者的振幅约为 0.67 和 0.20。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

@@ -82,7 +82,7 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn('](./' + license_path + ')', readme)
         sources = [MODULE.SHOWCASE + path for path in ('index.html', 'motion.html', MODULE.COURSE + 'index.html')]
         sources += [f'extensions/anime/template-library/motion/local-{kind}/{file}'
-                    for kind in ('roll', 'trip') for file in ('fragment.html', 'component.js', 'component.css')]
+                    for kind in ('roll', 'trip', 'shear', 'damping', 'relay', 'stable', 'phrase') for file in ('fragment.html', 'component.js', 'component.css')]
         sources += [license_path, 'extensions/anime/assets/vendor/anime/anime.umd.min.js']
         src = {name: (None, (ROOT / name).read_bytes()) for name in sources}
         public = MODULE.select_showcase(src)

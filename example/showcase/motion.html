@@ -6,6 +6,11 @@
 <title>动效实验室 · 学途智伴</title>
 <link rel="stylesheet" href="motion/roll.css">
 <link rel="stylesheet" href="motion/trip.css">
+<link rel="stylesheet" href="motion/shear.css">
+<link rel="stylesheet" href="motion/damping.css">
+<link rel="stylesheet" href="motion/relay.css">
+<link rel="stylesheet" href="motion/stable.css">
+<link rel="stylesheet" href="motion/phrase.css">
 <style>
 :root {color-scheme:light dark;--bg:#f2f7f5;--surface:white;--text:#123735;--muted:#425f5c;--accent:#006e61;--border:#bad6cf}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1c20;--surface:#172b31;--text:#ebf8f6;--muted:#b6d3d1;--accent:#69dfc6;--border:#385859}}
@@ -16,16 +21,21 @@ h1 {font-size:clamp(32px,4vw,46px);margin:1.2rem 0 0;letter-spacing:.02em}
 h2 {font-size:1.45rem;margin:2rem 0 .4rem}
 p {margin:.25rem 0;color:var(--muted)}
 figcaption {border-top:1px solid var(--border);padding-top:.8rem}
-section {break-inside:avoid}
+section {break-inside:avoid;scroll-margin-top:1rem}
+.jump {display:flex;justify-content:flex-start;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0}
+.jump a {border:1px solid var(--border);padding:.3rem .7rem;border-radius:.5rem;text-decoration:none;font-size:1rem}
+.jump a:is(:hover,:focus-visible) {background:var(--accent);color:var(--surface)}
+@media print { .jump {display:none} }
 @media print {nav,footer{display:none}body{font-size:14px;padding:0}svg{max-height:200px}}
 </style>
 </head>
 <body>
-<nav><a href="index.html#subjects">← 学途智伴 · 跨学科试学</a><a href="#trip-demo">跳到行程图 ↓</a></nav>
+<nav><a href="index.html#subjects">← 学途智伴 · 跨学科试学</a><a href="#examples">选择实验 ↓</a></nav>
 <main>
 <h1>动效实验室</h1>
-<p>按下一步停在关键位置，或用滑块来回比较。选中滑块后也可以按方向键微调。</p>
-<section><h2><b>01</b>　滚动中的两条轨迹</h2>
+<p>从一个动作开始，观察轨迹、形状、顺序和含义的变化。选中滑块后可用方向键微调。</p>
+<nav class="jump" id="examples" aria-label="选择实验"><a href="#roll-demo">轨迹</a><a href="#trip-demo">行程</a><a href="#shear-demo">面积</a><a href="#damping-demo">振动</a><a href="#relay-demo">传递</a><a href="#stable-demo">排序</a><a href="#phrase-demo">语义</a></nav>
+<section id="roll-demo"><h2><b>01</b>　滚动中的两条轨迹</h2>
 <p>盯住橙点，想象它是轮胎上的一滴油漆。轮心平直向前，油漆会走出什么形状？</p>
 <!-- roll -->
 </section>
@@ -33,11 +43,36 @@ section {break-inside:avoid}
 <p>把时间从第 4 分钟拖到第 6 分钟。观察横坐标和纵坐标，哪一个变了？</p>
 <!-- trip -->
 </section>
+<section id="shear-demo"><h2><b>03</b>　变形中的面积</h2>
+<p>拖动上边的双向箭头，比较斜边和垂直高度。</p>
+<!-- shear -->
+</section>
+<section id="damping-demo"><h2><b>04</b>　振动的衰减</h2>
+<p>停在第 1 秒，分别读出两条曲线的位移。</p>
+<!-- damping -->
+</section>
+<section id="relay-demo"><h2><b>05</b>　同时发送与逐站转发</h2>
+<p>每一步走一秒。观察第 2 秒有多少站已经收到消息。</p>
+<!-- relay -->
+</section>
+<section id="stable-demo"><h2><b>06</b>　稳定排序</h2>
+<p>两个数字都是 3，用名字追踪它们排完后的先后顺序。</p>
+<!-- stable -->
+</section>
+<section id="phrase-demo"><h2><b>07</b>　Only 的位置与强调范围</h2>
+<p>用同一句话分别回答谁借了、借还是买、借了多少。</p>
+<!-- phrase -->
+</section>
 </main>
-<footer>这两份教学参考来自 Skill 内的开放组件库，使用 Julian Garnier 的 <a href="https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447">Anime.js 5.1.0</a> · <a href="motion/anime.LICENSE">MIT 许可证</a>。<a href="index.html#experience">使用学途智伴</a></footer>
+<footer>七个实验来自学途智伴的可选动效扩展，使用 Julian Garnier 的 <a href="https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447">Anime.js 5.1.0</a> · <a href="motion/anime.LICENSE">MIT 许可证</a>。<a href="index.html#experience">使用学途智伴</a></footer>
 <script src="subjects/shared/interactive.js"></script>
 <script src="motion/anime.umd.min.js"></script>
 <script src="motion/roll.js"></script>
 <script src="motion/trip.js"></script>
+<script src="motion/shear.js"></script>
+<script src="motion/damping.js"></script>
+<script src="motion/relay.js"></script>
+<script src="motion/stable.js"></script>
+<script src="motion/phrase.js"></script>
 </body>
 </html>

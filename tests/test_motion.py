@@ -30,6 +30,17 @@ class MotionTests(unittest.TestCase):
         install_runtime(self.course, 'probe')
         self.vendor = self.course / 'assets/vendor/anime'
 
+    @patch.object(local_components, 'SKILL', EXTENSION)
+    def test_all_recipes_share_the_pinned_runtime(self):
+        kinds = sorted(f.parent.name for f in (EXTENSION / 'template-library/motion').glob('local-*/component.json'))
+        body, styles, scripts = assemble(''.join(f'<!-- component: {k} demo-{i} -->'
+                                                for i,k in enumerate(kinds)), source, self.course)
+        self.assertEqual(len(kinds), 7)
+        self.assertEqual(body.count('data-interactive='), len(kinds))
+        self.assertEqual(scripts.count('anime.umd.min.js'), 1)
+        self.assertEqual(styles.count('component.css'), len(kinds))
+        self.assertEqual(scripts.count('component.js'), len(kinds))
+
     def test_static_courses_keep_the_original_runtime(self):
         self.assertFalse(self.vendor.exists())
         self.assertEqual(assemble('text', source, self.course), ('text', '', ''))

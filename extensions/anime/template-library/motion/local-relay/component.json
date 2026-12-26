@@ -1,0 +1,23 @@
+{
+  "type": "local-relay",
+  "version": 1,
+  "motion": "anime",
+  "goal": "区分并行与逐级转发的完成时间",
+  "inputs": [
+    "经过时间"
+  ],
+  "outputs": [
+    "两条路径上各站的接收状态"
+  ],
+  "initial": {
+    "t": 0
+  },
+  "checks": [
+    "第四站在哪一秒收到消息"
+  ],
+  "fallback": "设每段传递用 1 秒，同时发送的四份副本都在第 1 秒到达。逐站转发时，最后一站要到第 4 秒才收到。忽略处理时间和带宽竞争。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}

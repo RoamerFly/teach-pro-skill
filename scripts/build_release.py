@@ -163,8 +163,8 @@ def extension_archive(source, skill):
     prefix = 'extensions/anime/'
     overlay = {n[len(prefix):]: pair for n, pair in source.items() if n.startswith(prefix)}
     expected = {'assets/vendor/anime/anime.umd.min.js', 'assets/vendor/anime/anime.LICENSE',
-                'template-library/motion/README.md'}
-    for kind in ('roll', 'trip'):
+                'template-library/motion/README.md', 'template-library/motion/capabilities.md'}
+    for kind in ('roll', 'trip', 'shear', 'damping', 'relay', 'stable', 'phrase'):
         expected.update(f'template-library/motion/local-{kind}/{name}'
                         for name in ('component.css', 'component.js', 'component.json', 'fragment.html'))
     if set(overlay) != expected:

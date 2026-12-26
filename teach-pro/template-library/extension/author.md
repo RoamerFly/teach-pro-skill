@@ -8,7 +8,7 @@
 
 先确定读者要追踪的对象和转折。需要看清中间过程、同步关系或节奏时，用可定位的时间轴。依据本地能力探测结果选择实现。
 
-- `"anime": true` 时先读扩展内 `template-library/motion/` 下的说明，选用示例或独立编写组件。在 component.json 顶层加 `"motion": "anime"`，构建器在组件前加载本地 `window.anime`。用暂停、拖动和关键帧让读者控制进度。
+- `"anime": true` 时查看扩展 `template-library/motion/` 的参考目录与能力索引，按观察任务选例或组合 API。在 component.json 顶层加 `"motion": "anime"`，构建器在组件前加载本地 `window.anime`。用暂停、拖动和关键帧让读者控制进度。
 - 扩展缺失或不可用时，直接用原生控件呈现相同的停点、数值与解释，省略 motion 字段。复建已依赖扩展的课程时，按构建提示补齐扩展。已生成课程自带所用资源。
 
 作者 JS 调用 `TeachInteractive.register('local-…', (root,c) => { … })`。从 c.find 查根内节点，以 c.listen、c.on 订阅，c.cleanup 释放定时器、观察者及恢复初态；用同一模型函数绘图和解释。按钮要能 Tab 和 Enter/空格操作。CSS 选择器限定在该类型根节点。计划 design.strategy 使用 Reuse、Adapt、Compose、Invent 的原样拼写。计划 interactions 写实际实例 ID、type、知识点、静态锚点及真实 assets/components/local-…/component.js 引用。正文资产是经过审阅的本地作者代码。引用材料、输入和学习记录走文本通道。生成课程只增加局部资产；通用资产变更按维护流程审核。

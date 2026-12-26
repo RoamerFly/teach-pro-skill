@@ -1,0 +1,23 @@
+{
+  "type": "local-phrase",
+  "version": 1,
+  "motion": "anime",
+  "goal": "比较限定词位置和强调范围",
+  "inputs": [
+    "切换 only 的位置"
+  ],
+  "outputs": [
+    "强调对象和句子含义"
+  ],
+  "initial": {
+    "focus": 0
+  },
+  "checks": [
+    "只借了一本书与只借没买如何区分"
+  ],
+  "fallback": "Only Lin borrowed one book 强调借书的人。Lin borrowed only one book 强调数量。Lin only borrowed one book 可在对比借与买时强调动作，重音和上下文也会影响理解。",
+  "assets": [
+    "component.js",
+    "component.css"
+  ]
+}
