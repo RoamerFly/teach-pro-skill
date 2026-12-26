@@ -13,7 +13,7 @@
 
 首次长期跟学时，学途智伴会了解你的基础、学习用途、期望成果、可用时间、学习节奏和偏好。已说明的内容会沿用，时间不固定也可以开始。长课可以分几次学，每次都有明确的停点。学习时可以操作图解、做练习、记录疑问。续课时，教学 Agent 会读取已同步的作答和疑问，安排新内容或补充练习。
 
-**可选动效**　需要时间轴与轨迹演示时，将同一开发版的 `teach-pro-anime.zip` 解压到本目录，合并 assets 与 template-library。运行 `python -X utf8 -B scripts/local_components.py` 检查可用性。基础包独立支持图解、滑杆、分步实验和原生组件。
+**可选动效**　需要时间轴与轨迹演示时，将与基础包配套的 `Teach-Pro-1.4.0-anime.zip` 解压到本目录，合并 `assets/` 与 `template-library/`，保留已有文件。运行 `python -X utf8 -B scripts/local_components.py` 检查可用性。基础包独立支持图解、滑杆、分步实验和原生组件。
 
 [在线体验《认识 UI 组件与交互设计》](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
