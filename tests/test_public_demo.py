@@ -72,6 +72,26 @@ class PublicDemoTests(unittest.TestCase):
         for key in ('icon_small', 'icon_large'):
             self.assertNotIn(key + ':', config)
 
+    def test_anime_credits_follow_the_bundled_release(self):
+        vendor = ROOT / 'teach-pro/assets/vendor'
+        provenance = (vendor / 'README.md').read_text(encoding='utf-8')
+        url = provenance.split('[Anime.js ')[1].split('](')[1].split(')')[0]
+        license_path = 'teach-pro/assets/vendor/anime/anime.LICENSE'
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn(url, readme)
+        self.assertIn('](./' + license_path + ')', readme)
+        sources = [MODULE.SHOWCASE + path for path in ('index.html', 'motion.html', MODULE.COURSE + 'index.html')]
+        sources += [f'teach-pro/template-library/motion/local-{kind}/{file}'
+                    for kind in ('roll', 'trip') for file in ('fragment.html', 'component.js', 'component.css')]
+        sources += [license_path, 'teach-pro/assets/vendor/anime/anime.umd.min.js']
+        src = {name: (None, (ROOT / name).read_bytes()) for name in sources}
+        public = MODULE.select_showcase(src)
+        MODULE.add_motion_demo(src, public)
+        for page in ('index.html', 'motion.html'):
+            self.assertIn(url.encode(), public[page])
+            self.assertIn(b'href="motion/anime.LICENSE"', public[page])
+        self.assertEqual(public['motion/anime.LICENSE'], (ROOT / license_path).read_bytes())
+
     def test_course_private_files_are_rejected_before_archiving(self):
         with self.assertRaises(ValueError):
             MODULE.course_archive({MODULE.COURSE + 'learner-chats/private.js': b'data'})

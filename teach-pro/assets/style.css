@@ -1620,7 +1620,39 @@ body:not(.settings-page) .content > :is(header:not(.lesson-toolbar), section, ar
 .content-panel-open svg, .content-dialog-close svg { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .content-panel-open:focus-visible, .content-dialog :is(button, a, input, textarea, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.content-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+/* Inline-size containment keeps the body out of the dialog's intrinsic width. */
+@media screen {
+  .content-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, var(--panel-width, 48rem));
+    max-width: none;
+    height: fit-content;
+    max-height: min(90dvh, 64rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    box-shadow: var(--shadow);
+  }
+  .content-dialog:has(> .content-dialog-body :where(figure, img, video, svg[role="img"], canvas, iframe, table, pre)) {
+    --panel-width: 72rem;
+  }
+  .content-dialog:has(> .content-dialog-body [data-interactive]) { --panel-width: 100rem; }
+  .content-dialog[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .content-dialog-header h2 { min-width: 0; overflow-wrap: anywhere; max-height: 20dvh; overflow: auto; }
+  .content-dialog-body { overflow-wrap: anywhere; }
+  .content-dialog-body > :last-child { margin-bottom: 0; }
+  .content-dialog-body > p:only-child { text-wrap: balance; }
+}
+@media screen and (max-height: 480px) {
+  .content-dialog :is(.content-dialog-header, .content-dialog-footer) { padding-block: .35rem; }
+  .content-dialog .content-dialog-body { padding-block: .75rem; }
+}
 .content-dialog::backdrop { background: rgb(10 20 35 / .55); }
 .content-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem clamp(1rem, 2vw, 1.7rem); background: var(--surface-2); border-bottom: 1px solid var(--border); }
 .content-dialog-header h2 { margin: 0; font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.4; }
@@ -1798,6 +1830,16 @@ html:not(.has-course-js) :is([data-quiz-submit], [data-save-export], [data-save-
   [data-answer], .answer, [data-content-panel], [data-homework-js-only], [data-experiment-record],
   :is([data-homework], [data-exercise="open"], [data-quiz]) noscript,
   .exercise-card noscript, :is([data-exercise="open"], [data-quiz]) details, .content-panel-entry { display: none !important; }
+  /* Keep standalone classroom demonstrations printable, outside all assessment panels. */
+  .lesson-body > section[data-content-panel]:has([data-interactive]):not(
+    .answer, [data-answer], [data-homework-feedback], [data-quiz-feedback],
+    [data-homework], [data-exercise], [data-quiz], .exercise-card
+  ) {
+    display: block !important;
+  }
+  .lesson-body > section[data-content-panel]:has([data-interactive]) > .content-dialog {
+    display: block !important;
+  }
   :is(input, textarea, select)[data-save-key] { visibility: hidden; }
   :is([data-homework], [data-exercise="open"]) :is(input, textarea, select)[data-save-key] {
     display: none;

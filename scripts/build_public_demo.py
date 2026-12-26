@@ -81,6 +81,7 @@ def select_showcase(source):
         rel = name.removeprefix(SHOWCASE)
         if rel == 'index.html':
             data = data.replace(b'../../docs/handbook/', b'docs/handbook/')
+            data = data.replace(b'../../teach-pro/assets/vendor/anime/anime.LICENSE', b'motion/anime.LICENSE')
         elif rel.startswith(('studio/', 'subjects/')) and rel != 'subjects/reader.js':
             section, subject, path = rel.split('/', 2)
             allowed = (*SUBJECTS, 'ui') if section == 'studio' else SUBJECTS

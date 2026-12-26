@@ -33,7 +33,9 @@
 | --- | --- |
 | [![跟随鼓点上下起落的光点和两段录音中细响的变化](./docs/studio/music.gif)](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html#groove)<br>先跟着低鼓拍手，再跳到后半段。听到细碎的声音变多时，手需要跟着加快吗？<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html#groove) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/music/lessons/0001-pulse.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/music/index.html) | [![海报导出按钮展开格式菜单后，模拟请求数与文件数依次改变](./docs/studio/ui.gif)](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html#export-lab)<br>先点箭头，观察请求数。再播放演示，停在第 4 秒，比较请求数和文件数。<br>[操作实验](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html#export-lab) · [第一课](https://roamerfly.github.io/teach-pro-skill/studio/ui/lessons/0001-buttons.html) · [学习路线](https://roamerfly.github.io/teach-pro-skill/studio/ui/index.html) |
 
-课程按需加载本地 Anime.js。你可以按自己的节奏观察变化。音乐示例请进入课内播放声音。[动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)还有车轮运动和行程图两种示范。[查看生成与验证记录](./evals/records/motion-studio.md)
+四门课的场景、操作和反馈由生课 Agent 根据学习目标设计。动画播放与时间轴使用 Julian Garnier 开发的 [Anime.js 5.1.0](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447)，按需随课离线加载，附 [MIT 许可证](./teach-pro/assets/vendor/anime/anime.LICENSE)。
+
+音乐示例请进入课内播放声音。[动效实验室](https://roamerfly.github.io/teach-pro-skill/motion.html)还有车轮运动和行程图两种示范。[查看生成与验证记录](./evals/records/motion-studio.md)
 
 ### 从第一次作答到第二课
 
