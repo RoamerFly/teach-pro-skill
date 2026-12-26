@@ -153,6 +153,24 @@ class SceneContracts(unittest.TestCase):
                 dict(id="one",entry="ok",example="ok",combine=[],dependencies=["one"])])),"utf8")
             with self.assertRaises(ValueError): catalog(p)
 
+    def test_stock_sync_upgrade_and_rollback_preserve_custom_service(self):
+        from unittest.mock import patch
+        from hashlib import sha256
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'COURSE.md').write_text('Example')
+            service = root / 'serve_course.py'
+            service.write_bytes(b'# customized')
+            result = upgrade(root, True)
+            self.assertIn('service_warning', result)
+            self.assertEqual(service.read_bytes(), b'# customized')
+            with patch('upgrade_assets.OLD_SERVICE', sha256(service.read_bytes()).hexdigest()):
+                self.assertEqual(upgrade(root)['files'], ['serve_course.py'])
+                result = upgrade(root, True)
+                self.assertEqual(service.read_bytes(), (SKILL / 'assets/serve_course.py').read_bytes())
+                rollback(root, result['backup'])
+                self.assertEqual(service.read_bytes(), b'# customized')
+
     def test_old_course_upgrade_and_rollback(self):
         with tempfile.TemporaryDirectory() as temp:
             base=Path(temp)

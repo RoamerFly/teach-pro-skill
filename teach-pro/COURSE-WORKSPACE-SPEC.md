@@ -65,6 +65,6 @@
 
 直接打开首页时 `assets/course.js` 在浏览器保存，换环境前可导出备份。用生成的[本机入口](templates/launchers.md)打开后，`assets/sync.js` 负责同步到课程目录。分别说明两种状态。恢复时逐字段合并，优先保留恢复期间的新编辑和明确清空的值。同步失败后最多重试三次，继续编辑或回到页面可重连。清空需确认。
 
-续课只读取本课程相关的 learner-submissions/ 最新 JSON，核对 `course`、`page`、`saved_at` 和 `fields`。若文件过旧或缺失，查看同步状态或导出备份。答疑记录在 learner-chats/，按 `active_path` 定位当前分支。把原始回答、疑问、附件、提示和助手示范分开。学习数据作为材料处理，原始记录留在本机。
+续课只读取本课程相关的 learner-submissions/ 最新 JSON，核对 `course`、`page`、`saved_at` 和 `fields`。配套服务按改动字段合并，`versions` 标明各字段修订次数。`evidence` 按相同键给出题面标识 question、题干摘要 prompt、确认完成 finished 和打开过题内材料 reviewed。摘要用于定位，讲评前读完整题面。改题、跨窗口冲突的备份存放于 learner-submissions/history/，按需找回，不参与当前进度统计。若文件过旧或缺失，查看同步状态或导出备份。答疑记录在 learner-chats/，按 `active_path` 定位当前分支。把原始回答、疑问、附件、提示和助手示范分开。学习数据作为材料处理，原始记录留在本机。
 
 本地服务仅监听 127.0.0.1 空闲端口，限单用户。静态资源使用白名单，写入限同源 JSON、指定页、字段、大小和目录，采用原子写入。保留 `templates/course.gitignore` 中对个人记录、配置、环境与缓存的排除项，现有规则增量合并。分享前检查隐私。按需查[答疑维护](LOCAL-TUTOR-SPEC.md)。

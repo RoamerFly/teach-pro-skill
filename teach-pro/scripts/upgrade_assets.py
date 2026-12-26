@@ -19,6 +19,15 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+# Only replace the stock pre-merge server. Custom launchers and servers stay local.
+SERVICE = 'serve_course.py'
+OLD_SERVICE = '9eba37f03024e24888da84c61f1df7e6b9f30d65d0540834be5360175bef9e2f'
+
+
+def destination(root, name):
+    return root / name if name == SERVICE else root / 'assets' / name
+
+
 def checked(course):
     if course.is_symlink():
         raise ValueError('Course root must be a real directory')
@@ -28,8 +37,8 @@ def checked(course):
     for folder in ('assets', '.teach-asset-backups'):
         if (root / folder).is_symlink() or not (root / folder).resolve().is_relative_to(root):
             raise ValueError('Course asset and backup directories must stay inside the workspace')
-    for name in NAMES + OPTIONAL:
-        target = root / 'assets' / name
+    for name in NAMES + OPTIONAL + (SERVICE,):
+        target = destination(root, name)
         if target.is_symlink():
             raise ValueError('Refusing symlink asset: ' + name)
     return root
@@ -42,6 +51,12 @@ def upgrade(course, apply=False):
                or (root / 'assets' / name).read_bytes() != (SKILL / 'assets' / name).read_bytes()]
     result = {'mode': 'apply' if apply else 'preview', 'files': changed,
               'preserved': 'lesson HTML, save keys, records, chats, settings and credentials'}
+    server = root / SERVICE
+    if server.is_file() and server.read_bytes() != (SKILL / 'assets' / SERVICE).read_bytes():
+        if server.stat().st_nlink == 1 and digest(server.read_bytes().replace(b'\r\n', b'\n')) == OLD_SERVICE:
+            changed.append(SERVICE)
+        else:
+            result['service_warning'] = '已保留自定义或其他版本的课程服务，请核对其逐题同步能力。'
     if not apply or not changed:
         return result
     backup_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid4().hex[:8]
@@ -49,7 +64,7 @@ def upgrade(course, apply=False):
     backup.mkdir(parents=True)
     manifest = {}
     for name in changed:
-        target = root / 'assets' / name
+        target = destination(root, name)
         old = target.read_bytes() if target.exists() else None
         new = (SKILL / 'assets' / name).read_bytes()
         if old is not None:
@@ -58,7 +73,7 @@ def upgrade(course, apply=False):
     (backup / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     (root / 'assets').mkdir(exist_ok=True)
     for name in changed:
-        shutil.copy2(SKILL / 'assets' / name, root / 'assets' / name)
+        shutil.copy2(SKILL / 'assets' / name, destination(root, name))
     result['backup'] = backup_id
     return result
 
@@ -71,10 +86,10 @@ def rollback(course, backup_id):
     if backup.is_symlink() or not backup.resolve().is_relative_to(root / '.teach-asset-backups'):
         raise ValueError('Invalid backup directory')
     manifest = json.loads((backup / 'manifest.json').read_text(encoding='utf-8'))
-    if not isinstance(manifest, dict) or not manifest or set(manifest) - set(NAMES + OPTIONAL):
+    if not isinstance(manifest, dict) or not manifest or set(manifest) - set(NAMES + OPTIONAL + (SERVICE,)):
         raise ValueError('Invalid backup manifest')
     for name, info in manifest.items():
-        target = root / 'assets' / name
+        target = destination(root, name)
         if not target.is_file() or digest(target.read_bytes()) != info['new_sha256']:
             raise ValueError('Asset changed after upgrade; preserve it before rollback: ' + name)
         if info['old_sha256'] is not None:
@@ -82,7 +97,7 @@ def rollback(course, backup_id):
             if saved.is_symlink() or digest(saved.read_bytes()) != info['old_sha256']:
                 raise ValueError('Backup validation failed: ' + name)
     for name, info in manifest.items():
-        target = root / 'assets' / name
+        target = destination(root, name)
         if info['old_sha256'] is None:
             target.unlink()
         else:

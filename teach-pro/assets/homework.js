@@ -26,11 +26,13 @@
     const failed = local?.dataset.state === 'error';
     const synced = state === 'saved', syncing = state === 'pending';
     const offline = state === 'offline' && location.protocol === 'http:' && location.hostname === '127.0.0.1';
-    const text = synced ? '已写入课程目录' : syncing ? '正在同步…'
+    const text = state === 'conflict' ? '本题有冲突，已另存副本，刷新查看原答案'
+      : state === 'revised' ? '题目有更新，请按新题作答'
+      : synced ? '已写入课程目录' : syncing ? '正在同步…'
       : failed ? '浏览器保存失败，请下载备份' : local?.dataset.state === 'saved'
         ? (offline ? '已存浏览器，目录未同步' : '已保存到浏览器') : '';
     if (saved.textContent !== text) saved.textContent = text;
-    saved.dataset.state = synced ? 'saved' : syncing ? 'pending' : failed ? 'error' : offline ? 'offline' : 'saved';
+    saved.dataset.state = state === 'conflict' ? 'error' : synced ? 'saved' : syncing ? 'pending' : failed ? 'error' : offline ? 'offline' : 'saved';
   };
   if (local) {
     new MutationObserver(updateSave).observe(local.parentNode, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
@@ -50,16 +52,12 @@
     dialog.querySelector('.homework-finish').textContent = tasks[index].record || tasks[index].note ? '返回课堂' : '完成并返回课堂';
     dialog.querySelector('.homework-panels').scrollTop = 0;
   };
-  // Completion is a learner action on this device. Keep answers in the original fields only.
-  const scope = (doc.body.dataset.courseKey || 'teach-course') + ':' + location.pathname.split('/').pop();
-  const marker = task => scope + ':finished:' + task.fields[0].dataset.saveKey;
   function confirmAnswer(task, finished) {
     if (task.note || task.record) return;
     task.finished = finished;
-    try {
-      if (finished) localStorage.setItem(marker(task), '1');
-      else localStorage.removeItem(marker(task));
-    } catch { /* The in-page state remains usable without storage. */ }
+    const fields = task.fields.filter(f => f.teachEvidence && f.teachEvidence.finished !== finished);
+    fields.forEach(f => { f.teachEvidence.finished = finished; });
+    if (fields.length) doc.dispatchEvent(new CustomEvent('teach:answer-state', {detail: {fields}}));
   }
   function refreshTask(task) {
     const filled = complete(task);
@@ -158,7 +156,7 @@
     const title = record ? '实验记录' : note ? '本课疑难记录' : owner.hasAttribute('data-homework-optional') && !owner.dataset.homeworkTitle ? '探索前预测（选填）' : rawTitle.trim().slice(0, 100);
     const question = record ? null : questionFor(owner, first, label, title);
     const task = { title, fields, note, optional: owner.hasAttribute('data-homework-optional'), record, finished: false };
-    try { task.finished = localStorage.getItem(marker(task)) === '1'; } catch {}
+    task.finished = fields.every(f => f.teachEvidence?.finished);
     const entry = doc.createElement('div'); entry.className = 'homework-entry';
     if (standalone) {
       const text = doc.createElement('span'); text.textContent = title; entry.append(text);
@@ -340,10 +338,8 @@
     }
   });
   doc.addEventListener('teach:answers-restored', event => {
-    const changed = event.detail?.changed;
-    if (changed) for (const task of tasks) {
-      if (task.fields.some(f => changed.includes(f.dataset.saveKey))) confirmAnswer(task, false);
-    }
+    if (event.detail?.changed) for (const task of tasks)
+      task.finished = task.fields.every(f => f.teachEvidence?.finished);
     refresh();
   });
   doc.addEventListener('teach:answers-cleared', () => {

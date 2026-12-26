@@ -545,6 +545,44 @@
       field.value = value;
     }
   };
+  // Capture the prompt before the homework dialog moves its fields. Authors can
+  // version non-textual conditions (e.g. an illustration replaced at the same URL).
+  function questionInfo(field) {
+    const task = field.closest?.('[data-homework], [data-exercise], [data-quiz], fieldset') || field;
+    const parts = [field.dataset.questionVersion || task.dataset.questionVersion || ''];
+    const described = [task, field].flatMap(n => (n.getAttribute?.('aria-describedby') || '').split(/\s+/))
+      .filter(Boolean).map(id => document.getElementById(id)).filter(Boolean);
+    const prompts = [...task.querySelectorAll('[data-homework-question]')];
+    const nodes = [...described, ...(prompts.length ? prompts : [task]), ...(field.labels || [])];
+    if (task === field && !isChoiceGroup(field)) {
+      const before = (field.labels?.[0] || field).previousElementSibling;
+      if (before?.matches('p,legend')) nodes.push(before);
+    }
+    for (const node of nodes) {
+      const copy = node.cloneNode?.(true);
+      if (!copy) continue;
+      copy.querySelectorAll('script,style,textarea,button,details,[data-content-panel],.answer,[data-homework-feedback],[data-quiz-feedback]').forEach(n => n.remove());
+      parts.push(copy.textContent.trim().replace(/\s+/g, ' '));
+      for (const img of copy.querySelectorAll('img')) parts.push(img.getAttribute('src'), img.alt);
+    }
+    if (isChoiceGroup(field)) for (const option of field.querySelectorAll('input[type="radio"]'))
+      parts.push(option.value, option.labels?.[0]?.textContent.trim() || '');
+    // Non-security fingerprint for accidental reuse of a save key.
+    let hash = 2166136261;
+    for (const c of JSON.stringify(parts)) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+    return {question: 'q1-' + (hash >>> 0).toString(36),
+      prompt: Array.from(parts.slice(1).filter(Boolean).join(' ')).slice(0, 180).join('')};
+  }
+  const metaKey = field => `${storagePrefix}:${pageId}:evidence:${field.dataset.saveKey}`;
+  for (const field of saveFields) {
+    field.teachEvidence = {...questionInfo(field), finished: false, reviewed: false};
+  }
+  function remember(field) {
+    const key = `${storagePrefix}:${field.dataset.saveKey}`;
+    const value = fieldValue(field);
+    if (value) storage.setItem(key, value); else storage.removeItem(key);
+    storage.setItem(metaKey(field), JSON.stringify(field.teachEvidence));
+  }
   const saveStatus = document.querySelector('[data-save-status]');
   const status = (message, state = '') => {
     if (!saveStatus) return;
@@ -587,41 +625,51 @@
   if (storage) {
     try {
       saveFields.forEach((field) => {
-        const value = storage.getItem(`${storagePrefix}:${field.dataset.saveKey}`);
+        const key = `${storagePrefix}:${field.dataset.saveKey}`;
+        const value = storage.getItem(key);
+        const info = JSON.parse(storage.getItem(metaKey(field)) || 'null');
+        if (info && info.question !== field.teachEvidence.question) {
+          field.teachRevised = true;
+          if (value) storage.setItem(metaKey(field) + ':previous:' + info.question, JSON.stringify({value, info}));
+          return;
+        }
+        if (info) Object.assign(field.teachEvidence, {finished: !!info.finished, reviewed: !!info.reviewed});
         if (value !== null) setFieldValue(field, value);
       });
       const updated = storage.getItem(updatedKey);
       if (updated && saveFields.some((field) => fieldValue(field))) status(`浏览器副本已恢复 · ${new Date(updated).toLocaleString()}`, 'saved');
     } catch { status('本地记录读取失败；仍可导出当前答案'); }
   }
-  saveFields.forEach((field) => field.addEventListener('input', () => {
+  function saveLocal(field) {
     if (!storage) return;
     try {
-      const key = `${storagePrefix}:${field.dataset.saveKey}`;
-      const value = fieldValue(field);
-      if (value) storage.setItem(key, value); else storage.removeItem(key);
+      remember(field);
       const now = new Date();
       markUpdated([field.dataset.saveKey], now.toISOString());
       status(`浏览器副本已保存 · ${now.toLocaleString()}`, 'saved');
     } catch { status('浏览器副本保存失败，请检查目录同步或下载备份', 'error'); }
-  }));
-  saveFields.filter(isChoiceGroup).forEach((field) => field.addEventListener('change', () => {
-    if (!storage) return;
-    try {
-      const value = fieldValue(field);
-      const key = `${storagePrefix}:${field.dataset.saveKey}`;
-      if (value) storage.setItem(key, value); else storage.removeItem(key);
-      const now = new Date();
-      markUpdated([field.dataset.saveKey], now.toISOString());
-      status(`浏览器副本已保存 · ${now.toLocaleString()}`, 'saved');
-    } catch { status('浏览器副本保存失败，请检查目录同步或下载备份', 'error'); }
-  }));
+  }
+  for (const field of saveFields) {
+    const edit = () => {
+      field.teachEvidence.finished = false;
+      saveLocal(field);
+    };
+    field.addEventListener('input', edit);
+    if (isChoiceGroup(field)) field.addEventListener('change', edit);
+  }
+  document.addEventListener('teach:answer-state', e => e.detail.fields.forEach(saveLocal));
+  document.addEventListener('teach:answers-restored', e => {
+    for (const field of e.detail?.restored || []) {
+      try { if (storage) remember(field); } catch {}
+    }
+  });
   document.querySelectorAll('[data-save-clear]').forEach((button) => button.addEventListener('click', () => {
     if (!window.confirm('确定清空本页答案与疑难记录吗？')) return;
     let failed = !storage;
     saveFields.forEach((field) => {
-      if (storage) { try { storage.removeItem(`${storagePrefix}:${field.dataset.saveKey}`); } catch { failed = true; } }
       setFieldValue(field, '');
+      field.teachEvidence.finished = field.teachEvidence.reviewed = false;
+      if (storage) { try { remember(field); } catch { failed = true; } }
     });
     document.querySelectorAll('[data-quiz-feedback]').forEach((feedback) => {
       feedback.className = 'quiz-feedback';
@@ -637,6 +685,7 @@
     let savedAt = null;
     if (storage) { try { savedAt = storage.getItem(updatedKey); } catch {} }
     const payload = { course: storagePrefix, page: pageId, exported_at: new Date().toISOString(), saved_at: savedAt, fields: {} };
+    payload.evidence = Object.fromEntries(saveFields.map(f => [f.dataset.saveKey, f.teachEvidence]));
     saveFields.forEach((field) => { payload.fields[field.dataset.saveKey] = fieldValue(field); });
     let url;
     try {
@@ -740,6 +789,12 @@
       button.addEventListener('click', () => {
         if (dialog.open) return;
         dialog.showModal(); close.focus({ preventScroll: true });
+        const panel = button.closest('.homework-panel');
+        if (panel) {
+          const fields = saveFields.filter(f => panel.contains(f) && !f.teachEvidence.reviewed);
+          fields.forEach(f => { f.teachEvidence.reviewed = true; });
+          if (fields.length) document.dispatchEvent(new CustomEvent('teach:answer-state', {detail: {fields}}));
+        }
         document.dispatchEvent(new CustomEvent('teach:answers-restored'));
       });
       close.addEventListener('click', () => dialog.close()); back.addEventListener('click', () => dialog.close());

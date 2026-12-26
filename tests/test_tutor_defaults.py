@@ -85,6 +85,40 @@ class DefaultTutorTests(unittest.TestCase):
         self.assertEqual(saved['fields'], fields)
         self.assertFalse(self.request('/api/tutor/bootstrap')['configured'])
 
+    def test_field_merge_conflict_clear_and_legacy_clients(self):
+        endpoint = '/api/submissions/entry-assessment'
+        def patch_for(k, value, version=0):
+            meta = dict(question='q1-01', prompt='Describe one observation.', finished=False, reviewed=False)
+            return dict(sync_version=2, fields={k:value}, versions={k:version}, evidence={k:meta})
+        self.assertEqual(self.request(endpoint)['sync_version'], 2)
+        edit = patch_for('answer', 'alpha')
+        self.assertEqual(self.request(endpoint, edit)['versions'], {'answer':1})
+        self.assertEqual(self.request(endpoint, edit)['versions'], {'answer':1})
+        self.request(endpoint, patch_for('note', 'beta'))
+        self.assertEqual(self.request(endpoint)['fields'], {'answer':'alpha','note':'beta'})
+        for stale in [patch_for('answer', 'other'), {'fields': {'answer':''}}]:
+            with self.assertRaises(HTTPError) as raised:
+                self.request(endpoint, stale)
+            self.assertEqual(raised.exception.code, 409)
+            result = json.load(raised.exception)
+            archive = self.root / 'learner-submissions/history' / result['backup']
+            saved = json.loads(archive.read_text(encoding='utf8'))
+            self.assertEqual(saved['conflicts']['answer']['answer'], stale['fields']['answer'])
+            self.assertEqual(self.request(endpoint)['fields']['answer'], 'alpha')
+        self.request(endpoint, patch_for('answer','',1))
+        self.assertEqual(self.request(endpoint)['fields'], {'answer':'','note':'beta'})
+
+    def test_invalid_evidence_cannot_replace_record(self):
+        route = '/api/submissions/entry-assessment'
+        self.request(route, {'fields': {'note':'keep'}})
+        for data in [dict(versions={}, evidence={}),
+                     dict(versions={'note':True}, evidence={'note':{}}),
+                     dict(versions={'note':1}, evidence={'note':{'finished':'yes'}})]:
+            with self.assertRaises(HTTPError) as raised:
+                self.request(route, dict(sync_version=2, fields={'note':''}, **data))
+            self.assertEqual(raised.exception.code, 400)
+            self.assertEqual(self.request(route)['fields'], {'note':'keep'})
+
     def test_legacy_install_flag_exits_without_install_or_start(self):
         with patch.object(sys, 'argv', ['serve_course.py', '--install-keyring']), \
                 patch.object(subprocess, 'Popen', side_effect=AssertionError), \

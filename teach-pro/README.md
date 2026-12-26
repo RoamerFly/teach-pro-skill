@@ -43,6 +43,8 @@ python scripts/upgrade_assets.py "<课程目录>" --apply
 python scripts/upgrade_assets.py "<课程目录>" --rollback "<备份ID>"
 ```
 
-重新启动课程并刷新页面，核对作答和疑难记录。
+工具会识别并升级 1.3.3 的原版同步服务，定制服务保留原文件。重新启动课程并刷新页面，核对作答和疑难记录。
+
+同一服务下，不同题目的修改分别保存。同题冲突时，另一份作答保存在 learner-submissions/history/。课页能恢复确认完成状态。旧课缺少题面标识时，先核对原题与作答。
 
 [版本信息](./VERSION.md) · [项目来源与改进说明](https://github.com/RoamerFly/teach-pro-skill/blob/main/docs/origin-and-contributions.md) · [上游 MIT 许可](./UPSTREAM-LICENSE) · [依赖与许可](./assets/vendor/README.md)

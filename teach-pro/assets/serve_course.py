@@ -63,6 +63,93 @@ def allowed_static(raw_path: str) -> Path | None:
     return target
 
 
+def read_record(page):
+    file = SUBMISSIONS / f"{page}.json"
+    if SUBMISSIONS.is_symlink() or file.is_symlink():
+        raise OSError("submission path is a symlink")
+    record = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {"saved_at": None, "fields": {}}
+    if not isinstance(record, dict) or not isinstance(record.get('fields'), dict):
+        raise ValueError("invalid saved record")
+    for key in ('versions', 'evidence'):
+        if not isinstance(record.setdefault(key, {}), dict):
+            raise ValueError("invalid saved metadata")
+    record.update(course=ROOT.name, page=page, sync_version=2)
+    return record
+
+
+def write_record(path, record):
+    tmp = None
+    try:
+        with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=".pending-", delete=False) as stream:
+            tmp = Path(stream.name)
+            json.dump(record, stream, ensure_ascii=False, indent=2)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp:
+            tmp.unlink(missing_ok=True)
+
+
+def validate_patch(incoming):
+    if 'sync_version' not in incoming:
+        return
+    fields = incoming['fields']
+    if incoming['sync_version'] != 2 or not fields:
+        raise ValueError("unsupported submission format")
+    versions, evidence = incoming['versions'], incoming['evidence']
+    if not all(isinstance(obj, dict) and obj.keys() == fields.keys() for obj in (versions, evidence)):
+        raise ValueError("inconsistent field set")
+    for k, meta in evidence.items():
+        if type(versions[k]) is not int or versions[k] < 0:
+            raise ValueError("invalid field version")
+        if (not isinstance(meta, dict) or set(meta) != {'question', 'prompt', 'finished', 'reviewed'}
+                or not isinstance(meta['prompt'], str) or len(meta['prompt']) > 180
+                or not isinstance(meta['question'], str) or not re.fullmatch(r'[a-z0-9-]{1,40}', meta['question'])
+                or type(meta['finished']) is not bool or type(meta['reviewed']) is not bool
+                or (meta['finished'] and not fields[k].strip())):
+            raise ValueError("invalid answer metadata")
+
+
+def save_changes(page, incoming):
+    # The compare, merge and replace form one operation for all tabs of this service.
+    with WRITE_LOCK:
+        record = read_record(page)
+        SUBMISSIONS.mkdir(exist_ok=True)
+        fields, versions, evidence = (record[k] for k in ('fields', 'versions', 'evidence'))
+        stamp = datetime.now(timezone.utc).isoformat()
+        conflicts, superseded, accepted = {}, {}, {}
+        patch = incoming.get('sync_version') == 2
+        for key, value in incoming['fields'].items():
+            version = versions.get(key, 0)
+            meta = incoming['evidence'][key] if patch else None
+            previous = evidence.get(key)
+            if fields.get(key) == value and (not patch or previous == meta):
+                accepted[key] = version
+                continue
+            if (patch and incoming['versions'][key] != version) or (not patch and previous):
+                conflicts[key] = {'answer': value, 'evidence': meta}
+                continue
+            if previous and meta and previous.get('question') != meta['question']:
+                superseded[key] = {'answer': fields.get(key), 'evidence': previous}
+            fields[key] = value
+            if meta:
+                evidence[key] = meta
+            versions[key] = accepted[key] = version + 1
+        if conflicts or superseded:
+            history = SUBMISSIONS / 'history'
+            if history.is_symlink() or not history.resolve().is_relative_to(SUBMISSIONS):
+                raise OSError("unsafe history path")
+            history.mkdir(exist_ok=True)
+            archive = history / f"{page}-{os.urandom(10).hex()}.json"
+            write_record(archive, dict(page=page, saved_at=stamp, conflicts=conflicts, superseded=superseded))
+        if accepted:
+            record['saved_at'] = stamp
+            write_record(SUBMISSIONS / f"{page}.json", record)
+        return dict(ok=not conflicts, saved_at=record['saved_at'], versions=accepted, conflicts=list(conflicts),
+                    backup=archive.name if conflicts else None)
+
+
 class CourseHandler(BaseHTTPRequestHandler):
     server_version = "TeachLocal/1.0"
 
@@ -95,11 +182,8 @@ class CourseHandler(BaseHTTPRequestHandler):
             if not allowed_page(page):
                 self._json(404, {"error": "unknown page"})
                 return
-            file = SUBMISSIONS / f"{page}.json"
             try:
-                if SUBMISSIONS.is_symlink() or file.is_symlink():
-                    raise OSError("submission path is a symlink")
-                payload = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {"course": ROOT.name, "page": page, "saved_at": None, "fields": {}}
+                payload = read_record(page)
             except (OSError, ValueError):
                 self._json(500, {"error": "saved record unavailable"})
                 return
@@ -171,33 +255,16 @@ class CourseHandler(BaseHTTPRequestHandler):
                 for key, value in fields.items()
             ):
                 raise ValueError("invalid fields")
+            validate_patch(incoming)
         except (ValueError, TypeError, KeyError, UnicodeError):
             self._json(400, {"error": "invalid submission"})
             return
-        payload = {
-            "course": ROOT.name,
-            "page": page,
-            "saved_at": datetime.now(timezone.utc).isoformat(),
-            "fields": fields,
-        }
-        temp_path = None
         try:
-            with WRITE_LOCK:
-                SUBMISSIONS.mkdir(exist_ok=True)
-                if SUBMISSIONS.is_symlink() or not SUBMISSIONS.resolve().is_relative_to(ROOT):
-                    raise OSError("submission directory outside course")
-                with NamedTemporaryFile("w", encoding="utf-8", dir=SUBMISSIONS, prefix=".pending-", suffix=".json", delete=False) as temp:
-                    json.dump(payload, temp, ensure_ascii=False, indent=2)
-                    temp.flush()
-                    os.fsync(temp.fileno())
-                    temp_path = Path(temp.name)
-                os.replace(temp_path, SUBMISSIONS / f"{page}.json")
-        except OSError:
-            if temp_path is not None:
-                temp_path.unlink(missing_ok=True)
+            result = save_changes(page, incoming)
+        except (OSError, ValueError, TypeError, AttributeError):
             self._json(500, {"error": "local save failed"})
             return
-        self._json(200, {"ok": True, "saved_at": payload["saved_at"]})
+        self._json(200 if result["ok"] else 409, result)
 
     def do_OPTIONS(self) -> None:
         self.send_error(403)
