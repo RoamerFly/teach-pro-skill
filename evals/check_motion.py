@@ -4,6 +4,60 @@ import sys
 from playwright.sync_api import sync_playwright
 
 
+def check_crossing(lab, action, reduced=False):
+    """Track travel over occupied slots and verify that every card stays readable."""
+    lab.locator('ol').evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+    stats = lab.evaluate(r"""async (root,action)=>{
+      const row=root.querySelector('ol'), cards=[...row.children];
+      const rects=()=>cards.map(el=>el.getBoundingClientRect());
+      const slots=cards.map(c=>c.offsetLeft), stats={frames:0, covered:0, overlap:0, lifted:0, crossing:0};
+      root.querySelector(action).click();
+      const then=performance.now();
+      const atRest=()=>cards.every(el=>new DOMMatrix(getComputedStyle(el).transform).isIdentity);
+      let still=0;
+      do {
+        await new Promise(requestAnimationFrame);
+        stats.frames++;
+        const boxes=rects(), lane=row.getBoundingClientRect();
+        boxes.forEach((a,i)=>{
+          const x=a.left+a.width/2, y=a.top+a.height/2;
+          if (!cards[i].contains(document.elementFromPoint(x,y))) stats.covered++;
+          if (a.top<lane.top-.1 || a.bottom>lane.bottom+.1) stats.covered++;
+          for (const b of boxes.slice(i+1)) {
+            if (Math.min(a.right,b.right)>Math.max(a.left,b.left)+.1 &&
+                Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+.1) stats.overlap++;
+          }
+          if (a.bottom<=lane.top+parseFloat(getComputedStyle(row).paddingTop)) {
+            stats.lifted++;
+            const dx=new DOMMatrix(getComputedStyle(cards[i]).transform).m41;
+            if (slots.every(slot=>Math.abs(slot-cards[i].offsetLeft-dx)>2)) stats.crossing++;
+          }
+        });
+        if (performance.now()-then>5000) throw Error('Cards never settled');
+        still=atRest()?still+1:0;
+      } while(still<3);
+      stats.settled=[...row.children].every((c,i)=>c.offsetLeft===slots[i]);
+      return stats;
+    }""", action)
+    print(action, stats, flush=True)
+    assert stats['settled'] and not stats['overlap'] and not stats['covered'], stats
+    assert (stats['crossing'] > 0) != reduced, stats
+    return stats
+
+
+def check_boundaries(page):
+    for name, cases in [
+        ('trip', [('0', '出发'), ('3.99', '行驶'), ('4', '刚停下'), ('4.01', '停留'),
+                  ('5.99', '停留'), ('6', '重新出发'), ('6.01', '继续行驶'), ('10', '到达')]),
+        ('relay', [('0', '刚发出'), ('.99', '并行收到 0'), ('1', '并行收到 4'),
+                   ('1.01', '转发收到 1'), ('4', '转发收到 4')])]:
+        lab = page.locator('#' + name)
+        for value, text in cases:
+            lab.locator('input').fill(value)
+            assert text in lab.locator('output').inner_text()
+        lab.locator('[data-action=reset]').click()
+
+
 def check_choices(page, reduced):
     shear = page.locator('#shear')
     slider = shear.locator('input')
@@ -28,6 +82,12 @@ def check_choices(page, reduced):
     assert shifted != reduced
     stable.locator('[data-action=reset]').press('Enter')
     assert stable.locator('li').all_inner_texts() == ['3 甲', '1 乙', '3 丙', '2 丁']
+    # Interrupt a live reset with a fresh sort, then repeat at double height.
+    check_crossing(stable, '[data-sort]', reduced)
+    stable.locator('li').evaluate_all("els=>els.forEach(e=>e.append(document.createElement('br'),'第二行'))")
+    check_crossing(stable, '[data-action=reset]', reduced)
+    stable.locator('li').evaluate_all("els=>els.forEach(e=>e.replaceChildren(e.firstChild))")
+    check_boundaries(page)
     phrase = page.locator('#phrase')
     for i, sentence in enumerate(('Only Lin borrowed one book.', 'Lin only borrowed one book.',
                                   'Lin borrowed only one book.')):
@@ -82,7 +142,10 @@ def check(chrome, url, width, reduced, output):
         page.wait_for_function('intervals.length === 60')
         print('60 frame intervals, median ms', page.evaluate('intervals.slice(1).sort((a,b)=>a-b)[29]'))
         page.wait_for_function("Array.from(document.querySelectorAll('[data-play]')).every(b=>b.textContent==='播放')")
-        assert page.locator('figure:has([data-step]) input').evaluate_all('els=>els.map(e=>e.value)') == ['360', '10', '2', '4']
+        final = page.locator('figure:has([data-step]) input').evaluate_all('els=>els.map(e=>e.value)')
+        assert final == ['360', '10', '2', '4'], final
+        assert '到达' in page.locator('#trip output').inner_text()
+        assert page.locator('#trip [data-marker]').get_attribute('cx') == '555'
         page.evaluate("""() => document.querySelectorAll('[data-interactive]').forEach(el => {
           TeachInteractive.destroy(el); TeachInteractive.mount(el);
           el.querySelector('[data-step]')?.click();

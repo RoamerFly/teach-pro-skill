@@ -4,19 +4,22 @@ TeachInteractive.register('local-trip', (root, c) => {
   if (!window.anime) { c.find('.transport').hidden = true; return; }
   const marker = c.find('[data-marker]'), guide = c.find('[data-guide]');
   const stops = [0, 4, 5, 6, 10];
-  function draw(minutes) {
+  function draw(time) {
+    const minutes = Math.round(time * 100) / 100;
     const km = minutes < 4 ? minutes * .75 : 3 + Math.max(0, minutes - 6) * .5;
     const x = 55 + minutes * 50, y = 205 - km * 30;
     marker.setAttribute('cx', x);
     marker.setAttribute('cy', y);
     guide.setAttribute('d', `M${x} 205V${y}`);
     bar.value = minutes;
-    const stage = minutes < 4 ? '行驶' : minutes < 6 ? '停留' : minutes < 10 ? '继续行驶' : '到达';
-    text.textContent = `${minutes.toFixed(1)} 分钟 · ${km.toFixed(2)} 千米 · ${stage}`;
+    const stage = minutes === 0 ? '出发' : minutes < 4 ? '行驶' :
+      minutes === 4 ? '刚停下' : minutes < 6 ? '停留' : minutes === 6 ? '重新出发' :
+      minutes < 10 ? '继续行驶' : '到达';
+    text.textContent = `${minutes.toFixed(2)} 分钟 · ${km.toFixed(2)} 千米 · ${stage}`;
   }
   const state = { time: 0 };
   const clip = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' },
-    onUpdate: () => draw(state.time), onComplete: pause });
+    onUpdate: () => draw(state.time), onComplete: () => { pause(); draw(Number(bar.max)); } });
   clip.add(state, { time: [0, 4], duration: 2400 })
       .add(state, { time: [4, 6], duration: 1200 })
       .add(state, { time: [6, 10], duration: 2400 });

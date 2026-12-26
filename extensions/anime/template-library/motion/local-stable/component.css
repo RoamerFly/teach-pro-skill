@@ -8,7 +8,7 @@
   & button:first-child { background:var(--accent); color:var(--surface); }
   & output { display:block; margin:.75rem auto; font-weight:650; font-variant-numeric:tabular-nums; }
   & figcaption { margin-top:.9rem; color:inherit; }
-  & ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; gap:8px; margin:0; padding:48px 0; }
+  & ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; gap:8px; margin:0; padding:0; }
   & li { display:grid; place-items:center; margin:0; padding:.3em; border:1px solid var(--border); border-radius:.6em; background:var(--surface); font-weight:700; }
   & [data-n="3"] { background:var(--accent); color:var(--surface); }
   & [hidden], &:not(.is-interactive) .transport { display:none; }

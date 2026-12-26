@@ -4,13 +4,13 @@
 
 | 要看的关系 | 可用接口 | 设计要点 |
 | --- | --- | --- |
-| 位置或量随时间变化 | `animate`、`createTimer`、`createAnimatable` | 用同一进度驱动图、数值和解释，保留刻度。 |
+| 位置或量随时间变化 | `animate`、`createTimer`、`createAnimatable` | 图、读数和解释共用刻度。转折当下说明刚发生的事，经过一段时间再报时长。 |
 | 前后阶段与并行分支 | `createTimeline`、`stagger` | 定义各段的开始、交接和结束，区分同时与依次。 |
 | 沿路径运动或逐段绘制 | `createMotionPath`、`createDrawable` | 先留下整条参照线，再用标记显示已走部分。路径长度和真实时间分别建模。 |
 | 轮廓变换 | `morphTo` | 起点、终点用同类图形，核对中间态。精确几何用参数重算顶点。 |
 | 拖动、吸附和复位 | `createDraggable`、`clamp`、`snap` | 把屏幕坐标换成图中单位，限制可行范围，同时提供键盘输入。 |
 | 弹性反馈与振动 | `createSpring`、`spring`、`damp` | 界面回弹可用缓动。物理实验用模型给出位移，播放时钟只负责取样。 |
-| 位置重排 | `createLayout`、`animate` | 先保存元素身份与旧坐标，重排后还原位移至零，读屏顺序也跟着变。 |
+| 位置重排 | `createLayout`、`animate` | 保留身份，按新顺序排 DOM。等宽单行可复用 [rowMotion](local-stable/component.js)，按实测高度抬起、让位、落下。 |
 | 词组归属 | `splitText`、`stagger` | 按语义断句，保留完整原文。中文分词或公式优先用人工标注的片段。 |
 | 滚动和作用域 | `onScroll`、`createScope`、`waapi` | 在组件根内查找元素，保留直接操作入口；离开页面暂停，卸载时销毁监听。 |
 

@@ -15,14 +15,14 @@ TeachInteractive.register('local-relay', (root, c) => {
     });
     c.find('[data-single]').setAttribute('cx',46+96*t);
     c.find('[data-single]').setAttribute('visibility',t>=4?'hidden':'visible');
-    c.find('output').textContent=`${t.toFixed(2)} 秒 · 并行收到 ${t>=1?4:0} 站 · 转发收到 ${Math.floor(t)} 站`;
+    c.find('output').textContent=t===0?'0 秒 · 两组都刚发出消息':`${t.toFixed(2)} 秒 · 并行收到 ${t>=1?4:0} 站 · 转发收到 ${Math.floor(t)} 站`;
   }
   const clock = {t:0}, slider = c.find('input'), play = c.find('[data-play]');
   const clip = anime.animate(clock,{t:[0,4],duration:6000,autoplay:false,ease:'linear',
     onUpdate:()=>show(clock.t),onComplete:pause});
   function show(t) {
     slider.value = t;
-    draw(t);
+    draw(slider.valueAsNumber);
   }
   function pause(){clip.pause();play.textContent='播放';}
   function seek(t){pause();clip.seek(t*clip.duration/4);show(t);}

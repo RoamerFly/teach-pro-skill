@@ -16,6 +16,6 @@
 
 - 连续变化可用 `anime.animate(state, {x: [0, 1], ease: 'linear', autoplay: false, onUpdate: draw})`，分段则用 `anime.createTimeline({autoplay: false})`。时间单位为毫秒。用真实输入算结果，画面只呈现此刻的值。
 - 在组件根内取元素。先画可读的静态图，运行时再启用控制。滑块拖动先暂停，键盘也能定位，暂停时保留当前解释。减少动态效果时用停点切换。避免每帧播报或记录学习成绩。
-- 用 `c.cleanup` 释放动画，切到后台暂停。复核首尾、关键中间状态、多实例、打印和关闭脚本后的结论。直接打开课程 HTML 即可观察。
+- 用 `c.cleanup` 释放动画，切到后台暂停。在转折和交叉处暂停核对文字与图形，换成双行标签再试。复核多实例、打印和关闭脚本后的结论。直接打开课程 HTML 即可观察。
 
 [上游源码](https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447) · [MIT 许可证](../../assets/vendor/anime/anime.LICENSE)
