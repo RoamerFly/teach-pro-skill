@@ -1,29 +1,88 @@
 <div align="center">
   <img src="./example/showcase/assets/teach-pro.png" width="136" height="136" alt="学途智伴猫头鹰捧着画有学习路线的书" />
   <h1>学途智伴 · Teach Pro</h1>
-  <p>你的长期 AI 私教，根据每次作答和疑问调整下一课。</p>
+  <p>把学习目标变成可以动手试的网页课程，再根据你的作答和疑问安排下一课。</p>
   <p>
-    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.3/Teach-Pro-1.3.3-skill.zip">下载 1.3.3 正式版</a>
-    ·
-    <a href="#快速开始">快速开始</a>
-    ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/#studio">跨学科试学</a>
-    ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/">完整 UI 课程</a>
-    ·
-    <a href="https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip">下载 UI 教材</a>
-    ·
-    <a href="#已有课程升级">已有课程升级</a>
+    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.4.0/Teach-Pro-1.4.0-skill.zip"><b>下载 Skill 1.4.0</b></a> ·
+    <a href="https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.4.0/Teach-Pro-1.4.0-anime.zip">下载动效扩展</a> ·
+    <a href="https://roamerfly.github.io/teach-pro-skill/">在线体验</a> ·
+    <a href="#快速开始">快速开始</a> ·
+    <a href="#已有课程升级">旧课升级</a>
   </p>
 </div>
 
-学途智伴是一套通用的自适应教学 Skill。你说出学习目标，教学 Agent 会结合你的基础，把讲解、图解、实验和练习组织成可以离线打开的网页教材。下次在同一个课程目录里说「继续上课」，它就能根据之前的作答和疑问安排新课与补讲。
+学途智伴是给 AI Agent 使用的长期自适应教学 Skill。你可以从零学一门学科，也可以只带来一个一直没弄懂的问题。
 
-**[试学开发版](https://roamerfly.github.io/teach-pro-skill/#studio)** · [1.4.0 预览说明](./docs/releases/1.4.0.md) · [1.3.3 正式版说明](./docs/releases/1.3.3.md)
+> 我有一点编程基础，想从零学数据分析。每天能学半小时，先给我看一个完整示范，再让我自己试。
+
+**第一次上课**，Agent 会分清你已经会用的工具和需要建立的学科基础，安排路线，生成带图解、演示和少量练习的教材。**下次上课**，它会读取同一课程目录里的学习记录。能独立应用就往下走，换个条件就卡住的地方可以单独补讲。[看三种续课安排](https://roamerfly.github.io/teach-pro-skill/#subjects)
+
+## 快速开始
+
+### 安装 Skill
+
+| 下载 | 如何安装 | 适合谁 |
+| --- | --- | --- |
+| **[Teach-Pro-1.4.0-skill.zip](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.4.0/Teach-Pro-1.4.0-skill.zip)** | 解压后将含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent | 首次安装。基础包能独立生成课程、图解、原生交互和练习 |
+| [Teach-Pro-1.4.0-anime.zip](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.4.0/Teach-Pro-1.4.0-anime.zip) | 将 `assets/` 和 `template-library/` 合并进上述 `teach-pro/`，保留已有文件 | 可选。需要连续变化、轨迹、时间轴或多对象联动时添加 |
+
+只想体验课程，直接打开[在线试学](https://roamerfly.github.io/teach-pro-skill/#studio)或[下载 UI 教材](https://roamerfly.github.io/teach-pro-skill/downloads/modern-ui-ux-handbook.zip)。成课自带用到的资源。生成教材及运行系统版课程服务需要 Python 3.10+。
+
+**让 AI 帮你安装**　将下面的请求发给能够管理本地文件的 Agent。
+
+```text
+请从 https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.4.0 安装学途智伴基础包和配套动效扩展。把扩展合并到含 SKILL.md 的 teach-pro 目录，保留已有文件。安装后检查技能和动效库是否可用。
+```
+
+**用命令安装主分支基础包**　也可以使用 [Skills CLI](https://github.com/vercel-labs/skills)。
+
+```sh
+npx skills add RoamerFly/teach-pro-skill --skill teach-pro
+```
+
+安装扩展后，在 `teach-pro/` 目录运行 `python -X utf8 -B scripts/local_components.py`，看到 `"anime": true` 和版本号即表示可用。[1.4.0 发布说明](./docs/releases/1.4.0.md)
+
+### 创建课程
+
+在一个可以保存文件的目录中启用「学途智伴」，选用上面的示例，或者只说一句话。
+
+```text
+我想学 UI 组件与交互设计，希望能用专业术语向 AI 描述我想做的界面。
+```
+
+想持续跟学，可以补一句「请长期带我学，根据我的作答安排下一课」。如果只想弄懂某个操作，直接提问即可。
+
+制作含图片、录音或视频的课程时，可把素材放入作者目录的 `media/`，在 [课程清单](./teach-pro/AUTHORING.md) 中按文件名选用。构建时会随课复制，并在报告中列出文件大小和 SHA-256。
+
+### 运行课程
+
+**三端便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
+
+| 平台 | 启动方式 |
+| --- | --- |
+| Windows | 双击 `start-course.cmd` |
+| macOS | 双击 `start-course.command` |
+| Linux | 运行 `sh start-course.sh` |
+
+直接阅读或操作教材，打开 `index.html` 即可。**要接着学**，请用启动脚本打开课程，作答、疑难和聊天会保存到课程目录。换到新会话后，让教学 Agent 打开同一目录，告诉它「根据我的作答继续下一课」。
+
+## 四个课堂实验
+
+试着改变一个条件，看画面和读数如何一起变化。点击图片即可操作。这四个实验取自独立生成的短课，排序与声波在复核后做了修订。
+
+| [天文 · 月相](https://roamerfly.github.io/teach-pro-skill/#lab-lunation) | [几何 · 平行四边形](https://roamerfly.github.io/teach-pro-skill/#lab-shear) |
+| --- | --- |
+| [![月球在轨道上的位置与从地球看到的月牙](./evals/records/motion-blind/B-640.png)](https://roamerfly.github.io/teach-pro-skill/#lab-lunation) | [![改变平行四边形的斜边，观察底和高](./evals/records/motion-blind/A-640.png)](https://roamerfly.github.io/teach-pro-skill/#lab-shear) |
+| 比较 45° 和 315° 的月牙，看看哪边亮。 | 推动上边，再抬高一厘米，比较两次面积。 |
+| **[数据处理 · 同分排序](https://roamerfly.github.io/teach-pro-skill/#lab-rank)** | **[声学 · 警笛音调](https://roamerfly.github.io/teach-pro-skill/#lab-siren)** |
+| [![同分者在两种排序规则下的先后次序](./evals/records/motion-blind/C-640.png)](https://roamerfly.github.io/teach-pro-skill/#lab-rank) | [![警笛靠近和远离时波峰到达的时间间隔](./evals/records/motion-blind/D-revised.png)](https://roamerfly.github.io/teach-pro-skill/#lab-siren) |
+| 改一名学员的分数，跟踪同分者的先后。 | 固定车速，比较靠近与远离时两个波峰的到达间隔。 |
+
+[浏览七组动效参考](https://roamerfly.github.io/teach-pro-skill/motion.html) · [独立生成与实测记录](./evals/records/motion-blind.md) · [依据教学目标选择交互方式](./evals/records/independent-motion.md)
 
 ## 跨学科试学
 
-四个独立的 Agent 根据不同的学习需求，用同一份开发版 Skill 分别编写了**学习路线和第一课**。下面是 Chrome 中实际操作的无声动图。点击画面进入实验，试着先猜结果，再动手验证。
+四个独立的 Agent 根据不同的学习需求，用同一份 Skill 分别编写了**学习路线和第一课**。下面是 Chrome 中实际操作的无声动图。点击画面进入实验，试着先猜结果，再动手验证。
 
 | **摄影 · 机位与视差** | **经济学 · 时间的机会成本** |
 | --- | --- |
@@ -107,62 +166,12 @@
 | 备考训练 | 遮住组件名称让我辨认，再把认错的组件换个场景考一次。 |
 | 项目实践 | 带我给桌面编辑器设计工具栏，最后整理成一段能交给 AI 的开发需求。 |
 
-## 快速开始
-
-### 安装 Skill
-
-任选一种方式安装。升级前请备份原 Skill 和课程目录。
-
-**下载正式版**　解压 [1.3.3 安装包](https://github.com/RoamerFly/teach-pro-skill/releases/download/v1.3.3/Teach-Pro-1.3.3-skill.zip)，将包含 `SKILL.md` 的整个 `teach-pro/` 文件夹导入支持 Skill 的 Agent，或复制到它的技能目录。
-
-**体验主分支**　[下载主分支构建包](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro.zip)，用于体验最近提交的变化。基础包可独立生成交互课程。
-
-**可选的 [Anime.js 动效扩展](https://roamerfly.github.io/teach-pro-skill/downloads/teach-pro-anime.zip)**　搭配上面的主分支基础包使用。将扩展 ZIP 内的 `assets/` 和 `template-library/` 合并到 `teach-pro/` 根目录，与 `SKILL.md` 同级。保留同名目录内已有文件。进入该目录运行 `python -X utf8 -B scripts/local_components.py`，返回 `"anime": true` 即可使用。
-
-讲解连续变化或多个阶段如何联动时，Agent 先检查本地能力，再决定是否使用可暂停、可拖动的时间轴。逐步推演可用原生按钮，辨析概念可用静态对照。生成的课程自带所用资源，读者直接打开即可。[查看三门短课如何选择演示方式](./evals/records/independent-motion.md)
-
-**命令行安装**　在支持 [Skills CLI](https://github.com/vercel-labs/skills) 的环境中安装 Node.js 22.20+，运行以下命令并选择目标 Agent。
-
-```sh
-npx skills add RoamerFly/teach-pro-skill --skill teach-pro
-```
-
-**让 AI 帮你安装**　把这段话发给能操作本地文件和执行命令的 Agent。
-
-```text
-帮我安装“学途智伴”Skill。仓库是 https://github.com/RoamerFly/teach-pro-skill，技能目录是 teach-pro/。安装到当前 Agent 的技能目录后，请确认能识别和调用 teach-pro。
-```
-
-### 创建课程
-
-在一个可以保存文件的目录中启用「学途智伴」，选用上面的示例，或者只说一句话。
-
-```text
-我想学 UI 组件与交互设计，希望能用专业术语向 AI 描述我想做的界面。
-```
-
-想持续跟学，可以补一句「请长期带我学，根据我的作答安排下一课」。如果只想弄懂某个操作，直接提问即可。
-
-制作含图片、录音或视频的课程时，可把素材放入作者目录的 `media/`，在 [课程清单](./teach-pro/AUTHORING.md) 中按文件名选用。构建时会随课复制，并在报告中列出文件大小和 SHA-256。
-
-### 运行课程
-
-**三端便携课程**包含 `.teach-portable/`，完整解压后就能启动。换机时带上该目录，跳过依赖原电脑路径的 `.teach-runtime/`。旧课可用[便携环境工具](./teach-pro/AUTHORING.md#换机与离线启动)补齐。系统版课程需要 Python 3.10+。
-
-| 平台 | 启动方式 |
-| --- | --- |
-| Windows | 双击 `start-course.cmd` |
-| macOS | 双击 `start-course.command` |
-| Linux | 运行 `sh start-course.sh` |
-
-直接阅读或操作教材，打开 `index.html` 即可。**要接着学**，请用启动脚本打开课程，作答、疑难和聊天会保存到课程目录。换到新会话后，让教学 Agent 打开同一目录，告诉它「根据我的作答继续下一课」。
-
 ## 课内功能
 
 - **讲解与图解**　从前置知识讲到完整例子。空间关系用图示，变量关系用滑杆实验，操作过程可以逐步演示。Agent 也可以为当前知识点编写专属组件。[试试微交互动效](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0015-motionlab.html#try-motionlab)
 - **练习与资料**　题目旁点「开始作答」，在作业窗口填写和修改答案。精选阅读和视频会标出建议看的部分，以及要带着什么问题看。[查看按钮课](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/lessons/0001-actions.html)
 - **课内答疑**　选中一段文字，或带上当前答案、图片和文本附件追问。可以中断生成、修改问题、切换回答版本。模型和思考程度按服务支持情况选择。
-- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](./docs/releases/1.3.3.md#桌面使用与升级)
+- **桌面阅读**　支持 Windows、Linux 和 macOS 桌面浏览器。目录与顶部栏可分别收起，支持分屏、缩放、键盘操作和深浅主题。[桌面使用与升级](#已有课程升级)
 
 ### 操作反馈
 
@@ -176,7 +185,7 @@ npx skills add RoamerFly/teach-pro-skill --skill teach-pro
 
 ## 在线体验 · 认识 UI 组件与交互设计
 
-**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节正式课、67 节补充课，531 个中英文术语与用法条目（含 24 组组件库实例）。这门课已同步到 Teach Pro 1.3.3，原有课文、图例和实验全部保留。
+**[从课程首页开始](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)**　19 节正式课、67 节补充课，531 个中英文术语与用法条目（含 24 组组件库实例）。通过图例认识组件，再复制开发需求交给 AI。
 
 [![课程首页，按想实现的功能搜索，或从场景卡片进入正式课](./docs/handbook/studio-home.png)](https://roamerfly.github.io/teach-pro-skill/modern-ui-ux-handbook/)
 
@@ -274,7 +283,7 @@ Agent 根据目标电脑选择[启动模板](./teach-pro/templates/launchers.md)
 
 ### 学习记录与旧课升级
 
-主分支开发版配套的本地服务按题同步。两个窗口分别写答案和疑难时，两条记录都能保留。同题发生冲突时，课程目录保留先写入的版本，另一份作答存到 `learner-submissions/history/`。看到提示后先复制当前输入，再刷新对照。
+本地课程服务按题同步。两个窗口分别写答案和疑难时，两条记录都能保留。同题发生冲突时，课程目录保留先写入的版本，另一份作答存到 `learner-submissions/history/`。看到提示后先复制当前输入，再刷新对照。
 
 续课时，Agent 按每一步实际得到的帮助判断学习证据。比如 AI 只转述题目，你自己完成推理，这一步仍可算独立完成。AI 提示了解题关键，就换个例子再试。AI 直接给出的答案和未完成的操作留待复核。
 
@@ -291,8 +300,8 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ## 文档与反馈
 
-- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./CHANGELOG.md) · [1.3.3 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.3.3)
-- [Skill 使用说明](./teach-pro/README.md) · [1.3.3 更新与升级指南](./docs/releases/1.3.3.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
+- [项目来源与改进说明](./docs/origin-and-contributions.md) · [更新记录](./CHANGELOG.md) · [1.4.0 发布说明](https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.4.0)
+- [Skill 使用说明](./teach-pro/README.md) · [1.4.0 更新与升级指南](./docs/releases/1.4.0.md) · [开放式设计索引](./teach-pro/template-library/INDEX.md)
 - [课程工作区](./teach-pro/COURSE-WORKSPACE-SPEC.md) · [资源选择](./teach-pro/RESOURCE-SELECTION-POLICY.md) · [本地同步](./teach-pro/COURSE-WORKSPACE-SPEC.md#本地同步) · [AI 答疑](./teach-pro/LOCAL-TUTOR-SPEC.md)
 - [教学质量评测方法](./evals/README.md)
 
@@ -303,6 +312,7 @@ python scripts/upgrade_assets.py "课程目录" --apply
 
 ```text
 teach-pro/     Skill 指令、课程模板与运行资源
+extensions/anime/  动效扩展、许可证与七组参考
 example/       学途智伴展示页、四门动效首课、三组续课案例和完整 UI 课程
 evals/         教学行为案例与验证记录
 scripts/       Skill 发布包与 Pages 构建
@@ -318,11 +328,9 @@ tests/         运行、页面与发布回归检查
 python scripts/build_release.py dist --ref HEAD --extract
 ```
 
-输出一个 `teach-pro.zip`、`SHA256SUMS` 与 `release-manifest.json`；加 `--extract` 可同时获得完整 `teach-pro/` 安装目录。包与源码使用相同路径和字节，中文名称与简介保存在标准元数据中。打包会检查引用、私密文件排除和启动器权限。已授权的正式发布传入对应 `--ref vX.Y.Z --tag vX.Y.Z`，仍只生成一个带版本号的 ZIP。
+默认输出 `teach-pro.zip` 和 `teach-pro-anime.zip`，同时生成本地清单和校验值。正式发布时指定 `--ref v1.4.0 --tag v1.4.0`，生成两个带版本号的 ZIP。GitHub 自动提供的源码归档与上述安装包用途不同。
 
-[Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS、Linux 上检查 Python 3.10 / 3.12，并构建检查产物。普通更新只提交代码，不创建新版本。
-
-正式发布需项目负责人授权。确认版本、回归结果和安装包摘要后，GitHub Release 只上传核验过的 Skill ZIP，或手动运行发布工作流并显式启用 publish。推送代码或标签不会自动发布。
+[Release Actions](https://github.com/RoamerFly/teach-pro-skill/actions/workflows/release.yml) 在 Windows、macOS 和 Linux 上检查 Python 3.10 / 3.12，构建基础包和扩展。指定已存在的正式标签并手动启用发布后，只上传两个 ZIP 附件。
 
 </details>
 

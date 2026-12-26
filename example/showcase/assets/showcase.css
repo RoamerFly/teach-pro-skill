@@ -262,3 +262,37 @@ dd,code{font: .94em/1.8 Consolas,monospace;overflow-wrap:anywhere}
   .studio-shot{height:auto}
   .studio-shot img{height:auto;max-height:500px}
 }
+
+/* Live extracts from the four classroom experiments. */
+.version{font:650 14px/1.6 system-ui;letter-spacing:0;border:1px solid #91bfb2;border-radius:2em;padding:0 10px}
+#experiments{padding-block:clamp(56px,7vw,100px);scroll-margin-top:72px}
+.lab-grid{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center}
+.lab-grid>div{min-width:0}
+.lab-grid h2{margin:12px 0 24px}
+.lab-grid p:not(.eyebrow){color:var(--muted)}
+.lab-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.lab-links a{padding:8px 17px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
+.lab-links a[aria-current=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.lab-extra{font-size:15px}
+.lab-panels{--accent:var(--teal);--accent-soft:#d7f1e9;--on-accent:white;--border:#bad3cc;--surface:white;--text:var(--ink);--warning:#8d4c00}
+.lab-panels article{padding:clamp(16px,2vw,30px);border:1px solid var(--line);border-radius:20px;scroll-margin-top:100px;background:var(--paper)}
+.lab-panels article[hidden],.lab-panels [hidden]{display:none}
+.lab-panels h3{font-size:clamp(21px,1.65vw,26px)}
+.lab-panels h3+p{margin:6px 0 16px;font-size:16px}
+.lab-panels figure{margin:0;overflow-wrap:anywhere}
+.lab-panels figure button,.lab-panels select{border:1px solid var(--accent);padding:.36em .6em;border-radius:8px;background:var(--surface);font:inherit;color:var(--text)}
+.lab-panels input{max-width:100%}
+.lab-panels .lab-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lab-panels figcaption{font-size:15px;color:var(--muted)}
+.lab-panels [data-interactive=local-rank] button[aria-pressed=true]{background:var(--teal);color:white}
+.lab-panels [data-interactive=local-rank] button:disabled{opacity:.58;cursor:default}
+.install .actions{margin:16px 0}.install .actions .primary{margin:0}
+@media(max-width:1000px){
+  .lab-grid{grid-template-columns:1fr;gap:24px;max-width:720px}
+  .lab-grid h2 br{display:none}
+  .lab-links{margin:16px 0}
+}
+@media(max-width:540px){
+  .lab-links a{padding:8px 12px}
+  .lab-panels figure{font-size:15px}
+}

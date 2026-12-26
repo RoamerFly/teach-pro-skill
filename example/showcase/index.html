@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>学途智伴 Teach Pro · 自适应教学 Skill</title>
+  <title>学途智伴 Teach Pro 1.4.0 · 长期自适应教学 Skill</title>
   <meta name="description" content="学途智伴让 AI Agent 根据目标编写交互式教材，按作答和疑问安排下一课。动手试学摄影、经济学、音乐和 UI 设计，再看三种续课安排。">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#f4f9f4">
-  <meta property="og:title" content="学途智伴 Teach Pro · 自适应教学 Skill">
+  <meta property="og:title" content="学途智伴 Teach Pro 1.4.0 · 长期自适应教学 Skill">
   <meta property="og:description" content="告诉 AI 你想学什么，从一份网页教材开始，让每次作答都能影响下一课。">
   <meta property="og:url" content="https://roamerfly.github.io/teach-pro-skill/">
   <meta property="og:type" content="website">
@@ -17,6 +17,16 @@
   <meta property="og:image" content="https://roamerfly.github.io/teach-pro-skill/assets/teach-pro.png">
   <meta property="og:image:alt" content="学途智伴猫头鹰捧着画有学习路线的书">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/labs/lunation.css">
+  <link rel="stylesheet" href="assets/labs/shear.css">
+  <link rel="stylesheet" href="assets/labs/rank.css">
+  <link rel="stylesheet" href="assets/labs/siren.css">
+  <script defer src="../../teach-pro/assets/interactive.js"></script>
+  <script defer src="../../extensions/anime/assets/vendor/anime/anime.umd.min.js"></script>
+  <script defer src="assets/labs/lunation.js"></script>
+  <script defer src="assets/labs/shear.js"></script>
+  <script defer src="assets/labs/rank.js"></script>
+  <script defer src="assets/labs/siren.js"></script>
   <script defer src="assets/showcase.js"></script>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script type="module" src="assets/moments/moments.js"></script>
@@ -26,7 +36,7 @@
   <a class="brand" href="index.html"><img src="assets/teach-pro.png" width="44" height="44" alt="">学途智伴 <span>Teach Pro</span></a>
   <button id="nav-toggle" aria-expanded="false" aria-controls="links">菜单</button>
   <div id="links">
-    <a href="#studio">跨学科试学</a><a href="#workflow">教学流程</a><a href="#modes">学习方式</a><a href="#labs">UI 课程</a><a href="#experience">安装指南</a>
+    <a href="#experiments">互动实验</a><a href="#studio">在线试学</a><a href="#subjects">自适应续课</a><a href="#modes">学习方式</a><a href="#experience">安装指南</a>
     <a class="github" href="https://github.com/RoamerFly/teach-pro-skill">访问 GitHub ↗</a>
   </div>
 </nav></header>
@@ -34,13 +44,13 @@
   <section id="intro" class="intro hero" data-enter>
     <div class="wrap"><div class="hero-text pair split">
       <div class="pitch">
-        <h1><span class="eyebrow">学途智伴 · 自适应教学 Skill</span>让 AI 根据你的作答<br><em>安排下一课</em></h1>
-        <p>说出学习目标，让 AI 按你的基础编写交互式网页教材。再说一句「继续上课」，它会根据上次的练习和疑问接着教。</p>
+        <h1><span class="eyebrow">学途智伴 · 自适应教学 Skill <a class="version" href="https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.4.0">v1.4.0</a></span>让 AI 根据你的作答<br><em>安排下一课</em></h1>
+        <p>告诉 AI 你想学什么、每天有多少时间。学途智伴会为你编写交互式网页教材，记下练习和疑问，在下次上课时安排新内容或单独补讲。</p>
         <div class="actions">
-          <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
-          <a class="plain" href="#studio">在线试学</a>
+          <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill 基础包 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+          <a class="plain" href="downloads/teach-pro-anime.zip" download>动效扩展（可选）</a>
         </div>
-        <p class="platform">Windows &nbsp; / &nbsp; macOS &nbsp; / &nbsp; Linux</p>
+        <p class="platform">Windows · macOS · Linux　<a href="#experiments">先试一堂课 ↓</a></p>
       </div>
       <div class="demo journey" data-ui="continuation" role="group" aria-labelledby="trial-title">
         <div class="window-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l3 3h9v12H3zM7 12h9m-9 4h6"/></svg>我的课程 <span>/</span> 学习记录 <small>续课模拟</small></div>
@@ -61,9 +71,136 @@
     </div>
     </div>
   </section>
+  <section id="experiments" aria-labelledby="lab-title">
+    <div class="wrap lab-grid">
+      <div>
+        <p class="eyebrow">课堂实验 · 1.4.0</p>
+        <h2 id="lab-title">动手试一次，<br>看懂变化的过程</h2>
+        <p>学途智伴能把讲解变成可操作的实验。看图时先猜结果，再改变一个条件，看看自己的判断对不对。</p>
+        <div class="lab-links" aria-label="选择实验" role="group"><a href="#lab-lunation" data-lab="lunation">月相</a><a href="#lab-shear" data-lab="shear">几何</a><a href="#lab-rank" data-lab="rank">排序</a><a href="#lab-siren" data-lab="siren">声波</a></div>
+        <p class="lab-extra">这四个实验来自独立生成的短课，排序和声波经过复核修订。<a href="motion.html">查看扩展中的七组参考 ↗</a></p>
+      </div>
+      <div class="lab-panels">
+        <article id="lab-lunation">
+          <h3>转过半圈，亮面在哪里？</h3><p>太阳一直在右侧。拖到 45°，再拖到 315°，比较两弯月牙的亮边和面积。</p>
+          <figure class="learning-lab visual-figure visual-figure--wide" id="demo-lunation" data-interactive="local-lunation">
+<svg viewBox="0 0 640 314" width="100%" role="img" aria-label="新月。俯视月球在地球右方，右半球向阳，朝向地球的是暗面。">
+<rect width="640" height="314" rx="14" fill="#101e34"/>
+<g fill="#dae8fa" text-anchor="middle" font-size="17"><text x="184" y="26">从北侧俯视</text><text x="514" y="26">从地球看</text></g>
+<path d="M396 20V294" stroke="#476081"/>
+<circle cx="180" cy="164" r="99" fill="none" stroke="#8ba4c8" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M239 85Q225 74 207 69" stroke="#dee7ff" fill="none" stroke-width="3"/><path d="M212 62L196 66L208 78Z" fill="#dee7ff"/>
+<g stroke="#ffd67a" stroke-width="2" fill="none"><path d="M360 110H315l8 -6m-8 6l8 6M360 164H315l8 -6m-8 6l8 6M360 218H315l8 -6m-8 6l8 6"/></g>
+<circle cx="375" cy="164" r="16" fill="#ffc762"/><text x="365" y="76" font-size="17" fill="#ffdf94" text-anchor="middle">太阳</text>
+<line data-sight x1="180" y1="164" x2="279" y2="164" stroke="#68e4d9" stroke-dasharray="3 4" stroke-width="2.5"/>
+<circle cx="180" cy="164" r="25" fill="#295d93" stroke="#8fc6ec" stroke-width="1.5"/>
+<text x="180" y="170" text-anchor="middle" font-size="16" fill="#fff">地球</text>
+<g data-moon transform="translate(279 164)">
+<circle r="20" fill="#39475e" stroke="#d8e1f6"/>
+<path d="M0 -20A20 20 0 0 1 0 20Z" fill="#fff1bf"/>
+<path data-near d="M0 -24A24 24 0 0 0 0 24" fill="none" stroke="#68e4d9" stroke-width="4"/>
+</g>
+<g transform="translate(514 147)">
+<circle r="76" fill="#35435a"/>
+<path data-lit d="M0 0Z" fill="#fff1bf"/>
+<circle r="76" fill="none" stroke="#98b0ce" stroke-width="1.5"/>
+</g>
+<g text-anchor="middle" font-size="17"><text x="514" y="255" data-name fill="#fff1bf" font-size="22" font-weight="bold">新月</text><text x="514" y="284" data-fraction fill="#dae8fa">亮区 0%</text>
+<text x="177" y="302" fill="#68e4d9">青色弧线标出朝向地球的一侧</text></g>
+</svg>
+<div class="lunar-controls" hidden>
+<label for="demo-lunation-angle">绕过 <span data-angle>0°</span></label>
+<input type="range" id="demo-lunation-angle" min="0" max="360" step="1" value="0" aria-label="从新月起绕过的角度">
+<div class="lunar-buttons"><button type="button" data-play>播放</button><button type="button" data-prev>上一站</button><button type="button" data-next>下一站</button><button type="button" data-action="reset" data-reset-notice="已回到新月起点">复位</button></div>
+</div>
+<output aria-live="off">月球在太阳那一侧，朝向地球的半球全暗。</output>
+<figcaption>左图用黄色表示阳光照到的部分，青色虚线连着地球和月球。右图放大月面，暗处用灰色标出轮廓。</figcaption>
+</figure>
+        </article>
+        <article id="lab-shear">
+          <h3>斜边变长，面积也会变吗？</h3><p>拖动上边，再把左侧三角形拼到右边。最后抬高一厘米，找出真正改变面积的量。</p>
+          <figure id="demo-shear" data-interactive="local-shear">
+  <svg viewBox="0 0 520 246" role="img" aria-label="底 6 厘米，右移 4 厘米，侧边长 5 厘米，高 3 厘米。">
+    <defs><pattern id="demo-shear-grid" x="60" y="44" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="currentColor" fill="none" opacity=".27" stroke-width="1.8"/></pattern></defs>
+    <rect x="20" y="4" width="480" height="200" fill="url(#demo-shear-grid)"/>
+    <path stroke="currentColor" stroke-dasharray="5 5" opacity=".6" fill="none" d="M20 84H500 M20 204H500"/>
+    <path data-target d="M220 84H460V204H220Z" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="2"/>
+    <path data-face d="M220 84H460L300 204H220Z" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="3"/>
+    <path data-piece d="M60 204L220 84V204Z" stroke="var(--warning)" stroke-width="3" fill="var(--warning)" fill-opacity=".22"/>
+    <path data-angle d="M220 84V204h13v-13h-13" stroke="currentColor" fill="none" stroke-width="2.5"/>
+    <g font-size="17" fill="currentColor" font-weight="600" text-anchor="middle">
+      <text x="254" y="151" data-h>高 3</text><text x="180" y="230" data-b>底 6</text>
+      <text data-side x="128" y="132" text-anchor="end" fill="var(--warning)">侧边 5</text>
+    </g>
+    <g data-handle transform="translate(160 0)"><path d="M60 84H300" stroke="transparent" stroke-width="40"/><rect x="153" y="68" width="54" height="32" rx="16" fill="var(--accent)"/><path d="M166 84h28m-7-7 7 7-7 7m-14-14-7 7 7 7" stroke="var(--surface)" stroke-width="2.5" fill="none"/></g>
+  </svg>
+  <output aria-live="off">右移 4 厘米 · 侧边 5 厘米 · 面积 6 × 3 = 18 平方厘米</output>
+  <div class="transport">
+    <label for="demo-shear-offset">右移量（厘米）</label>
+    <input id="demo-shear-offset" type="range" min="0" max="4" step="0.1" value="4">
+    <button type="button" data-play>慢慢回正</button>
+  </div>
+  <div class="transport">
+    <button type="button" data-cut>拼成长方形</button>
+    <button type="button" data-lift>抬高 1 厘米</button>
+    <button type="button" data-action="reset" data-reset-notice="已回到右移 4 厘米、高 3 厘米的原图">复位</button>
+  </div>
+  <figcaption>每小格边长 1 厘米。原图左边的三角形可平移到右侧虚线框内，拼成 6 列、3 排的长方形。</figcaption>
+</figure>
+        </article>
+        <article id="lab-rank">
+          <h3>同分的人，谁排在前面？</h3><p>先排报名号，再按分数排。跟住两个 95 分的人，切换到同分反序，看看谁越过了谁。</p>
+          <figure id="demo-rank" class="learning-lab" data-interactive="local-rank">
+<figcaption><strong>报名号固定，分数可改</strong>　每人填 0 至 100 的整数。上排按报名号固定，下排从左到右读。</figcaption>
+<div data-work hidden>
+<div data-scores><label>1 号安<input type="number" min="0" max="100" step="1" value="80" aria-label="1 号安的分数"></label><label>2 号贝<input type="number" min="0" max="100" step="1" value="95" aria-label="2 号贝的分数"></label><label>3 号晨<input type="number" min="0" max="100" step="1" value="80" aria-label="3 号晨的分数"></label><label>4 号迪<input type="number" min="0" max="100" step="1" value="95" aria-label="4 号迪的分数"></label></div>
+<div class="lab-actions"><button type="button" data-mode="reg">① 排报名号</button><button type="button" data-mode="stable">② 稳定排分</button><button type="button" data-mode="reverse">同分反序</button><button type="button" data-action="reset" data-reset-notice="已还原四人分数与导入顺序">还原</button></div>
+<ol aria-label="当前行序"><li><b>1 号安</b><span></span></li><li><b>2 号贝</b><span></span></li><li><b>3 号晨</b><span></span></li><li><b>4 号迪</b><span></span></li></ol>
+<output data-read aria-live="polite"></output>
+<div data-test><label>核对自己的榜单<input type="text" inputmode="numeric" placeholder="依次填四个号码" autocomplete="off"></label><button type="button" data-check>检查顺序</button></div>
+<output data-verdict aria-live="polite">用上方分数核对，号码 1 到 4 各填一次。</output>
+</div>
+<p data-static>原始导入 3、1、4、2。按报名号排序得到 1、2、3、4。按分数稳定降序得到 2、4、1、3。若每组都反序则为 4、2、3、1。</p>
+</figure>
+        </article>
+        <article id="lab-siren">
+          <h3>同一声警笛，两种音调</h3><p>选中「B 到达」，把靠近换成远离。比较两次接收的时间间隔，判断音调高低。这里用无声慢放追踪波峰。</p>
+          <figure id="demo-siren" data-interactive="local-siren" class="visual-figure visual-figure--wide" style="--diagram-min-width: 540px">
+<div class="bar">
+<label>方向 <select data-dir><option value="1">靠近</option><option value="-1">远离</option></select></label>
+<label for="demo-siren-speed">车速 <b data-v>17</b> 米/秒</label><input id="demo-siren-speed" type="range" min="0" max="34" step="1.7" value="17" data-speed>
+</div>
+<svg width="100%" viewBox="0 0 640 204" role="img" aria-label="0.20 秒时 A 已走 68 米，B 刚在 98.6 米外发出。">
+<g fill="currentColor" font-size="18">
+<text x="14" y="28" data-clock>0.200 秒</text><text x="315" y="28" data-vehicle text-anchor="middle">车向右 · 距你 98.6 米</text><text x="591" y="28" text-anchor="middle">你</text>
+<text x="18" y="126">A</text><text x="18" y="188">B</text>
+<text x="315" y="105" text-anchor="middle" data-label-a>A 还剩 34 米</text><text x="315" y="167" text-anchor="middle" data-label-b>B 刚发出 · 98.6 米</text>
+</g>
+<path d="M52 60H591M132 120H591M147.3 182H591" data-road fill="none" stroke="currentColor" opacity=".35" stroke-width="3" stroke-dasharray="5 5"/>
+<path d="M591 37V196 M132 64V120" stroke="currentColor" opacity=".55" fill="none" stroke-width="2"/>
+<path d="M147.3 64V182" data-track stroke="#cb702c" fill="none" stroke-dasharray="3 4" stroke-width="2"/>
+<g data-car transform="translate(147.3 60)" fill="var(--surface)" stroke="currentColor" stroke-width="2">
+<path d="M-18 0V-20H8L19 -9V0Z"/><circle cx="-10" cy="1" r="4"/><circle cx="11" cy="1" r="4"/>
+<path d="M0 -28V-20M-8 -11H2M-3 -16V-6" stroke="#df5f46" stroke-width="4"/>
+</g>
+<g fill="var(--accent)" stroke="var(--accent)" stroke-width="4">
+<path data-path-a d="M132 120H438"/><circle data-dot-a cx="438" cy="120" r="6"/>
+</g><g fill="#cb702c" stroke="#cb702c" stroke-width="4">
+<path data-path-b d="M147.3 182H147.3"/><rect data-dot-b x="141.3" y="176" width="12" height="12"/>
+</g>
+</svg>
+<div class="bar"><button type="button" data-play>播放</button><input data-time type="range" min="0" max="530" step="1" value="200" aria-label="经过时间，毫秒"><button type="button" data-action="reset" data-reset-notice="已恢复靠近、每秒 17 米、B 刚发出">复位</button></div>
+<div class="bar"><button type="button" data-stop="0">A 发出</button><button type="button" data-stop="1">B 发出</button><button type="button" data-stop="2">A 到达</button><button type="button" data-stop="3">B 到达</button></div>
+<output aria-live="off">B 刚发出。A 已走 68 米，B 从 98.6 米外出发。</output>
+<figcaption>你固定在右边。两行按同一把尺画出朝你传播的两个波峰，虚线表示路程，实线表示已走部分。圆点和方块到你这里便停下记时。车每秒靠近 17 米时，A 和 B 分别在第 0.30 秒、0.49 秒到达。</figcaption>
+</figure>
+        </article>
+      </div>
+    </div>
+  </section>
   <section id="studio" class="subject-shelf" aria-labelledby="studio-title">
     <div class="wrap">
-      <h2 id="studio-title">在第一课里，动手改一个条件</h2>
+      <h2 id="studio-title">从学习路线走进第一课</h2>
       <p class="subject-intro">四个独立的 Agent 用同一份学途智伴编写了四门课的路线和第一课。点击画面进入实验，也可以先读讲解，再跟着示范操作。</p>
       <div class="studio-grid">
         <article>
@@ -185,7 +322,7 @@
   <section class="block case" id="labs">
     <div class="wrap pair split">
       <div>
-        <p class="eyebrow">使用案例 · Teach Pro 1.3.3 交互式网页教材</p>
+        <p class="eyebrow">完整课程案例 · 交互式网页教材</p>
         <h2>认识 UI 组件与交互设计</h2>
         <p class="lead">想让 AI 做出心里的界面，先说清控件怎么用。试试第一课的两种按钮，比较点击后的结果。</p>
         <ul class="stats" data-moment="counter-rolls"><li><b data-count>19</b> 节正式课</li><li><b data-count>67</b> 节补充课</li><li><b data-count>531</b> 个术语与用法</li></ul>
@@ -231,12 +368,13 @@
       <h2>把学途智伴装进你的 Agent</h2>
       <div class="pair split">
         <div>
-          <h3>导入 Skill 文件夹</h3>
-          <p>下载并解压安装包，将包含 <code>SKILL.md</code> 的整个 <code>teach-pro/</code> 文件夹导入支持 Skill 的 Agent，或放进它的技能目录。</p>
-          <a class="primary" href="downloads/teach-pro.zip" download>下载 Skill</a>
-          <p><a href="downloads/teach-pro-anime.zip" download>下载 Anime.js 动效扩展（可选）</a> · 将两个目录合并到含 SKILL.md 的 teach-pro/ 根目录，Agent 会按需选用时间轴和轨迹演示。</p>
-          <h3>也可以用命令安装</h3>
-          <p>已安装 Node.js 22.20+ 时，可用 Skills CLI 安装。</p>
+          <h3>先装基础包，再按需添加动效</h3>
+          <p>基础包能独立生成课程，包含图解、练习、实验与学习记录。解压后把整个 <code>teach-pro/</code> 文件夹导入 Agent 的技能目录。</p>
+          <div class="actions"><a class="primary" href="downloads/teach-pro.zip" download>下载基础包</a><a class="plain" href="downloads/teach-pro-anime.zip" download>下载动效扩展</a></div>
+          <p>动效扩展提供 Anime.js 5.1.0 和七组参考。将 <code>assets/</code> 与 <code>template-library/</code> 合并到含 <code>SKILL.md</code> 的目录，保留已有文件。读者打开成课即可操作。</p>
+          <p><a href="https://github.com/RoamerFly/teach-pro-skill/releases/tag/v1.4.0">1.4.0 发布说明及固定版本下载 ↗</a></p>
+          <h3>用命令安装基础包</h3>
+          <p>Skills CLI 安装仓库主分支。生成课程需要 Python 3.10+。</p>
           <div class="terminal" data-ui="terminal"><code id="cli">npx skills add RoamerFly/teach-pro-skill --skill teach-pro</code><button data-copy="cli" aria-label="复制安装命令">复制</button></div>
           <span role="status" id="cli-result"></span>
         </div>
@@ -244,7 +382,7 @@
           <div class="chrome"><i></i><i></i><i></i><span>我的课程　/　首次启动</span></div>
           <ol class="pad">
           <li><h3>新建课程目录</h3><p>启用学途智伴，在可写入的目录中告诉 Agent 你的学习目标。也可以使用<a href="#modes">上面的学习请求</a>。</p></li>
-          <li><h3>打开课程</h3><p>阅读教材可直接打开 <code>index.html</code>。本地同步和答疑请运行按目标系统生成的入口。</p>
+          <li><h3>打开课程</h3><p>阅读教材可直接打开 <code>index.html</code>。同步作答和疑问时，运行本机对应的入口。下次让 Agent 打开同一课程目录，说「根据我的作答继续上课」。</p>
           <dl><dt>Windows</dt><dd>start-course.cmd</dd><dt>macOS</dt><dd>start-course.command</dd><dt>Linux</dt><dd>sh start-course.sh</dd></dl></li>
           <li><h3>按需开启课内答疑</h3><p>在课程设置中连接模型。便携课程随附对应系统和架构的 Python。换机后，请在新设备重新配置密钥。</p></li>
           </ol>

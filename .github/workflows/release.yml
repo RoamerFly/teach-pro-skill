@@ -47,7 +47,7 @@ jobs:
         run: node --test tests/assessment-save.test.cjs tests/visual-ui.test.cjs tests/tutor-defaults.test.cjs tests/course-demo-integrity.test.cjs tests/capture-response.test.cjs tests/interactive-models.test.cjs tests/teaching-components-models.test.cjs tests/agent-loop-model.test.cjs tests/interface-model.test.cjs
 
   build:
-    name: Build verified unified Skill package
+    name: Verify Skill and motion ZIPs
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Build unified Skill package
+      - name: Build separate Skill and motion ZIPs
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
@@ -100,6 +100,7 @@ jobs:
           EXTENSION="dist/Teach-Pro-${VERSION}-anime.zip"
           test -f "$PACKAGE"
           test -f "$EXTENSION"
+          (cd dist && sha256sum --check SHA256SUMS)
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$PACKAGE" "$EXTENSION" --clobber
             gh release edit "$RELEASE_TAG" --title "学途智伴 ${VERSION}" --notes-file "$NOTES" --latest

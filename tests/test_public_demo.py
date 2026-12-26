@@ -117,6 +117,27 @@ class PublicDemoTests(unittest.TestCase):
             if link.startswith('#'):
                 self.assertIn(f'id="{link[1:]}"', page)
 
+    def test_labs_use_shared_runtime_and_only_publish_selected_files(self):
+        folder = ROOT / MODULE.SHOWCASE
+        src = {MODULE.SHOWCASE + 'index.html': (None, (folder / 'index.html').read_bytes()),
+               MODULE.SHOWCASE + MODULE.COURSE + 'index.html': (None, b''),
+               MODULE.SHOWCASE + 'assets/labs/answers.json': (None, b'')}
+        for f in (folder / 'assets/labs').iterdir():
+            if f.is_file():
+                src[f.relative_to(ROOT).as_posix()] = (None, f.read_bytes())
+        public = MODULE.select_showcase(src)
+        page = public['index.html'].decode()
+        self.assertIn('subjects/shared/interactive.js', page)
+        self.assertNotIn('../../extensions/', page)
+        self.assertNotIn('assets/labs/answers.json', public)
+        for lab in ('lunation', 'shear', 'rank', 'siren'):
+            self.assertIn(f'href="#lab-{lab}"', page)
+            self.assertIn(f'id="lab-{lab}"', page)
+            for ext in ('css', 'js'):
+                path = f'assets/labs/{lab}.{ext}'
+                self.assertIn(path, page)
+                self.assertTrue(public[path])
+
     def test_intro_experiments_have_real_targets(self):
         folder = ROOT / MODULE.SHOWCASE
         links = MODULE.Links()

@@ -33,7 +33,7 @@ showLesson(subjects.find(item => item.getAttribute('aria-controls') === 'trial-'
 picker.hidden = false;
 
 const el = id => document.getElementById(id);
-const modes = document.querySelectorAll('[data-mode]');
+const modes = document.querySelectorAll('#labs [data-mode]');
 const widget = document.querySelector('.widget');
 const choices = el('options').querySelectorAll('button');
 
@@ -160,4 +160,27 @@ document.querySelectorAll('[data-step]').forEach(button => {
       document.getElementById(id).textContent = stages[Number(button.dataset.step)][i];
     });
   });
+});
+
+// Hash links still lead to complete static explanations when scripts are off.
+const labLinks = [...document.querySelectorAll('[data-lab]')];
+function selectLab() {
+  const chosen = labLinks.find(a => a.hash === location.hash) || labLinks[0];
+  for (const link of labLinks) {
+    const panel = document.getElementById(link.hash.slice(1));
+    const active = link === chosen;
+    if (!active && !panel.hidden) {
+      const play = panel.querySelector('[data-play]');
+      if (play?.textContent === '暂停') play.click();
+    }
+    panel.hidden = !active;
+    link.setAttribute('aria-current', active ? 'true' : 'false');
+  }
+}
+selectLab();
+window.addEventListener('hashchange', () => {
+  if (labLinks.some(a => a.hash === location.hash)) {
+    selectLab();
+    document.getElementById('experiments').scrollIntoView({block:'start'});
+  }
 });

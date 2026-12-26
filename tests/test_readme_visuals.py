@@ -66,6 +66,11 @@ class ReadmeVisualTests(unittest.TestCase):
                         for key in ('photography', 'economics', 'music'))
         expected.update(Path('docs/studio') / (key + '.gif')
                         for key in ('photography', 'economics', 'music', 'ui'))
+        for file, lab in [('B-640', 'lunation'), ('A-640', 'shear'),
+                          ('C-640', 'rank'), ('D-revised', 'siren')]:
+            preview = f'evals/records/motion-blind/{file}.png'
+            expected.add(Path(preview))
+            self.assertIn(f'](./{preview})](https://roamerfly.github.io/teach-pro-skill/#lab-{lab})', README)
         self.assertEqual({Path(path) for _, path in images}, expected)
         for key in ('photography', 'economics', 'music', 'ui'):
             branch = ROOT / 'example/showcase/studio' / key

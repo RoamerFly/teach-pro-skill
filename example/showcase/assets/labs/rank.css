@@ -1,0 +1,16 @@
+[data-interactive="local-rank"] {
+  & [hidden], &.is-interactive [data-static] {display:none}
+  & [data-scores], & ol {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; list-style:none; padding:0; margin:.7rem 0}
+  & label {font-size:1rem; font-weight:600}
+  & input {display:block; padding:.36rem; margin:.15rem 0; box-sizing:border-box; font:inherit; color:var(--text); background:var(--surface); width:100%; min-width:0; border:1px solid var(--border); border-radius:.45rem}
+  & li {margin:0; display:grid; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:.55rem; padding:.55rem .1rem}
+  & [data-tie="yes"] {border-bottom:4px solid var(--accent); background:var(--accent-soft)}
+  & button[aria-pressed="true"] {color:var(--on-accent,#fff);background:var(--accent)}
+  & [data-test] {display:flex; flex-wrap:wrap; gap:.55rem; align-items:end; border-top:1px solid var(--border); margin:.65rem 0; padding-top:.55rem}
+  & [data-test] label {flex:1 1 12rem; min-width:0}
+  & output {display:block; font-size:1rem; line-height:1.5; font-weight:600}
+}
+@media print {
+ [data-interactive="local-rank"] [data-work] {display:none}
+ [data-interactive="local-rank"].is-interactive [data-static] {display:block}
+}
